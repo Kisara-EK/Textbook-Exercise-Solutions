@@ -1,0 +1,605 @@
+4 NOVEMBER 2026 COVERAGE CORRECTIONS
+5.3.15: previously missing; n>=2 is needed in (a), and the resulting telescoping bound proves p-series convergence.
+6.1.6: previously missing; all five parts supplied for finite-dimensional vector/complex integrals, with the velocity regularity and order limitations explicit.
+6.2.4: previously missing; p=0 needs a convention at zeros. Reverse Minkowski for 0<p<1 is false for arbitrary signs (f=1,g=-1); nonnegative/common-sign version proved. Holder, Minkowski for p>=1, and Jensen for either sign of c supplied.
+M4.7(c), F.4(a,b): arguments were already present; part markers made explicit. These are not recovered omitted questions.
+Correct total: 246 chapter + 46 midterm + 24 appendix = 316 numbered, plus B.3 verification.
+
+HISTORICAL NOTES FOLLOW
+EDITORIAL NOTES — HALFWAY EDITION, 28 OCTOBER 2026
+
+An index to material corrections and qualifications. See each numbered solution for the exact statement, counterexample, or interpretation.
+
+CHAPTER 1
+1.2.6(b): the nonempty-product hypothesis must apply to A x B; X x Y being nonempty is insufficient.
+1.4.1(b): the iteration index must include zero, with f^0 the identity mapping.
+1.4.2(a): the correct ambient set for ordered pairs is P(P(X union Y)).
+1.4.3(c): the subset whose least element is requested must be nonempty.
+1.4.4(b): the extensionality formula requires the universal membership quantifier inside the equivalence with set equality.
+Section 1.3: physical and flow examples explicitly state the domains and model hypotheses needed.
+
+CHAPTER 2
+2.2.3 and 2.2.4(a): an inductive set must be nonempty for the conclusions.
+2.2.16-18: suprema and infima are real-valued, requiring the stated nonemptiness and boundedness conditions.
+2.2.26(d): the text requests addition but the printed symbol indicates multiplication; both numerical results are supplied.
+2.2.28(a): balanced ternary may need an additional leading rank.
+2.2.28(b): identity alone allows 13 coins; identity plus heavier/lighter determination allows 12, with no initially known genuine coin.
+2.2.30: ideal efficiency differs from the exact integer-rank resource count.
+2.4.6: consistent index m replaces mixed n/m in the original statement.
+2.4.7-8: allowed ternary representations retain Cantor endpoints; naive digit substitution to binary is not a bijection of numerical values.
+
+CHAPTER 3
+Continued-fraction identities were checked on exact rational examples; numerical approximants for e were independently recomputed.
+3.1.1 handles both representations of terminating q-ary fractions.
+3.1.3 explicitly uses the irrationality of pi; the stronger transcendence fact is stated in the source on p52.
+3.1.4 allows first element0, corrects P2=q1q2+1, handles finite terminal equality, and corrects the parity of the golden-ratio error inequality.
+3.1.5 includes exact error bounds and the asymptotic n^2 improvement.
+3.1.6 supplies an elementary real-power extension;3.1.7 gives an exact Newton-iteration error for every positive start.
+3.2.5(b) covers every real parameter p; the negative case uses finite differences and the chapter-authorized finite expansion, with no equidistribution or pi-irrationality theorem.
+3.2.6(b) is true as printed via the conditionally convergent alternating harmonic series.
+3.2.6(c) and3.2.10(b) explicitly repair undefined/mismatched alpha/a notation.
+3.2.8(c) excludes zero factors;3.2.9 distinguishes a zero partial-product limit from convergence in the book's sense.
+3.2.11 uses the superior limit and proves sharpness with a_n=nH_n.
+
+CHAPTER 4
+All 15 exercises and every subpart were checked against source printed pp167-170.
+4.2.1(c): displayed Riemann function has R(0)=1, but the stated exception needs R(0)=0; both versions are proved. Removability is local at the point, as the text explains.
+4.2.3(a): an existing inverse requires strict monotonicity; continuity of the original mapping is not assumed.
+4.2.4(c): the literal unrestricted interval wording is handled with commuting x^2 and x^3 on (0,1).
+4.2.7: positive chord lengths are intended; the construction covers every nonreciprocal positive length.
+4.2.8: arbitrary functions may have an infinite modulus; strict distances and empty domains are treated explicitly.
+4.2.10-13: degree n means degree at most n for approximation. Bounded functions have best approximants; continuity is needed for the full alternation characterization.
+4.2.12(d): the monic minimizer is 2^(1-n)T_n; its constrained minimum differs from the original E_n(0)=0.
+4.2.13: weak alternating signs are handled by interpolation weights; necessity uses finite extremal-sign blocks and a uniform perturbation margin.
+4.2.14-15: germ quotients require units; maximal ideals are proper. All maximal ideals of C[a,b] are point-evaluation kernels.
+
+CHAPTER 5
+Zorich, Mathematical Analysis I, second English edition
+Chapter 5: material editorial corrections and qualifications
+
+Labels distinguish false or misprinted statements [Correction], necessary
+mathematical/model restrictions [Qualification], and points checked without
+altering the source [Verified]. Routine restrictions on denominators and
+individual integration intervals are omitted.
+
+5.1.4(a) [Qualification]
+Differentiability of the track determines its tangent, not the full
+acceleration. Curved constrained motion also requires curvature, speed,
+and maintained frictionless contact. Projection of gravity gives only
+the tangential component (the full acceleration on a straight incline
+or at an instant of rest).
+
+5.2.1 [Correction]
+For arbitrary prescribed derivatives alpha_0,...,alpha_n, the unique
+polynomial has degree at most n. Exact degree n requires alpha_n != 0.
+
+5.2.5(b) [Verified]
+The printed hypothesis phi in C^(n-1)(U(x_0)) is sufficient: the identity
+f(x)=f(x_0)+(x-x_0)phi(x) yields f^(n)(x_0)=n phi^(n-1)(x_0).
+No nth derivative of phi, or nth derivative of f away from x_0, is required.
+
+5.3.10 [Correction]
+The displayed remainder is r_(n-1), not r_n. The author's Eq. (5.50)
+defines r_n=f-P_n, after degree n, whereas this exercise displays
+f^(n)(x_0+theta h)h^n/n!. Correcting the subscript to r_(n-1) preserves
+both the hypothesis f^(n+1)(x_0) != 0 and the conclusion
+theta -> 1/(n+1). The actual degree-n remainder does not force that
+limit under the printed hypothesis.
+
+5.3.11(b),(d) [Correction/qualification]
+Part (b) requires n distinct nodes x_1,...,x_n, correcting the initial
+list ending at x_p. In (d), Hermite's polynomial has degree at most n-1.
+At an interpolation node the remainder is already zero. If its entire
+node/evaluation-point hull is a singleton, there is no interior xi;
+the claim of such a point must be omitted in this degenerate case.
+
+5.3.13(b) [Correction]
+Existence is false for arbitrary f and E. There is at most one polynomial
+of degree at most n with f-P=o((x-x_0)^n). Taylor differentiability through
+order n is a sufficient existence hypothesis. For example,
+f(x)=x^n sin(1/x), f(0)=0, admits no such polynomial at zero.
+
+5.3.14(a),(b) [Qualification]
+When all increments vanish the finite difference is zero, but its hull
+has no interior xi. With some, but not all, increments zero, any interior
+point works. If the derivative supremum in (b) is infinite and the product
+of increments is zero, use the zero identity directly rather than 0 times
+infinity. Part (c) is valid without continuity of f^(n); Peano's remainder,
+not a vanishing derivative supremum, justifies it.
+
+5.4.1 [Qualification]
+The formula with arbitrary real orders requires positive entries. Zero
+entries need an explicit extension for nonpositive orders. For positive
+entries, strict increase holds exactly when the entries are not all equal;
+n>1 alone is insufficient. With a zero entry, the usual extended mean is
+zero at all nonpositive orders and cannot be strictly increasing there.
+
+5.4.2 [Correction]
+The undefined exponent rho in the final case of phi_p is p.
+
+5.4.8(b),(d) [Correction/qualification]
+The asserted biconjugate identity can fail at included endpoints, even
+when f* is continuous. Example: f(0)=1 and f(x)=0 for 0<x<=1 gives
+f*(t)=max(0,t), but f**(0)=0. Equality is valid at interior points and
+extends to included endpoints when f is lower semicontinuous there
+(equivalently, continuous from within the interval for this finite convex
+setting). The formula using f'(x_t)=t requires an interior maximizer;
+such a point need not exist or be unique for every t in the effective
+domain. The transform is allowed to take +infinity outside that domain.
+
+5.4.9(b),(c),(f) [Correction/qualification]
+The circular-motion and curvature-radius formulas need |v|^2/|a_n|,
+not |v|/|a_n|. A finite osculating circle requires both v != 0 and
+nonzero curvature determinant D=x' y''-x'' y'. At D=0 the radius is
+infinite; v != 0 alone is insufficient. Twice differentiability supplies
+second-order contact, not a universal assertion about higher contact.
+
+5.5.1(a) [Correction]
+The second printed inequality repeats the sum of moduli on both sides.
+The intended polygon inequality has |z_1+...+z_n| on the left.
+
+5.5.2(h),(i) [Verified literal reading]
+Both printed sine sums start with the constant 1. Retain it: taking the
+imaginary part of a geometric series yields only the remaining sine sum.
+
+5.5.4(c),(d); 5.5.6(c) [Interpretation]
+The source's Ln and complex powers are multivalued; all logarithm branches
+are retained, including in 1^pi, i^i, and inverse sine. The Cauchy function
+has no complex Taylor series at zero, although its real restriction has
+the identically zero formal Taylor series. These distinctions do not
+require corrections to the printed questions.
+
+5.6.3(a) [Model qualification]
+Radioactive dating counts atoms, not unadjusted masses. An exact result
+requires the parent/daughter molar masses, daughter yield and retention,
+and a closed-sample model. With one retained stable daughter per decay,
+t=(T/ln 2)ln(1+Ar/(Dm)) and initial parent mass m+Ar/D. The familiar
+m+r formula additionally uses equal masses or an explicit approximation.
+
+5.6.3(b),(d) [Model qualification]
+Backward radium extrapolation is conditional on decay without replenishment;
+its geological failure does not estimate the true ancient abundance.
+For iron restoration, an exponential deficit reaches exact zero only at
+infinite time. The seven-day restored fraction of the prescribed dose is
+(1-e^(-1))/7 (about 9.03%); replacing the full deficit in the limiting
+sense gives 1/7 (about 14.29%). The time convention and attribution of
+restored iron to the tablets must be stated; the model alone does not
+identify a biological absorption fraction.
+
+5.6.4(a) [Model qualification]
+The exponential transmission law requires homogeneous multiplicative
+transmission for arbitrary successive thicknesses, with suitable
+regularity (continuity at zero suffices). The single relation concerning
+two unit layers, read literally in isolation, does not force the law for
+every real thickness.
+
+5.6.5(a) [Correction]
+For m x''+k x=0, the conserved energy is m(x')^2/2+k x^2/2.
+The printed coefficient m in the potential-energy term must be k.
+
+5.6.6(b); 5.6.7(b),(c) [Qualification]
+Oscillator ellipses may degenerate to segments or a stationary point.
+The squaring/time-change construction is used away from zero/collisions.
+An attractive inverse-square force does not make every trajectory an
+ellipse: the elliptic conclusion applies to negative-energy orbits with
+nonzero angular momentum. Nonnegative energies and radial collision
+motions require separate treatment.
+
+5.7.1(a) [Qualification]
+The remaining primitive of p/q is transcendental only when p is nonzero.
+A purely rational primitive is possible; for instance, 1/x^2 leaves p=0.
+
+5.7.3(a) [Qualification/correction for real substitutions]
+For D=a(x-x_1)(x-x_2)>0, the printed square root of
+(x-x_1)/(x-x_2) is real only when a>0. A real version on every
+positive-radicand interval uses t=sqrt(sgn(a)(x-x_1)/(x-x_2)).
+Repeated-root quadratic radicals are elementary degenerate cases.
+
+5.7.4 [Qualification]
+The nondegenerate binomial-differential reduction and the parenthetical
+necessity statement use a,b,n != 0. Vanishing coefficients or n=0
+give elementary power-function cases outside that classification.
+
+5.7.5(c) [Correction/qualification]
+A fractional-linear substitution into a quartic produces denominator
+(gamma t+delta)^4, not its square. The opposite-pair even-quartic
+reduction is stated for distinct roots; arbitrary multiplicities need
+separate treatment. Repeated roots reduce to an elementary quadratic
+radical after removal of a square factor.
+
+5.7.5(j),(l) [Qualification]
+The real Legendre substitutions require signs, scales, reciprocal changes,
+and interval choices; sqrt(m_1) is not real if m_1<0. Equal absolute
+values with opposite signs are still a nondegenerate case (k^2=1/2),
+so the source's strict inequality between absolute values is unnecessary
+there. For arbitrary rational integrands, conjugate complex parameters
+in third-kind terms may be needed before combining a real primitive.
+
+5.7.7(a),(d),(e) [Correction/branch qualification]
+The correct identity is Ei(x)=li(e^x)+C, equivalently
+li(x)=Ei(ln x)+C on the appropriate real intervals; Ei(x)=li(x)
+is false even up to a constant. Complex-argument identities require
+compatible local branches and additive constants, rather than equality
+of independently normalized logarithmic branches.
+
+5.7.12 [Model qualification]
+The numerical workshop calculation assumes well-mixed air, a constant
+production rate, and initial concentration equal to the incoming air.
+Without an initial concentration, the one thirty-minute measurement does
+not determine both that initial value and the production rate.
+
+
+CHAPTER 6 — WORKING INSTALLMENT
+CHAPTER 6 — EDITORIAL NOTES FOR THE WORKING SOLUTION DRAFT
+
+Scope: all 31 exercises in Sections 6.1–6.5 of the supplied edition.
+E = an actual printed error or inconsistency.
+Q = an explicit hypothesis, convention, interpretation, or endpoint qualification;
+    this label does NOT assert that the exercise is false.
+N = no material editorial change to the exercise statement.
+
+6.1.1 [N] Darboux's theorem and all six parts are retained. A nondegenerate
+    interval is used in the partition notation; zero-length integrals are trivial.
+6.1.2 [N] Both null and non-null Cantor sets, their indicators, and the continuous
+    Cantor function are treated as requested. No assertion is corrected.
+6.1.3 [E, context only] Example 2's displayed Riemann function gives R(0)=1,
+    but the prose on printed p.347 excepts 0 from the rational discontinuities.
+    The exception is valid for the modified convention R(0)=0. The direct
+    integrability proof works under either convention and the integral is zero.
+6.1.4 [N] The maximum/minimum integrability assertion is unchanged.
+6.1.5 [Q] The nonintegrable bounded null-set modification in (b) requires a<b.
+    Part (a)'s assumption that BOTH functions are integrable is retained.
+
+6.2.1 [Q] The positive-integral conclusion in (a) requires a<b; continuity is
+    relative to the interval, so an endpoint point of positivity is allowed.
+6.2.2 [Q] Use a<b, as required for the interior infimum/supremum and an interior
+    mean-value point. The original assertion is unchanged; constant functions
+    are included. There is no source error concerning integrability here.
+6.2.3 [Q] The power-mean limit requires a<b; the case M=0 is treated separately.
+
+6.3.1 [Q] For alpha=0 in (b), the Riemann-sum integrand is the constant 1;
+    no value for 0^0 is assumed. No source correction.
+6.3.2 [N] Primitive existence and the difference of nondecreasing functions
+    are proved with the stated hypotheses.
+6.3.3 [E, contextual proof] In the proof of the second mean-value theorem on
+    printed p.359, G(x)=g(b)-g(x) is NONINCREASING when g is nondecreasing.
+    The printed second occurrence of “nondecreasing” is wrong. The exercise's
+    conclusion is correct. [Q] f is kept merely Riemann integrable; the proof
+    justifies integration by parts without silently assuming that f is continuous.
+6.3.4 [N] Uniform approximation by the local averages on a fixed compact
+    interval is proved as stated.
+6.3.5 [N] The exponential-integral asymptotic is proved as stated.
+6.3.6 [Q] The actual printed symbols in (b) are the lower and upper limits,
+    not two ordinary limits; plain text extraction loses the bars. They are
+    -1 and 1, respectively. The ordinary limit does not exist. No source error.
+6.3.7 [N] Local Riemann integrability suffices for the linear-plus-periodic
+    decomposition; continuity is not added.
+6.3.8 [E] In (b), the denominator exponent must be n+1, not n:
+    P_n(x)=(1/pi) integral_0^pi (x-sqrt(x^2-1) cos(psi))^(-n-1) dpsi.
+    With exponent n, the right side is P_{n-1}(x) for n>=1. The n=1 case
+    already contradicts the printed formula (1 on the right, x on the left).
+6.3.9 [E] In (a), the coefficient c_i needs a product over j!=i of
+    (t-theta_j)/(theta_i-theta_j); the printed indices do not match the free i.
+    [E] In (c), the midpoint remainder f'(xi)(b-a)^2/4 is false, as f(x)=x
+    shows. Under C^2, the exact signed remainder is f''(xi)(b-a)^3/24.
+    Under C^1, M_1(b-a)^2/4 remains a valid absolute-error BOUND.
+    [Q] Throughout, R means integral minus quadrature sum, and |R| is the
+    absolute error; the source's phrase “absolute error” must not erase the
+    signs in its remainder identities. Trapezoidal and Simpson signs are
+    already correct. [Q] Parts (a),(c),(d) use MIDPOINT rectangles, whereas
+    (e) uses LEFT-ENDPOINT rectangles. Their degrees of exactness are 1 and
+    0, respectively. Both rectangular interpretations are reported in (h).
+    Simpson's composite rule requires even n. Numerical counts in (h) are
+    certified sufficient counts, not asserted minimal counts.
+6.3.10 [Q] Retain C^n regularity and n>=1 from the integral-remainder theorem.
+    Both signs of h are covered by oriented integrals; h=0 gives zero.
+6.3.11 [Q] Remove only monotonicity of the C^1 substitution, retaining the
+    other hypotheses. The proof also establishes Riemann integrability of
+    the transformed integrand and permits infinitely many changes of direction.
+    No error in the requested theorem is claimed.
+
+6.4.1 [Q] The word “potential” has two nearby source conventions: potential
+    energy V has V'=-F (Examples 8–9), while the positive Newtonian potential
+    GM/r in Example 10 has derivative equal to gravitational acceleration.
+    Both are stated and drawn. The displayed force has stable equilibrium at
+    x0: a minimum of V, or a maximum of the force potential Phi with Phi'=F.
+    Reversing F reverses stability. A vanishing force at infinity alone does
+    not imply a finite limiting potential. This is a convention clarification,
+    not a correction of the equilibrium question.
+6.4.2 [Q] Escape speed sqrt(2gR) is the ideal spherical-Earth Newtonian value,
+    without resistance or additional forces. Threshold escape reaches infinity
+    only as time tends to infinity. No source correction.
+6.4.3 [Q] 2pi sqrt(R/g) is the SMALL-AMPLITUDE period; exact finite-amplitude
+    circular-pendulum periods are larger. Zero amplitude is an equilibrium,
+    not a nonconstant oscillation with a least positive period.
+6.4.4 [Q] The initial point is the TOP of the wheel, giving x=vt+r sin(vt/r),
+    y=r+r cos(vt/r). “Period” of the cycloid means horizontal repetition of
+    arches, not periodic Cartesian position. Huygens' exact period
+    4pi sqrt(r/g) is proved for an ideal constrained point on the reflected
+    cycloid, with nonzero amplitude below the cusp height. For a finite rolling
+    ball, rotational inertia and the CENTRE path must be specified: if that
+    path is cycloidal, the factor sqrt(1+I/(ma^2)) enters the period. A finite
+    ball rolling on a cycloidal surface follows an offset centre path instead.
+    These are modeling qualifications, not an alleged failure of ideal isochrony.
+6.4.5 [Q] Mutually inverse continuous nonnegative functions are taken on
+    intervals starting at zero, and x,y lie in their respective domains.
+    Equality is y=f(x). In Young's inequality the stated positive conjugate
+    exponents automatically satisfy p,q>1; equality is x^p=y^q, including
+    the simultaneous zero case. No source correction.
+6.4.6 [Q] Buffon's probability requires independent uniform centre position
+    modulo h and undirected orientation, with sheet-edge effects excluded.
+    Repeated throws are independent for the frequency justification. The
+    estimator 2lN/(hn) is defined only when n>0; large N yields a probabilistic
+    approximation, not a deterministic accuracy guarantee. No source correction.
+
+6.5.1 [Q] The sine quotient is continuously extended at zero. The cosine
+    integral in (c) is used for x>0; ordinary integration across its zero
+    singularity is not introduced. x>=102 is a sufficient uniform guarantee
+    for error <10^(-4), not a claim of a sharp threshold.
+6.5.2 [N] Both convergence thresholds are proved in both directions for every
+    real alpha. The Fresnel normalization and upper limit sqrt(x) are retained.
+6.5.3 [N] The endpoint phi=pi/2 for k<1 and divergence as k approaches 1
+    from below are justified without interchanging unsupported limits.
+6.5.4 [Q] In (c), the factorial series diverges at every nonzero real x;
+    at x=0 it is undefined, rather than a convergent exception. The finite
+    asymptotic expansions do not assert convergence of that infinite series.
+    The logarithmic integral near zero uses no principal value.
+6.5.5 [E] In (a), “even” must be “odd”: reversal of the oriented endpoints
+    gives erf(-x)=-erf(x). Its positive limiting value 1 is explicitly granted
+    as a premise in (b); the requested expansion does not require an additional
+    evaluation of the Gaussian integral.
+6.5.6 [Q] The time formula applies to a regular frictionless branch along which
+    the height is strictly below the release height, with the sign chosen by
+    the parameter's direction. The condition y'(theta0)!=0 proves LOCAL
+    integrability at the initial endpoint; it says nothing about a later
+    singularity or inaccessible portion of a track. For the cycloid, zero
+    amplitude is stationary. Cusp release has a singular parametrization but
+    a convergent time integral, and is handled as the limiting ideal
+    arc-length motion; its period is again 4pi sqrt(R/g).
+
+Principal actual corrections: the Legendre exponent (6.3.8b), the quadrature
+weight indices and midpoint remainder (6.3.9a,c), and the parity of erf
+(6.5.5a). Two contextual source inconsistencies are also identified: the value
+of the Riemann function at zero (6.1.3a) and the monotonicity word on p.359
+(noted at 6.3.3). No other entry is labeled as a false printed assertion.
+
+
+CHAPTER 7 — WORKING INSTALLMENT
+Zorich, Mathematical Analysis I, second English edition
+Chapter 7: editorial notes
+
+Terminology throughout: Definition 9 on printed p423 uses "connected"
+as an abbreviation for "pathwise connected". Proofs construct paths
+and their compositions or concatenations in that exact sense.
+
+7.1.1 [Verified]
+The example works for every positive ambient dimension, including R^1.
+Closedness alone does not imply positive distance between disjoint sets;
+the two locally finite sets escape to infinity while their paired
+points approach one another.
+
+7.1.2 [Definition alignment]
+The book calls a point a limit point when every neighborhood has an
+infinite intersection with the set. The solution derives the usual
+nonempty-neighborhood characterization of closure from that definition,
+including empty and full sets, before using it.
+
+7.1.3 [Verified]
+Nonemptiness of every compact set is retained. Compactness of the first
+set, closedness of the remaining sets, and nesting give the intersection
+claim. No condition on the diameters is required.
+
+7.1.4 [Dimension qualification]
+S^m and S^n are ordinary round spheres of positive radii in affine
+spaces of dimensions m+1 and n+1. Such a constant-cross-distance
+configuration exists exactly when k >= m+n+2. In any configuration,
+their direction spaces are perpendicular and the displacement between
+the centers is perpendicular to both. Equal centers are forced at the
+minimum ambient dimension, but not in larger ambient dimensions.
+A genuine S^0 consists of two points and is covered by the proof.
+A radius-zero sphere is a singleton, not a sphere of the asserted
+dimension, and must not be used to circumvent the dimension bound.
+
+7.2.1 [Domain qualification]
+Parts (a)-(d) assume continuity; part (e) deliberately does not assume
+continuity or boundedness. Point oscillations may equal +infinity and
+are computed with full neighborhoods, including the point itself.
+Empty sublevel or level sets are compact. The threshold-zero and
+negative-threshold cases of (e) give the whole space.
+
+7.2.2 [Verified]
+The proof concerns pre-images of open sets. It does not assert that a
+continuous mapping sends open sets to open sets, nor assume an inverse.
+
+7.2.3 [Correction and qualifications]
+Part (d) requires m >= 2: the unit sphere in R^1 is {-1,1}, which
+cannot be joined by a path within itself. In contrast, the upper
+hemisphere in R^1 is {1}, so (c) remains valid there.
+In (e), singleton and unbounded intervals are included; the empty set
+satisfies the path condition vacuously and can be treated separately
+if the convention requires intervals to be nonempty.
+In (f), M need be neither open nor closed. The proof uses first exit
+from its interior and proves boundary contact at an interior parameter
+value, whether or not M contains its own boundary.
+
+
+Chapter 8: editorial notes
+
+8.3.1–5 [Geometric and physical qualifications]
+Coordinate invariance means transformation by the differential of a smooth
+coordinate change. A steepest-descent path on the paraboloid is a local
+direction rule, not in general a shortest surface path. Force potentials
+with F=grad U are distinguished from potential energies V with F=-grad V.
+The gravity term in 8.3.4(d) is missing the density factor: the Euler
+equation is rho*a=-grad p-rho*g*e_z. Bernoulli's law alone does not determine
+the velocity field around a wing. The rotating-glass calculation assumes
+a stationary rigidly rotating state and treats a dry central region when
+needed. The tea-leaf effect requires viscosity and secondary circulation,
+which are absent from the ideal stationary Euler model. In 8.3.5, signed
+relative errors in a quotient subtract; upper bounds on their magnitudes
+add. Logarithms of absolute values cover nonzero negative factors.
+
+8.3.6 [Definition and false converse]
+The source's 'positive-homogeneous' means |lambda|^n for all admissible real
+lambda, including a parity requirement, not just scaling with lambda>0.
+Negative-base powers for noninteger degrees need a convention. Convexity
+allows the local-to-global proof to pass through the origin for negative
+scales. Euler's identity guarantees positive-ray homogeneity, but at the
+origin does not imply the printed all-real local statement: x|x| is a C1
+counterexample of degree 2. Away from zero sufficiently small balls work.
+
+8.3.7 [Misprints and dimensional hypotheses]
+Equation (**) has misplaced parentheses in phi and a repeated x2 in the
+arguments of f. The character argument requires a nonzero law and positive
+scales. The Pi normalization requires independent dimension vectors and
+positive reference quantities. The pendulum's dimensionless amplitude is
+retained; dimensions alone do not determine its amplitude factor.
+
+8.4 [Corrections and qualifications]
+1: vanishing of one partial derivative gives independence on connected
+fibers, not automatically on an arbitrary domain.
+3(a): the source prints norm(x)^(-(2-m)/2), which is not harmonic for m>2;
+the correct radial harmonic power is norm(x)^(2-m).
+4(b): the ordered-index summation is malformed; each index runs from 1 to m.
+8: uniqueness of least-squares coefficients requires full column rank.
+Logarithmic least squares and least squares in the original frequency have
+different objectives and answers; both interpretations are distinguished.
+9: Huygens' masses must be positive; the printed R^n is not the correct
+domain for the collision optimization.
+10(f): differentiation of the stepwise grinding-time sum gives
+w(x_(i+1))-w(x_i)=w'(x_i)*(x_i-x_(i-1)), w=1/psi; the extra printed minus
+is false. The continuous and discrete optima retain the final-surface
+no-damage constraint.
+
+8.5 [Implicit functions and Legendre coordinates]
+The differential Legendre transform and its involution are local where
+the Hessian is nonsingular; convexity alone does not provide invertible
+gradient coordinates. Hamilton's transform requires a nonsingular
+velocity Hessian. The r* in the displayed gradient is a typo for f*.
+Exercise 4 uses a closed ball compactly contained in the working region,
+uniform bounds on the inverse mixed-row matrices, and the actual Jacobians
+in the final derivative formula. The cyclic partial derivatives hold
+specified variables fixed and require nonzero denominators. Simple-root
+branches depend smoothly on coefficients locally; complex roots cannot
+in general be labeled continuously over the whole distinct-root locus.
+
+8.6 [Rank and regularity]
+The polar mapping is displayed in 8.117; 8.118 is its Jacobian. The inverse
+in 3(b) is local. In 4(e) the augmented system should be f1,...,fk,phi,
+and its rank condition must hold on a neighborhood, not just at the base
+point. The example f1(x,y)=x, phi(x,y)=y^2 disproves the pointwise claim.
+The Morse examples involving 1/x are given their continuous zero extensions.
+The index-invariance proof uses quadratic expansions, requiring only the
+C1 regularity actually guaranteed for Morse coordinate changes.
+
+8.7.4–5 [Tubular neighborhoods and focal points]
+The printed C1 hypothesis does not ensure injectivity of normal or gradient
+displacements. A compact regular C1 oval gives explicit collisions at
+times approaching zero. The corrected construction assumes C2 near the
+compact zero level and a nonvanishing gradient there. In dimension n>=2,
+a globally critical-point-free function cannot have a nonempty compact
+regular zero level: signs on an enclosing connected sphere and an
+interior extremum give a contradiction. Nearby levels are the components
+in a fixed neighborhood; global level sets can have unbounded remote
+components. A fixed positive unsigned distance corresponds to the union
+of two normal offsets, not just one. Hessian degeneracy means a zero
+determinant. Unsquared distance at p=q is excluded from the smooth Hessian
+argument. A zero curvature has no finite center of curvature.
+
+8.7.1–3 [Coordinates and manifolds]
+Graphs over open intervals/boxes are boundaryless submanifolds; included
+endpoints/faces give boundary or corners. A parametrization here is an
+actual coordinate chart, not merely an immersion. Tangent-space invariance
+under a nonlinear ambient change uses the differential, not the nonlinear
+image of an affine plane. The pairs (t,xi) and (-t,-xi) represent the same
+point in signed polar data; all t=0 pairs represent the base point.
+
+8.7.6–12 [Constrained extrema and mechanics]
+6: there are two global maxima and two global minima, each locally strict.
+7: the oscillatory restriction has infinitely many critical points
+accumulating at zero; zero is critical but not an extremum. The Hessian of
+the ambient objective cannot replace that of the Lagrange function. At the
+cusp the constraint rank fails and an abnormal multiplier is required.
+8: quadratic-form extrema include repeated eigenvalues and the zero or
+negative prescribed-value cases.
+9(a): singular matrices with determinant zero are minima, so 'extremum'
+is too broad. The displayed constraints fix column lengths, whereas the
+text says rows. The valid orthogonality criterion concerns columns at
+positive maxima, or at nonsingular constrained critical points. Zero
+column lengths make the objective identically zero.
+11: Snell's law is local and uses the normal at the interface crossing.
+12: potential energy is defined by force=-grad V. Strict local minima are
+sufficient for stability but are not necessary; a smooth nonnegative
+flat potential with accumulating zeros supplies a stable nonstrict
+minimum. Saddles can be unstable without being maxima. The maximum
+instability implication also covers weak and degenerate local maxima;
+a finite-dimensional discrete-action argument supplies the full proof,
+including its compactness and limiting steps. Ideal-constraint multipliers
+are signed reaction coefficients relative to the chosen constraint normals;
+normalization changes their numerical values. Stationarity alone is not
+a sufficient condition for stability.
+
+Backmatter coverage
+The remaining collections contain 46 numbered midterm problems and 24
+numbered appendix problems, plus an explicit unnumbered Newton-method
+verification in Appendix B. BACKMATTER_INVENTORY.txt records exact groups
+and source pages. Examination Topics are syllabus lists, not exercises.
+
+
+FINAL INSTALLMENT: MIDTERM AND APPENDIX NOTES (28 October 2026)
+The following are corrections or qualifications, not all typographical errors.
+M1.4 / B.3: positive starting values, invariant sets, stopping bounds; root
+  extraction uses a plus sign. Convexity alone does not give universal Newton
+  convergence; simple roots and C2 regularity explain quadratic convergence.
+M1.9: the minimum Maclaurin truncation has 17 terms, through degree 16.
+M1.11: lifted taut band and concentric hoop are different geometries.
+M1.13: logarithm domain and excluded arctangent points are retained.
+M2.4: the nonzero (n+1)-st derivative hypothesis is essential.
+M2.5(b): endpoint zeros belong to derivatives of (x^2-1)^n, not to derivatives
+  of its n-th derivative P_n as the printed hint suggests.
+M2.9 / M3.6: rigid rotation and ideal gravitational model assumptions stated.
+M2.11: exact rest at the top gives stationary motion; the customary falling
+  path is a limit of perturbed releases. Detachment cosine is exactly 1/2.
+M2.12(b): the zero-order mean is geometric, not harmonic. Zero entries require
+  one-sided treatment; negative orders require positive entries.
+M3.4: reparametrization preserves length; retracing can change it.
+M3.5: uniform instantaneous stretch is specified.
+M3.8--10: metrics, nondegenerate intervals, and noncompactness are distinguished.
+M4.1: the derivative of the matrix exponential includes all noncommuting terms.
+M4.2: first-order versus exact error; operator versus scalar derivative meanings.
+M4.3: nonconvex connected region counterexample; convex-hull assertion proved
+  even without continuity of velocity in finite dimensions.
+M4.4 / F.5: Taylor coefficients need not determine a merely smooth function.
+M4.7: bilinear pairing variable typo, inverse transpose, finite-dimensional
+  surjectivity, and coordinate versus orthonormal components are specified.
+M4.7(c2): zero instantaneous change does not imply constancy along a line.
+M4.8(b6): the stated skew form with first-slot duality yields the negatives
+  of the conventional Hamilton equations in M4.9. Both conventions explained.
+M4.9: Legendre coordinate inversion requires nonsingular velocity Hessian.
+A.4: general real powers need not have two-sided derivatives at zero; the
+  preceding derivative of x^3 must be 3x^2, not 3x.
+B.2: contraction error bound is non-strict in general.
+C.2: effective conjugate domains include finite limiting endpoint values.
+C.3(c): x=(f*)'(x*) is missing a prime in print.
+C.3(d): the denominator in the third derivative inverse identity has power 3,
+  not 2. Convexity/global maximization conditions are retained.
+D.1: recurrence requires summation; evenness alone does not prove even signs.
+D.2: zero-mean normalization applies to n>=1, not B_0.
+D.3: antidifference has a periodic ambiguity on the real line. The printed
+  final operator power D^k must be D^(k-1).
+D.4 heuristic series: general boundary evaluation uses a,b, not 0,1.
+D.6(a): the specialized power-sum formula ends at m-1, not m.
+D.6(c): the Bernoulli sum in the harmonic expansion has a minus sign.
+D.6(d): log(n!) has + (1/2)log n and a plus signed-next-term remainder.
+D.6: all signed remainder estimates proved with a positive partial-fraction
+  kernel and finite division; infinite sums are treated as asymptotic.
+D.7: integration upper endpoint matches n; periodic primitives are normalized.
+E.1: products of vector-valued objects require a specified bilinear operation.
+E.2(b): box support is [-epsilon,epsilon], not [epsilon,epsilon]; approximation
+  is in integral absolute error, not uniformly across a discontinuity.
+F.1: fixed-point existence alone does not guarantee iteration convergence.
+F.3: a Lipschitz condition in y alone does not justify classical Picard iteration
+  without continuity/integrability conditions in x and an invariant domain.
+  The preceding exponential iteration's nth polynomial has degree n-1.
+F.4: scalar complex formulas require holomorphic differentiation.
+F.6: full-rank level sets are locally graphs, not necessarily global subspaces.
