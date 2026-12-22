@@ -1,0 +1,27 @@
+Stein and Shakarchi, Complex Analysis
+Complete edition: independent coverage audit
+
+The original book has 20 sections titled Exercises or Problems. The textbook scan was traversed from its first page to its last. The chapter title pages, the printed section headings, the numbered entries in bold, the original superscript stars, and the paragraph labels were read independently of the solution manual's earlier progress ledger. Section order and all 215 start pages were checked against the numbering of the solutions. The table counts (a), (b), etc. within a numbered item separately. Roman clauses, hypotheses and characterizations are not included in that count.
+
+Collection       Exercises    Problems    Lettered parts
+Chapter 1              26          0           29
+Chapter 2              15          5           10
+Chapter 3              22          5           24
+Chapter 4              12          4           23
+Chapter 5              17          4           16
+Chapter 6              17          4           14
+Chapter 7              12          4           19
+Chapter 8              24          9           45
+Chapter 9               8          4           13
+Chapter 10             12          6           30
+Appendix A              0          5            4
+Appendix B              0          0            0
+Total                 165         50          227
+
+There is exactly one solution for each of the 215 original item numbers, in the order printed, and the 227 lettered parts all have individual solution labels in the correct order. There are 28 whole-item stars, all on Problems. Problem 2.1(b) has one additional star on the part only, marked inside its solution. These counts include parts that start on a different page from the heading. The chapter 10 problem set extends to printed p. 317, which contains all six parts of Problem 10.6. The Appendix A set spans printed pp. 341–343. Appendix B has no exercise or problem set.
+
+Roman-numbered statements were also checked in context. E1.4 uses the three order axioms; E1.6(a) proves reflexivity, symmetry and transitivity; E1.7(b) proves all four properties of the disc involution; P3.5 treats the three analytic hypotheses on the Cauchy transform and its converse; E7.11 proves each of four equivalent formulations of the prime number theorem; P8.4 uses all three defining properties of the matrix group. The unlettered derivative-universality assertion after P2.5(b), printed p. 70, is treated in the solution for P2.5.
+
+Checks on the final installment included the zero of the theta function and the two-derivative counterexample in E10.1; the signs, cusp phase and branch choice in A.5; the Fourier normalization of the discriminant and of the eight-squares series; the sign of the Airy series and of the residue contributions. The two contour estimates in A.5 have total error O_n(N^{-1/2}) and the completed contributions converge absolutely. The resulting exact partition formula agrees with the NIST Digital Library of Mathematical Functions, §27.14, equation 27.14.9.
+
+Method and reproducibility. The accompanying Stein_II_Inventory.csv has one row for every source heading with both the printed page and one-based physical PDF page, flags for the full-item star and any separate starred parts, and the lists of lettered and Roman clauses. Physical page numbers refer to the supplied scan.

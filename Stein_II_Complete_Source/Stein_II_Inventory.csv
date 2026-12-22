@@ -1,0 +1,216 @@
+id,chapter,collection,number,starred,source_pdf_page,source_printed_page,status,part_coverage,part_labels,starred_parts,roman_clauses,solution_pdf_page
+E1.1,1,Exercise,1,False,43,24,Complete,All seven geometric loci and degenerate cases,"a,b,c,d,e,f,g",,,2
+E1.2,1,Exercise,2,False,43,24,Complete,All printed requirements,,,,3
+E1.3,1,Exercise,3,False,44,25,Complete,All printed requirements,,,,3
+E1.4,1,Exercise,4,False,44,25,Complete,All printed requirements,,,"i,ii,iii",3
+E1.5,1,Exercise,5,False,44,25,Complete,"Both directions, polygonal paths and continuous paths","a,b",,,3
+E1.6,1,Exercise,6,False,45,26,Complete,"All parts, including unique unbounded component","a,b,c",,"i,ii,iii",4
+E1.7,1,Exercise,7,False,45,26,Complete,Both parts including four disc automorphism properties,"a,b",,"i,ii,iii,iv",4
+E1.8,1,Exercise,8,False,46,27,Complete,All printed requirements,,,,5
+E1.9,1,Exercise,9,False,46,27,Complete,All printed requirements,,,,5
+E1.10,1,Exercise,10,False,46,27,Complete,All printed requirements,,,,6
+E1.11,1,Exercise,11,False,46,27,Complete,Harmonicity with explicit regularity justification,,,,6
+E1.12,1,Exercise,12,False,46,27,Complete,All printed requirements,,,,6
+E1.13,1,Exercise,13,False,47,28,Complete,All three cases on each component and counterexamples to global conclusion,"a,b,c",,,6
+E1.14,1,Exercise,14,False,47,28,Complete,All printed requirements,,,,7
+E1.15,1,Exercise,15,False,47,28,Complete,All printed requirements,,,,7
+E1.16,1,Exercise,16,False,47,28,Complete,"All six radii, including terminating hypergeometric series","a,b,c,d,e,f",,,7
+E1.17,1,Exercise,17,False,48,29,Complete,"Positive, zero and infinite ratio limits",,,,8
+E1.18,1,Exercise,18,False,48,29,Complete,All printed requirements,,,,8
+E1.19,1,Exercise,19,False,48,29,Complete,All printed requirements,"a,b,c",,,9
+E1.20,1,Exercise,20,False,48,29,Complete,All printed requirements,,,,9
+E1.21,1,Exercise,21,False,48,29,Complete,Both series and absolute summability for rearrangements,,,,9
+E1.22,1,Exercise,22,False,49,30,Complete,All printed requirements,,,,10
+E1.23,1,Exercise,23,False,49,30,Complete,All printed requirements,,,,10
+E1.24,1,Exercise,24,False,49,30,Complete,All printed requirements,,,,11
+E1.25,1,Exercise,25,False,49,30,Complete,All three integrals including inside/outside distinction,"a,b,c",,,11
+E1.26,1,Exercise,26,False,50,31,Complete,All printed requirements,,,,12
+E2.1,2,Exercise,1,False,83,64,Complete,Both Fresnel integrals with endpoint arc estimate,,,,13
+E2.2,2,Exercise,2,False,83,64,Complete,Ordinary sine integral and qualification to the bilateral integral in the hint,,,,13
+E2.3,2,Exercise,3,False,83,64,Complete,"Sector proof for both sine and cosine, all real b",,,,14
+E2.4,2,Exercise,4,False,84,65,Complete,All printed requirements,,,,14
+E2.5,2,Exercise,5,False,84,65,Complete,All printed requirements,,,,15
+E2.6,2,Exercise,6,False,84,65,Complete,All printed requirements,,,,15
+E2.7,2,Exercise,7,False,84,65,Complete,Diameter inequality and full characterization of equality,,,,15
+E2.8,2,Exercise,8,False,84,65,Complete,Cauchy estimates for all real growth exponents,,,,16
+E2.9,2,Exercise,9,False,85,66,Complete,Counterexample on a disconnected set and corrected fixed-component identity theorem,,,,16
+E2.10,2,Exercise,10,False,85,66,Complete,Counterexample and disk algebra characterization,,,,17
+E2.11,2,Exercise,11,False,85,66,Complete,"Both parts, reflected point and center case","a,b",,,17
+E2.12,2,Exercise,12,False,85,66,Complete,"Both parts, uniqueness and Poisson representation up to the circle","a,b",,,18
+E2.13,2,Exercise,13,False,86,67,Complete,All printed requirements,,,,18
+E2.14,2,Exercise,14,False,86,67,Complete,"All finite pole orders, eventual nonvanishing and ratio limit",,,,18
+E2.15,2,Exercise,15,False,86,67,Complete,All printed requirements,,,,19
+P2.1,2,Problem,1,False,86,67,Complete,"Parts (a) and starred (b), all alpha > 0","a,b",b,,20
+P2.2,2,Problem,2,True,87,68,Complete,Lambert expansion and radial lower bounds at every root of unity,,,,20
+P2.3,2,Problem,3,False,87,68,Complete,"Circles, all translates and dilates of a toy contour and the equilateral triangle case","a,b",,,21
+P2.4,2,Problem,4,False,88,69,Complete,Converse Runge theorem including positive lower bound on uniform error,,,,22
+P2.5,2,Problem,5,True,88,69,Complete,Both parts of translation universality and separate unnumbered derivative universality; limit index corrected,"a,b",,,22
+E3.1,3,Exercise,1,False,122,103,Complete,"All zeros, their orders and all residues",,,,25
+E3.2,3,Exercise,2,False,122,103,Complete,Every pole and the real integral,,,,25
+E3.3,3,Exercise,3,False,122,103,Complete,All printed requirements,,,,25
+E3.4,3,Exercise,4,False,122,103,Complete,Ordinary conditional convergence on each half-line and arc bound,,,,26
+E3.5,3,Exercise,5,False,122,103,Complete,"Double residue, exact Fourier normalization and all real frequencies",,,,26
+E3.6,3,Exercise,6,False,123,104,Complete,All printed requirements,,,,26
+E3.7,3,Exercise,7,False,123,104,Complete,All printed requirements,,,,27
+E3.8,3,Exercise,8,False,123,104,Complete,All printed requirements,,,,27
+E3.9,3,Exercise,9,False,123,104,Complete,Endpoint control in the logarithmic integral,,,,27
+E3.10,3,Exercise,10,False,123,104,Complete,All printed requirements,,,,28
+E3.11,3,Exercise,11,False,123,104,Complete,Open disc and full boundary with integrable logarithmic singularities,,,,28
+E3.12,3,Exercise,12,False,124,105,Complete,"Specified expanding circles and uniform cotangent bound, complex noninteger parameter",,,,28
+E3.13,3,Exercise,13,False,124,105,Complete,All printed requirements,,,,29
+E3.14,3,Exercise,14,False,124,105,Complete,All printed requirements,,,,29
+E3.15,3,Exercise,15,False,124,105,Complete,All four parts including zero boundary arc and both distance-product conclusions,"a,b,c,d",,,29
+E3.16,3,Exercise,16,False,125,106,Complete,Both parts; uniform zero count and continuity of zero,"a,b",,,30
+E3.17,3,Exercise,17,False,125,106,Complete,"Disconnected counterexample for (a), corrected component hypothesis, and proof of (b)","a,b",,,30
+E3.18,3,Exercise,18,False,125,106,Complete,Explicit pole-avoiding contour homotopy and bounded remainder,,,,30
+E3.19,3,Exercise,19,False,125,106,Complete,Strong maximum and minimum principles and boundary estimate,"a,b",,,31
+E3.20,3,Exercise,20,False,126,107,Complete,Both parts; quantitative interior L2 bound and compact uniform convergence,"a,b",,,31
+E3.21,3,Exercise,21,False,126,107,Complete,Three parts including nonconvex sectors and a non-star-shaped simply connected example,"a,b,c",,,32
+E3.22,3,Exercise,22,False,127,108,Complete,All printed requirements,,,,32
+P3.1,3,Problem,1,True,127,108,Complete,"All seven parts of Koebe theorem, nonconstant qualification, area estimate, extremals and sharp radius","a,b,c,d,e,f,g",,,33
+P3.2,3,Problem,2,False,128,109,Complete,"Poisson formula from center mean via boundary Jacobian, differential restored",,,,34
+P3.3,3,Problem,3,False,128,109,Complete,"Annular Laurent expansion, coefficient formula, convergence, and singularity classification",,,,35
+P3.4,3,Problem,4,True,129,110,Complete,Gluing proof using compact loop rectangle and path homotopies,,,,36
+P3.5,3,Problem,5,True,129,110,Complete,"Both jump limits, endpoint control, uniform convergence and uniqueness; counterexample for segment-only traces","a,b",,"i,ii,iii",36
+E4.1,4,Exercise,1,False,146,127,Complete,"(a)-(c), two half-line transforms, analytic gluing, vanishing and recovery","a,b,c",,,38
+E4.2,4,Exercise,2,False,146,127,Complete,Uniform derivative estimates on smaller strips and the real-axis endpoint,,,,38
+E4.3,4,Exercise,3,False,146,127,Complete,Contour proof for both signs and zero; explicit inverse transform,,,,39
+E4.4,4,Exercise,4,False,147,128,Complete,"All frequency signs, both contours at zero and poles of arbitrary order",,,,39
+E4.5,4,Exercise,5,False,147,128,Complete,"(a)-(d), counterexample and reduced poles, one-sided rates and sharp endpoint","a,b,c,d",,,39
+E4.6,4,Exercise,6,False,147,128,Complete,"Poisson summation, absolute convergence and coth evaluation",,,,40
+E4.7,4,Exercise,7,False,147,128,Complete,"(a)-(c), Fourier transform including zero and continuation to every noninteger","a,b,c",,,41
+E4.8,4,Exercise,8,False,148,129,Complete,Fourier moments and coefficient bound; converse entire extension and growth,,,,41
+E4.9,4,Exercise,9,False,148,129,Complete,"(a),(b), half-plane and general sector","a,b",,,42
+E4.10,4,Exercise,10,False,149,130,Complete,"Entire transform, contour shift and explicit Gaussian exponents",,,,42
+E4.11,4,Exercise,11,False,149,130,Complete,"Growth on four sectors, anisotropic bound and converse",,,,42
+E4.12,4,Exercise,12,False,150,131,Complete,"(a)-(c), corrected aperture, representative, both parities and AB>1","a,b,c",,,43
+P4.1,4,Problem,1,False,150,131,Complete,"Corrected growth constant, Gaussian counterexample and both limiting interpretations",,,,45
+P4.2,4,Problem,2,False,151,132,Complete,"(a)-(c), admissible line, differentiation, inversion and dependence on height","a,b,c",,,45
+P4.3,4,Problem,3,True,152,133,Complete,"(a)-(c), damping, corrected horizontal normalization, logarithmic convexity","a,b,c",,,46
+P4.4,4,Problem,4,True,152,133,Complete,"(a),(b), both directions, coefficient signs, slit-plane jump and tent counterexample","a,b",,,47
+E5.1,5,Exercise,1,False,172,153,Complete,"Blaschke factors, Jensen in the unit disc and rescaling",,,,49
+E5.2,5,Exercise,2,False,172,153,Complete,"(a)-(c), exact orders zero, n and infinity","a,b,c",,,49
+E5.3,5,Exercise,3,False,172,153,Complete,Entire theta series and matching lower growth for arbitrary fixed tau,,,,50
+E5.4,5,Exercise,4,False,172,153,Complete,"(a),(b), exact order two, complete simple zero set and both zero sums","a,b",,,50
+E5.5,5,Exercise,5,False,173,154,Complete,Entire extension and matching upper and lower conjugate-exponent bounds,,,,51
+E5.6,5,Exercise,6,False,173,154,Complete,Wallis product from the sine product at pi/2,,,,51
+E5.7,5,Exercise,7,False,173,154,Complete,"(a)-(c), missing nonzero factors, both directions and two sequence examples","a,b,c",,,51
+E5.8,5,Exercise,8,False,174,155,Complete,Locally uniform cosine product including zero and the zeros of sine,,,,52
+E5.9,5,Exercise,9,False,174,155,Complete,Finite telescoping and locally uniform convergence in the unit disc,,,,52
+E5.10,5,Exercise,10,False,174,155,Complete,"(a),(b), both Hadamard products with all constants and zero multiplicities","a,b",,,52
+E5.11,5,Exercise,11,False,174,155,Complete,"Two distinct omitted values, zero-free factorization and polynomial surjectivity",,,,53
+E5.12,5,Exercise,12,False,174,155,Complete,Zero-free finite-order factorization and the nonvanishing second derivative,,,,53
+E5.13,5,Exercise,13,False,174,155,Complete,Finite-zero factorization contradicted by two logarithmic-derivative limits,,,,53
+E5.14,5,Exercise,14,False,174,155,Complete,"Finite nonintegral order, explicit lower growth ray, infinite-order counterexample",,,,54
+E5.15,5,Exercise,15,False,174,155,Complete,Entire quotient and prescribed disjoint zero and pole divisors,,,,54
+E5.16,5,Exercise,16,False,175,156,Complete,"Constructive Mittag-Leffler, repeated-node compatibility, zero principal parts",,,,54
+E5.17,5,Exercise,17,False,175,156,Complete,"(a),(b), Lagrange and Pringsheim formulas, E-prime at zero, sine counterexample, repeated and translated nodes","a,b",,,55
+P5.1,5,Problem,1,False,175,156,Complete,Jensen and the Blaschke sum including finite multiplicity at zero,,,,56
+P5.2,5,Problem,2,True,176,157,Complete,"(a),(b), factor bound, uniform subdisc convergence, exact zeros and contractivity","a,b",,,56
+P5.3,5,Problem,3,True,176,157,Complete,"Positive alpha, exact two-sided order, counterexamples at zero and negative alpha",,,,57
+P5.4,5,Problem,4,True,176,157,Complete,"(a),(b), optimized coefficient bound, corrected minimization interval and endpoint exponent","a,b",,,57
+E6.1,6,Exercise,1,False,193,174,Complete,Euler limit and all excluded poles,,,,58
+E6.2,6,Exercise,2,False,193,174,Complete,Infinite gamma quotient and independent reflection formula,,,,58
+E6.3,6,Exercise,3,False,194,175,Complete,Wallis square root and duplication by finite products,,,,59
+E6.4,6,Exercise,4,False,194,175,Complete,"Binomial coefficients, ratio domain, polynomial counterexample and scaled limit for all alpha",,,,59
+E6.5,6,Exercise,5,False,194,175,Complete,Exact modulus via conjugation and reflection,,,,59
+E6.6,6,Exercise,6,False,194,175,Complete,Odd reciprocal sum and its limiting constant,,,,60
+E6.7,6,Exercise,7,False,194,175,Complete,"(a),(b), beta integral and half-line substitution","a,b",,,60
+E6.8,6,Exercise,8,False,195,176,Complete,"Bessel integral, all coefficients and differential equation",,,,60
+E6.9,6,Exercise,9,False,195,176,Complete,"Euler beta integral, slit-plane continuation and three special functions",,,,61
+E6.10,6,Exercise,10,False,195,176,Complete,"(a),(b), two Mellin integrals, enlarged sine strip and two numerical values","a,b",,,61
+E6.11,6,Exercise,11,False,196,177,Complete,"Correct decay strip and Fourier convention, counterexamples to both printed claims",,,,62
+E6.12,6,Exercise,12,False,196,177,Complete,"(a),(b), factorial lower bound, zero divisor and Hadamard factorization","a,b",,,62
+E6.13,6,Exercise,13,False,197,178,Complete,Logarithmic derivative series on positive reals and throughout the pole complement,,,,62
+E6.14,6,Exercise,14,False,197,178,Complete,"(a),(b), integral identity, constant and integer factorial growth","a,b",,,63
+E6.15,6,Exercise,15,False,197,178,Complete,Absolutely convergent Mellin representation in real part greater than one,,,,63
+E6.16,6,Exercise,16,False,197,178,Complete,"Bernoulli expansion, all removable singularities and residue one",,,,64
+E6.17,6,Exercise,17,False,198,179,Complete,"(a),(b), entire extension, values at all nonpositive integers and explicit counterexample","a,b",,,64
+P6.1,6,Problem,1,False,198,179,Complete,"(a)-(d), corrected truncation, logarithmic bounds for zeta and its derivative and two subsequential limits","a,b,c,d",,,65
+P6.2,6,Problem,2,True,199,180,Complete,Fractional-part formula and its half-plane of convergence,,,,66
+P6.3,6,Problem,3,True,199,180,Complete,"Periodic primitives and their regularity at jumps, boundary terms and full continuation",,,,66
+P6.4,6,Problem,4,True,199,180,Complete,"Periodic Bernoulli polynomials, endpoint exception and all even zeta values",,,,67
+E7.1,7,Exercise,1,False,218,199,Complete,Abel summation and locally uniform convergence,,,,68
+E7.2,7,Exercise,2,False,219,200,Complete,"(a),(b), absolute regrouping, row/column counterexample, both absolute-convergence conditions for shifted zeta","a,b",,,68
+E7.3,7,Exercise,3,False,219,200,Complete,"(a),(b), squarefree coefficients, multiplicativity and the divisor sum","a,b",,,69
+E7.4,7,Exercise,4,False,219,200,Complete,"Periodic Mellin representation, continuation, mean-value residue and all Dirichlet characters",,,,69
+E7.5,7,Exercise,5,False,220,201,Complete,"(a)-(c), alternating series, factorization and the real segment including zero","a,b,c",,,70
+E7.6,7,Exercise,6,False,220,201,Complete,Perron kernel on both sides and at zero and one,,,,70
+E7.7,7,Exercise,7,False,220,201,Complete,"Conjugation on real axis and critical line, poles specified",,,,71
+E7.8,7,Exercise,8,False,220,201,Complete,"(a)-(c), evenness, the pole of G, entire regularization, exact growth orders, infinitely many nontrivial zeros","a,b,c",,,71
+E7.9,7,Exercise,9,False,221,202,Complete,"(a)-(c), logarithm, log squared and log to the seventh on the boundary","a,b,c",,,72
+E7.10,7,Exercise,10,False,221,202,Complete,"(a),(b), logarithmic integral, prime number theorem and full fixed-order asymptotic expansion","a,b",,,72
+E7.11,7,Exercise,11,False,222,203,Complete,"Equivalences (i)-(iv), partial summation, prime powers and monotone unsmoothing",,,"i,ii,iii,iv",73
+E7.12,7,Exercise,12,False,222,203,Complete,"(a),(b), logarithmic equivalence and inversion at the nth prime","a,b",,,73
+P7.1,7,Problem,1,False,222,203,Complete,"(a),(b), Parseval time average, polynomial growth and uniqueness","a,b",,,74
+P7.2,7,Problem,2,True,223,204,Complete,"Exact Mellin proof with multiplicities, corrected exponent and constant sign, explicit test at x=1",,,,74
+P7.3,7,Problem,3,True,223,204,Complete,"Both directions, quantitative finite differences of the zero sum, prime powers and endpoint equivalence to RH",,,,75
+P7.4,7,Problem,4,True,223,204,Complete,"Fixed positive modulus including one, all character types, boundary nonvanishing, Tauberian argument and unsmoothing",,,,76
+E8.1,8,Exercise,1,False,267,248,Complete,Local bijectivity in both directions via local multiplicity,,,,79
+E8.2,8,Exercise,2,False,267,248,Complete,Orthogonal analytic arcs and opposite strict extrema,,,,79
+E8.3,8,Exercise,3,False,267,248,Complete,"Conformal and continuous bijections, planar openness and loop contractions",,,,79
+E8.4,8,Exercise,4,False,267,248,Complete,Explicit holomorphic surjection onto the plane,,,,80
+E8.5,8,Exercise,5,False,267,248,Complete,Half-disc Joukowski map and quadratic preimages,,,,80
+E8.6,8,Exercise,6,False,267,248,Complete,Laplacian transformation via the real chain rule,,,,80
+E8.7,8,Exercise,7,False,267,248,Complete,"(a)-(c), both semicircle orientations, both kernels and boundary values","a,b,c",,,80
+E8.8,8,Exercise,8,False,268,249,Complete,Five maps in Figure 11 and explicit harmonic solution in the quadrant,,,,81
+E8.9,8,Exercise,9,False,268,249,Complete,"Poisson kernel, assigned value and discontinuity at the exceptional boundary point",,,,82
+E8.10,8,Exercise,10,False,268,249,Complete,Schwarz bound on the half-plane and equality,,,,82
+E8.11,8,Exercise,11,False,269,250,Complete,Scaled Schwarz inequality and constant case 0/0,,,,82
+E8.12,8,Exercise,12,False,269,250,Complete,"(a),(b), two fixed points and a fixed-point-free disc map","a,b",,,82
+E8.13,8,Exercise,13,False,270,251,Complete,"(a),(b), automorphisms and equality in both Schwarz-Pick inequalities","a,b",,,82
+E8.14,8,Exercise,14,False,270,251,Complete,Classification by a unique zero and a rotation,,,,83
+E8.15,8,Exercise,15,False,270,251,Complete,"(a),(b), three points, uniqueness and both cyclic orders","a,b",,,83
+E8.16,8,Exercise,16,False,271,252,Complete,"(a)-(c), determinant-one representatives for rotations, involutions and all automorphisms","a,b,c",,,83
+E8.17,8,Exercise,17,False,271,252,Complete,Both area integrals and their limit at zero,,,,84
+E8.18,8,Exercise,18,False,271,252,Complete,Slit-disc counterexample and direct proof for piecewise-smooth Jordan curves,,,,84
+E8.19,8,Exercise,19,False,271,252,Complete,"Vertical homotopy, path connectivity and contraction above the slits",,,,85
+E8.20,8,Exercise,20,False,271,252,Complete,"(a),(b), missing distinctness condition at zero, rectangle and exact square side length","a,b",,,85
+E8.21,8,Exercise,21,False,272,253,Complete,"(a)-(d), three geometries including unbounded images and formula for all side lengths","a,b,c,d",,,86
+E8.22,8,Exercise,22,False,272,253,Complete,"Disc polygon formula, branch choices and integrable base point",,,,86
+E8.23,8,Exercise,23,False,272,253,Complete,"Univalence, rotational symmetry, regular polygon and perimeter",,,,87
+E8.24,8,Exercise,24,False,273,254,Complete,"(a)-(c), complementary modulus, Landen transformation and hypergeometric form","a,b,c",,,87
+P8.1,8,Problem,1,False,273,254,Complete,"Isogonality, isotropy and both possible real differentials",,,,88
+P8.2,8,Problem,2,False,274,255,Complete,"(a),(b), oriented tangents, nondegeneracy and pointwise differentiability","a,b",,,88
+P8.3,8,Problem,3,True,275,256,Complete,"(a)-(e), metric, its exact normalization and every distance-preserving map","a,b,c,d,e",,,88
+P8.4,8,Problem,4,True,276,257,Complete,"(a),(b), conjugate matrix entries and faithful projective group action","a,b",,"i,ii,iii",89
+P8.5,8,Problem,5,False,277,258,Complete,"(a),(b), repeated-point counterexample, necessary zero sum and Blaschke construction","a,b",,,90
+P8.6,8,Problem,6,True,277,258,Complete,"Caratheodory extension by small crosscuts, including equal endpoints and boundary injectivity",,,,90
+P8.7,8,Problem,7,True,277,258,Complete,"(a)-(e), radius, derivatives, rotation counterexample, normalized normal limits and square-root branch","a,b,c,d,e",,,91
+P8.8,8,Problem,8,True,278,259,Complete,"(a)-(f), real coefficients, uniform angular estimates, coefficient bound and sharp Koebe example","a,b,c,d,e,f",,,92
+P8.9,8,Problem,9,True,278,259,Complete,"(a),(b), positive common limit, integral invariance, dominated convergence and diagonal case","a,b",,,93
+E9.1,9,Exercise,1,False,297,278,Complete,"(a),(b), Bezout generator of the prescribed periods, accumulation of poles and the derivative","a,b",,,94
+E9.2,9,Exercise,2,False,297,278,Complete,"Period congruence by winding numbers, multiplicities and half-open boundary representatives",,,,94
+E9.3,9,Exercise,3,False,298,279,Complete,Lattice point count and logarithmic divergence with precise radial coefficient,,,,95
+E9.4,9,Exercise,4,False,298,279,Complete,"Periodicity by finite reindexing and boundary annulus control, without differentiating",,,,95
+E9.5,9,Exercise,5,False,298,279,Complete,"(a)-(c), canonical product, zero multiplicity, exact order two, logarithmic derivative and its derivative","a,b,c",,,96
+E9.6,9,Exercise,6,False,299,280,Complete,"Second derivative from the cubic equation, including the critical points",,,,96
+E9.7,9,Exercise,7,False,299,280,Complete,All four sums over positive odd integers and over all positive integers for powers two and four,,,,97
+E9.8,9,Exercise,8,False,299,280,Complete,"(a)-(c), unnormalized constant, uniform exponential error and inversion on the imaginary axis","a,b,c",,,97
+P9.1,9,Problem,1,False,300,281,Complete,"(a)-(c), circular cutoff in the index plane, uniform annular Cauchy bound and both iterated sums","a,b,c",,,98
+P9.2,9,Problem,2,False,300,281,Complete,"Cosecant-square expansion, exact difference of the two iterated constants and the square lattice example",,,,99
+P9.3,9,Problem,3,True,300,281,Complete,"Choice of square-root branch and lift, both inverse identities on their domains and full inverse fiber",,,,99
+P9.4,9,Problem,4,True,301,282,Complete,"(a),(b), real boundary values including poles, conformal bijections and alternating half-planes","a,b",,,100
+E10.1,10,Exercise,1,False,328,309,Complete,"Shift by the theta zero, corrected third-derivative formula and counterexample to two-derivative determination",,,,101
+E10.2,10,Exercise,2,False,329,310,Complete,"Generating function, partial fractions, coefficients and golden ratio","a,b,c,d",,,102
+E10.3,10,Exercise,3,False,329,310,Complete,Distinct and repeated characteristic roots including the double zero root,,,,102
+E10.4,10,Exercise,4,False,330,311,Complete,Pentagonal recurrence and explicit partition numbers through ten,,,,103
+E10.5,10,Exercise,5,False,330,311,Complete,Uniform summable majorant for the radial asymptotic,,,,103
+E10.6,10,Exercise,6,False,331,312,Complete,Both square-root exponential bounds for all n at least two and the n=1 exception,,,,103
+E10.7,10,Exercise,7,False,331,312,Complete,Triangular and septagonal product identities including x=0,"a,b",,,104
+E10.8,10,Exercise,8,False,331,312,Complete,"Primitive triples, sign of the hypotenuse and converse including zero legs","a,b,c",,,104
+E10.9,10,Exercise,9,False,331,312,Complete,"Unique prime representation, inert prime powers and full two-squares criterion","a,b,c",,,104
+E10.10,10,Exercise,10,False,332,313,Complete,Unbounded subsequences for both representation counts and an odd common multiple construction,"a,b",,,105
+E10.11,10,Exercise,11,False,332,313,Complete,Absolute convergence of the Lambert divisor series and coefficient extraction,,,,105
+E10.12,10,Exercise,12,False,332,313,Complete,"Two Lambert expansions, restriction on divisors and equivalence to four squares","a,b,c",,,105
+P10.1,10,Problem,1,True,333,314,Complete,"Residues modulo eight, descent modulo four and nonnegative exponents",,,,106
+P10.2,10,Problem,2,False,333,314,Complete,"Fundamental region, distinct boundary identifications, stabilizer and modular generators","a,b,c",,,106
+P10.3,10,Problem,3,False,334,315,Complete,Generation of the theta group by even translations and inversion,,,,107
+P10.4,10,Problem,4,False,334,315,Complete,"Blaschke condition with multiplicity, completion of rows, primitive divergence and bounded stabilizers","a,b,c,d",,,107
+P10.5,10,Problem,5,True,335,316,Complete,"Weight twelve ratio, cusp expansion, exact normalization and invariance",,,,108
+P10.6,10,Problem,6,True,335,316,Complete,"Fourier coefficients, all six lattice and cusp identities, and the formula for eight squares","a,b,c,d,e,f",,,108
+PA.1,A,Problem,1,False,360,341,Complete,Uniform boundary limits including the Abel convention and all real m greater than minus one,"a,b",,,110
+PA.2,A,Problem,2,False,361,342,Complete,Uniform higher-order Stirling expansion throughout each closed slit-plane sector,,,,111
+PA.3,A,Problem,3,False,361,342,Complete,"Corrected sign in the Airy series, Bessel identity and exact order three halves","a,b",,,111
+PA.4,A,Problem,4,False,361,342,Complete,"Signed residues and exponential error, oscillatory pole factors and two counterexamples",,,,112
+PA.5,A,Problem,5,True,362,343,Complete,"General rational cusp formula, phase counterexample, Farey dissection and proof of the convergent Rademacher series",,,,112
