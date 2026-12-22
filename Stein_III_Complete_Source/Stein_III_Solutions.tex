@@ -1,0 +1,101 @@
+% Complete seven-chapter edition. Compile twice with pdflatex on a current TeX Live system.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[left=25mm,right=25mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage{needspace,booktabs,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{182C36}
+\definecolor{pine}{HTML}{10584D}
+\definecolor{muted}{HTML}{4B5C63}
+\usepackage[unicode,colorlinks=true,linkcolor=pine,urlcolor=pine,bookmarksopen=true,bookmarksopenlevel=1,bookmarksnumbered=false]{hyperref}
+\hypersetup{pdftitle={Real Analysis: Complete Solutions to the Exercises and Problems},pdfauthor={Independent study companion to Stein and Shakarchi},pdfsubject={Princeton Lectures in Analysis III, Exercises and Problems},pdflang={en}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sanslabel}[1]{{\sffamily\small\bfseries\color{pine}#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus .5pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}Real Analysis \enspace/\enspace Solutions}
+\fancyhead[R]{\sffamily\small\color{muted}Chapter \currentchapter\enspace/\enspace \currenttitle}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\collection}[2]{\pdfbookmark[1]{#1}{#2}\sanslabel{CHAPTER \currentchapter\enspace / \enspace \MakeUppercase{\currenttitle}}\par
+{\sffamily\bfseries\color{ink}\LARGE #1\par}\vspace{2pt}}
+\newcommand{\itemhead}[4]{\par\Needspace{6\baselineskip}\addvspace{9pt}%
+\pdfbookmark[2]{#1. #2}{#4}\label{#4}%
+{\sffamily\bfseries\color{pine}#1}\hfill{\sffamily\small\color{muted}Text, p.\ #3}\par\nobreak
+{\sffamily\large\bfseries\color{ink}\raggedright #2\par}\nobreak\vspace{1pt}\nobreak}
+
+\newcommand{\currentchapter}{1}
+\newcommand{\currenttitle}{Measure Theory}
+\newcommand{\chapterstart}[2]{\clearpage\renewcommand{\currentchapter}{#1}\renewcommand{\currenttitle}{#2}\pdfbookmark[0]{Chapter #1. #2}{ch#1}}
+\newcommand{\jump}[3]{\hyperlink{#1.2}{#2}& #3 & \pageref*{#1}\\[2pt]}
+
+\begin{document}
+\pdfbookmark[0]{Contents}{contents}
+\thispagestyle{empty}
+{\sffamily\small\bfseries\color{pine}PRINCETON LECTURES IN ANALYSIS \enspace / \enspace III}\par
+\vspace{6mm}
+{\sffamily\bfseries\fontsize{34}{40}\selectfont\color{ink}Real Analysis\par}
+{\Large\itshape Measure Theory, Integration, and Hilbert Spaces\par}
+\vspace{2mm}
+{\large Solutions to the exercises and problems of Elias M. Stein and Rami Shakarchi\par}
+\vspace{4mm}
+{\color{pine}\hrule height 1pt}
+
+\vspace{6mm}
+{\sffamily\bfseries\Large\color{ink}Contents}\par
+All 207 exercises and 58 problems are listed in the PDF bookmarks. The table links to the start of each set of solutions. Text pages refer to the textbook.\par\vspace{2mm}
+{\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lrr@{}}\toprule
+\sffamily\bfseries Chapter & \sffamily\bfseries Text pages & \sffamily\bfseries Exercises & \sffamily\bfseries Problems\\\midrule
+\hyperlink{ch1.0}{1. Measure Theory} & 37--48 & \hyperlink{c1-E01.2}{1--39 (p.\,\pageref*{c1-E01})} & \hyperlink{c1-P01.2}{1--8 (p.\,\pageref*{c1-P01})}\\[4pt]
+\hyperlink{ch2.0}{2. Integration Theory} & 89--97 & \hyperlink{c2-E01.2}{1--25 (p.\,\pageref*{c2-E01})} & \hyperlink{c2-P01.2}{1--5 (p.\,\pageref*{c2-P01})}\\[4pt]
+\hyperlink{ch3.0}{3. Differentiation and Integration} & 145--155 & \hyperlink{c3-E01.2}{1--32 (p.\,\pageref*{c3-E01})} & \hyperlink{c3-P01.2}{1--8 (p.\,\pageref*{c3-P01})}\\[4pt]
+\hyperlink{ch4.0}{4. Hilbert Spaces: An Introduction} & 193--206 & \hyperlink{c4-E01.2}{1--35 (p.\,\pageref*{c4-E01})} & \hyperlink{c4-P01.2}{1--11 (p.\,\pageref*{c4-P01})}\\[4pt]
+\hyperlink{ch5.0}{5. Hilbert Spaces: Several Examples} & 253--261 & \hyperlink{c5-E01.2}{1--20 (p.\,\pageref*{c5-E01})} & \hyperlink{c5-P01.2}{1--6 (p.\,\pageref*{c5-P01})}\\[4pt]
+\hyperlink{ch6.0}{6. Abstract Measure and Integration Theory} & 312--322 & \hyperlink{c6-E01.2}{1--28 (p.\,\pageref*{c6-E01})} & \hyperlink{c6-P01.2}{1--10 (p.\,\pageref*{c6-P01})}\\[4pt]
+\hyperlink{ch7.0}{7. Hausdorff Measure and Fractals} & 380--388 & \hyperlink{c7-E01.2}{1--28 (p.\,\pageref*{c7-E01})} & \hyperlink{c7-P01.2}{1--10 (p.\,\pageref*{c7-P01})}\\[4pt]
+\bottomrule\end{tabular*}}\par
+\vspace{6mm}
+{\sffamily\bfseries\Large\color{ink}Notes on selected statements}\par
+These solutions give the precise hypotheses, counterexamples, or corrected formulas for the following items.\par\vspace{1mm}
+{\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}\toprule
+\sffamily\bfseries Chapter and item & \sffamily\bfseries Topic & \sffamily\bfseries Page\\\midrule
+\jump{c1-P08}{1. Problem 8*}{Equality in Brunn--Minkowski up to null sets}
+\jump{c2-E10}{2. Exercise 10}{Dyadic level sets for almost-everywhere finite functions}
+\jump{c3-E06}{3. Exercise 6}{Sign in the one-sided maximal-function identity}
+\jump{c4-E28}{4. Exercise 28(c)}{The sharp threshold for Hilbert--Schmidt kernels}
+\jump{c5-E11}{5. Exercise 11}{Boundary bases for the Hardy space and for the full line}
+\jump{c6-E01}{6. Exercise 1}{When closure under disjoint unions suffices}
+\jump{c7-P02}{7. Problem 2*(b)}{Empty fibers in Steiner symmetrization}
+\jump{c7-P06}{7. Problem 6}{Connectedness of continuous images of the interval}
+\bottomrule\end{tabular*}}\par
+\vspace{3mm}
+{\small Asterisks follow the textbook, including the separately starred part (b) of Chapter~3, Problem~7.}\par
+
+\input{chapters/chapter01}
+\input{chapters/chapter02}
+\input{chapters/chapter03}
+\input{chapters/chapter04}
+\input{chapters/chapter05}
+\input{chapters/chapter06}
+\input{chapters/chapter07}
+\end{document}
+% SOURCE INVENTORY. Each list gives the original printed page of item 1, 2, etc.; * = starred.
+% Chapter 1 Exercises: 37, 37, 38, 38, 39, 39, 39, 39, 40, 40, 41, 41, 41, 41, 41, 42, 42, 42, 42, 42, 43, 43, 43, 43, 43, 43, 43, 44, 44, 44, 44, 44, 45, 45, 45, 45, 45, 46, 46
+% Chapter 1 Problems: 46, 46, 47, 47, 48, 48*, 48*, 48*
+% Chapter 2 Exercises: 89, 90, 90, 90, 90, 91, 91, 91, 91, 91, 91, 92, 92, 92, 92, 93, 93, 93, 93, 93, 94, 94, 94, 95, 95
+% Chapter 2 Problems: 95, 95, 95, 96, 96
+% Chapter 3 Exercises: 145, 145, 145, 146, 146, 146, 147, 147, 147, 147, 147, 147, 147, 147, 148, 148, 148, 148, 148, 149, 149, 149, 150, 150, 150, 151, 151, 151, 151, 151, 152, 152
+% Chapter 3 Problems: 152, 152, 153*, 153, 153, 154*, 154, 155*
+% Chapter 4 Exercises: 193, 193, 194, 194, 194, 194, 194, 194, 195, 195, 195, 195, 196, 196, 196, 196, 196, 197, 197, 197, 198, 198, 198, 198, 198, 199, 199, 199, 199, 200, 200, 201, 201, 201, 201
+% Chapter 4 Problems: 202, 202*, 203, 203*, 203*, 203*, 204, 204*, 204, 205*, 205*
+% Chapter 5 Exercises: 253, 253, 253, 253, 253, 254, 254, 255, 255, 255, 255, 256, 256, 256, 257, 257, 257, 257, 258, 258
+% Chapter 5 Problems: 259, 259, 259*, 260, 260, 260
+% Chapter 6 Exercises: 312, 312, 312, 313, 313, 313, 313, 313, 314, 314, 314, 315, 315, 315, 316, 316, 317, 317, 317, 317, 317, 317, 318, 318, 318, 318, 319, 319
+% Chapter 6 Problems: 319, 320, 320, 321*, 321*, 321, 321*, 322, 322*, 322*
+% Chapter 7 Exercises: 380, 380, 381, 381, 381, 381, 381, 381, 381, 381, 381, 382, 382, 382, 383, 383, 383, 384, 384, 384, 384, 384, 385, 385, 385, 385, 385, 385
+% Chapter 7 Problems: 385, 386*, 387, 387*, 387, 387, 387, 387*, 388, 388*

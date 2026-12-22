@@ -1,0 +1,266 @@
+chapter,section,number,starred_item,starred_subpart,textbook_page,solution_page,solution_title
+1,Exercises,1,no,,37,2,Separation and accumulation in the middle-thirds set
+1,Exercises,2,no,,37,2,Ternary digits and the Cantor–Lebesgue function
+1,Exercises,3,no,,38,2,Removing a fixed relative length at every stage
+1,Exercises,4,no,,38,3,A perfect nowhere dense set of positive measure
+1,Exercises,5,no,,39,3,When volumes of shrinking neighborhoods recover a set
+1,Exercises,6,no,,39,3,The volume of a ball
+1,Exercises,7,no,,39,3,Independent dilations of the coordinate axes
+1,Exercises,8,no,,39,4,Images of measurable sets under linear maps
+1,Exercises,9,no,,40,4,An open set whose closure has a large boundary
+1,Exercises,10,no,,40,4,A decreasing sequence with a non-Riemann-integrable limit
+1,Exercises,11,no,,41,4,Numbers omitting a decimal digit
+1,Exercises,12,no,,41,5,Connected open sets and rectangle decompositions
+1,Exercises,13,no,,41,5,Distinguishing the first two Borel classes
+1,Exercises,14,no,,41,5,Finite interval covers and outer Jordan content
+1,Exercises,15,no,,41,5,Cubes and rectangles define the same outer measure
+1,Exercises,16,no,,42,6,The summable case of Borel–Cantelli
+1,Exercises,17,no,,42,6,Normalizing an arbitrary measurable sequence
+1,Exercises,18,no,,42,6,Almost-everywhere approximation by continuous functions
+1,Exercises,19,no,,42,6,Topological properties of Minkowski sums
+1,Exercises,20,no,,42,7,Closed null sets with a sum of positive measure
+1,Exercises,21,no,,43,7,A continuous image that fails to be Lebesgue measurable
+1,Exercises,22,no,,43,7,The interval indicator has no continuous representative
+1,Exercises,23,no,,43,7,Joint measurability from separate continuity
+1,Exercises,24,no,,43,8,An enumeration whose shrinking intervals miss points
+1,Exercises,25,no,,43,8,Closed inner approximation and the definition of measurability
+1,Exercises,26,no,,43,8,A set between two sets of equal measure
+1,Exercises,27,no,,43,8,Interpolating between nested compact sets
+1,Exercises,28,no,,44,8,An interval of large relative outer measure
+1,Exercises,29,no,,44,9,A neighborhood of zero in a difference set
+1,Exercises,30,no,,44,9,An interval in the sum of two positive-measure sets
+1,Exercises,31,no,,44,9,A transversal for rational translations
+1,Exercises,32,no,,44,9,Null measurable subsets of a selector
+1,Exercises,33,no,,45,10,Failure of additivity of outer measure
+1,Exercises,34,no,,45,10,An increasing homeomorphism between Cantor constructions
+1,Exercises,35,no,,45,10,A continuous change of variable can destroy Lebesgue measurability
+1,Exercises,36,no,,45,10,An indicator with no point of continuity in any representative
+1,Exercises,37,no,,45,11,The planar measure of a continuous graph
+1,Exercises,38,no,,46,11,When a power is superadditive or subadditive
+1,Exercises,39,no,,46,11,The arithmetic–geometric mean inequality by descent
+1,Problems,1,no,,46,12,Rational approximations beyond the quadratic exponent
+1,Problems,2,no,,46,12,Dyadic cubes with controlled distance to the boundary
+1,Problems,3,no,,47,12,A null compact set whose differences fill an interval
+1,Problems,4,no,,47,13,Oscillation and the Riemann criterion
+1,Problems,5,no,,48,13,Equality of outer measures in a measurable partition
+1,Problems,6,yes,,48,14,"Choice, maximal chains, and well-orderings"
+1,Problems,7,yes,,48,14,When the sum of a graph with itself has interior
+1,Problems,8,yes,,48,14,Equality in Brunn–Minkowski and null holes
+2,Exercises,1,no,,89,17,A disjoint refinement of a finite family
+2,Exercises,2,no,,90,17,Continuity of dilations in the integral norm
+2,Exercises,3,no,,90,17,Integrating a periodic function over one period
+2,Exercises,4,no,,90,17,Integrating a weighted tail integral
+2,Exercises,5,no,,90,18,The distance to a closed set in a singular integral
+2,Exercises,6,no,,91,18,Tall continuous spikes and uniform continuity at infinity
+2,Exercises,7,no,,91,18,The graph of a Lebesgue-measurable function
+2,Exercises,8,no,,91,19,Uniform continuity of the indefinite integral
+2,Exercises,9,no,,91,19,Tchebychev's inequality
+2,Exercises,10,no,,91,19,Dyadic tests for integrability and two power laws
+2,Exercises,11,no,,91,20,Testing the sign of an integrable function
+2,Exercises,12,no,,92,20,Norm convergence with pointwise divergence everywhere
+2,Exercises,13,no,,92,20,A nonmeasurable sum of measurable sets
+2,Exercises,14,no,,92,20,The exact volume of the Euclidean unit ball
+2,Exercises,15,no,,92,21,An integrable series unbounded on every interval
+2,Exercises,16,no,,93,21,The integral under independent coordinate dilations
+2,Exercises,17,no,,93,21,Two orders of integration give different answers
+2,Exercises,18,no,,93,21,Integrability from integrable differences
+2,Exercises,19,no,,93,22,Integrating the measures of the level sets
+2,Exercises,20,no,,93,22,Every slice of a Borel set is Borel
+2,Exercises,21,no,,94,22,Convolution in the space of integrable functions
+2,Exercises,22,no,,94,23,Decay of the Fourier transform at infinity
+2,Exercises,23,no,,94,23,The convolution algebra has no integrable identity
+2,Exercises,24,no,,95,23,Uniform continuity and decay of convolution
+2,Exercises,25,no,,95,23,A Gaussian mixture with a prescribed Fourier transform
+2,Problems,1,no,,95,24,Decay of Fourier coefficients and averages with varying phase
+2,Problems,2,no,,95,24,The Cantor–Lebesgue theorem for trigonometric series
+2,Problems,3,no,,95,24,Convergence in measure and convergence in the integral norm
+2,Problems,4,no,,96,25,Volume under a linear map
+2,Problems,5,no,,96,25,Ordering the real line with countable initial segments
+3,Exercises,1,no,,145,26,Dilated kernels and convergence in the integral norm
+3,Exercises,2,no,,145,26,Kernels of integral zero at Lebesgue points
+3,Exercises,3,no,,145,26,Simultaneous dilations at a density point
+3,Exercises,4,no,,146,27,A lower tail bound for the Hardy–Littlewood maximal function
+3,Exercises,5,no,,146,27,An integrable function with a non-locally-integrable maximal function
+3,Exercises,6,no,,146,27,An exact distribution identity for the one-sided maximal function
+3,Exercises,7,no,,147,27,A uniform lower bound on interval densities
+3,Exercises,8,no,,147,28,Countably many translates cover almost all of the line
+3,Exercises,9,no,,147,28,Distance to a closed set near its density points
+3,Exercises,10,no,,147,28,An increasing function with jumps at the rationals
+3,Exercises,11,no,,147,28,Variation and Hölder continuity of an oscillating power
+3,Exercises,12,no,,147,29,A derivative that exists everywhere and is not integrable
+3,Exercises,13,no,,147,29,Absolute continuity fails for the Cantor–Lebesgue function
+3,Exercises,14,no,,147,29,Measurability of upper limits of difference quotients
+3,Exercises,15,no,,148,30,Continuous increasing summands in the Jordan decomposition
+3,Exercises,16,no,,148,30,When the integral of the speed equals total variation
+3,Exercises,17,no,,148,30,Maximal domination of convolution with an approximation to the identity
+3,Exercises,18,no,,148,31,The digit and piecewise linear constructions of the Cantor function
+3,Exercises,19,no,,148,31,Images of null sets and measurable sets under absolute continuity
+3,Exercises,20,no,,149,31,Nonmeasurable inverse images under an absolutely continuous map
+3,Exercises,21,no,,149,32,Substitution for a nondecreasing absolutely continuous map
+3,Exercises,22,no,,149,32,Integration by parts and the Fourier boundary term
+3,Exercises,23,no,,150,33,Monotonicity from the upper right Dini derivative
+3,Exercises,24,no,,150,33,"The absolutely continuous, continuous singular, and jump parts"
+3,Exercises,25,no,,150,33,Prescribing a null set of infinite derivatives
+3,Exercises,26,no,,151,34,Outer measure from ball covers of arbitrarily small diameter
+3,Exercises,27,no,,151,34,Tangent lines almost everywhere with respect to arc length
+3,Exercises,28,no,,151,34,Length and one-dimensional Minkowski content in Euclidean space
+3,Exercises,29,no,,151,35,The area of a neighborhood of a Hölder curve
+3,Exercises,30,no,,151,36,Translation and derivative tests for bounded variation
+3,Exercises,31,no,,152,36,Length of the graph of the Cantor–Lebesgue function
+3,Exercises,32,no,,152,36,A derivative characterization of Lipschitz functions
+3,Problems,1,no,,152,37,A disjoint Vitali cover up to a null set
+3,Problems,2,no,,152,37,Covering a union of intervals with two disjoint families
+3,Problems,3,yes,,153,37,Besicovitch covering by finitely many disjoint families
+3,Problems,4,no,,153,38,Secant slopes of convex functions
+3,Problems,5,no,,153,39,An everywhere finite derivative and absolute continuity
+3,Problems,6,yes,,154,39,Translation estimates and bounded variation
+3,Problems,7,no,b,154,40,A lacunary Fourier series with no derivative
+3,Problems,8,yes,,155,41,Rectangular averages with arbitrarily large local values
+4,Exercises,1,no,,193,42,Two inequalities for a positive semidefinite form
+4,Exercises,2,no,,193,42,The equality case of Cauchy–Schwarz
+4,Exercises,3,no,,194,42,The parallelogram identity
+4,Exercises,4,no,,194,42,Completeness and separability of the sequence space
+4,Exercises,5,no,,194,43,The two inclusions between integrable and square-integrable functions
+4,Exercises,6,no,,194,43,Simple and compactly supported continuous approximants
+4,Exercises,7,no,,194,43,Products of an orthonormal basis
+4,Exercises,8,no,,194,43,A unitary map for a weighted integral
+4,Exercises,9,no,,195,44,From the circle to the line by the Cayley transform
+4,Exercises,10,no,,195,44,The double orthogonal complement
+4,Exercises,11,no,,195,44,Projections and the separability of closed subspaces
+4,Exercises,12,no,,195,44,Projection onto functions supported in a measurable set
+4,Exercises,13,no,,196,45,When a product of projections is an orthogonal projection
+4,Exercises,14,no,,196,45,Uniqueness of the Hilbert space completion
+4,Exercises,15,no,,196,45,Boundedness of a linear map from a finite-dimensional space
+4,Exercises,16,no,,196,45,A bounded analytic function with a dense set of exceptional radii
+4,Exercises,17,no,,196,46,Nontangential boundary limits at Lebesgue points
+4,Exercises,18,no,,197,46,The Banach space of bounded operators
+4,Exercises,19,no,,197,46,The norm of an operator and its adjoint
+4,Exercises,20,no,,197,47,A weakly convergent subsequence of unit vectors
+4,Exercises,21,no,,198,47,"Weak, strong, and norm convergence of operators"
+4,Exercises,22,no,,198,47,Isometries and unitary operators
+4,Exercises,23,no,,198,47,Strong summation of mutually orthogonal operators
+4,Exercises,24,no,,198,48,Compactness of a Hilbert cube
+4,Exercises,25,no,,198,48,Compactness of a diagonal operator
+4,Exercises,26,no,,199,48,Schur's weighted kernel bound
+4,Exercises,27,no,,199,49,The Carleman kernel on the half-line
+4,Exercises,28,no,,199,49,Compactness and the sharp square-integrability threshold
+4,Exercises,29,no,,199,49,The closed range of a nonzero scalar minus a compact operator
+4,Exercises,30,no,,200,50,Translation-invariant operators on the circle
+4,Exercises,31,no,,200,50,A periodic primitive and its compact spectral decomposition
+4,Exercises,32,no,,201,50,Multiplication by the coordinate
+4,Exercises,33,no,,201,50,A compact weighted shift without eigenvectors
+4,Exercises,34,no,,201,51,Diagonal expansions of Hilbert–Schmidt kernels
+4,Exercises,35,no,,201,51,Simultaneous diagonalization and compact normal operators
+4,Problems,1,no,,202,52,An everywhere-defined discontinuous functional
+4,Problems,2,yes,,202,52,Mean-square completion and uniformly almost periodic functions
+4,Problems,3,no,,203,53,Radial boundary limits of a bounded harmonic function
+4,Problems,4,yes,,203,54,A square-sum criterion for dyadic lacunary series
+4,Problems,5,yes,,203,54,A logarithmic integral criterion for radial limits
+4,Problems,6,yes,,203,55,The Fredholm alternative for a compact operator
+4,Problems,7,no,,204,55,The identity has no absolutely convergent measurable kernel
+4,Problems,8,yes,,204,55,Almost orthogonality and the Cotlar–Stein lemma
+4,Problems,9,no,,204,56,The Dirichlet Green operator and its eigenfunctions
+4,Problems,10,yes,,205,57,Rodrigues' formula and the Legendre basis
+4,Problems,11,yes,,205,58,Hermite functions and the inverse harmonic oscillator
+5,Exercises,1,no,,253,59,Convolution with an integrable kernel
+5,Exercises,2,no,,253,59,The unitary Mellin transform
+5,Exercises,3,no,,253,59,Two boundary-limit proofs in the upper half-plane
+5,Exercises,4,no,,253,60,Slice integrability without a uniform Hardy bound
+5,Exercises,5,no,,253,60,Fourier representation and boundary traces on a strip
+5,Exercises,6,no,,254,61,Closure of the space of square-integrable holomorphic functions
+5,Exercises,7,no,,254,61,Point evaluation and the Bergman kernel
+5,Exercises,8,no,,255,62,A Fourier representation of the half-plane Bergman space
+5,Exercises,9,no,,255,62,"Adjoint, square, and symmetries of the Hilbert transform"
+5,Exercises,10,no,,255,62,Poisson extensions and the conjugate Poisson kernel
+5,Exercises,11,no,,255,63,A rational orthonormal basis of the half-plane Hardy space
+5,Exercises,12,no,,256,63,A strip estimate and the whole-space criterion
+5,Exercises,13,no,,256,64,An infinite family of smooth homogeneous solutions
+5,Exercises,14,no,,256,64,Weak differentiation on an interval
+5,Exercises,15,no,,257,64,Weak derivatives under the Fourier transform
+5,Exercises,16,no,,257,65,The Sobolev embedding above the critical index
+5,Exercises,17,no,,257,65,A critical two-dimensional Sobolev counterexample
+5,Exercises,18,no,,257,65,Ellipticity and the full derivative estimate
+5,Exercises,19,no,,258,66,A removable singularity and incompatible boundary data
+5,Exercises,20,no,,258,66,Dirichlet energy controls the boundary Fourier coefficients
+5,Problems,1,no,,259,67,Exponential type and compact Fourier support
+5,Problems,2,no,,259,67,Uniform exterior triangles on one-sided Lipschitz graphs
+5,Problems,3,yes,,259,68,The Dirichlet problem on a Jordan domain
+5,Problems,4,no,,260,68,The two cusps and the exterior-triangle test
+5,Problems,5,no,,260,69,Translation and dilation symmetries of Fourier multipliers
+5,Problems,6,no,,260,70,The strong square-integrable maximal inequality
+6,Exercises,1,no,,312,71,Disjoint unions and the missing intersection hypothesis
+6,Exercises,2,no,,312,71,Completion of a measure space
+6,Exercises,3,no,,312,71,Carathéodory measurability and Lebesgue measurability
+6,Exercises,4,no,,313,72,Rotation invariance of the sphere measure
+6,Exercises,5,no,,313,72,"The Gaussian integral, sphere area and ball volume"
+6,Exercises,6,no,,313,72,Green's identity and the orientation of the normal
+6,Exercises,7,no,,313,72,Spherical and solid mean values
+6,Exercises,8,no,,313,73,Locally finite translation-invariant Borel measures
+6,Exercises,9,no,,314,73,Positive functionals on an interval
+6,Exercises,10,no,,314,74,"Absolute continuity, singularity and total variation"
+6,Exercises,11,no,,314,74,The three components of a Stieltjes measure
+6,Exercises,12,no,,315,74,A countable basis in polar coordinates
+6,Exercises,13,no,,315,75,Completion of a Euclidean product measure
+6,Exercises,14,no,,315,75,Finite products from measurable rectangles
+6,Exercises,15,no,,316,75,The premeasure for countably many factors
+6,Exercises,16,no,,316,76,"Measure, convolution, and Fourier analysis on the torus"
+6,Exercises,17,no,,317,77,Torus rotations preserve measure
+6,Exercises,18,no,,317,77,An exactly invariant representative
+6,Exercises,19,no,,317,77,Invariant measures absolutely continuous with respect to an ergodic probability
+6,Exercises,20,no,,317,77,Mixing from indicator functions to all square-integrable functions
+6,Exercises,21,no,,317,78,Ergodic and uniquely ergodic torus translations
+6,Exercises,22,no,,317,78,The Bernoulli shift and disjoint coordinate blocks
+6,Exercises,23,no,,318,79,Binary expansions as a measure-space isomorphism
+6,Exercises,24,no,,318,79,Multiplication on the circle and digit frequencies
+6,Exercises,25,no,,318,80,The Hilbert-space mean ergodic theorem for contractions
+6,Exercises,26,no,,318,80,Maximal and pointwise estimates on an infinite measure space
+6,Exercises,27,no,,319,80,A moving-spike sequence with bounded integrals
+6,Exercises,28,no,,319,81,A divergent Borel–Cantelli conclusion after mixing translates
+6,Problems,1,no,,319,82,Change of variables for a differentiable bijection
+6,Problems,2,no,,320,82,Invariance of hyperbolic area
+6,Problems,3,no,,320,83,Tubular volume of a graph and surface measure on the sphere
+6,Problems,4,yes,,321,83,Uniqueness of rotation-invariant spherical measure
+6,Problems,5,yes,,321,84,Positive functionals on continuous functions of bounded support
+6,Problems,6,no,,321,85,Ergodicity and mixing for toral automorphisms
+6,Problems,7,yes,,321,85,The maximal ergodic lemma with constant one
+6,Problems,8,no,,322,86,The invariant measure of the Gauss map
+6,Problems,9,yes,,322,86,Ergodicity of the Gauss map
+6,Problems,10,yes,,322,87,"Continued fractions, quadratic irrationals and digit averages"
+7,Exercises,1,no,,380,89,Failure of sigma-finiteness below the ambient dimension
+7,Exercises,2,no,,380,89,Additivity for compact sets meeting in at most one point
+7,Exercises,3,no,,381,89,A Hölder exponent above one forces constancy
+7,Exercises,4,no,,381,89,The largest possible exponent for a space-filling map
+7,Exercises,5,no,,381,90,Hausdorff dimension under a power map
+7,Exercises,6,no,,381,90,Dimension of a countable union
+7,Exercises,7,no,,381,90,The exact critical measure of the middle-thirds set
+7,Exercises,8,no,,381,90,Strict dimension of a Cantor set of constant dissection
+7,Exercises,9,no,,381,91,Products with two independent dissection ratios
+7,Exercises,10,no,,381,91,A null Cantor set of full dimension
+7,Exercises,11,no,,381,91,Projections and sums of Cantor sets
+7,Exercises,12,no,,382,91,Hausdorff content need not be additive on disjoint segments
+7,Exercises,13,no,,382,92,The generalized Koch arc and its critical measure
+7,Exercises,14,no,,382,92,Injectivity of the Koch parametrization
+7,Exercises,15,no,,383,92,The triangle at the limiting ratio
+7,Exercises,16,no,,383,93,Nonexistence of a tangent derivative at every parameter
+7,Exercises,17,no,,383,93,Covering numbers and Minkowski dimension
+7,Exercises,18,no,,384,93,A countable compact set of full Minkowski dimension
+7,Exercises,19,no,,384,93,A uniform volume bound for doubled neighborhoods
+7,Exercises,20,no,,384,93,The box dimension of a separated self-similar set
+7,Exercises,21,no,,384,94,The two-digit quarter Cantor set
+7,Exercises,22,no,,384,94,Overlaps among first-generation pieces
+7,Exercises,23,no,,385,94,Dense finite orbits and local copies of the attractor
+7,Exercises,24,no,,385,94,Sets of dimension less than one are totally disconnected
+7,Exercises,25,no,,385,95,Realizing a prescribed hyperplane section function
+7,Exercises,26,no,,385,95,Higher regularity of the section function
+7,Exercises,27,no,,385,95,Concentration rules out an integrable-norm maximal bound
+7,Exercises,28,no,,385,96,Compact null Kakeya sets in higher dimensions
+7,Problems,1,no,,385,97,Two zero-dimensional sets whose product has dimension one
+7,Problems,2,yes,,386,97,The isodiametric inequality by Steiner symmetrization
+7,Problems,3,no,,387,98,The orthogonal part of a Euclidean similarity
+7,Problems,4,yes,,387,98,The invariant probability on a self-similar set
+7,Problems,5,no,,387,99,Coding a compact set by the Cantor set
+7,Problems,6,no,,387,99,Which compact sets are interval images?
+7,Problems,7,no,,387,100,A measure-preserving correspondence with the unit cube
+7,Problems,8,yes,,387,100,A simple arc of positive planar measure
+7,Problems,9,no,,388,101,Hausdorff dimension of a product with an interval
+7,Problems,10,yes,,388,102,Positive-length projections of Cantor dust

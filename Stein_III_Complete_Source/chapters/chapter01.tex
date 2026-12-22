@@ -1,0 +1,358 @@
+\chapterstart{1}{Measure Theory}
+\collection{Exercises}{ch1ex}
+\itemhead{Exercise 1}{Separation and accumulation in the middle-thirds set}{37}{c1-E01}
+Write \(C_k\) for the union of the \(2^k\) closed intervals remaining at stage \(k\). Each has length \(3^{-k}\), and distinct stage intervals are separated by gaps. Given \(x<y\) in \(C=\bigcap_k C_k\), choose \(k\) with \(3^{-k}<y-x\). The two points are in different stage intervals, so some \(z\in(x,y)\) is outside \(C_k\), and hence outside \(C\). The relatively open sets to the left and right of \(z\) separate any subset of \(C\) containing both points. Thus every connected component is a singleton.
+
+Every endpoint of a stage interval survives all subsequent deletions. For \(x\in C\), take an endpoint other than \(x\) of its stage-\(k\) interval. Its distance from \(x\) is at most \(3^{-k}\), giving points of \(C\setminus\{x\}\) converging to \(x\). As an intersection of closed sets, \(C\) is closed. This proves perfectness.
+
+\itemhead{Exercise 2}{Ternary digits and the Cantor--Lebesgue function}{37}{c1-E02}
+\textbf{(a)} Repeated trisection of \([0,1]\), choosing at each step a closed third containing \(x\), produces a ternary expansion. For a word \(a_1,\ldots,a_n\) of zeros and twos put \(s_n=\sum_{j=1}^n a_j3^{-j}\). Induction identifies the stage-\(n\) intervals of \(C\) with \([s_n,s_n+3^{-n}]\). A series with only these digits lies in its indicated interval at every stage. Conversely, any point of \(C\) belongs to a unique stage interval at every depth. The nested choices give consistent digits, and \(|x-s_n|\le 3^{-n}\) yields the expansion. Membership thus requires the existence of one such expansion, including at the endpoints of gaps.
+
+\textbf{(b)} Within the restricted alphabet this expansion is unique: a first disagreement at digit \(k\) contributes \(2\cdot3^{-k}\), whereas the later digits can cancel at most \(\sum_{j>k}2\cdot3^{-j}=3^{-k}\). Hence replacing each \(a_j\) by the binary digit \(a_j/2\) defines a single value \(F(x)\). For fixed \(n\), distinct stage-\(n\) intervals have distance at least \(3^{-n}\). Thus \(x,y\in C\) with \(|x-y|<3^{-n}\) share their first \(n\) digits, and \(|F(x)-F(y)|\le 2^{-n}\). This proves continuity. The all-zero and all-two strings give \(F(0)=0\) and \(F(1)=1\).
+
+\textbf{(c)} Choose any binary expansion \(y=\sum_{j\ge1} b_j2^{-j}\) for a given \(y\in[0,1]\), using all ones when \(y=1\). Then \(x=\sum_{j\ge1}2b_j3^{-j}\) belongs to \(C\) and \(F(x)=y\).
+
+\textbf{(d)} The endpoints of any deleted interval have ternary strings with a common prefix followed, respectively, by a zero and all twos, or by a two and all zeros. The corresponding binary tails have the same value because \(\sum_{j>k}2^{-j}=2^{-k}\). Extend \(F\) constantly across this gap. To verify continuity at \(x\in C\), for each \(y\notin C\) take the endpoint \(z\) of its gap lying between \(x\) and \(y\). Then \(F(y)=F(z)\) and \(|x-z|\le|x-y|\). Continuity on \(C\) now gives continuity at \(x\) from the whole interval. Inside each gap the extension is constant.
+
+\itemhead{Exercise 3}{Removing a fixed relative length at every stage}{38}{c1-E03}
+\textbf{(a)} Let \(0<\xi<1\) be the fraction removed from each parent and put \(r=(1-\xi)/2\). At stage \(k\), the \(2^k\) survivors have length \(r^k\) apiece. Every point outside the limit set in \([0,1]\) lies in exactly one deleted open interval. The sum of their lengths, grouped by the first stage of deletion, is
+\[
+ \sum_{k=1}^\infty 2^{k-1}\xi r^{k-1}
+ =\xi\sum_{k=1}^\infty(1-\xi)^{k-1}=1 .
+\]
+\textbf{(b)} The stage-\(k\) survivors cover the limit set with total length \((1-\xi)^k\). They may be enlarged to open intervals with arbitrarily small added total length. Taking the infimum over covers and letting \(k\to\infty\) gives outer measure zero.
+
+\itemhead{Exercise 4}{A perfect nowhere dense set of positive measure}{38}{c1-E04}
+Take positive gap lengths \(\ell_k\) with \(S_k=\sum_{j=1}^k2^{j-1}\ell_j<1\) for each \(k\), and write \(S_0=0\). The closed intervals remaining after stage \(k-1\) have common length \((1-S_{k-1})/2^{k-1}>\ell_k\). Thus the central deletion of length \(\ell_k\) is possible in each parent. Write \(K\) for the intersection of the finite-stage survivors.
+
+\textbf{(a)} The complement in \([0,1]\) is the disjoint union of all the removed gaps. Countable additivity gives \(m(K)=1-\sum_{j\ge1}2^{j-1}\ell_j\), positive when the infinite sum is less than one. For an explicit choice, \(\ell_j=4^{-j}\) leaves measure \(1/2\).
+
+\textbf{(b)} Let \(J_n\) be the stage-\(n\) interval containing \(x\in K\). Its length is at most \(2^{-n}\). The midpoint \(x_n\) of \(J_n\) lies in its central gap \(I_n\), removed at the next stage. Hence \(|x_n-x|\le2^{-n}\) and \(|I_n|=\ell_{n+1}\le2^{-n}\).
+
+\textbf{(c)} These gap points rule out any open interval in \(K\). An endpoint of \(J_n\) different from \(x\) belongs to \(K\) and tends to \(x\) as \(n\) increases. Thus \(K\) has no isolated points. It is closed by construction.
+
+\textbf{(d)} Each infinite sequence of left and right choices selects nested nonempty compact intervals of diameters tending to zero, hence determines one point of \(K\). Sequences that first differ at one choice give points separated by the positive gap in their common parent. This injects the uncountable set of binary sequences into \(K\), even when the residual measure is zero.
+
+\itemhead{Exercise 5}{When volumes of shrinking neighborhoods recover a set}{39}{c1-E05}
+\textbf{(a)} Put \(O_n=\{x:\operatorname{dist}(x,E)<1/n\}\). For nonempty compact \(E\), \(O_n\downarrow E\) since \(E\) is closed, and \(O_1\) is bounded since \(E\) is bounded. Continuity of measure from above gives \(m(O_n)\to m(E)\). The empty set has empty neighborhoods under the convention \(\operatorname{dist}(x,\varnothing)=+\infty\).
+
+\textbf{(b)} In \(\R\), the closed unbounded set \(E=\mathbb Z\) has measure zero. Every \(O_n\) contains disjoint intervals of radius \(\min(1/(2n),1/4)\) about all the integers, so \(m(O_n)=\infty\). For a bounded open example, take the set \(K\) of measure \(1/2\) in Exercise~4 and set \(E=(0,1)\setminus K\). Its closure is \([0,1]\), since \(K\) contains no interval. The distance to \(E\) equals the distance to its closure. Consequently \(O_n=(-1/n,1+1/n)\) and \(m(O_n)\to1\), whereas \(m(E)=1/2\).
+
+\itemhead{Exercise 6}{The volume of a ball}{39}{c1-E06}
+Writing \(B_1\) for the open unit ball at the origin, a ball of radius \(r>0\) centered at \(a\) is \(a+rB_1\). Translation preserves Lebesgue measure and dilation by \(r\) multiplies it by \(r^d\): on cube covers this follows by multiplying all side lengths by \(r\), and the inverse dilation gives the reverse outer-measure inequality. The ball is open, hence measurable. With \(v_d=m(B_1)\) we obtain \(m(B)=v_dr^d\).
+
+\itemhead{Exercise 7}{Independent dilations of the coordinate axes}{39}{c1-E07}
+Set \(T(x)=(\delta_1x_1,\ldots,\delta_dx_d)\), with all \(\delta_i>0\), and \(D=\prod_{i=1}^d\delta_i\). An axis-parallel rectangle is mapped to one of volume \(D\) times the original volume. Exercise~15 below shows that rectangle covers compute the same outer measure as cube covers. Mapping a countable rectangle cover by \(T\), then taking infima, gives \(m^*(TA)\le Dm^*(A)\) for every set \(A\). Applying the same inequality to \(T^{-1}\) gives equality, also for infinite outer measure.
+
+For measurable \(E\) and \(\varepsilon>0\), choose an open \(O\supset E\) with \(m^*(O\setminus E)<\varepsilon/D\). Then \(TO\) is open and contains \(TE\), while \(m^*(TO\setminus TE)=D m^*(O\setminus E)<\varepsilon\). Hence \(TE\) is measurable by the open-set criterion, and the outer-measure identity yields \(m(TE)=D m(E)\).
+
+\itemhead{Exercise 8}{Images of measurable sets under linear maps}{39}{c1-E08}
+\textbf{(a)} A linear map \(L:\R^d\to\R^d\) is continuous and therefore sends compact sets to compact sets. Every closed set \(S\subset\R^d\) is the union of the compact sets \(S\cap[-n,n]^d\), \(n\ge1\). Thus every \(F_\sigma\) set is a countable union of compact sets, and its image under \(L\) is again \(F_\sigma\).
+
+\textbf{(b)} Take \(M>0\) with \(|Lx-Ly|\le M|x-y|\). For a cube \(Q\) of side \(s\) and center \(c\), all \(Lx\), \(x\in Q\), are at distance at most \(M\sqrt d\,s/2\) from \(Lc\). Hence one axis-parallel cube of side \(M\sqrt d\,s\) contains \(LQ\). If \(N\) is null, cover it by cubes with sum of volumes below \(\varepsilon\); the image cubes give \(m^*(L N)\le(M\sqrt d)^d\varepsilon\). Sending \(\varepsilon\) to zero proves that \(LN\) is null. By Corollary~3.5, each measurable \(E\) is the union of an \(F_\sigma\) set and a null set. Their images are measurable by (a) and (b), so \(L(E)\) is measurable even if \(L\) is singular.
+
+\itemhead{Exercise 9}{An open set whose closure has a large boundary}{40}{c1-E09}
+Start with a positive-measure Cantor-type set \(K\subset[0,1]\) as in Exercise~4: in each surviving closed interval remove a middle open gap at the next stage. For definiteness, remove relative length \(2^{-j-1}\) at stage \(j\); the product of the retained proportions is positive since \(\sum_{j\ge1}2^{-j-1}<\infty\). Let \(O\) be the union of the gaps removed at odd stages. Fix \(x\in K\). Its surviving interval at stage \(j-1\) has length at most \(2^{-(j-1)}\), and hence the midpoint of the next gap tends to \(x\) as \(j\to\infty\). The odd-stage midpoints belong to \(O\). Each even-stage midpoint has a whole neighborhood, contained in its gap, disjoint from \(O\), so lies outside \(\overline O\). Thus every \(x\in K\) is on \(\partial\overline O\), and \(m(\partial\overline O)\ge m(K)>0\).
+
+\itemhead{Exercise 10}{A decreasing sequence with a non-Riemann-integrable limit}{40}{c1-E10}
+Use a positive-measure Cantor-type set \(K\) as above. At stage \(j\) let \(F_j\) equal one off its newly removed gaps; on each such gap let it interpolate linearly from one at the endpoints to zero at the midpoint. There are finitely many such gaps, so \(F_j\) is continuous on \([0,1]\).
+
+\textbf{(a)} The products \(f_n=\prod_{j=1}^n F_j\) are continuous and satisfy \(0\le f_{n+1}=f_nF_{n+1}\le f_n\le1\). At each point the sequence therefore has a limit \(f\).
+
+\textbf{(b)} Every factor equals one on \(K\), so \(f|_K=1\). For \(x\in K\), take the midpoints \(y_j\) of the gaps removed successively from the surviving intervals containing \(x\). The interval lengths tend to zero, so \(y_j\to x\), while \(F_j(y_j)=0\) gives \(f(y_j)=0\). This proves discontinuity at every point of \(K\), including its endpoints (relative to \([0,1]\)). More explicitly, for any partition, each cell whose interior meets \(K\) has oscillation one, as is seen by taking such midpoints in that cell. These cells cover \(K\) except for finitely many partition points; their lengths sum to at least \(m(K)\). Thus every upper Darboux sum exceeds the corresponding lower sum by at least \(m(K)>0\). In contrast, the Riemann integrals of the \(f_n\) form a decreasing nonnegative sequence and so converge. The specified factors produce nonnegative functions. If strict positivity is desired, \(g_n=(nf_n+1)/(n+1)\) lies in \((0,1]\), decreases pointwise, and has the same limit: the expression \(u+(1-u)/(n+1)\) increases with \(u\in[0,1]\) and decreases with \(n\).
+
+\itemhead{Exercise 11}{Numbers omitting a decimal digit}{41}{c1-E11}
+For the first \(n\) decimal places there are \(9^n\) strings avoiding 4. Each string specifies an interval of length \(10^{-n}\). Taking closed intervals covers every number in \([0,1)\) admitting an expansion without a 4, including ambiguous endpoints. Add the singleton \(\{1\}\) if necessary. The outer measure is at most \((9/10)^n\) for every \(n\), hence zero. Any convention for choosing between the two expansions of a terminating decimal gives the same answer.
+
+\itemhead{Exercise 12}{Connected open sets and rectangle decompositions}{41}{c1-E12}
+\textbf{(a)} In a union of pairwise disjoint nonempty open rectangles each rectangle is relatively open, and its complement in the union, being the union of the other rectangles, is relatively open as well. The disk is connected, so in such a representation it would have to be one rectangle. A bounded nondegenerate rectangle has a straight line segment of positive length in its boundary, whereas the circle has none: the midpoint of two distinct points on it lies strictly inside the disk. This is a contradiction.
+
+\textbf{(b)} The same relatively open and closed argument applies to any nonempty connected open set in \(\R^d\). At most one rectangle can occur in a disjoint open-rectangle decomposition, and that rectangle must be the entire set. Conversely a rectangle supplies its own one-member decomposition. If the empty set is counted as connected, it also has the empty decomposition.
+
+\itemhead{Exercise 13}{Distinguishing the first two Borel classes}{41}{c1-E13}
+\textbf{(a)} For nonempty closed \(F\subset\R^d\), continuity of the distance function makes \(U_n=\{x:d(x,F)<1/n\}\) open. Then \(\bigcap_nU_n=F\), since every point outside a closed set has strictly positive distance from it. The empty set is also a countable intersection of open sets. Taking complements proves that every open set is a countable union of closed sets.
+
+\textbf{(b)} The rationals in \(\R\) form an \(F_\sigma\) by the singleton decomposition. For the obstruction, let \(I\) be any nonempty open interval (or \(\R\)), and enumerate \(I\cap\mathbb Q=\{q_1,q_2,\ldots\}\). If this were \(\bigcap_n U_n\) for relatively open \(U_n\subset I\), every \(U_n\) would be dense in \(I\). Start with a nondegenerate closed interval \(J_0\subset I\). Inductively \(\operatorname{int}J_{n-1}\cap U_n\setminus\{q_n\}\) contains a nondegenerate closed interval \(J_n\) of length at most \(2^{-n}\). The nested intervals have a common point lying in every \(U_n\) and distinct from every \(q_n\), a contradiction. In particular \(\mathbb Q\) is not a \(G_\delta\).
+
+\textbf{(c)} On \((-2,-1)\) take just the rationals, on \((1,2)\) take just the irrationals, and take no other points. The resulting set is Borel by closure of the Borel sets under complements, intersections and unions. If it were a \(G_\delta\), restriction to the first interval would contradict (b). If it were an \(F_\sigma\), its relative complement in the second interval would make the rationals there a relative \(G_\delta\), again contradicting (b).
+
+\itemhead{Exercise 14}{Finite interval covers and outer Jordan content}{41}{c1-E14}
+\textbf{(a)} Monotonicity gives \(J^*(E)\le J^*(\overline E)\). Given any finite interval cover \(I_1,\dots,I_N\) of \(E\), finiteness ensures that \(\bigcup_{j=1}^N\overline I_j\) is closed, hence it covers \(\overline E\). Closing the intervals preserves their lengths. If only open covering intervals are allowed, enlarge the closed intervals with an arbitrarily small total increment in length. Infimizing gives the reverse inequality as well (and if the infimum for \(E\) is infinite, monotonicity already suffices).
+
+\textbf{(b)} For \(E=\mathbb Q\cap[0,1]\) the closure is \([0,1]\); its outer Jordan content is one, because any finite cover has total length at least the Lebesgue measure of \([0,1]\), and the interval itself has length one. Thus \(J^*(E)=1\). But the \(j\)-th rational in the set can be covered by an interval of length \(\varepsilon 2^{-j}\), so \(m^*(E)=0\).
+
+\itemhead{Exercise 15}{Cubes and rectangles define the same outer measure}{41}{c1-E15}
+Write \(m_R^*\) for the infimum over countable covers by closed axis-parallel rectangles. Cubes are among the allowed rectangles, so \(m_R^*(E)\le m^*(E)\). For a bounded rectangle \(R=\prod_{i=1}^d[a_i,a_i+L_i]\), take the grid of closed cubes of side \(h\) starting at its lower corner. Using \(\max(1,\lceil L_i/h\rceil)\) steps in direction \(i\) covers \(R\) and costs at most \(\prod_i(L_i+h)\), tending to \(|R|\) as \(h\downarrow0\), even if some \(L_i=0\).
+
+If \(m_R^*(E)<\infty\), take a rectangle cover whose cost is at most \(m_R^*(E)+\varepsilon\). For rectangle \(j\), choose a sufficiently fine grid that its cube cover has cost at most \(|R_j|+\varepsilon 2^{-j}\). Combining all grids gives a countable cube cover of cost at most \(m_R^*(E)+2\varepsilon\). Let \(\varepsilon\downarrow0\). When \(m_R^*(E)=\infty\) the first inequality gives equality immediately.
+
+\itemhead{Exercise 16}{The summable case of Borel--Cantelli}{42}{c1-E16}
+\textbf{(a)} The points that occur in infinitely many measurable sets \(E_k\) form \(L=\bigcap_{n\ge1}\bigcup_{k\ge n}E_k\). Countable unions and intersections preserve measurability.
+
+\textbf{(b)} For every \(n\), countable subadditivity gives \(0\le m(L)\le\sum_{k\ge n}m(E_k)\). The tails of the assumed convergent series tend to zero, so \(m(L)=0\).
+
+\itemhead{Exercise 17}{Normalizing an arbitrary measurable sequence}{42}{c1-E17}
+For each fixed \(n\), the measurable sets \(\{x\in[0,1]:|f_n(x)|>j\}\) decrease as \(j\to\infty\) to the null set where \(|f_n|=\infty\). Their ambient interval has finite measure, so continuity from above gives convergence of their measures to zero. Choose an integer \(j_n\ge1\) for which this measure is less than \(2^{-n}\), and set \(c_n=n j_n>0\). Thus the exceptional sets \(B_n=\{|f_n|/c_n>1/n\}\) have summable measures. Exercise~16 gives \(m(\limsup_n B_n)=0\); outside this single null set, \(|f_n(x)|/c_n\le1/n\) for every sufficiently large \(n\). The asserted almost-everywhere convergence follows.
+
+\itemhead{Exercise 18}{Almost-everywhere approximation by continuous functions}{42}{c1-E18}
+Let \(f:\R^d\to[-\infty,\infty]\) be Lebesgue measurable. On \(Q_n=[-n,n]^d\), truncate \(f\) to \([-n,n]\), then round down to the nearest multiple of \(2^{-n}\). The result \(s_n\) is a simple function with finitely many measurable level sets \(A_{n,j}\), of respective values \(a_{n,j}\). For each fixed \(x\), eventually \(x\in Q_n\), and \(s_n(x)\to f(x)\), including in the extended sense at infinite values.
+
+By inner regularity on the finite-measure cube, choose compact sets \(K_{n,j}\subset A_{n,j}\) so that their union misses a set \(D_n\subset Q_n\) of measure less than \(2^{-n}\). The nonempty compact sets for a fixed \(n\) are pairwise disjoint. Choose \(r_n>0\) smaller than half their minimum pairwise distance when there are at least two, and take \(r_n=1\) otherwise. The functions
+\[
+ b_{n,j}(x)=\max\{0,1-\operatorname{dist}(x,K_{n,j})/r_n\}
+\]
+for nonempty \(K_{n,j}\) are continuous on \(\R^d\), equal to one on their own compact set, and vanish on all the others. Thus the continuous function \(g_n=\sum_j a_{n,j}b_{n,j}\) (omitting empty sets) equals \(s_n\) on \(Q_n\setminus D_n\). Since \(\sum_n m(D_n)<\infty\), Exercise~16 shows that almost every point belongs to only finitely many \(D_n\). At each such point \(g_n(x)=s_n(x)\) eventually, proving the claim. For finite complex-valued functions apply the real result to the two components.
+
+\itemhead{Exercise 19}{Topological properties of Minkowski sums}{42}{c1-E19}
+Write \(A+B=\{a+b:a\in A,\ b\in B\}\).
+\textbf{(a)} If \(A\) is open, then \(A+B=\bigcup_{b\in B}(A+b)\) is open, since each translation is a homeomorphism. Commutativity treats the case of open \(B\).
+
+\textbf{(b)} If both sets are closed in \(\R^d\), the truncations \(A_n=A\cap[-n,n]^d\) and \(B_n=B\cap[-n,n]^d\) are compact. The addition map is continuous, so its image \(A_n+B_n\) of \(A_n\times B_n\) is compact. Since every pair \((a,b)\) lies in some such product, \(A+B=\bigcup_{n\ge1}(A_n+B_n)\) is an \(F_\sigma\) set, hence measurable.
+
+\textbf{(c)} In one dimension take \(A=\{n:n\ge1\}\) and \(B=\{-n+1/(2n):n\ge1\}\), where the indices are integers. Both are closed since neither has a finite accumulation point. Their sum contains \(1/(2n)\) for every \(n\), but it omits zero: each element of \(A\) is an integer and no element of \(B\) is an integer. The sum is not closed.
+
+\itemhead{Exercise 20}{Closed null sets with a sum of positive measure}{42}{c1-E20}
+\textbf{(a)} The middle-thirds Cantor set \(C\) and its dilate \(C/2\) are compact null sets. Given \(x\in[0,1]\), write \(x=\sum_{k\ge1}d_k3^{-k}\) with \(d_k\in\{0,1,2\}\), using the expansion with all digits two for \(x=1\). Assign each ternary digit two to the first summand and each digit one to the second, with zeros elsewhere:
+\[
+ a=\sum_{d_k=2}2\,3^{-k},\qquad b=\sum_{d_k=1}3^{-k}.
+\]
+Both \(a\) and \(2b\) have expansions containing only zeros and twos, so \(a\in C\), \(b\in C/2\), and \(x=a+b\). Thus the compact sum contains an interval of length one.
+
+\textbf{(b)} Let \(I=[0,1]\). Both coordinate segments \(I\times\{0\}\) and \(\{0\}\times I\) are compact and planar null: for instance, the first lies in \([0,1]\times[-\eta,\eta]\) for every \(\eta>0\). Their sum is precisely the entire unit square, since \((s,t)=(s,0)+(0,t)\) for \(s,t\in I\).
+
+\itemhead{Exercise 21}{A continuous image that fails to be Lebesgue measurable}{43}{c1-E21}
+Let \(V\subset[0,1]\) be a nonmeasurable set and let \(F\) be the continuous Cantor--Lebesgue function of Exercise~2. Its restriction to the Cantor set \(C\) maps onto \([0,1]\): take any binary expansion of the target and double each binary digit to obtain the ternary digits of a preimage in \(C\). Set \(A=C\cap F^{-1}(V)\). Completeness of Lebesgue measure implies that every subset of \(C\), including \(A\), is measurable, since \(m(C)=0\). By surjectivity on \(C\), its image is exactly \(V\). If a map on all of \(\R\) is wanted, extend \(F\) constantly on either side of \([0,1]\).
+
+\itemhead{Exercise 22}{The interval indicator has no continuous representative}{43}{c1-E22}
+Suppose a continuous \(f:\R\to\R\) agrees almost everywhere with \(\chi_{[0,1]}\). It must equal one throughout \((0,1)\): if \(f(x_0)\ne1\) there, continuity gives an open interval of positive length on which \(|f-1|>|f(x_0)-1|/2\), contradicting the assumed agreement. Applying the same argument on \((-\infty,0)\) shows \(f=0\) there. The two one-sided limits at zero are therefore different, contrary to continuity.
+
+\itemhead{Exercise 23}{Joint measurability from separate continuity}{43}{c1-E23}
+For an integer \(n\ge1\), interpolate linearly in \(x\) between the sample functions at multiples of \(1/n\). On \(k/n\le x\le(k+1)/n\), put \(t=nx-k\) and define
+\[
+ g_n(x,y)=(1-t)f(k/n,y)+t f((k+1)/n,y).
+\]
+For fixed \(k\) both samples are continuous in \(y\), so this expression is jointly continuous on the corresponding closed strip. Adjacent formulas agree on their common boundary, and any point has a neighborhood meeting only finitely many strips. Hence \(g_n\) is continuous on \(\R^2\). For each fixed \((x,y)\), the two sampling points bracketing \(x\) converge to \(x\); continuity in \(x\) at this fixed \(y\) makes both sample values tend to \(f(x,y)\). Their convex combination has the same limit. Consequently \(f\) is a pointwise limit of jointly continuous functions, hence is Borel, and in particular Lebesgue, measurable.
+
+\itemhead{Exercise 24}{An enumeration whose shrinking intervals miss points}{43}{c1-E24}
+Enumerate \(\mathbb Q\setminus[0,1]\) bijectively at the perfect-square indices \(n=j^2\) with \(j\ge1\). At the remaining positive indices enumerate \(\mathbb Q\cap[0,1]\) bijectively. For a nonsquare index, the interval of radius \(1/n\) about \(r_n\) lies inside \((-1,2)\). The intervals centered at square-indexed rationals have total length \(\sum_{j\ge1}2/j^2<\infty\). Thus the union over all indices has measure at most \(3+\sum_{j\ge1}2/j^2\), whereas \(m(\R)=\infty\). Its complement even has infinite measure, although it contains no rational numbers.
+
+\itemhead{Exercise 25}{Closed inner approximation and the definition of measurability}{43}{c1-E25}
+The open approximation criterion says that a set \(S\) is measurable exactly when every \(\varepsilon>0\) admits an open \(O\supset S\) with \(m^*(O\setminus S)<\varepsilon\). Suppose \(E\) is measurable. Its complement is measurable, so take such an \(O\) for \(S=E^c\). Then \(F=O^c\) is closed, \(F\subset E\), and \(E\setminus F=O\setminus E^c\) has outer measure below \(\varepsilon\).
+
+Conversely, a closed \(F\subset E\) with \(m^*(E\setminus F)<\varepsilon\) yields the open superset \(O=F^c\) of \(E^c\) with the very same error. The definition applied to \(E^c\) gives its measurability, hence that of \(E\). No finiteness assumption on either set is needed.
+
+\itemhead{Exercise 26}{A set between two sets of equal measure}{43}{c1-E26}
+Suppose \(A\subset E\subset B\), where the two outer sets are measurable and have the same finite measure. Additivity in the decomposition \(B=A\sqcup(B\setminus A)\) gives \(m(B\setminus A)=0\). Thus \(E\setminus A\), being contained in a null set, has outer measure zero and is Lebesgue measurable. Its union with \(A\) is \(E\). In particular \(m(E)=m(A)\).
+
+\itemhead{Exercise 27}{Interpolating between nested compact sets}{43}{c1-E27}
+Let \(K_1\subset K_2\subset\R^d\) be compact, and choose \(R>0\) so large that \(K_2\subset(-R,R)^d\). For \(-R\le t\le R\) consider the compact set
+\[
+ K(t)=K_1\cup\bigl(K_2\cap\{x:x_1\le t\}\bigr).
+\]
+If \(s<t\), then \(K(s)\subset K(t)\) and the added points are in the slab \((s,t]\times[-R,R]^{d-1}\). Consequently
+\[
+ 0\le m(K(t))-m(K(s))\le (2R)^{d-1}(t-s).
+\]
+Thus \(t\mapsto m(K(t))\) is continuous, with endpoint values \(m(K_1)\) and \(m(K_2)\). For any prescribed intermediate value \(c\), the intermediate value theorem gives a \(t\) for which \(K(t)\) has measure \(c\), while the inclusions \(K_1\subset K(t)\subset K_2\) hold by construction.
+
+\itemhead{Exercise 28}{An interval of large relative outer measure}{44}{c1-E28}
+Fix \(0<\alpha<1\) and suppose \(m^*(E)>0\). There is an \(R\) for which \(A=E\cap[-R,R]\) has positive outer measure, since otherwise countable subadditivity would give \(m^*(E)=0\). Put \(a=m^*(A)\), so \(0<a<\infty\). The definition of outer measure, with the covering intervals enlarged slightly if necessary, gives an open set \(O\supset A\) with \(m(O)<a/\alpha\). Its disjoint open interval components \(I_j\) are countable and all bounded. If \(m^*(A\cap I_j)\le\alpha |I_j|\) for every \(j\), countable subadditivity would give
+\[
+ a\le\sum_jm^*(A\cap I_j)\le\alpha\sum_j|I_j|=\alpha m(O)<a .
+\]
+Thus one component satisfies \(m^*(E\cap I_j)\ge m^*(A\cap I_j)>\alpha |I_j|\). This argument uses no measurability of \(E\).
+
+\itemhead{Exercise 29}{A neighborhood of zero in a difference set}{44}{c1-E29}
+Suppose \(E\subset\R\) is measurable and has positive measure. By Exercise~28 choose an interval \(I\) of finite length \(L>0\) such that \(A=E\cap I\) has measure greater than \(3L/4\). For \(|t|<L/2\), the sets \(A\) and \(A+t\) are contained in an interval of length \(L+|t|\). Hence
+\[
+ m(A\cap(A+t))\ge 2m(A)-L-|t|>0 .
+\]
+Any point of this intersection is both an element \(x\) of \(E\) and a translate \(y+t\) of another element \(y\) of \(E\). Thus \((-L/2,L/2)\subset E-E\).
+
+\itemhead{Exercise 30}{An interval in the sum of two positive-measure sets}{44}{c1-E30}
+Suppose \(E,F\subset\R\) are measurable and both have positive measure. By Exercise~28 there are bounded intervals \(I,J\) on which \(E,F\), respectively, occupy more than \(7/8\) of the length. We first find intervals of a \emph{common} length \(h\) on which the respective occupied fractions exceed \(3/4\). Take \(0<h<\min(|I|,|J|)/8\). Starting at the left endpoint of \(I\), cut it into intervals of length \(h\) and one remainder of length less than \(h\), ignoring endpoints of measure zero. If each full interval had occupied fraction at most \(3/4\), we would have
+\[
+ m(E\cap I)\le \tfrac34 |I|+h<\tfrac78|I|,
+\]
+a contradiction. The same argument in \(J\) supplies the second interval.
+
+Write \(I_0,J_0\) for the chosen length-\(h\) intervals, \(u,v\) for their centers, and \(A=E\cap I_0\), \(B=F\cap J_0\). For \(|z-(u+v)|<h/2\), the intervals \(I_0\) and \(z-J_0\) have centers less than \(h/2\) apart. Their union fits in an interval of length less than \(3h/2\), whereas
+\(m(A)+m(z-B)=m(A)+m(B)>3h/2\).
+Thus \(A\cap(z-B)\) is nonempty, so \(z=a+b\) for some \(a\in E\), \(b\in F\). The interval centered at \(u+v\) of radius \(h/2\) lies in \(E+F\).
+
+\itemhead{Exercise 31}{A transversal for rational translations}{44}{c1-E31}
+Let \(N^*\subset\R\) contain precisely one representative of each coset modulo \(\mathbb Q\). Every real number has the form \(v+q\) with \(v\in N^*\) and \(q\in\mathbb Q\). If \(N^*\) were measurable and null, its countably many rational translates would cover \(\R\) by null sets. Thus measurability would force it to have positive measure. Exercise~29 would then put a neighborhood of zero inside \(N^*-N^*\). But a rational difference between two representatives implies that they represent the same coset and hence are equal. Thus \((N^*-N^*)\cap\mathbb Q=\{0\}\), a contradiction since each such neighborhood contains a nonzero rational.
+
+\itemhead{Exercise 32}{Null measurable subsets of a selector}{44}{c1-E32}
+\textbf{(a)} Let \(N\subset[0,1]\) be the selector used in the chapter, and suppose \(A\subset N\) is measurable. Two distinct points of \(A\) cannot differ by a rational. In particular, the sets \(A+q\) for distinct \(q\in\mathbb Q\cap[0,1]\) are disjoint and all lie in \([0,2]\). Taking any \(k\) of them gives \(k\,m(A)\le 2\). Letting \(k\) grow shows that \(m(A)=0\). The same conclusion holds for measurable subsets of every translate of \(N\), by translation back to \(N\).
+
+\textbf{(b)} Every rational coset in \(\R\) meets \([0,1]\), so \(\bigcup_{q\in\mathbb Q}(N+q)=\R\). For any \(G\subset\R\) of positive outer measure,
+\[
+ G=\bigcup_{q\in\mathbb Q}\bigl(G\cap(N+q)\bigr).
+\]
+Some intersection has positive outer measure by countable subadditivity. If that intersection were measurable, (a) would make its measure zero. Hence it is a nonmeasurable subset of \(G\).
+
+\itemhead{Exercise 33}{Failure of additivity of outer measure}{45}{c1-E33}
+Here the complement is relative to the unit interval: \(B=[0,1]\setminus N\). If \(m^*(B)<1\), choose an open \(O\supset B\) with \(m(O)<1\). Then \([0,1]\setminus O\) is a measurable subset of \(N\) with measure at least \(1-m(O)>0\), contrary to Exercise~32(a). Thus \(m^*(B)=1\). Also \(m^*(N)>0\), since every set of outer measure zero is Lebesgue measurable and \(N\) is nonmeasurable. The two disjoint sets \(N,B\) therefore satisfy
+\[
+ m^*(N)+m^*(B)>1=m^*([0,1])=m^*(N\cup B).
+\]
+
+\itemhead{Exercise 34}{An increasing homeomorphism between Cantor constructions}{45}{c1-E34}
+For each of the two constructions, label the two closed children of an interval by appending a $0$ (left) or a $1$ (right) to its label. For an infinite binary sequence $s$, the intervals with successive prefix labels are nested and have diameters tending to zero: each child has length at most half the parent length. Thus their intersection consists of a single point $x_i(s)$ in the $i$th Cantor set. Conversely, every point of that set has a unique such address, since the two closed children are disjoint. Moreover, their left-to-right order is the lexicographic order of their addresses.
+
+Define $F(x_1(s))=x_2(s)$. This gives a strictly increasing bijection between the two Cantor sets. Each complementary interval is the central gap of a unique finite-labeled parent. Its two endpoints have addresses obtained by appending $0$ followed by all $1$'s and $1$ followed by all $0$'s, respectively. Hence $F$ already pairs the endpoints of corresponding gaps. Extend it affinely and increasingly across each gap. The pieces are in the same order on both sides, so the extension is a strictly increasing bijection of $[0,1]$ onto itself. Any jump, including a one-sided jump at an endpoint, would leave an interval of values uncovered. Thus $F$ is continuous; its inverse is continuous for the same reason. The proof applies equally to variable central deletions with positive gaps, a fact used in Exercise~35.
+
+\itemhead{Exercise 35}{A continuous change of variable can destroy Lebesgue measurability}{45}{c1-E35}
+Take a positive-measure fat Cantor set $K\subset[0,1]$ as in Exercise~4 and the null middle-thirds Cantor set $C$. The address construction in Exercise~34 gives an increasing homeomorphism $\Phi:[0,1]\to[0,1]$ with $\Phi(K)=C$. This choice matters: both sets would be null if both were taken from the constant-dissection construction of Exercise~3.
+
+Select one representative from each rational-difference equivalence class that meets $K$, choosing the representative in $K$. Denote the set selected by $V$. The sets $V+q$, for distinct $q\in\mathbb Q\cap[-1,1]$, are pairwise disjoint, lie in $[-1,2]$, and together cover $K$. If $V$ were measurable with positive measure, the disjoint translates would have infinite total measure; if it had measure zero, they could not cover $K$. Thus $V$ is not measurable.
+
+Put $A=\Phi(V)$. Since $A\subset C$, completeness of Lebesgue measure makes $A$ measurable. For $f=\mathbf 1_A$, injectivity gives $f\circ\Phi=\mathbf 1_V$, which is not measurable. Also $A$ cannot be Borel, since its continuous preimage $V$ would then be Borel. The example works on the whole real line by extending $\Phi$ as the identity off $[0,1]$ and taking the same indicator there.
+
+\itemhead{Exercise 36}{An indicator with no point of continuity in any representative}{45}{c1-E36}
+\textbf{(a)} Enumerate all open intervals $J_n\subset(0,1)$ with rational endpoints. Inductively place in $J_n$ two compact nowhere dense sets $K_n,L_n$ of positive measure, disjoint from one another and from all earlier choices. Indeed, the complement of the previously chosen finite union in $J_n$ is a nonempty open set. Take two disjoint closed intervals of positive length inside it and put a rescaled fat Cantor set in each. Then $E=\bigcup_n K_n$ is measurable and its complement contains every $L_n$. Each nonempty relatively open subinterval of $[0,1]$ contains some $J_n$, hence meets both $E$ and $E^c$ in positive measure.
+
+\textbf{(b)} If $g$ agrees with $\mathbf 1_E$ off a null set $Z$, every relative neighborhood still contains a point of $E\setminus Z$ and one of $E^c\setminus Z$. Thus even arbitrarily close to each point (including either endpoint), $g$ assumes both $0$ and $1$. It is nowhere continuous.
+
+\itemhead{Exercise 37}{The planar measure of a continuous graph}{45}{c1-E37}
+On a compact interval $[a,b]$, let $\omega(h)$ be the supremum of $|f(x)-f(y)|$ over $|x-y|\le h$. Uniform continuity gives $\omega(h)\to0$. Partition the interval into finitely many pieces $J$ of length at most $h$. Over each $J$ the graph sits in the rectangle $J\times[\min_J f,\max_J f]$, and the sum of the rectangle areas is at most $(b-a)\omega(h)$. Degenerate rectangles have area zero as well. Letting $h\downarrow0$ gives outer measure zero. A general interval, in particular $\mathbb R$, is a countable union of compact intervals up to endpoint singletons; the same conclusion follows by countable subadditivity.
+
+\itemhead{Exercise 38}{When a power is superadditive or subadditive}{46}{c1-E38}
+If $s=a+b>0$, let $u=a/s$ and $v=b/s$, so $u,v\in[0,1]$ and $u+v=1$. For $\gamma\ge1$, $u^\gamma+v^\gamma\le1$. Multiplying by $s^\gamma$ proves $(a+b)^\gamma\ge a^\gamma+b^\gamma$. For $0<\gamma\le1$, use $u^\gamma\ge u$ and $v^\gamma\ge v$ instead. If $a=b=0$, equality holds for every positive exponent. For $\gamma=0$ and $a,b>0$, the reversed inequality is $1\le 2$; on the axes it also holds by taking the limit from positive exponents (equivalently using $0^0=0$ there). The convention $0^0=1$ gives a valid inequality there as well.
+
+\itemhead{Exercise 39}{The arithmetic--geometric mean inequality by descent}{46}{c1-E39}
+\textbf{(a)} In dimension two, $(\sqrt{x_1}-\sqrt{x_2})^2\ge0$ gives the assertion. Suppose it holds for $n$ entries and split $2n$ entries into two blocks of $n$, with arithmetic means $A,B$. Their combined arithmetic mean is at least $\sqrt{AB}$ by the two-variable inequality. Applying the $n$-variable inequality in each block shows that $\sqrt{AB}$ is at least $(\prod_{j=1}^{2n} x_j)^{1/(2n)}$. This proves the assertion for all powers of two.
+
+\textbf{(b)} Given $d-1$ nonnegative numbers $y_j$, append their mean $M$ as the last of $d$ entries. The new mean is still $M$, so the $d$-variable inequality gives $M^d\ge M\prod_{j=1}^{d-1}y_j$. If $M=0$, every entry is zero. Otherwise divide by $M$ and take the $(d-1)$st root. Starting from a power of two above any prescribed dimension and descending proves the inequality in that dimension.
+
+\clearpage
+\collection{Problems}{ch1pr}
+\itemhead{Problem 1}{Rational approximations beyond the quadratic exponent}{46}{c1-P01}
+Fix $\varepsilon>0$ and a positive integer $R$. For each denominator $q\ge1$, form $A_q$ from the points of $[-R,R]$ within $q^{-2-\varepsilon}$ of some $p/q$. There is no need to require coprimality for an upper bound. Only integers $p$ with $|p|\le (R+1)q$ can contribute, and each contributes an interval of length at most $2q^{-2-\varepsilon}$. Thus
+\[
+  \sum_{q=1}^{\infty}m(A_q)
+  \le 2\sum_{q=1}^{\infty}\bigl(2(R+1)q+1\bigr)q^{-2-\varepsilon}<\infty .
+\]
+Borel--Cantelli gives $m(\limsup_q A_q)=0$. Infinitely many distinct reduced approximants to a fixed point here require unbounded denominators, since for each fixed denominator only finitely many numerators contribute. Taking the countable union over $R$ gives the result on the line, including the cubic bound at $\varepsilon=1$.
+
+\itemhead{Problem 2}{Dyadic cubes with controlled distance to the boundary}{46}{c1-P02}
+Assume $\Omega$ is a proper nonempty open subset of $\mathbb R^d$ and put $F=\mathbb R^d\setminus\Omega$. In the standard dyadic grid take the closed cubes that are maximal among those satisfying
+\[
+    \operatorname{diam}Q\le \operatorname{dist}(Q,F).
+\]
+For each $x\in\Omega$, sufficiently small grid cubes containing $x$ qualify, since $\operatorname{dist}(Q,F)\ge\operatorname{dist}(x,F)-\operatorname{diam}Q$. Their successive dyadic ancestors eventually fail, because their diameters grow without bound while their distances to $F$ are bounded by $\operatorname{dist}(x,F)$. A failed ancestor has only failed ancestors above it. Thus some maximal qualifying cube contains $x$. Conversely every qualifying cube lies in $\Omega$. Grid cubes with overlapping interiors are nested, so distinct maximal cubes have disjoint interiors. The collection is at most countable.
+
+If $P$ is the parent of a selected cube $Q$, it fails the test. Every point of $P$ is within $\operatorname{diam}P$ of $Q$, hence
+\[
+ \sqrt d\,\ell(Q)\le\operatorname{dist}(Q,F)
+ \le\operatorname{diam}P+\operatorname{dist}(P,F)
+ <2\operatorname{diam}P=4\sqrt d\,\ell(Q).
+\]
+The empty set admits the empty family. The literal statement also includes $\Omega=\mathbb R^d$, for which the distance to the empty complement is infinite and the proposed finite upper bound is impossible.
+
+\itemhead{Problem 3}{A null compact set whose differences fill an interval}{47}{c1-P03}
+Let $C$ be the middle-thirds Cantor set. Its stage-$n$ cover has total length $(2/3)^n$, so $m(C)=0$. For any $a\in[-1,1]$, choose ternary digits $d_j\in\{0,1,2\}$ with $(a+1)/2=\sum_{j\ge1}d_j 3^{-j}$; for the endpoint $1$ use the all-$2$ expansion. Since $1=\sum_{j\ge1}2\cdot3^{-j}$,
+\[
+ a=\sum_{j\ge1}2(d_j-1)3^{-j}
+  =\sum_{d_j=2}2\cdot3^{-j}-\sum_{d_j=0}2\cdot3^{-j}.
+\]
+Both sums on the right have only $0$ and $2$ as ternary digits and therefore belong to $C$. Consequently $C-C=[-1,1]$, since the opposite inclusion follows from $C\subset[0,1]$. A difference set containing a neighborhood of zero therefore does not imply positive measure for the original set.
+
+\itemhead{Problem 4}{Oscillation and the Riemann criterion}{47}{c1-P04}
+Let \(J=[a,b]\), let \(f:J\to\R\) be bounded, and put
+\[
+ \omega(c)=\inf_{r>0}\ \sup_{x,y\in J\cap(c-r,c+r)}|f(x)-f(y)|,
+ \qquad A_t=\{c\in J:\omega(c)\ge t\}.
+\]
+The sets in the supremum shrink as \(r\downarrow0\), so the infimum is the limiting oscillation. Continuity at \(c\) gives \(\omega(c)=0\) by the triangle inequality. Conversely, if \(\omega(c)=0\), use \(y=c\) in a neighborhood of sufficiently small oscillation to recover continuity, including one-sided continuity at the endpoints. Thus the discontinuity set is \(D=\bigcup_{n\ge1}A_{1/n}\).
+
+\textbf{(a)} If \(c\notin A_t\), choose \(r>0\) so the oscillation of \(f\) on \(J\cap(c-r,c+r)\) is strictly below \(t\). For \(|z-c|<r/2\), the relative neighborhood \(J\cap(z-r/2,z+r/2)\) lies in the first one. Thus \(\omega(z)<t\). The complement of \(A_t\) is relatively open, so \(A_t\) is compact.
+
+\textbf{(b)} Suppose \(m(D)=0\). For \(t>0\), cover \(A_t\) by open intervals with total length less than \(t\), then select a finite subcover by (a). Let \(U\) be its union. For each \(c\in J\setminus A_t\), take a relatively open neighborhood \(V_c\) on which the oscillation is less than \(t\). These neighborhoods and \(U\cap J\) cover \(J\). By the Lebesgue number lemma for compact metric spaces, a partition \(P\) of sufficiently small mesh has each closed cell contained in some member of this cover. Cells contained in \(U\) have total length at most \(m(U)<t\), since their interiors are disjoint. Every remaining cell is contained in a \(V_c\). Writing \(M=\sup_J|f|\), the difference of the upper and lower Darboux sums is at most
+\[
+             2Mt+t(b-a).
+\]
+Letting \(t\downarrow 0\) proves Riemann integrability.
+
+\textbf{(c)} Conversely, fix \(n\ge1\) and \(\varepsilon>0\), and choose a partition with Darboux gap less than \(\varepsilon/n\). Any cell whose interior contains a point of \(A_{1/n}\) has oscillation at least \(1/n\), since it contains an entire relative neighborhood of that point. The sum of the lengths of these cells is therefore less than \(\varepsilon\). These cells, together with the finitely many partition points, cover \(A_{1/n}\). Hence \(m(A_{1/n})=0\). Taking the countable union proves \(m(D)=0\).
+
+\itemhead{Problem 5}{Equality of outer measures in a measurable partition}{48}{c1-P05}
+Write a measurable set \(E\) of finite measure as a disjoint union \(E_1\cup E_2\), and assume \(m(E)=m^*(E_1)+m^*(E_2)\). For \(i=1,2\), there is a measurable hull \(H_i\) with
+\[
+ E_i\subset H_i\subset E,\qquad m(H_i)=m^*(E_i).
+\]
+Indeed, for each \(n\) choose an open superset of \(E_i\) of measure less than \(m^*(E_i)+1/n\). Intersect these open sets with one another and with \(E\). Monotonicity of outer measure gives the reverse inequality for the resulting hull.
+
+Now \(H_1\cup H_2=E\). Inclusion--exclusion for these finite-measure measurable sets gives
+\[
+ m(H_1\cap H_2)=m(H_1)+m(H_2)-m(E)=0.
+\]
+Every point of \(H_1\setminus E_1\) belongs to \(E_2\subset H_2\). This difference is thus contained in a null set and is Lebesgue measurable by completeness. Subtracting it from \(H_1\) gives the measurability of \(E_1\), and then \(E_2=E\setminus E_1\) is measurable. For a subset \(A\) of a finite cube \(Q\), apply the result to the partition \(A,Q\setminus A\). Conversely, measurability of \(A\) gives the outer-measure identity for that partition directly by additivity.
+
+\itemhead{Problem 6*}{Choice, maximal chains, and well-orderings}{48}{c1-P06}
+Work in ZF set theory. A chain in a partially ordered set is a subset in which every two elements are comparable. Maximality below is with respect to inclusion.
+
+\textbf{Choice implies the maximal-chain principle.}
+Let \(P\) be a nonempty partially ordered set. Choice supplies a function \(c\) selecting a member of each nonempty subset of \(P\). For a chain \(C\), let \(B(C)\) consist of the elements of \(P\setminus C\) comparable with every element of \(C\). Start with the empty chain. At a successor step adjoin \(c(B(C))\) if \(B(C)\ne\varnothing\), and otherwise stop. At a limit ordinal take the union of the earlier chains. These chains are nested, so the union is again a chain.
+
+For clarity, the iteration is bounded in advance by an ordinal \(\theta\) admitting no injection into \(P\). To obtain one in ZF, consider all well-orders on subsets of \(P\). These form a set, and Replacement gives the set of their ordinal order types. Let \(\theta\) be the supremum of the successors of those types. It exceeds every listed type. If \(\theta\) injected into \(P\), transferring its well-order to its image would make \(\theta\) one of the listed types. Transfinite recursion up to \(\theta\) is available in ZF. If the construction never stopped before \(\theta\), the distinct elements it adjoins would give an injection of \(\theta\) into \(P\). Thus it stops at a chain \(C\) with \(B(C)=\varnothing\). This chain is nonempty since \(P\) is nonempty, and any proper chain extension would contribute an element of \(B(C)\). This proves maximality.
+
+\textbf{The maximal-chain principle implies well-ordering.}
+For a set \(X\), partially order the well-ordered subsets \((A,<_{A})\) by end-extension. An extension preserves the old order and places every new element after all of \(A\). The empty well-order is available. Take a maximal chain of such well-orders, and unite their domains to form \(U\). Their orders agree on overlaps, and their union linearly orders \(U\). To see that this order is a well-order, take a nonempty \(S\subset U\) and a chain member \(A\) meeting \(S\). The least element of \(S\cap A\) precedes every member of \(S\setminus A\), since \(A\) is an initial segment of \(U\). It is the least element of \(S\). If \(x\in X\setminus U\), adjoining \(x\) as a last element gives a well-order strictly extending every member of the maximal chain. Adjoining that well-order contradicts maximality. Hence \(U=X\).
+
+\textbf{Well-ordering implies choice.}
+For any indexed family \((A_i)_{i\in I}\) of nonempty sets, well-order \(\bigcup_{i\in I}A_i\). Sending each \(i\) to the least element of \(A_i\) defines a choice function. The three principles are therefore equivalent.
+
+\itemhead{Problem 7*}{When the sum of a graph with itself has interior}{48}{c1-P07}
+Let \(\Gamma=\{(x,f(x)):0\le x\le1\}\). If \(f(x)=ax+b\), then \(\Gamma+\Gamma\) is the line segment \(\{(s,as+2b):0\le s\le2\}\), of planar measure zero. Otherwise the mean value theorem gives interior points \(u,v\) with \(f'(u)\ne f'(v)\). On \((0,1)^2\) consider
+\[
+ T(x,y)=(x+y,f(x)+f(y)),\qquad \det DT(u,v)=f'(v)-f'(u)\ne0.
+\]
+The inverse function theorem puts an open neighborhood of \(T(u,v)\) in \(\Gamma+\Gamma\). A nonempty open set has positive planar measure, and the sum is compact as the continuous image of \([0,1]^2\). This proves the three equivalences. Here linear includes affine functions, and \(C^1\) regularity suffices.
+
+\itemhead{Problem 8*}{Equality in Brunn--Minkowski and null holes}{48}{c1-P08}
+Write \(|E|\) for Lebesgue measure and \(A+B=\{a+b:a\in A,\ b\in B\}\). The printed characterization fails on the line. Take
+\[
+ A=(0,1)\setminus\{1/2\},\qquad B=(0,1).
+\]
+For \(0<z<2\) the interval \((0,1)\cap(z-1,z)\) is nonempty and open, so it contains a first summand different from \(1/2\). Thus \(A+B=(0,2)\) and \(|A+B|=|A|+|B|=2\), although \(A\) is disconnected.
+
+\textbf{Corrected statement.} For open sets of positive finite volume in \(\R^d\), equality holds precisely when their closures are positively homothetic convex bodies and each set has full measure in its closure. A convex body is a compact convex set with nonempty interior. In particular, the assertion in the book holds for regular open sets, those satisfying \(A=\operatorname{int}\overline A\) and \(B=\operatorname{int}\overline B\). The proof uses the Brunn--Minkowski inequality and the slicing formula for volume.
+
+\textbf{1. Boundedness and closure.}
+Assume equality. If \(A\) were unbounded and \(B\) contained a ball of radius \(r\), infinitely many points of \(A\) more than \(2r\) apart would give disjoint translates of the ball in \(A+B\), of infinite total volume. This bounds \(A\), and symmetrically \(B\). Also \(\overline A+B=A+B\): for \(a\in\overline A\) and \(b\in B\), choose \(a'\in A\) so close to \(a\) that \(b+a-a'\in B\). Brunn--Minkowski gives
+\[
+ |A|^{1/d}+|B|^{1/d}=|\overline A+B|^{1/d}
+ \ge|\overline A|^{1/d}+|B|^{1/d}.
+\]
+Thus \(|\overline A|=|A|\), and similarly \(|\overline B|=|B|\).
+
+\textbf{2. Cutting an equality pair.}
+Cut \(A\) by a plane into open parts \(A_-,A_+\) of relative volumes \(t,1-t\), with \(0<t<1\). Cut \(B\) in the same direction and in the same proportions: the volume below a moving plane varies continuously since each plane has measure zero. The sums \(A_-+B_-\) and \(A_++B_+\) lie on opposite sides of the plane at the sum of the two cut heights. Their volumes are at least \(t(|A|^{1/d}+|B|^{1/d})^d\) and \((1-t)(|A|^{1/d}+|B|^{1/d})^d\), respectively. These lower bounds already add up to \(|A+B|\). Both new pairs attain equality, and their two sums exhaust \(A+B\) up to a null set.
+
+Consequently the projection of either member of an open equality pair onto any line cannot have an open gap between two of its points. Indeed, cut through such a gap of \(A\). For the chosen linear height \(h\) write \(a=\sup h(A_-)<b=\inf h(A_+)\) and \(c=\sup h(B_-)\le e=\inf h(B_+)\). The two same-side sums have heights at most \(a+c\) or at least \(b+e\). Choose \(y\in B_+\) of height strictly between \(c\) and \(e+(b-a)/2\), then \(x\in A_-\) of height sufficiently close to \(a\). This puts \(h(x+y)\) strictly between \(a+c\) and \(b+e\). Openness gives a whole ball in \(A_-+B_+\) within that gap, contradicting exhaustion up to a null set.
+
+\textbf{3. Convexity of the closures.}
+If \(\overline A\) is not convex, there are \(p,q\in A\) and a point \(z\) strictly between them outside \(\overline A\): approximate witnessing endpoints in the closure by points of \(A\), keeping the intermediate point in its open complement. A ball about \(z\) misses \(A\). Take the line \(pq\) as the last coordinate axis, after a rigid change of coordinates. Apply step 2 successively to keep a thin rectangular cylinder around this line, using two cuts in each transverse coordinate and keeping the matching piece of \(B\). A cut discarding zero volume can be skipped, since the discarded open part is then empty and no point of the open set lies on the cutting plane. The points \(p,q\) survive. For a sufficiently narrow cylinder a full transverse slab around \(z\), inside the cylinder, lies in the omitted ball. The last-coordinate projection of the retained set now has an open gap between \(p\) and \(q\), contradicting step 2. In dimension one the omitted interval gives the contradiction directly. Thus \(K=\overline A\) is a convex body, and so is \(L=\overline B\).
+
+\textbf{4. Identifying the homothety.}
+Here \(A+B=\operatorname{int}K+\operatorname{int}L\). For \(z=k+l\) with \(k,l\) interior, the intersection \(\operatorname{int}K\cap(z-\operatorname{int}L)\) contains a ball. Removing \(K\setminus A\) and \(z-(L\setminus B)\) from it deletes only null sets, so \(z\in A+B\). The other inclusion follows from openness. This open sum has the same volume as \(K+L\): a dilation of \(K+L\) towards the sum of two interior points, by any factor less than one, lies inside it. Thus the convex bodies also attain equality.
+
+Normalize \(K,L\) by dividing by \(|K|^{1/d},|L|^{1/d}\), respectively. The resulting bodies \(P,Q\) have unit volume, as does \(S=(1-\lambda)P+\lambda Q\) for \(\lambda=|L|^{1/d}/(|K|^{1/d}+|L|^{1/d})\). For a fixed unit vector \(u\), let \(F_P(x)=|\{p\in P:u\cdot p<x\}|\), and define \(F_Q,F_S\) in the same way. Let \(a(t),b(t)\) be the heights cutting off lower volume \(t\in(0,1)\) in \(P,Q\); these heights are unique since the bodies have interior. These convex portions and their weighted sums are measurable: each bounded convex set with interior differs from its interior only by a null boundary, as follows by dilation toward an interior point. The matched lower and upper portions have weighted sums of volumes at least \(t\) and \(1-t\), so \(F_S(z)=t\) for \(z=(1-\lambda)a+\lambda b\). Varying the two cut heights while leaving \(z\) fixed yields
+\[
+ (1-\lambda)F_P(a+h)^{1/d}
+ +\lambda F_Q\bigl(b-(1-\lambda)h/\lambda\bigr)^{1/d}
+ \le t^{1/d}.
+\]
+Indeed, the weighted sum of the two lower portions still lies below \(z\), and Brunn--Minkowski gives the indicated lower bound for its volume to the power \(1/d\). At \(h=0\) equality holds.
+
+For \(d\ge2\), slicing gives a continuous positive derivative for \(F_P,F_Q\) at interior cut heights: the \((d-1)\)st root of the section volume is positive and concave there by Brunn--Minkowski in dimension \(d-1\). Differentiating at the maximum \(h=0\) gives \(F'_P(a)=F'_Q(b)\). The inverse function rule yields \(a'(t)=b'(t)\), so \(b(t)-a(t)=d_u\) is constant. In dimension one the normalized bodies are already translates of one interval.
+
+Write \(g_P,g_Q\) for the centroids. Integrating in \(t\) gives \(d_u=u\cdot(g_Q-g_P)\): for uniform \(t\) in \((0,1)\), the cumulative distribution of \(a(t)\) is \(F_P\), and similarly for \(b\). Letting \(t\uparrow1\) shows that \(Q\) and \(P+(g_Q-g_P)\) have the same maximum height in direction \(u\). This works for all \(u\), so these compact convex bodies coincide. Indeed, an exterior point is strictly separated from a convex body by the plane through its nearest point normal to their joining segment. Undoing normalization gives the positive homothety.
+
+\textbf{5. Converse.}
+If \(K=v+\delta L\) with \(\delta>0\), convexity gives \(K+L=v+(1+\delta)L\). Its volume is \((|K|^{1/d}+|L|^{1/d})^d\). For \(A,B\) of full measure in these closures the argument at the start of step 4 gives the same sum volume. If \(A,B\) are regular open, taking interiors also proves their literal convexity and homothety.
+
+\emph{Further reading.} For the general measurable-set theorem, see R.~J. Gardner, \href{https://faculty.gardner.wwu.edu/gorizia12.pdf}{\emph{The Brunn--Minkowski inequality}}, Bull. Amer. Math. Soc. \textbf{39} (2002), 355--405, \S6. For the parallel-cut method of Hadwiger and Ohmann, see K.~J. B\"or\"oczky, J.~P.~G. Ramos and A. Figalli, \href{https://users.renyi.hu/~carlos/Brunn-Minkowski-Book-2024-02-05.pdf}{\emph{The isoperimetric inequality, the Brunn--Minkowski theory and Minkowski type Monge--Amp\`ere equations on the sphere}} (2024), Supplement~3.B.
+

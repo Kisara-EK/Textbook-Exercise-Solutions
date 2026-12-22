@@ -1,0 +1,354 @@
+\chapterstart{7}{Hausdorff Measure and Fractals}
+\collection{Exercises}{ch7ex}
+\itemhead{Exercise 1}{Failure of sigma-finiteness below the ambient dimension}{380}{c7-E01}
+If \(m_\alpha(A)<\infty\), then for each \(\delta>0\) there is a cover by sets of diameters \(r_j<\delta\) with \(\sum_j r_j^\alpha\le m_\alpha(A)+1\). A set of diameter \(r_j\) fits in an axis-parallel closed cube of side \(r_j\). Thus Lebesgue outer measure satisfies
+\[
+ |A|^*\le \sum_jr_j^d\le\delta^{d-\alpha}\bigl(m_\alpha(A)+1\bigr).
+\]
+Letting \(\delta\downarrow0\) shows that \(A\) is Lebesgue null. A countable family of such sets cannot cover even the unit cube. For \(\alpha=0\) the same conclusion follows because finite counting measure means a finite set.
+
+\itemhead{Exercise 2}{Additivity for compact sets meeting in at most one point}{380}{c7-E02}
+Put \(E=E_1\cup E_2\). For compact sets at positive distance, a cover with diameters smaller than that distance splits into two separate subcovers after discarding sets meeting neither compact set. Taking infima and then limits gives the lower bound by the sum of the two outer measures. Countable subadditivity gives the upper bound. This settles disjoint compact sets, including the trivial case of an empty set.
+
+Suppose \(E_1\cap E_2=\{x\}\), and let \(K_r=E_2\setminus B(x,r)\). For each \(r>0\), the compact sets \(E_1,K_r\) are disjoint, so
+\[
+ m_\alpha^*(E)\ge m_\alpha^*(E_1)+m_\alpha^*(K_r).
+\]
+Fix a cover scale \(\delta>0\). Whenever \(2r<\delta\), adding the ball \(B(x,r)\) to a \(\delta\)-cover of \(K_r\) gives
+\[
+ H_\alpha^\delta(E_2)\le H_\alpha^\delta(K_r)+(2r)^\alpha
+ \le m_\alpha^*(K_r)+(2r)^\alpha .
+\]
+Let \(r\downarrow0\) and then \(\delta\downarrow0\). Monotonicity gives \(\lim_{r\downarrow0}m_\alpha^*(K_r)=m_\alpha^*(E_2)\), allowing infinity. This proves the lower bound, and the upper bound is subadditivity.
+
+\emph{Correction to the hint.} Take \(E_1=[-1,0]\), \(E_2=[0,1]\), \(x=0\) and \(\alpha=1\). For a centered open ball of diameter \(0<\varepsilon<1\), the remaining set has one-dimensional measure \(2-\varepsilon\), whereas \(H_1^\varepsilon([-1,1])=2\). These equalities follow by taking interval hulls in an arbitrary cover and subdividing the component intervals for the reverse bounds. The first inequality in the printed hint is therefore reversed in this example.
+
+\itemhead{Exercise 3}{A H\"older exponent above one forces constancy}{381}{c7-E03}
+For \(x<y\), partition \([x,y]\) into \(N\) equal intervals. Telescoping and the assumed estimate give
+\( |f(y)-f(x)|\le N C((y-x)/N)^\gamma=C|y-x|^\gamma N^{1-\gamma}\).
+Let \(N\to\infty\). The right side tends to zero for \(\gamma>1\), so every pair of values agrees.
+
+\itemhead{Exercise 4}{The largest possible exponent for a space-filling map}{381}{c7-E04}
+The image of each of the \(N\) intervals in an equal subdivision lies in a disc of radius \(C N^{-\gamma}\) centered at the image of one endpoint. Surjectivity makes these discs a cover of the square. Subadditivity of Lebesgue area yields \(1\le\pi C^2N^{1-2\gamma}\) for every \(N\). If \(\gamma>1/2\), the right side tends to zero, which is impossible.
+
+\itemhead{Exercise 5}{Hausdorff dimension under a power map}{381}{c7-E05}
+\textbf{(a)} A Lipschitz map of constant \(L>0\) sends a cover at scale \(\delta\) to a cover at scale \(L\delta\) with its \(\alpha\)-cost multiplied by at most \(L^\alpha\). Apply this to \(x\mapsto x^k\) on \([-n,n]\), where the derivative is bounded. Each image \(f(E\cap[-n,n])\) is null for \(m_\alpha^*\), and their countable union is null. The image is Borel: each restriction to either half-line is a homeomorphism onto its image and the two images of Borel sets are Borel.
+
+\textbf{(b)} On each of \([1/n,n]\) and \([-n,-1/n]\), the derivative has fixed sign and its absolute value has positive lower and finite upper bounds. By the mean-value theorem the restrictions are bi-Lipschitz and preserve Hausdorff dimension, by the cover estimate in both directions. These pieces and \(\{0\}\) cover the line. In both domain and range the dimension of their countable union intersected with the respective set is the supremum of the dimensions of its pieces, by the countable-union argument in Exercise~6. Thus \(\dim f(E)=\dim E\).
+
+\itemhead{Exercise 6}{Dimension of a countable union}{381}{c7-E06}
+For each \(s>\alpha\), the hypothesis gives \(m_s(E_k)=0\) for every \(k\). Countable subadditivity implies \(m_s(\bigcup_k E_k)=0\), hence \(\dim\bigcup_k E_k\le\alpha\). Together with monotonicity, this proves \(\dim\bigcup_k E_k=\sup_k\dim E_k\).
+
+\itemhead{Exercise 7}{The exact critical measure of the middle-thirds set}{381}{c7-E07}
+We prove an interval estimate for the two-endpoint construction of contraction ratio \(0<r<1/2\). Write \(s=\log 2/\log(1/r)\), so \(r^s=1/2\). Start with uniform probability \(\nu_0\) on \([0,1]\). Obtain \(\nu_{n+1}\) from \(\nu_n\) by putting half of its mass into each of its two affine copies in \([0,r]\) and \([1-r,1]\). We claim that every interval \(J\) satisfies \(\nu_n(J)\le |J|^s\). The claim for \(n=0\) follows from \(\min(1,|J|)\le |J|^s\). If \(J\) meets only one copy with intersection length \(u\), the induction bound is \(\frac12(u/r)^s=u^s\). If it meets both, write \(u,v\) for the two intersection lengths. By concavity,
+\[
+ \nu_{n+1}(J)\le u^s+v^s
+ \le 2^{1-s}(u+v)^s
+ =\left(\frac{u+v}{2r}\right)^s
+ \le (u+v+1-2r)^s\le |J|^s.
+\]
+The penultimate inequality uses \(u+v\le2r\). This proves the claim.
+
+Let \(\nu\) be the fair binary product measure pushed forward by the map sending each address to its unique point in the nested construction intervals. Both \(\nu_n\) and \(\nu\) give every level-\(n\) interval mass \(2^{-n}\). Their integrals against a continuous function on \([0,1]\) differ by at most its modulus of continuity at \(r^n\), by comparing averages on the individual intervals. Therefore \(\nu_n\) converges weakly to \(\nu\). An open interval indicator can be approximated from below by continuous functions with values in \([0,1]\) supported there, so \(\nu(J)\le|J|^s\) for open intervals. Slight open enlargements give the same bound for closed intervals and singletons.
+
+For \(r=1/3\), \(\nu\) is carried by the middle-thirds Cantor set \(C\). Replace every nonempty set in an arbitrary cover of \(C\) by its closed interval hull of the same diameter. The interval estimate gives \(1\le\sum_j(\operatorname{diam} F_j)^s\). Conversely, the \(2^n\) basic intervals of diameter \(3^{-n}\) cover \(C\) with total cost \(2^n3^{-ns}=1\). In the book's diameter normalization this gives \(m_s(C)=1\).
+
+\itemhead{Exercise 8}{Strict dimension of a Cantor set of constant dissection}{381}{c7-E08}
+Each child interval has length \(r=(1-\xi)/2\) times its parent's length. For \(s=\log2/\log(1/r)\), the probability measure in Exercise~7 gives the lower bound \(m_s(C_\xi)\ge1\) for this very construction. The \(2^n\) basic intervals of diameter \(r^n\) give the upper bound \(m_s(C_\xi)\le\lim_n2^nr^{ns}=1\). Hence \(m_s(C_\xi)=1\); in particular its dimension \(\log2/\log(2/(1-\xi))\) is strict.
+
+\itemhead{Exercise 9}{Products with two independent dissection ratios}{381}{c7-E09}
+Put \(r_i=(1-\xi_i)/2\) and \(s_i=\log 2/\log(1/r_i)\) for \(i=1,2\). Let \(\nu_i\) be the probability measure of Exercise~7 for the corresponding factor. Any bounded nonempty set of Euclidean diameter \(t\) is contained in the product of its two closed coordinate interval hulls, each of length at most \(t\). Their product has \(\nu_1\times\nu_2\)-mass at most \(t^{s_1+s_2}\). Thus any cover of the product Cantor set has \((s_1+s_2)\)-cost at least one.
+
+For \(0<\delta<1\), choose \(n_i\) independently so that \(r_i^{n_i}\le\delta<r_i^{n_i-1}\). The corresponding basic rectangles have diameter at most \(\sqrt2\,\delta\), and their number is
+\[
+ 2^{n_1+n_2}=\prod_{i=1}^2(r_i^{n_i})^{-s_i}
+ \le (r_1^{-s_1}r_2^{-s_2})\delta^{-(s_1+s_2)}.
+\]
+The resulting covers have uniformly bounded critical cost as \(\delta\downarrow0\). Combining both bounds proves strict dimension \(s_1+s_2\).
+
+\itemhead{Exercise 10}{A null Cantor set of full dimension}{381}{c7-E10}
+At level \(n\ge0\) take \(2^n\) equal closed intervals of length \(L_n=2^{-n}/(n+1)\), starting with \([0,1]\). From each parent remove the open middle interval of length \(L_{n-1}-2L_n>0\) to form the next level. The limiting compact set \(K\) is Lebesgue null since \(2^nL_n=1/(n+1)\to0\).
+
+Put mass \(2^{-n}\) on each level-\(n\) interval by pushing forward fair binary product measure under the nested-interval coding. For an interval \(J\) of length \(0<t<1\), choose \(n\) so that \(L_n\le t<L_{n-1}\). Then \(J\) meets at most two level-\((n-1)\) intervals, since meeting three would require spanning the entire middle one. Thus \(\nu(J)\le4\cdot2^{-n}\). For every \(0<s<1\), set \(C_s=\sup_{n\ge1}2^{-(1-s)n}(n+1)^s<\infty\). It follows that \(\nu(J)\le4C_s L_n^s\le4C_s t^s\). Singletons have zero mass as their level-\(n\) mass is at most \(2^{-n}\). Summing over interval hulls in arbitrarily fine covers now gives \(m_s(K)\ge1/(4C_s)\). Therefore \(\dim K\ge s\) for all \(s<1\), while \(K\subset\R\) gives \(\dim K\le1\).
+
+\itemhead{Exercise 11}{Projections and sums of Cantor sets}{381}{c7-E11}
+\textbf{(a)} For real \(\lambda\), take the unit direction \(e=(1,\lambda)/\sqrt{1+\lambda^2}\). The coordinate along \(e\) of the orthogonal projection of \((x,y)\) is \((x+\lambda y)/\sqrt{1+\lambda^2}\). Thus multiplying this projection coordinate by \(\sqrt{1+\lambda^2}\) gives exactly \(C_\xi+\lambda C_\xi\).
+
+\textbf{(b)} For \(\xi>1/2\), \(r=(1-\xi)/2<1/4\). At level \(n\) the dust lies in \(4^n\) squares of side \(r^n\). The linear map \((x,y)\mapsto x+\lambda y\) sends each square into an interval of length \((1+|\lambda|)r^n\). Consequently the sumset has Lebesgue outer measure at most \((1+|\lambda|)(4r)^n\) for every \(n\), and hence has measure zero for every \(\lambda\).
+
+\itemhead{Exercise 12}{Hausdorff content need not be additive on disjoint segments}{382}{c7-E12}
+For a unit segment \(I\), the one-set cover gives \(\widetilde m_1(I)\le1\). Orthogonally project any cover onto the line of \(I\) and take the interval hull of each projection. These intervals cover \(I\); length subadditivity and the fact that projection does not increase diameter give \(1\le\sum_k\operatorname{diam}F_k\). Hence \(\widetilde m_1(I)=1\).
+
+For \(I_1=I_2+h\), any two points in their union are at distance at most \(1+|h|\): this follows within either segment from its length and across the two by the triangle inequality. The one-set cover of the union gives \(\widetilde m_1(I_1\cup I_2)\le1+|h|<1+\varepsilon\). Thus when the two segments are disjoint and \(\varepsilon<1\), the content of their union is strictly smaller than the sum of their individual contents, which is two.
+
+\itemhead{Exercise 13}{The generalized Koch arc and its critical measure}{382}{c7-E13}
+Identify the plane with \(\mathbb C\). In Figure~14 let \(a=\ell\), \(b=1-\ell\), \(c=\tfrac12+ih\) with \(h=\sqrt{\ell-1/4}\), and let \(T\) be the closed triangle with vertices \(0,c,1\). Denote the four similarities in traversal order by \(S_0,\ldots,S_3\). They take the directed base \([0,1]\) to the four successive segments with vertices \(0,a,c,b,1\). Write \(K_n\) for the polygonal parametrization after \(n\) substitutions. On each time interval of length \(4^{-n}\), the two successive curves are scaled copies of the first two approximants. Therefore \(\|K_{n+1}-K_n\|_\infty\le C\ell^n\). Their uniform limit \(K\) is continuous and satisfies
+\[
+ K((j+t)/4)=S_j(K(t)),\qquad 0\le j\le3,\quad 0\le t\le1 .
+\]
+Here and below \(j\) ranges over integers. Thus a level-\(n\) time interval maps onto a copy of the whole curve of diameter \(D\ell^n\), where \(D=\operatorname{diam}K([0,1])\). If \(4^{-(n+1)}<|s-t|\le4^{-n}\), the segment between \(s\) and \(t\) is covered by at most two consecutive such intervals. Their images share an endpoint. Hence \(|K(s)-K(t)|\le2D\ell^n\le (2D/\ell)|s-t|^\gamma\) for \(\gamma=\log(1/\ell)/\log4\).
+
+We check the separation needed for the lower dimension bound. The first two image triangles have vertices \((0,a,\ell c)\) and \((a,c,(1-\ell)c)\), respectively, since \(S_1(z)=a+(c-a)z\). The other two are their mirror images about \(\operatorname{Re}z=1/2\). All four lie in \(T\). Let \(\beta=\arg c=\arctan(2h)<\pi/4\). The segment \([a,c]\) has angle \(2\beta\) to the horizontal, as follows from \(\cos(2\beta)=(1/2-\ell)/\ell\). At \(a\), the first triangle occupies directions \([\pi-\beta,\pi]\), and the second occupies \([2\beta,3\beta]\). Their only common point is \(a\), since \(4\beta<\pi\). The two halves lie on opposite sides of \(\operatorname{Re}z=1/2\) and meet there only at \(c\). Reflection handles the last pair. Thus the interiors satisfy the open set condition. Theorem~2.12 and its critical-measure estimate give
+\[
+ \alpha=\frac{\log4}{\log(1/\ell)}=\frac1\gamma,
+ \qquad 0<m_\alpha(K([0,1]))<\infty .
+\]
+
+\itemhead{Exercise 14}{Injectivity of the Koch parametrization}{382}{c7-E14}
+Use the closed triangle \(T\) and the similarities from Exercise~13. If \(t=\sum_{j\ge1}a_j4^{-j}\), the functional equation places \(K(t)\) in the nested triangles
+\[
+ S_{a_1}\circ S_{a_2}\circ\cdots\circ S_{a_n}(T),\qquad n\ge1.
+\]
+Their diameters tend to zero, so their intersection is exactly \(\{K(t)\}\). The printed hint reverses the composition: for first digits \(0,3\), its first set lies in \(S_0(T)\) and its second in the disjoint \(S_3(T)\).
+
+The only parameter mapped to the left endpoint \(0\) is \(0\): only the first triangle contains it, and within that copy only its first subtriangle contains it. Iteration places the parameter in \([0,4^{-n}]\) for every \(n\). The reflected argument gives \(K^{-1}(1)=\{1\}\). Now compare the digit strings of two parameters with the same image and cancel their common prefix. Distinct next digits correspond to disjoint triangles unless they are consecutive. Consecutive triangles have just their common joining vertex in common, by Exercise~13. In their own parametrizations this is the right endpoint of the first copy and the left endpoint of the second. By the endpoint property the two tails must therefore represent \(1\) and \(0\), respectively. These strings describe the same base-four subdivision point. Hence no two distinct parameters have the same image.
+
+\itemhead{Exercise 15}{The triangle at the limiting ratio}{383}{c7-E15}
+Set \(\ell=1/2\), so \(a=b=1/2\), \(c=(1+i)/2\), and put \(T=\operatorname{conv}\{0,c,1\}\). The uniform convergence argument and the functional equation in Exercise~13 still apply. The two triangles on the left have vertices \((0,a,c/2)\) and \((a,c,c/2)\). They are the two halves of \(\operatorname{conv}\{0,a,c\}\), since \(c/2\) is the midpoint of \([0,c]\). Their mirror images fill the other half of \(T\). Hence \(T=\bigcup_j S_j(T)\). The functional equation makes the compact image of \(K\) invariant under the same system. Uniqueness of the nonempty compact invariant set in Theorem~2.9 shows that the image is the whole triangle. In particular the parametrization visits every point, including the shared edges.
+
+\itemhead{Exercise 16}{Nonexistence of a tangent derivative at every parameter}{383}{c7-E16}
+Continuity follows from the uniform limit in Exercise~13, also for \(\ell=1/2\). At each level \(n\), choose a subdivision interval \([u_n,v_n]\) of length \(4^{-n}\) containing the given \(t\). The endpoints are fixed vertices at all later stages and they are separated by exactly \(\ell^n\). Consequently
+\[
+ \left|\frac{K(v_n)-K(u_n)}{v_n-u_n}\right|=(4\ell)^n\longrightarrow\infty.
+\]
+If a finite derivative \(L\) existed at \(t\), write \(K(s)=K(t)+L(s-t)+o(|s-t|)\) for both endpoints. Since \(|v_n-t|+|u_n-t|=v_n-u_n\), the displayed quotients would converge to \(L\). This also rules out one-sided derivatives at \(0,1\).
+
+\itemhead{Exercise 17}{Covering numbers and Minkowski dimension}{383}{c7-E17}
+Write \(N(\delta)\) for the covering number and \(v_d\) for the unit-ball volume. Enlarging each ball in a radius-\(\delta\) cover to radius \(2\delta\) covers the open \(\delta\)-neighborhood \(E^\delta\). Hence \(m(E^\delta)\le v_d 2^d N(\delta)\delta^d\). Conversely choose a maximal family of points of \(E\) whose mutual distances are at least \(\delta\). Compactness makes it finite. The radius-\(\delta\) balls cover \(E\), and the open balls of radius \(\delta/2\) about these centers are disjoint and lie in \(E^\delta\). Therefore \(N(\delta)\le 2^d m(E^\delta)/(v_d\delta^d)\). These two bounds identify exactly the exponents \(\beta\) for which \(N(\delta)=O(\delta^{-\beta})\) and \(m(E^\delta)=O(\delta^{d-\beta})\). Their infima are the two dimensions.
+
+\itemhead{Exercise 18}{A countable compact set of full Minkowski dimension}{384}{c7-E18}
+\textbf{(a)} If \(s>\dim_M E\), choose \(\beta\) strictly between the two. Exercise~17 gives \(N(\delta)=O(\delta^{-\beta})\). A radius-\(\delta\) cover then has total \(s\)-cost at most \(N(\delta)(2\delta)^s\to0\). Thus \(m_s(E)=0\) and \(\dim E\le\dim_M E\).
+
+\textbf{(b)} The given set is compact since \(x_n=1/\log n\) decreases to its included limit zero. Countability gives \(\dim E=0\). For small \(\delta\) set \(N=\lceil1/\delta\rceil\). The mean value theorem gives \(x_n-x_{n+1}\le 1/(n(\log n)^2)<\delta\) for \(n\ge N\). The \(\delta\)-neighborhood thus contains \([0,x_N]\), so its length is at least \(1/\log N\). This lower bound decays more slowly than \(\delta^{1-\beta}\) for every \(\beta<1\). Since every bounded subset of the line has upper Minkowski dimension at most one, \(\dim_M E=1\).
+
+\itemhead{Exercise 19}{A uniform volume bound for doubled neighborhoods}{384}{c7-E19}
+Choose a maximal \(\delta\)-separated family of \(N\) points in \(E\) as above. The radius-\(3\delta\) balls around the centers cover \(E^{2\delta}\), whereas the open balls of radius \(\delta/2\) are disjoint in \(E^\delta\). Comparing the volumes gives \(m(E^{2\delta})\le6^d m(E^\delta)\), as required.
+
+\itemhead{Exercise 20}{The box dimension of a separated self-similar set}{384}{c7-E20}
+Write \(s=\log m/\log(1/r)\) and \(D=\operatorname{diam}F\). When \(D=0\), \(F\) is a singleton and both dimensions vanish. Otherwise, each of the \(m^k\) level-\(k\) copies has diameter \(Dr^k\) and is covered by one ball of radius \(2Dr^k\). For \(2Dr^k\le\delta<2Dr^{k-1}\) we have \(N(\delta)\le m^k\le(2D/r)^s\delta^{-s}\). Thus \(\dim_M F\le s\). By Theorem~2.12, \(\dim F=s\); Exercise~18(a) gives the opposite inequality for \(\dim_M F\).
+
+\itemhead{Exercise 21}{The two-digit quarter Cantor set}{384}{c7-E21}
+The digit formula gives the compact attractor of \(S_0(x)=x/4\) and \(S_2(x)=x/4+1/2\), by separating the first digit from the tail. The open unit interval contains the disjoint images \((0,1/4)\) and \((1/2,3/4)\). Theorem~2.12 and its proof therefore give \(0<m_s(F)<\infty\) for \(s=\log2/\log4=1/2\). If one keeps isolated endpoints created by literally removing only the open second and fourth quarters, the two constructions can differ at endpoints: for instance \(1\) survives that reading but the digit set has maximum \(2/3\). Any point failing to stay in an active closed interval is one of the finitely many endpoints from some finite stage. The added set is countable and does not change the asserted measure.
+
+\itemhead{Exercise 22}{Overlaps among first-generation pieces}{384}{c7-E22}
+Write \(F_i=S_i(F)\), and let \(m_d\) denote the book's \(d\)-dimensional Hausdorff measure, proportional to Lebesgue measure on \(\mathbb R^d\). The compact set \(F\) has finite \(m_d\)-measure.
+\textbf{(a)} If \(mr^d\le1\), then
+\[
+ m_d(F)\le\sum_i m_d(F_i)=mr^d m_d(F)\le m_d(F).
+\]
+Equality for this finite union implies each pairwise intersection is null (in particular, subtract any one pairwise overlap when estimating the union).
+
+\textbf{(b)} Suppose the first-level pieces were pairwise disjoint and \(m\ge2\). Their finite family has a strictly positive minimum separation. For sufficiently small \(\delta>0\) their open \(\delta\)-neighborhoods would therefore be disjoint, and the similarity formula for ordinary volume would give
+\[
+ |F^\delta|=\sum_i|(S_i F)^\delta|=mr^d|F^{\delta/r}|.
+\]
+In fact \(|F^{\delta/r}|>|F^\delta|\). Choose \(p\in F\) with maximal first coordinate. For \(t>0\) one has \(\operatorname{dist}(p+te_1,F)=t\). Taking \(\delta<t<\delta/r\) puts an open neighborhood of this point in the difference, by continuity of the distance. This contradicts \(mr^d\ge1\), including the borderline case. The hypothesis of (b) itself forces \(m\ge2\).
+
+\textbf{(c)} The proof of Theorem~2.12 gives \(0<m_\alpha(F)<\infty\) for \(\alpha=\log m/\log(1/r)\) under separation. Since \(mr^\alpha=1\), the same finite equality argument with exponent \(\alpha\) gives \(m_\alpha(F_i\cap F_j)=0\) for each \(i\ne j\).
+
+\itemhead{Exercise 23}{Dense finite orbits and local copies of the attractor}{385}{c7-E23}
+At every depth \(n\), \(F\) is the union of the sets \(S_w(F)\) over all words \(w\) of length \(n\), and each such set has diameter \(r^nD\), where \(D=\operatorname{diam}F\).
+\textbf{(a)} For \(x,y\in F\), choose at depth \(n\) a word \(w\) with \(y\in S_w(F)\). Then \(S_w(x)\in\widetilde S^n(\{x\})\) lies within \(r^nD\) of \(y\). Since all these points lie in \(F\), the union of the finite orbits over all depths is dense in \(F\).
+\textbf{(b)} If \(B=B(x_0,\rho)\), choose \(n\) so large that \(r^nD<\rho\), and take a word \(w\) whose copy contains \(x_0\). The diameter bound then gives \(S_w(F)\subset B\cap F\), a set similar to all of \(F\).
+
+\itemhead{Exercise 24}{Sets of dimension less than one are totally disconnected}{385}{c7-E24}
+Fix two distinct points \(x,y\in E\). The distance function \(p(z)=|z-x|\) is 1-Lipschitz by the triangle inequality, hence \(\dim_H p(E)\le\dim_H E<1\). In particular \(p(E)\) cannot contain the interval \((0,|y-x|)\), which has dimension one. Choose \(r\) in that interval outside \(p(E)\). The relatively open sets \(E\cap\{p<r\}\) and \(E\cap\{p>r\}\) partition \(E\) and separate \(x\) from \(y\). No connected component can contain both. The proof also works for arbitrary subsets of \(\R^d\).
+
+\itemhead{Exercise 25}{Realizing a prescribed hyperplane section function}{385}{c7-E25}
+For \(d\ge2\), use orthonormal coordinates \((u,v,t)\in\R\times\R^{d-2}\times\R\) with the last coordinate in direction \(\gamma\). Let
+\[
+ E=\{(u,v,t):0<u<F(t),\ v\in(0,1)^{d-2}\},
+\]
+omitting \(v\) when \(d=2\). This is Lebesgue measurable: the inequality on \(u\) can be written as the union over positive rational \(q\) of \(0<u<q\) and \(F(t)>q\). Products of these measurable factor sets are Lebesgue measurable. Orthogonal changes of coordinates preserve measurability. On \(P_{t,\gamma}\) the section has measure \(F(t)\) for every \(t\), including zero and infinity if these values occur. The dimension restriction matters if the assertion is read in dimension one: a hyperplane there is a singleton, and the counting measure of a section can only be zero or one.
+
+\itemhead{Exercise 26}{Higher regularity of the section function}{385}{c7-E26}
+Put \(f=\mathbf1_E\), so \(f\in L^1\cap L^2(\R^d)\), and take \(d\ge3\). Plancherel and polar coordinates give
+\[
+ \int_{S^{d-1}}\int_{\R}|\widehat f(\lambda\gamma)|^2
+                 |\lambda|^{d-1}\,d\lambda\,d\sigma(\gamma)=2\|f\|_2^2 .
+\]
+Fix a direction for which the inner integral is finite and for which Theorem~4.1 gives continuity of the actual section function \(G(t)=m_{d-1}(E\cap P_{t,\gamma})\) for all \(t\). Both conditions hold outside a single null set. Fubini gives \(G\in L^1(\R)\) and \(\widehat G(\lambda)=\widehat f(\lambda\gamma)\). For every \(0\le s<(d-2)/2\),
+\[
+ \int_{\R}(1+|\lambda|^s)|\widehat G(\lambda)|\,d\lambda<\infty .
+\]
+Indeed, \(|\widehat f|\le\|f\|_1\) controls \(|\lambda|\le1\), while Cauchy--Schwarz on \(|\lambda|>1\) uses the finite ray integral above and \(\int_1^\infty r^{2s-(d-1)}\,dr<\infty\). The choice of good direction is independent of \(s\).
+
+In odd dimensions \(d\ge3\), take \(k=(d-3)/2\) and \(0<\alpha<1/2\). In even dimensions \(d\ge4\), take \(k=(d-4)/2\) and \(0<\alpha<1\). Then \(s=k+\alpha<(d-2)/2\). Fourier inversion gives \(G(t)=\int\widehat G(\lambda)e^{2\pi i\lambda t}\,d\lambda\) at every \(t\), since both sides are continuous and agree almost everywhere. We may differentiate under the integral through order \(k\). Using \(|e^{iu}-1|\le 2^{1-\alpha}|u|^\alpha\) then gives
+\[
+ |G^{(k)}(t+h)-G^{(k)}(t)|\le C_{k,\alpha}|h|^\alpha
+        \int_{\R}|\lambda|^{k+\alpha}|\widehat G(\lambda)|\,d\lambda .
+\]
+This proves the required global H\"older estimate.
+
+\itemhead{Exercise 27}{Concentration rules out an integrable-norm maximal bound}{385}{c7-E27}
+Choose a nonnegative radial \(\phi\in C_c^\infty(\R^d)\) equal to one on the unit ball and put \(f_\varepsilon(x)=\varepsilon^{-d}\phi(x/\varepsilon)\). Then \(\|f_\varepsilon\|_1=\|\phi\|_1\). On the hyperplane through zero, changing variables within that plane gives
+\[
+ R^*f_\varepsilon(\gamma)\ge Rf_\varepsilon(0,\gamma)
+ =\varepsilon^{-1}\int_{\gamma^\perp}\phi\,dm_{d-1}
+ \ge\varepsilon^{-1}v_{d-1},
+\]
+where \(v_{d-1}\) is the volume of the unit ball in \(\R^{d-1}\). Integration in \(\gamma\) gives a lower bound tending to infinity. Hence the inequality in Theorem~4.5 cannot have only \(\|f\|_1\) on its right.
+
+\itemhead{Exercise 28}{Compact null Kakeya sets in higher dimensions}{385}{c7-E28}
+Let \(K\subset\R^2\) be the compact planar null set of Theorem~4.3 containing a unit segment in each direction. Set \(E=K\times[-1,1]^{d-2}\). The product is compact and has \(d\)-dimensional Lebesgue measure zero by Fubini. Take a unit vector \(v=(v',v'')\in\R^2\times\R^{d-2}\). If \(v'\ne0\), choose \(z\in K\) such that \(z+s v'/|v'|\in K\) for \(0\le s\le1\). Then \(z+t v'\in K\) for \(0\le t\le1\) because \(|v'|\le1\). When \(v'=0\), any \(z\in K\) works. Since \(t v''\in[-1,1]^{d-2}\), the segment \(t\mapsto (z,0)+tv\) lies in \(E\) and has length one.
+
+\emph{Historical note.} The parenthetical comment about dimension describes the status when the book appeared. In dimension three, H. Wang and J. Zahl subsequently proved that every Kakeya set has Hausdorff dimension three (\href{https://arxiv.org/abs/2502.17655}{arXiv:2502.17655}). For the four-dimensional case, see the September 2026 preprint \href{https://github.com/openai/math/blob/main/preprints/Every-four-dimensional-Kakeya-set-has-full-Hausdorff-dimension-September-24-2026/paper.pdf}{\emph{Every four-dimensional Kakeya set has full Hausdorff dimension}}.
+
+\clearpage
+\collection{Problems}{ch7pr}
+\itemhead{Problem 1}{Two zero-dimensional sets whose product has dimension one}{385}{c7-P01}
+Interpret a binary digit restriction as the image of all allowed sequences under \((a_i)\mapsto\sum_i a_i2^{-i}\). This convention gives compact sets and includes allowable expansions at dyadic endpoints. The block hypotheses can be met, for example by starting with \(A_1=2\), taking \(B_j=A_j^2\) and \(A_{j+1}=B_j^2\).
+
+At depth \(B_j\), every digit of \(U\) from position \(A_j\) to \(B_j\) is zero. Thus \(U\) has a cover by at most \(2^{A_j-1}\) closed dyadic intervals of length \(2^{-B_j}\). For each \(s>0\) its cost is at most \(2^{A_j-1-sB_j}\to0\). This proves \(m_s(U)=0\). At depth \(A_{j+1}-1\), the intervening block of digits of \(V\) was forced to zero, leaving at most \(2^{B_j}\) prefixes. Now \(2^{B_j-s(A_{j+1}-1)}\to0\) by the second growth assumption. Hence \(\dim U=\dim V=0\).
+
+Given \(z\in[0,1]\), distribute its binary digits between two sequences: put the digits in the \(I_j\) into the \(V\)-sequence and all others into the \(U\)-sequence, setting the unused digit in each position to zero. The resulting numbers \(u\in U\), \(v\in V\) sum to \(z\). Since addition is Lipschitz on the plane, \(1\le\dim(U\times V)\). In fact equality holds: apart from the first \(A_1-1\) positions, each pair of digits has only two possibilities. The allowed pairs of prefixes of length \(n\) therefore give at most \(2^{n+A_1-1}\) squares of diameter \(\sqrt2\,2^{-n}\), whose total \(s\)-cost tends to zero for every \(s>1\).
+
+\itemhead{Problem 2*}{The isodiametric inequality by Steiner symmetrization}{386}{c7-P02}
+We prove the inequality with Lebesgue outer measure for an arbitrary bounded set. Its compact closure has the same diameter and majorizes its outer measure. The empty set causes no difficulty, so assume the compact set \(E\) is nonempty.
+
+\textbf{(a)} If \(E=-E\) and \(x\in E\), then \(2|x|=|x-(-x)|\le D=\operatorname{diam}E\). Hence \(E\subset\overline B(0,D/2)\) and \(m(E)\le v_d(D/2)^d\).
+
+\textbf{(b) Corrected symmetrization.} Write \(K\) for the orthogonal projection of \(E\) onto the hyperplane \(P\), and \(E_x=\{t:x+te\in E\}\), \(L(x)=m_1^{\rm Leb}(E_x)\), where here the last measure denotes ordinary length. The base of the displayed definition on p.~386 must be restricted to \(K\). Otherwise every empty fiber contributes \(t=0\), and the entire hyperplane belongs to the displayed set. In \(d\ge2\), taking \(E=\{0\}\) and \(P=e^\perp\) contradicts both boundedness and the claimed diameter bound. Use
+\[
+ S(E,e)=\{x+te:x\in K,\ |t|\le L(x)/2\}.
+\]
+Here \(K\) is compact and all \(E_x\) lie in a fixed bounded interval. If \(x_n\to x\), closedness of \(E\) gives \(\limsup_n\mathbf1_{E_{x_n}}(t)\le\mathbf1_{E_x}(t)\). Reverse Fatou on that interval yields \(\limsup_n L(x_n)\le L(x)\). Thus \(S(E,e)\) is closed and bounded, hence compact. Its fiber length is exactly \(L(x)\) even for singleton or empty fibers. Fubini in orthogonal coordinates gives \(m(S(E,e))=\int_P L(x)\,dx=m(E)\).
+
+\textbf{(c)} Fix \(x,y\in K\). Let \(a_-,a_+\) and \(b_-,b_+\) be the extrema of the two nonempty fibers \(E_x,E_y\). At least one of \(a_+-b_-\) and \(b_+-a_-\) is at least
+\[
+ \frac{(a_+-a_-)+(b_+-b_-)}{2}\ge\frac{L(x)+L(y)}{2}.
+\]
+The latter quantity bounds the vertical separation of any two points of the symmetrized fibers. Choosing the corresponding extremal pair of points in \(E\) leaves the horizontal separation \(|x-y|\) unchanged and gives at least as large a vertical separation. The Pythagorean theorem yields \(\operatorname{diam}S(E,e)\le D\).
+
+\textbf{(d), (e)} If an orthogonal transformation \(\rho\) preserves \(P\) and \(E\), it sends \(e\) to \(\pm e\), sends \(K\) onto itself and preserves fiber length: \(L(\rho x)=L(x)\). Thus \(\rho S(E,e)=S(E,e)\). This proof works also for reflections. Use the coordinate hyperplanes through the origin in the iteration. Symmetrization in direction \(e_j\) gives invariance under reflection of coordinate \(j\). It preserves every previously acquired coordinate reflection by (d). The final compact set is therefore invariant under their product \(-I\). By (a)--(c),
+\[
+ m(E)=m(E_d)\le v_d\bigl(\operatorname{diam}E_d/2\bigr)^d
+       \le v_d(D/2)^d .
+\]
+
+\textbf{(f)} Put \(c=v_d/2^d\). For any countable cover \(E\subset\bigcup_i F_i\) the inequality just proved gives \(m^*(E)\le\sum_i m^*(F_i)\le c\sum_i(\operatorname{diam}F_i)^d\). Taking the fine-cover infima gives \(m(E)\le c\,m_d(E)\) for Borel \(E\). For the reverse inequality assume \(m(E)<\infty\). By the ball-cover characterization of Lebesgue outer measure (Chapter~3, Exercise~26), given \(\delta,\varepsilon>0\) one can cover \(E\) by balls of diameters at most \(\delta\) with total volume at most \(m(E)+\varepsilon\). Each ball has volume exactly \(c\) times its diameter to the power \(d\). The cover therefore has total diameter cost at most \((m(E)+\varepsilon)/c\); letting \(\varepsilon,\delta\to0\) gives the other bound. The case \(m(E)=\infty\) follows from the first inequality.
+
+\itemhead{Problem 3}{The orthogonal part of a Euclidean similarity}{387}{c7-P03}
+Let the similarity ratio be \(r>0\), let \(b=S(0)\), and put \(T(x)=(S(x)-b)/r\). The map \(T\) preserves distances and fixes zero. The real polarization identity gives
+\[
+ T(x)\cdot T(y)=\tfrac12\bigl(|T(x)|^2+|T(y)|^2-|T(x)-T(y)|^2\bigr)=x\cdot y.
+\]
+Thus \(T(e_1),\ldots,T(e_d)\) form an orthonormal basis of \(\R^d\), and the coordinates of \(T(x)\) in that basis are \(x\cdot e_i=x_i\). Consequently \(T(x)=Qx\) for the orthogonal matrix with columns \(T(e_i)\). This argument also proves surjectivity if only the distance-scaling property was assumed.
+
+\textbf{(a)} The affine formula yields \(S((1-t)x+ty)=(1-t)S(x)+tS(y)\) for \(0\le t\le1\), proving equality of the segments. \textbf{(b)} For nonzero direction vectors the normalized dot product, hence the unoriented angle, is preserved. In an oriented plane the two possible orientations give the signed angle \(\alpha\) or \(-\alpha\). \textbf{(c)} The formula \(S(x)=b+rQx\) gives the required orthogonal transformation, positive dilation and translation, including the case \(\det Q=-1\).
+
+\itemhead{Problem 4*}{The invariant probability on a self-similar set}{387}{c7-P04}
+The compact nonempty attractor satisfies \(F=\bigcup_{j=1}^m S_j(F)\). On \(\Sigma=\{1,\ldots,m\}^{\mathbb N}\) use the product probability of independent uniform symbols. For a sequence \(\omega\), its nested sets
+\[
+ F_{\omega|n}=S_{\omega_1}\cdots S_{\omega_n}(F)
+\]
+are nonempty compact and have diameter \(r^n\operatorname{diam}F\). Their intersection is a single point \(\pi(\omega)\). This coding map is continuous, by the same diameter bound for sequences agreeing in their first \(n\) symbols. It is onto: given \(x\in F\), successively choose a branch containing the current point and take its preimage in \(F\).
+
+Let \(\mu\) be the pushforward under \(\pi\). Conditioning on the first symbol and using \(\pi(j\omega)=S_j\pi(\omega)\) gives
+\[
+ \mu(E)=\frac1m\sum_{j=1}^m\mu(S_j^{-1}E)
+\]
+for every Borel set \(E\). Every neighborhood of a coded point contains all images of a sufficiently long prefix cylinder, which has probability \(m^{-n}>0\); thus the support is all of \(F\).
+
+For uniqueness let \(\nu\) be another such probability on \(F\). Its identity for sets implies the same averaging identity for integrals of continuous functions. Iterate \(n\) times, using one term for each length-\(n\) word \(w\). For \(f\in C(F)\), the two expectations of \(f\circ S_w\) under \(\nu\) and \(\mu\) lie within \(\omega_f(r^n\operatorname{diam}F)\) of one another, where \(\omega_f\) is the modulus of continuity (integrate the pointwise differences against \(\nu\otimes\mu\)). Averaging gives the same bound for \(|\int f\,d\nu-\int f\,d\mu|\), which tends to zero. Equality on continuous functions determines finite Borel measures on the compact metric space \(F\), as is also seen by decreasing continuous approximations to indicators of closed sets. No separation between the pieces is needed.
+
+For the middle-thirds Cantor set the code has independent ternary digits \(0,2\), each with probability \(1/2\). A fixed infinite code has probability zero. In left-to-right order each choice of a right branch at position \(j\) leaves a preceding cylinder of mass \(2^{-j}\). Thus, if \(x=\sum_j 2b_j3^{-j}\in C\), then \(\mu([0,x])=\sum_j b_j2^{-j}\). This distribution function is constant on the complementary gaps and agrees on \([0,1]\) with the Cantor--Lebesgue function.
+
+\itemhead{Problem 5}{Coding a compact set by the Cantor set}{387}{c7-P05}
+Assume \(K\ne\varnothing\). The empty compact set cannot be the image of the nonempty Cantor set. Starting with \(K_\varnothing=K\), construct a finite tree of compact covers at each generation. Cover each nonempty compact parent at level \(n-1\) by finitely many balls of radius \(2^{-n}\) centered on that parent. Its intersections with the corresponding closed balls are nonempty compact children covering it, of diameter at most \(2^{1-n}\). There are finitely many parents at this level. Choose \(b_n\ge1\) so that \(2^{b_n}\) is at least the largest number of children, and allow repetitions to give every parent exactly \(2^{b_n}\) labeled children.
+
+Every point of the middle-thirds Cantor set has a unique ternary coding with digits in \(\{0,2\}\), including the endpoints. Identify these digits with bits, group the bits successively in blocks of lengths \(b_1,b_2,\ldots\), and use each block to choose a child. The resulting nested nonempty compact sets have diameters tending to zero, so their intersection defines one point \(F(t)\in K\). For any \(x\in K\), successively choose a child containing \(x\). The blocks labeling this branch form a Cantor point mapping to \(x\). Finally, the finitely many Cantor cylinders with any fixed number of digits are disjoint compact subsets, hence are separated by positive gaps. Sufficiently close Cantor points therefore determine the same level-\(n\) child and their images differ by at most \(2^{1-n}\). Thus \(F\) is continuous and onto.
+
+\itemhead{Problem 6}{Which compact sets are interval images?}{387}{c7-P06}
+\emph{Correction.} The local condition in the question permits disconnected sets. For \(K=\{0,1\}\) choose \(\delta<1\) for every \(\varepsilon\); the only relevant pairs are equal and are joined by constant paths. An interval has connected image. The precise criterion is that \(K\) be nonempty, compact, connected, and uniformly locally connected in the path sense specified in the question.
+
+For necessity, write \(K=f([0,1])\) with \(f\) continuous. It is nonempty, compact and connected. Partition the interval into finitely many closed subintervals \(J_j\) so small that every \(f(J_j)\) has diameter less than \(\varepsilon/2\). Disjoint members of this finite family of compact images have positive distance. Choose \(\delta>0\) smaller than all these distances, with any positive choice if there are no disjoint pairs. Given \(|x-y|<\delta\), choose intervals whose images contain \(x,y\). Their images intersect. The restrictions of \(f\) supply paths from \(x\) and \(y\) to a common point, and the union of the two images has diameter less than \(\varepsilon\). The joined path lies in both required balls.
+
+Conversely, the local condition makes each path component open in \(K\), since a small relative ball about any point can be joined to that point. Connectedness then makes \(K\) path connected. Take the continuous surjection \(F:C\to K\) from Problem~5. For each complementary interval \((a,b)\) of \(C\) extend \(F\) by a path joining \(F(a)\) to \(F(b)\). These paths can be chosen to have diameter tending to zero as \(b-a\to0\). Indeed, for each \(m\ge1\), uniform continuity of \(F\) and the local condition give \(s_m>0\) so that endpoints within \(s_m\) admit an image path of diameter at most \(2^{-m}\). Take \(s_m\downarrow0\) strictly. Use the largest \(m\) with \(b-a<s_m\), and use any path for the remaining long gaps. Parameterize each path continuously on its closed gap.
+
+To verify continuity at \(t\in C\), consider points tending to \(t\) through the gaps. Within a fixed gap the extension is continuous up to its endpoints. Along distinct gaps their lengths tend to zero; their endpoints tend to \(t\), the endpoint images converge to \(F(t)\), and the diameters of the joining paths vanish. These alternatives, together with continuity on \(C\), give continuity everywhere. The extension still maps onto \(K\).
+
+\itemhead{Problem 7}{A measure-preserving correspondence with the unit cube}{387}{c7-P07}
+More generally, let \(b=2^d\) and take any inclusion- and level-preserving bijection between the \(b\)-adic subintervals of \([0,1]\) and the dyadic subcubes of \([0,1]^d\). Match the descendants of every interval with those of its corresponding cube. The induced map on chains gives a measure-preserving isomorphism after deletion of Borel null sets, also for the completed Lebesgue measures. Such correspondences exist: for instance, use each base-\(b\) digit as a block of \(d\) bits and assign one bit to each coordinate.
+
+To see this for any correspondence, use the common code space \(\Sigma=\{0,\ldots,b-1\}^{\mathbb N}\) with independent uniform symbols, and let \(p,q\) send a code to the intersection of its closed interval chain or its matching cube chain. These are continuous since the diameters at depth \(n\) tend to zero. Each cylinder has mass \(b^{-n}\), the length of its interval and the volume of its cube. The preimage of any fixed \(b\)-adic endpoint under \(p\) has measure zero, since it lies in at most two depth-\(n\) cylinders for all large \(n\). Similarly, any dyadic coordinate hyperplane at a fixed dyadic grid value meets at most \(2\cdot2^{(d-1)n}\) cubes of depth \(n\), so its preimage under \(q\) has mass at most \(2^{1-n}\). The countable grid boundaries are therefore null in the code space. It follows that the pushforwards by \(p,q\) have the claimed length and volume on the generating half-open grid cells, hence equal the corresponding Borel Lebesgue measures.
+
+Discard from \(\Sigma\) the codes mapping to either grid boundary. On the remaining codes both maps are one-to-one. On each entire complement of the respective grid boundaries, the unique-code inverse is Borel, since each successive prefix is determined by the containing cell. Consequently the remaining images are Borel and conull, and \(q\circ p^{-1}\) is a Borel bijection with Borel inverse between them. The pushforward identities give equality of measures of corresponding Borel sets. Each Lebesgue measurable set differs from a Borel set by a subset of a Borel null set; the bijection and its inverse take such null sets to null sets. This proves both directions of the measurability assertion on the completions.
+
+\itemhead{Problem 8*}{A simple arc of positive planar measure}{387}{c7-P08}
+We construct an injective continuous map of \([0,1]\) into the unit square. In each square prescribe an entry vertex and an adjacent exit vertex. It suffices to give the subdivision rule for entry \((0,0)\) and exit \((1,0)\); a similarity, possibly with reflection, carries this prescription to every oriented child square.
+
+At stage \(n\), use four closed corner squares of relative side \(r=r_n=(1-2^{-n-1})/2\), in the order lower left, upper left, upper right, lower right. The table lists the local coordinates of each entry and exit. The diagram shows the first subdivision.
+\begin{center}
+\begin{minipage}{.43\linewidth}
+\centering
+\(\begin{array}{c|c|c}
+ &\text{entry}&\text{exit}\\ \hline
+1&(0,0)&(0,r)\\
+2&(0,1-r)&(r,1-r)\\
+3&(1-r,1-r)&(1,1-r)\\
+4&(1,r)&(1,0)
+\end{array}\)
+\end{minipage}\hspace{3mm}
+\begin{minipage}{.37\linewidth}
+\centering
+\setlength{\unitlength}{.83pt}
+\begin{picture}(94,87)(-7,-3)
+\color{muted}\thinlines
+\put(0,0){\framebox(30,30){\sffamily 1}}
+\put(0,50){\framebox(30,30){\sffamily 2}}
+\put(50,50){\framebox(30,30){\sffamily 3}}
+\put(50,0){\framebox(30,30){\sffamily 4}}
+\color{pine}\thicklines
+\put(0,30){\vector(0,1){20}}
+\put(30,50){\vector(1,0){20}}
+\put(80,50){\vector(0,-1){20}}
+\put(0,0){\circle*{3}}\put(80,0){\circle*{3}}
+\end{picture}
+\end{minipage}
+\end{center}
+Join each exit to the next entry by the straight segment between them. The three segments lie in the gaps between the squares. Their interiors are disjoint from all four closed squares and from one another. Each segment meets precisely its two neighboring squares, at its prescribed endpoints. The first and last vertices of the parent belong only to the first and last child respectively.
+
+Initially associate the whole parameter interval to the unit square. At each stage divide each still active parameter interval into seven equal closed subintervals. Associate its four odd subintervals with the four child squares in order, and map its three even subintervals affinely onto the joining segments. This assignment on the joining intervals is permanent. To define the stage-\(n\) polygonal map, traverse the entry-to-exit segment on each remaining active interval as well. The shared parameter endpoints have matching images, so each map is continuous. All later versions on an active level-\(n\) interval stay inside its square, whose diameter is at most \(\sqrt2\,2^{-n}\). Thus the maps converge uniformly to a continuous map \(F\).
+
+Each active interval has exactly one preimage in it of its prescribed entry vertex: that parameter must lie in its first child interval, then in that child's first child, and so on, whose lengths shrink to zero. Its exit vertex likewise occurs only at the right endpoint. At a subdivision, different pieces have disjoint images except possibly for the prescribed junction of adjacent pieces. At a junction the preceding uniqueness and injectivity on each straight connector give the same shared parameter endpoint. Now two distinct parameters cannot both remain in one common nested chain of active intervals since their lengths are \(7^{-n}\). At the first stage separating them, or within a single connector, the preceding argument shows their images are distinct. Hence \(F\) is injective.
+
+Let \(K_n\) be the union of the \(4^n\) retained squares after \(n\) steps. Each point of \(\bigcap_n K_n\) determines a nested chain of these disjoint squares. Its parameter intervals have a common point, whose image under \(F\) is that point of the intersection. Writing \(\mathcal L^2\) for planar Lebesgue measure, continuity from above gives
+\[
+ \mathcal L^2(F([0,1]))\ \ge\ \mathcal L^2\!\left(\bigcap_n K_n\right)
+ =\lim_{n\to\infty}4^n(r_1\cdots r_n)^2
+ =\prod_{j=1}^{\infty}(1-2^{-j-1})^2>0 .
+\]
+Positivity follows from convergence of \(\sum_j2^{-j-1}\). The continuous injective image of a compact interval is a simple arc, as required.
+
+\itemhead{Problem 9}{Hausdorff dimension of a product with an interval}{388}{c7-P09}
+Assume \(E\ne\varnothing\), and let \(a=\dim_H E\). For \(s>a\), take covers \(E\subset\bigcup_j U_j\) by sets with diameters \(0<r_j\le\delta<1\) and with \(\sum_j r_j^s\) arbitrarily small. Any singleton in a cover can be enlarged to a ball of arbitrarily small positive diameter at arbitrarily small total cost. Divide \([0,1]\) into at most \(\lceil1/r_j\rceil\le 2/r_j\) subintervals of length at most \(r_j\) for the \(j\)-th set. The corresponding products cover \(U_j\times[0,1]\) by sets of diameter at most \(\sqrt2\,r_j\). Their total \((s+1)\)-cost over all \(j\) is at most \(2(\sqrt2)^{s+1}\sum_j r_j^s\). Letting \(\delta\downarrow0\) proves \(\dim_H(E\times[0,1])\le a+1\).
+
+For the other direction, suppose \(0<s<a\). Given a countable \(\delta\)-cover \((V_j)\) of \(E\times[0,1]\), let \(r_j=\operatorname{diam}V_j\) and enclose its last-coordinate projection in a closed interval \(J_j\) of length at most \(r_j\). Omit empty cover sets. At each \(t\in[0,1]\), the projections of those \(V_j\) with \(t\in J_j\) onto \(\R^{d-1}\) cover \(E\) and have diameters at most \(r_j\). Denoting the Hausdorff content at scale \(\delta\) by \(m_\delta^s\), integrate the resulting cover bound:
+\[
+ m_\delta^s(E)\le\int_0^1\sum_j r_j^s\mathbf1_{J_j}(t)\,dt
+ \le\sum_j r_j^{s+1}.
+\]
+Taking the infimum and sending \(\delta\downarrow0\) gives \(m^{s+1}(E\times[0,1])\ge m^s(E)=\infty\). Letting \(s\uparrow a\) proves the claim when \(a>0\). If \(a=0\), one vertical unit interval in the product gives the lower bound one. Under the convention \(\dim_H\varnothing=0\), the empty compact set is an exception to the printed formula.
+
+\itemhead{Problem 10*}{Positive-length projections of Cantor dust}{388}{c7-P10}
+Write \(r=(1-\xi)/2\) for the contraction ratio and \(s=\log 2/\log(1/r)\). For \(0<\xi<1/2\) one has \(r>1/4\), so \(2s>1\). By Exercises~9 and~11(a), the claim is the positive-length case of \href{https://doi.org/10.1112/plms/s3-4.1.257}{Marstrand's projection theorem} applied to the compact planar set \(D=C_\xi\times C_\xi\), of dimension \(2s\). We give the energy argument for this set.
+
+Let \(\nu\) be the equal-weights Cantor probability, assigning mass \(2^{-n}=r^{ns}\) to each level-\(n\) interval. For an interval \(J\) of length \(0<t<1\), choose \(n\) so that \(r^{n+1}<t\le r^n\). The level-\(n\) intervals have disjoint interiors and length \(r^n\), so \(J\) intersects at most three. Hence \(\nu(J)\le 3r^{-s}t^s\). The product probability \(\mu=\nu\times\nu\) therefore satisfies \(\mu(B(z,t))\le C_\xi t^{2s}\) for \(0<t\le1\). In particular it has no atoms. Splitting distances at one and into shells \(2^{-k-1}<|z-w|\le2^{-k}\), \(k\ge0\), gives
+\[
+ I_1(\mu)=\iint\frac{d\mu(z)\,d\mu(w)}{|z-w|}
+ \le 1+2C_\xi\sum_{k\ge0}2^{k(1-2s)}<\infty .
+\]
+
+Put \(p_\theta(z)=z\cdot(\cos\theta,\sin\theta)\), and smooth the projected measure at scale \(\varepsilon\) by setting
+\[
+ g_{\theta,\varepsilon}(t)=\frac1{2\varepsilon}
+  \int\mathbf1_{\{|t-p_\theta(z)|\le\varepsilon\}}\,d\mu(z).
+\]
+This function has integral one and is supported in the closed \(\varepsilon\)-neighborhood of \(p_\theta(D)\). In its squared norm, the overlap of the two intervals centered at \(p_\theta(z)\) and \(p_\theta(w)\) has length at most \(2\varepsilon\,\mathbf1_{\{|p_\theta(z-w)|\le 2\varepsilon\}}\). For nonzero \(v\), the angles \(\theta\in(-\pi/2,\pi/2)\) with \(|p_\theta(v)|\le2\varepsilon\) have total length at most \(C\min(1,\varepsilon/|v|)\), by the cosine formula. Tonelli and the nullity of the diagonal give
+\[
+ \int_{-\pi/2}^{\pi/2}\|g_{\theta,\varepsilon}\|_2^2\,d\theta
+ \le C I_1(\mu).
+\]
+Fatou's lemma with \(\varepsilon=2^{-j}\) gives a finite lower limit of these squared norms for almost every \(\theta\). Fix such a direction and take a subsequence on which the norms are bounded by \(M_\theta<\infty\). By Cauchy--Schwarz each corresponding neighborhood has length at least \(M_\theta^{-2}\). These bounded neighborhoods decrease to the compact projection, so \(m(p_\theta(D))>0\). Finally \(p_\theta(D)=\cos\theta\,(C_\xi+\tan\theta\,C_\xi)\). The tangent is Lipschitz on every compact subinterval of \((-\pi/2,\pi/2)\), so the exceptional directions give a null set of slopes \(\lambda\in\R\). At the exceptional slope \(\lambda=0\), the sum is \(C_\xi\) itself, whose level-\(n\) covers have total length \((2r)^n\to0\).
+

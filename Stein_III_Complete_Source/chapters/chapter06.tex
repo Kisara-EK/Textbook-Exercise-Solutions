@@ -1,0 +1,440 @@
+\chapterstart{6}{Abstract Measure and Integration Theory}
+\collection{Exercises}{ch6ex}
+\itemhead{Exercise 1}{Disjoint unions and the missing intersection hypothesis}{312}{c6-E01}
+\emph{Correction.} Take \(X=\{1,2,3,4\}\) and let \(\mathcal M\) consist of the subsets of even cardinality. Complements and disjoint countable unions preserve even cardinality, since at most two nonempty proper members can occur in a disjoint family. Yet \(\{1,2\}\cap\{2,3\}=\{2\}\notin\mathcal M\).
+
+Add closure under finite intersections, as in the \href{https://assets.press.princeton.edu/releases/m8008_errata.pdf}{authors' errata for p.~312}. Choose \(A\in\mathcal M\). Then \(\varnothing=A\cap A^c\) belongs to the family, and so does its complement \(X\). De Morgan's law gives finite unions, and \(A\setminus B=A\cap B^c\) gives differences. For any sequence \(A_n\in\mathcal M\), the sets \(D_1=A_1\) and \(D_n=A_n\setminus\bigcup_{j<n}A_j\) for \(n>1\) are members of \(\mathcal M\), are disjoint, and have the same union as the \(A_n\). Closure under disjoint countable unions now proves the assertion.
+
+\itemhead{Exercise 2}{Completion of a measure space}{312}{c6-E02}
+\textbf{(a)} Write \(A=E\cup Z\) with \(E,F\in\mathcal M\), \(Z\subset F\), and \(\mu(F)=0\). Then
+\[
+ A^c=(E\cup F)^c\cup\bigl(F\setminus(E\cup Z)\bigr).
+\]
+The last term is a subset of \(F\). The term \(F\setminus Z\) in the printed hint works if \(E\cap F=\varnothing\), which can always be achieved by transferring \(E\cap F\) from \(E\) to \(Z\). Without that preliminary step, take \(E=F\ne\varnothing\) null and \(Z=\varnothing\) to see the need for the displayed correction. Countable unions have the required form because \(\bigcup_n Z_n\subset\bigcup_n F_n\) and this last set is measurable and null. Thus the collection is a \(\sigma\)-algebra. It contains \(\mathcal M\) and all subsets of measurable null sets, and any \(\sigma\)-algebra containing those sets contains every \(E\cup Z\). This gives minimality.
+
+\textbf{(b)} In two representations \(E\cup Z=E'\cup Z'\) the measurable set \(E\mathbin{\triangle}E'\) lies in the union of the two measurable null sets used in the representations. Hence \(\mu(E)=\mu(E')\), even when the value is infinite. For disjoint \(A_n=E_n\cup Z_n\) the measurable parts \(E_n\) are disjoint, so \(\overline\mu(\bigcup A_n)=\mu(\bigcup E_n)=\sum_n\overline\mu(A_n)\). Also \(\overline\mu(\varnothing)=0\). If \(\overline\mu(A)=0\), then \(A\subset E\cup F\) where \(E\cup F\) is measurable and null for \(\mu\). Every subset of \(A\) is therefore in the completion and has measure zero.
+
+\itemhead{Exercise 3}{Carath\'eodory measurability and Lebesgue measurability}{312}{c6-E03}
+Suppose \(E\) is Lebesgue measurable. For any \(A\subset\R^d\) of finite outer measure choose a measurable hull \(G\supset A\) with \(m(G)=m^*(A)\): intersect open supersets of measures approaching \(m^*(A)\). Then
+\[
+ m^*(A\cap E)+m^*(A\setminus E)
+ \le m(G\cap E)+m(G\setminus E)=m^*(A).
+\]
+The reverse inequality is subadditivity, which also yields equality when \(m^*(A)=\infty\). Conversely, suppose \(E\) satisfies the Carath\'eodory criterion and \(m^*(E)<\infty\). Apply it to a measurable hull \(G\) of \(E\), obtaining \(m(G)=m^*(E)+m^*(G\setminus E)\). Thus \(G\setminus E\) is null, and \(E\) is Lebesgue measurable. For general \(E\), intersect it with the cubes \([-n,n]^d\). These are Carath\'eodory measurable by the first implication, and Carath\'eodory measurable sets form a \(\sigma\)-algebra, so the bounded intersections satisfy the finite case. Their union is \(E\).
+
+\itemhead{Exercise 4}{Rotation invariance of the sphere measure}{313}{c6-E04}
+For \(E\subset S^{d-1}\) put \(C(E)=\{t\omega:0<t<1,\ \omega\in E\}\). In the book's definition, \(E\) is sphere-measurable exactly when \(C(E)\) is Lebesgue measurable, and \(\sigma(E)=d\,m(C(E))\). For a rotation \(r\), one has \(C(r^{-1}E)=r^{-1}C(E)\). The rotation preserves Lebesgue measurability and Lebesgue measure in \(\R^d\). Therefore \(r^{-1}E\) is sphere-measurable whenever \(E\) is, and \(\sigma(r^{-1}E)=\sigma(E)\).
+
+\itemhead{Exercise 5}{The Gaussian integral, sphere area and ball volume}{313}{c6-E05}
+\textbf{(a)} In dimension two the sector definition gives \(\sigma(S^1)=2m(B^2)=2\pi\), using the elementary area of a unit disc. Polar integration yields
+\[
+ \int_{\R^2}e^{-\pi|x|^2}\,dx
+ =2\pi\int_0^\infty e^{-\pi r^2}r\,dr=1 .
+\]
+By Tonelli this is the square of the positive one-dimensional integral, so that integral equals one. Another application of Tonelli gives its \(d\)-th power, hence one, in dimension \(d\).
+
+\textbf{(b), (c)} Polar integration in dimension \(d\) shows that one equals \(\sigma(S^{d-1})\int_0^\infty e^{-\pi r^2}r^{d-1}\,dr\). Substitution \(t=\pi r^2\) makes the last integral \(\Gamma(d/2)/(2\pi^{d/2})\). Applying the same polar formula to the indicator of the unit ball then gives
+\[
+ \sigma(S^{d-1})=\frac{2\pi^{d/2}}{\Gamma(d/2)},\qquad
+ v_d=\frac{\sigma(S^{d-1})}{d}=\frac{\pi^{d/2}}{\Gamma(d/2+1)} .
+\]
+
+\itemhead{Exercise 6}{Green's identity and the orientation of the normal}{313}{c6-E06}
+\emph{Correction.} The displayed formula uses the \emph{outward} normal; with the inward normal its boundary integral must change sign. For \(u(x)=|x|^2\), \(v=1\), the volume integral is \(2d\,m(B)=2\sigma(S^{d-1})\), whereas the prescribed inward normal gives \(-2\sigma(S^{d-1})\).
+
+For \(u,v\in C^2(\overline B)\), take the radial cutoff \(\eta_\varepsilon^+(x)=h_\varepsilon(|x|)\) from Chapter~5, Lemma~4.5. Its profile decreases from one to zero on \([1-\varepsilon,1]\), stays constant elsewhere, and \(\int_{1-\varepsilon}^1(-h'_\varepsilon)\,dr=1\). In polar coordinates that lemma gives
+\[
+ \int_B (v\Delta u-u\Delta v)\eta_\varepsilon^+\,dx
+ =\int_{1-\varepsilon}^1(-h'_\varepsilon(r))r^{d-1}
+   \int_{S^{d-1}} (v\partial_r u-u\partial_r v)(r\omega)\,d\sigma(\omega)\,dr .
+\]
+The left side tends to the volume integral by dominated convergence. The function averaged against \(-h'_\varepsilon(r)\,dr\) on the right is continuous up to \(r=1\), so the limit is its value there. Since \(\partial_r\) at the unit sphere is the outward normal derivative, this proves the corrected identity.
+
+\itemhead{Exercise 7}{Spherical and solid mean values}{313}{c6-E07}
+Fix a center \(x\) and put \(S(r)=\int_{S^{d-1}}u(x+r\omega)\,d\sigma(\omega)\). This function is continuous in admissible radii. Polar integration gives \(\int_{B(x,r)}u=\int_0^r t^{d-1}S(t)\,dt\). For harmonic \(u\), the ball mean-value theorem makes this integral \(v_dr^d u(x)\). Differentiating in \(r>0\) and using \(dv_d=\sigma(S^{d-1})\) yields \(S(r)=\sigma(S^{d-1})u(x)\). Conversely, if a continuous \(u\) satisfies this last identity for every admissible ball, integration in the radius gives its ball mean-value property. The converse part of Chapter~5, Theorem~4.2, now gives harmonicity. This is the theorem intended in the printed hint.
+
+\itemhead{Exercise 8}{Locally finite translation-invariant Borel measures}{313}{c6-E08}
+\textbf{(a)} Let \(c=\mu((0,1]^d)<\infty\) by finiteness on compact sets. Divide the unit half-open cube into \(n^d\) disjoint translates of the half-open cube of side \(1/n\). Translation invariance and additivity give \(\mu(Q_{1/n})=c n^{-d}\).
+
+\textbf{(b)} In particular every translate of a dyadic cube of side at most one has \(\mu(Q)=c\,m(Q)\). Each open set is the disjoint union of the maximal half-open dyadic cubes of side at most one that it contains: arbitrarily small grid cubes containing a given point fit inside the open set, and any such cube has only finitely many ancestors up to side one. Consequently \(\mu(O)=c\,m(O)\) for every open \(O\) of finite Lebesgue measure. Covering a Borel null set by open sets of arbitrarily small measure gives \(\mu\ll m\). Both measures are \(\sigma\)-finite by exhaustion with compact cubes, so Radon--Nikodym gives \(\mu(E)=\int_E f\,dx\) for Borel \(E\), with \(f\ge0\) locally integrable.
+
+\textbf{(c)} At almost every \(x\), the averages of \(f\) over cubes centered at \(x\) tend to \(f(x)\). This follows also from ball differentiation since each such cube is contained in a concentric ball of comparable volume. For sides \(2^{-k}\) all those averages equal \(c\) by (a) and translation invariance (cube boundaries are \(m\)-null). Thus \(f=c\) almost everywhere, giving \(\mu=c m\).
+
+\itemhead{Exercise 9}{Positive functionals on an interval}{314}{c6-E09}
+A finite positive measure defines a positive linear functional by integration. Conversely, positivity implies \(|\ell(f)|\le\ell(1)\|f\|_\infty\) for real \(f\), by bounding \(f\) on both sides by constants. For a complex-linear functional the same estimate follows by rotating \(\ell(f)\) onto the nonnegative real axis and taking real parts. Assume \(a<b\), the one-point case being immediate.
+
+For \(a\le t\le b\), let \(q_{t,\varepsilon}(x)\) equal one up to \(t\), decrease linearly to zero at \(t+\varepsilon\), and vanish thereafter, restricted to the interval. Define \(F(t)=\lim_{\varepsilon\downarrow0}\ell(q_{t,\varepsilon})\). The limit exists by positivity and monotonicity, \(0\le F\le\ell(1)\), \(F(b)=\ell(1)\), and \(F\) is increasing. For fixed \(\varepsilon\), the function \(t\mapsto q_{t,\varepsilon}\) is continuous in the supremum norm. Hence
+\(\limsup_{s\downarrow t} F(s)\le\ell(q_{t,\varepsilon})\).
+Sending \(\varepsilon\downarrow0\) gives right continuity. Extend \(F\) by zero on the left of \(a\) and by \(F(b)\) on the right of \(b\). Theorem~3.5 gives a finite Stieltjes measure \(\mu\) supported on \([a,b]\), with \(\mu([a,t])=F(t)\); in particular its possible atom at \(a\) is included.
+
+For \(f\in C^1([a,b])\) the functions
+\[
+ x\longmapsto f(b)-\int_a^b f'(t)q_{t,\varepsilon}(x)\,dt
+\]
+converge uniformly to \(f(x)\): replacing the ramp by \(\mathbf1_{\{x\le t\}}\) incurs error at most \(\varepsilon\|f'\|_\infty\). Since the integral is a supremum-norm Riemann integral, we can pass \(\ell\) inside. Dominated convergence then yields
+\[
+ \ell(f)=f(b)F(b)-\int_a^b f'(t)F(t)\,dt=\int_{[a,b]} f\,d\mu .
+\]
+The second equality follows by integrating \(f(x)=f(b)-\int_x^b f'(t)\,dt\) and applying Fubini. Uniform approximation by polynomials extends the identity to all continuous \(f\). For any representing measure, dominated convergence on the same ramps gives \(\mu([a,t])=F(t)\); these intervals determine the finite Borel measure uniquely.
+
+On a closed unbounded interval \(I\), choose a locally finite continuous partition of unity \((\psi_j)\) with compact interval supports \(K_j\) (piecewise linear hat functions on a unit grid suffice). On \(C(K_j)\) use the positive functional \(h\mapsto\ell(\psi_j h)\), extending the product by zero to \(I\). Its compact-interval measure \(\mu_j\) extends by zero off \(K_j\). The locally finite sum \(\sum_j\mu_j\) is finite on bounded intervals and represents \(\ell\) on compactly supported continuous functions, since for each such function only finitely many summands contribute. Uniqueness follows by approximating indicators of compact subintervals from above by continuous compactly supported ramps and then exhausting \(I\).
+
+\itemhead{Exercise 10}{Absolute continuity, singularity and total variation}{314}{c6-E10}
+Say a signed measure is carried by \(N\) if it vanishes on every measurable subset of \(N^c\). This is equivalent to the support convention of Section~4.2.
+
+\textbf{(a)} Take \(\mu\)-null carriers \(N_1,N_2\) of \(\nu_1,\nu_2\). Their union is a \(\mu\)-null carrier of \(\nu_1+\nu_2\), proving singularity. \textbf{(b)} Both measures vanish on every \(\mu\)-null measurable set if they are absolutely continuous with respect to \(\mu\); their sum does so too.
+
+\textbf{(c)} Whenever \(\nu\) is carried by \(N\), each measurable piece of a partition of a measurable \(E\subset N^c\) has \(\nu\)-measure zero. Taking the supremum of the sums of absolute values gives \(|\nu|(E)=0\). Thus disjoint carriers for \(\nu_1,\nu_2\) also carry their variations. \textbf{(d)} Since \(|\nu(E)|\le |\nu|(E)\), a \(|\nu|\)-null set is \(\nu\)-null. \textbf{(e)} If \(N\) is a \(\mu\)-null carrier for \(\nu\ll\mu\), then for each measurable \(E\), \(\nu(E)=\nu(E\cap N)=0\).
+
+\itemhead{Exercise 11}{The three components of a Stieltjes measure}{314}{c6-E11}
+\textbf{(i)} Use the increasing components from Chapter~3, Exercise~24 on bounded intervals. The jump component has derivative zero almost everywhere, as does the continuous singular component. Hence \(F_A'=F'\) almost everywhere. Absolute continuity of \(F_A\) gives
+\[
+ \mu_A((s,t])=F_A(t)-F_A(s)=\int_s^t F'(x)\,dx .
+\]
+The locally finite measures agree on all half-open bounded intervals, so uniqueness gives \(\mu_A=F'\,dx\) on the Borel sets. In particular \(\mu_A\ll m\). Its completion includes all Lebesgue measurable sets: each differs from a Borel set by a subset of a Borel \(m\)-null, hence \(\mu_A\)-null, set. With this interpretation the formula holds on each such set as well.
+
+\textbf{(ii)} For absolutely continuous \(F\) the same increment formula gives \(dF=F'\,dx\). Applying this measure identity first to indicators, then to simple functions, then by monotone convergence and the usual decomposition into signed or complex parts, gives \(\int f\,d\mu=\int f\,dF=\int f F'\,dx\) under the stated integrability assumptions.
+
+\textbf{(iii)} The jump measure is a sum of point masses at the at most countably many jumps, with masses equal to their sizes. It is carried by a Lebesgue null set. To handle the continuous component, decompose its locally finite measure by Lebesgue decomposition as \(\mu_C=h\,dx+\lambda_s\), where \(h\ge0\) is locally integrable and \(\lambda_s\perp m\). For each \(s<t\),
+\[
+ F_C(t)-F_C(s)=\mu_C((s,t])\ge\int_s^t h(x)\,dx .
+\]
+Thus \(F_C(t)-\int_0^t h(x)\,dx\) is increasing and its almost-everywhere derivative is nonnegative. As \(F_C'=0\) almost everywhere, we get \(-h\ge0\) almost everywhere. Hence \(h=0\) and \(\mu_C\perp m\). The union of null carriers for \(\mu_C\) and \(\mu_J\) carries their sum.
+
+\itemhead{Exercise 12}{A countable basis in polar coordinates}{315}{c6-E12}
+The polar map \((r,\gamma)\mapsto r\gamma\) is a homeomorphism onto \(\R^d\setminus\{0\}\), with inverse \(x\mapsto(|x|,x/|x|)\). Positive rational endpoints give a countable basis of intervals on \((0,\infty)\). On the sphere choose a countable dense set \(D\). The spherical caps of Euclidean radius \(1/n\) centered at points of \(D\) form a countable basis: given a point \(\gamma\) and a neighborhood containing its cap of radius \(\delta\), take \(2/n<\delta\) and a center within \(1/n\) of \(\gamma\). The products of these two kinds of basis sets form a countable basis of the product. Every open set is the union of the basis rectangles it contains.
+
+\itemhead{Exercise 13}{Completion of a Euclidean product measure}{315}{c6-E13}
+Write \(\mathcal L_j\) for the two Lebesgue \(\sigma\)-algebras and \(\mathcal P=\mathcal L_1\otimes\mathcal L_2\). Every rectangle \(A\times B\) with Lebesgue measurable sides is Lebesgue measurable in \(\R^d\). Indeed, replace the sides by Borel representatives modulo Borel null sets \(N_1,N_2\). The change in the rectangle lies in \((N_1\times\R^{d_2})\cup(\R^{d_1}\times N_2)\), a Borel null set by exhaustion with bounded boxes and Euclidean Fubini. Fubini on boxes and monotone convergence also give \(m(A\times B)=m_1(A)m_2(B)\), with \(0\cdot\infty=0\). Thus \(\mathcal P\) consists of Lebesgue measurable sets and \(m|_{\mathcal P}=m_1\times m_2\) by uniqueness of the \(\sigma\)-finite extension. Completeness of \(m\) proves one inclusion for the completed product.
+
+Conversely, \(\mathcal P\) contains every Borel set, since rational open boxes form a countable basis. Each Lebesgue measurable set differs from a Borel set by a subset of a Borel null set. The latter is product-null by the preceding equality, proving the reverse inclusion and equality of the completed measures.
+
+\itemhead{Exercise 14}{Finite products from measurable rectangles}{315}{c6-E14}
+Use \(0\cdot\infty=0\). For a box \(R=\prod_{j=1}^k E_j\), iteratively integrating its indicator in the order \(x_k,\ldots,x_1\) gives \(v(R)=\prod_j\mu_j(E_j)\). Finite disjoint unions of boxes form an algebra: partition each coordinate space by the finitely many sides occurring in the unions and their complements, then use the resulting disjoint grid. On this algebra define \(v\) by summing box volumes. The sum equals the iterated integral of the union's indicator by additivity, so it is independent of the representation. For disjoint algebra sets \(A_n\) with algebra union \(A\), apply monotone convergence successively in each variable to \(\sum_{n\le N}\mathbf1_{A_n}\uparrow\mathbf1_A\). This gives \(v(A)=\sum_n v(A_n)\). All intermediate functions for a finite grid are measurable simple functions with values in \([0,\infty]\), and their monotone limits are measurable. Theorem~1.5 extends this premeasure to \(\bigotimes_{j=1}^k\mathcal M_j\). Existence uses no \(\sigma\)-finiteness. When the factors are \(\sigma\)-finite, countably many finite-volume boxes cover the product and the extension is unique.
+
+\itemhead{Exercise 15}{The premeasure for countably many factors}{316}{c6-E15}
+First suppose that all factors have total mass one. Every member of the cylinder algebra is determined by the first \(m\) coordinates for some \(m\), where its base is a finite union of measurable boxes. Give it the measure of this base from Exercise~14. Adding unrestricted coordinates multiplies the mass by one, so passing to a common \(m\) shows that the definition is consistent and finitely additive.
+
+The countable-additivity issue is continuity from above at the empty set. Let \(C_n\) decrease in the cylinder algebra and suppose their masses tend to \(c>0\). For each \(m\ge0\) and prefix \(p=(x_1,\ldots,x_m)\), define \(u_{m,n}(p)\) by integrating \(\mathbf1_{C_n}\) in the remaining coordinates on which it depends, using the finite product. For \(m=0\) this is the mass of \(C_n\). These functions lie in \([0,1]\) and decrease in \(n\). This follows by evaluating two successive cylinders on a common finite coordinate set. Put \(u_m=\lim_n u_{m,n}\). By finite-coordinate integration and dominated convergence, for each fixed prefix,
+\[
+ u_m(p)=\int_{X_{m+1}}u_{m+1}(p,t)\,d\mu_{m+1}(t).
+\]
+Since \(u_0=c>0\), successively choose \(x_{m+1}\) so that \(u_{m+1}(x_1,\ldots,x_{m+1})>0\). The sequence so obtained belongs to every \(C_n\): as soon as its membership is determined by the first \(m\) coordinates, \(0<u_m\le u_{m,n}=\mathbf1_{C_n}\) on that prefix. Therefore cylinders in the algebra that decrease to the empty set have masses tending to zero. For a disjoint sequence with algebra union \(C\), apply this to the remainders after removing successively many terms from \(C\). Finite additivity then gives the premeasure property, so Theorem~1.5 supplies the product probability measure on the generated \(\sigma\)-algebra.
+
+In general collect the finitely many exceptional factors into a single finite product and construct the probability product on the other coordinates as above. Exercise~14 gives the product of these two spaces. Each original rectangular cylinder has exactly the prescribed mass by the box formula, so restriction to the cylinder algebra is the required premeasure. This also handles exceptional factors with zero or infinite total mass and requires no uniqueness assertion in the absence of \(\sigma\)-finiteness.
+
+\itemhead{Exercise 16}{Measure, convolution, and Fourier analysis on the torus}{316}{c6-E16}
+\textbf{(a)} Identify the torus with \(Q=(0,1]^d\) as a set. The product of the coordinate Lebesgue measures agrees with Euclidean Lebesgue measure on measurable boxes by Fubini. Exactly as in Exercise~13, the product \(\sigma\)-algebra contains all relative Borel sets and its completion contains all subsets of relative Borel null sets. Its completion is precisely Lebesgue measure on \(Q\). Use this completed measure, of total mass one, below.
+
+\textbf{(b)} On \(Q+k\), \(k\in\mathbb Z^d\), the periodic lift is the translate of \(f|_Q\). The tiles form a countable measurable partition. Thus measurability on \(Q\) gives Lebesgue measurability of the lift, and restriction gives the converse. Completion matters here. For example, in dimension two take a non-Lebesgue-measurable \(V\subset(0,1]\). Then \(V\times\{1\}\) is Lebesgue null in \(Q\) but does not belong to the uncompleted product, since the section at height one of every product-measurable set is measurable. For continuity, the torus has the quotient topology: a set \(U\subset\mathbb T^d\) is open exactly when its inverse image under \(q:\R^d\to\mathbb T^d\) is open. Applied to inverse images of open value sets, this gives continuity of \(f\) exactly when \(f\circ q\) is continuous.
+
+\textbf{(c)} Translations preserve the torus measure by the interval argument of Exercise~17 below. Reflection does as well, since it is coordinatewise reflection on \((0,1)\), apart from endpoints. Use Borel representatives of \(f,g\), so the joint integrand is measurable. Changes on null sets leave the integral unchanged wherever defined, since for each \(x\) both \(y\mapsto y\) and \(y\mapsto x-y\) preserve null sets. Tonelli gives
+\[
+ \int_{\mathbb T^d}\int_{\mathbb T^d}|f(x-y)g(y)|\,dy\,dx=\|f\|_1\|g\|_1.
+\]
+Thus absolute convergence holds almost everywhere and \(\|f*g\|_1\le\|f\|_1\|g\|_1\). In the defining integral substitute \(t=x-y\), which preserves measure. This gives \(f*g=g*f\) almost everywhere.
+
+\textbf{(d)} Set \(e_n(x)=e^{2\pi i n\cdot x}\). The preceding absolute bound permits Fubini. Substituting \(u=x-y\) in the inner integral yields
+\[
+ \int(f*g)(x)\overline{e_n(x)}\,dx
+ =\int g(y)\overline{e_n(y)}\,dy\int f(u)\overline{e_n(u)}\,du=b_na_n .
+\]
+
+\textbf{(e) Corrected Parseval formula.} Coordinatewise integration shows \((e_n,e_m)=\mathbf1_{n=m}\). For completeness, use induction on \(d\), starting with the known Fourier basis on the circle. If \(f\in L^2(\mathbb T^d)\) is orthogonal to all characters, for each \(k\in\mathbb Z\) set \(h_k(x')=\int f(x',t)e^{-2\pi ikt}\,dt\) for almost every \(x'\). By Cauchy--Schwarz and Fubini, \(h_k\in L^2(\mathbb T^{d-1})\). All its Fourier coefficients vanish, so induction gives \(h_k=0\) almost everywhere. Taking a single full-measure set for all \(k\), one-dimensional completeness gives \(f(x',\cdot)=0\) in \(L^2\) there. Thus \(f=0\). Parseval now yields
+\[
+ \|f\|_{L^2(\mathbb T^d)}^2=\sum_{n\in\mathbb Z^d}|a_n|^2 .
+\]
+The printed formula omits the square on the left. The constant function \(f=2\) gives \(2\) on the printed left and \(4\) on the right.
+
+\textbf{(f)} Take \(g_\varepsilon=\varepsilon^{-d}\mathbf1_{(0,\varepsilon]^d}\) on \(Q\), \(0<\varepsilon<1\). It has integral one, so the uniform continuity of \(f\) gives uniform convergence of \(f*g_\varepsilon\) to \(f\). With the convention in (d), the coefficient \(b_n\) of \(g_\varepsilon\) uses \(e^{-2\pi i n\cdot x}\); the sign in the last line of the printed hint is reversed. Both functions are in \(L^2\), hence (e) and Cauchy--Schwarz give \(\sum_n|a_nb_n|<\infty\). The series \(\sum_n a_nb_n e_n\) therefore converges uniformly to a continuous function. Its coefficients agree with those of \(f*g_\varepsilon\) by (d), so (e) gives equality almost everywhere; both functions are continuous, giving equality everywhere. First choose \(\varepsilon\) small and then truncate this absolutely convergent series. This supplies the desired uniform approximation.
+
+\itemhead{Exercise 17}{Torus rotations preserve measure}{317}{c6-E17}
+On \((0,1]\) reduce the translation parameter modulo one to \(t\in[0,1)\). Split any measurable set at \(1-t\). The two pieces translate in the fundamental interval by \(t\) and \(t-1\), respectively, into disjoint pieces of unchanged Lebesgue length. Hence the circle rotation preserves measure in both directions. In \(d\) dimensions inverse images of rectangles are products of the coordinate inverse images. The pullback \(E\mapsto\mu(\tau^{-1}E)\) is a probability measure agreeing with the product measure on all such rectangles, hence on their generated \(\sigma\)-algebra by uniqueness. An inverse image of a subset of a product-null set is contained in the inverse image of that null set, so the equality extends to the completion.
+
+\itemhead{Exercise 18}{An exactly invariant representative}{317}{c6-E18}
+Write \(E_n=\tau^{-n}E\). Measure preservation gives \(\mu(E_n\mathbin{\triangle}E_{n+1})=\mu(E\mathbin{\triangle}\tau^{-1}E)=0\). Outside the null union of these successive symmetric differences, all the indicators \(\mathbf1_{E_n}\) agree with \(\mathbf1_E\). Thus \(E'=\limsup_{n\to\infty}E_n\) is measurable and agrees with \(E\) almost everywhere. Inverse image commutes with countable unions and intersections, so \(\tau^{-1}E'=\limsup_n E_{n+1}=E'\) as sets. Neither invertibility nor finiteness of the measure enters this argument.
+
+\itemhead{Exercise 19}{Invariant measures absolutely continuous with respect to an ergodic probability}{317}{c6-E19}
+First let \(\nu\) be a finite positive invariant measure with \(\nu\ll\mu\), and assume \(\tau\) is ergodic. For any measurable \(E\), Corollary~5.6 gives \(A_n\mathbf1_E\to\mu(E)\) almost everywhere for \(\mu\), hence also for \(\nu\). The averages are bounded by one, and invariance of \(\nu\) gives \(\int A_n\mathbf1_E\,d\nu=\nu(E)\). Dominated convergence proves \(\nu(E)=\nu(X)\mu(E)\).
+
+The chapter's \(\sigma\)-finite convention suffices as well. If \(\nu\) is nonzero and \(\sigma\)-finite, some \(B\) has \(0<\nu(B)<\infty\), and then \(\mu(B)>0\) by absolute continuity. Applying Fatou to the same averages for this \(B\) gives \(\mu(B)\nu(X)\le\nu(B)<\infty\). The finite case therefore applies. Without any finiteness convention the measure that assigns infinity to every set of positive \(\mu\)-measure and zero to null sets is an exception to the finite-scalar conclusion.
+
+Conversely, if \(E\) is invariant modulo null sets and \(0<\mu(E)<1\), define \(\nu(B)=\mu(B\cap E)\). Replacing \(E\) with \(\tau^{-1}E\) modulo null sets proves \(\nu(\tau^{-1}B)=\nu(B)\). Its density \(\mathbf1_E\) is nonconstant, contradicting the stated property. This proves the equivalence.
+
+\itemhead{Exercise 20}{Mixing from indicator functions to all square-integrable functions}{317}{c6-E20}
+Use the probability normalization of Section~5.4. In fact, on a nonzero \(\sigma\)-finite space the hypothesis forces \(\mu(X)=1\): set \(E=X\) and take \(0<\mu(F)<\infty\). For indicators, with the first argument of the inner product linear,
+\[
+ (T^n\mathbf1_E,\mathbf1_F)=\mu(\tau^{-n}E\cap F)
+ \longrightarrow \mu(E)\mu(F).
+\]
+By sesquilinearity the claimed limit follows for pairs of simple functions. Choose simple \(s,t\) converging in \(L^2\) to \(f,g\). Because \(T\) is an isometry,
+\[
+ |(T^nf,g)-(T^ns,t)|\le\|f-s\|_2\|g\|_2+\|s\|_2\|g-t\|_2 .
+\]
+The same bound holds for the difference of the two limiting products, since \(\|1\|_2=1\). Approximation gives the assertion for all \(f,g\).
+
+\itemhead{Exercise 21}{Ergodic and uniquely ergodic torus translations}{317}{c6-E21}
+Let \(e_k(x)=e^{2\pi i k\cdot x}\) for \(k\in\mathbb Z^d\). Rational independence as stated is equivalent to \(k\cdot\alpha\notin\mathbb Z\) for every nonzero \(k\). When it fails, some nonconstant \(e_k\) is invariant, so Lebesgue measure is not ergodic.
+
+\textbf{(a)} Under rational independence, the constant character is fixed and for \(k\ne0\) the geometric sum gives
+\[
+ |A_m e_k(x)|\le \frac{2}{m|1-e^{2\pi i k\cdot\alpha}|}.
+\]
+Thus \(A_m p\to\int p\,dx\) uniformly for every trigonometric polynomial \(p\). Exercise~16(f) supplies uniform approximation of continuous \(f\) by such polynomials. Since \(A_m\) and integration both have uniform norm at most one, \(A_mf\to\int f\,dx\) uniformly, in particular at every point. Ergodicity for Lebesgue measure follows also on \(L^2\): an invariant function has coefficient zero at each \(k\ne0\) by the translation formula and the independence condition. By completeness of the characters it is constant almost everywhere.
+
+\textbf{(b)} If \(\rho\) is any invariant Borel probability, then \(\int f\,d\rho=\int A_m f\,d\rho\to\int f\,dx\) for continuous \(f\). Continuous functions determine finite Borel measures on the compact torus (continuous functions decreasing to a closed-set indicator suffice). Therefore \(\rho\) is Lebesgue measure. The same uniqueness holds on its completed sigma-algebra by sandwiching each measurable set between Borel sets of equal measure.
+
+\itemhead{Exercise 22}{The Bernoulli shift and disjoint coordinate blocks}{317}{c6-E22}
+\textbf{(a)} A rectangle cylinder with given constraints on coordinates \(j_1,\ldots,j_r\) pulls back under \(\tau\) to the same constraints on \(j_1+1,\ldots,j_r+1\). Its product measure is unchanged. The pullback is measurable, and uniqueness of finite measures on the generating cylinder algebra gives invariance on the product sigma-algebra. Pullbacks of subsets of measurable null sets are contained in measurable null sets, so invariance also extends to the completion.
+
+\textbf{(b)} For cylinder-algebra sets \(C,D\), the coordinates determining \(\tau^{-n}C\) are disjoint from those determining \(D\) for all sufficiently large \(n\). Finite product independence gives \(\mu(\tau^{-n}C\cap D)=\mu(C)\mu(D)\). The parentheses in the printed hint need this correction: \(\mu(\tau^{-n}(C\cap D))=\mu(C\cap D)\) for every \(n\). For instance, in the fair binary shift take \(C=D=\{x_1=1\}\).
+
+Every product-measurable set is approximable in symmetric-difference measure by cylinder-algebra sets. Indeed the class so approximable is closed under complements and finite unions. For countable unions first truncate the union, using finiteness of the measure, then approximate the finite union. Completion preserves this approximation. Given \(E,F\), choose approximants \(C,D\). The intersection measures differ by at most \(\mu(E\triangle C)+\mu(F\triangle D)\), by invariance, and the products of the measures differ by at most the same amount. This proves mixing. For invariant \(E\), mixing gives \(\mu(E)=\mu(E)^2\), proving ergodicity.
+
+\textbf{(c)} In the binary example the constant zero and constant one sequences are two distinct fixed points. The Dirac measures at these points are distinct invariant probabilities. For a one-sided shift the singleton of a fixed point can have a larger preimage: it is the fixed point itself that gives an invariant Dirac measure. On the two-sided product indexed by \(\mathbb Z\), the shift is bijective with measurable inverse, the right shift. The cylinder calculation applies in both directions and gives a measure-preserving isomorphism.
+
+\itemhead{Exercise 23}{Binary expansions as a measure-space isomorphism}{318}{c6-E23}
+\textbf{(a)} Delete from \([0,1]\) the countable set \(Z_2\) of dyadic rationals, including both endpoints, and from the bit space the countable set \(Z_1\) of sequences eventually zero or eventually one. The ordinary binary construction gives an expansion for each remaining number. If two expansions first differ at position \(j\), the difference \(2^{-j}\) can be cancelled only by taking opposite constant tails, since \(\sum_{k>j}2^{-k}=2^{-j}\). This proves bijectivity off the two exceptional sets. Both sets are null, since each specified infinite sequence has measure at most \(2^{-n}\) for every \(n\).
+
+\textbf{(b)} Each first-\(n\)-digit cylinder has measure \(2^{-n}\); up to dyadic endpoints it corresponds to the dyadic interval of that length with the specified prefix. Thus the pushforward equals Lebesgue measure on the Borel sets by uniqueness on the dyadic algebra. On the complements of the exceptional sets both the map and its inverse are Borel: the series for \(D\) converges uniformly, and the bits of the inverse are constant on the corresponding open dyadic intervals. Images as well as preimages of Borel sets there are therefore Borel, with equal measure. This isomorphism carries Borel null sets to Borel null sets off the exceptions. Completing both sides, and restoring the countable exceptional sets, proves for every \(E\subset X\) the claimed equivalence of measurability and the identity \(\mu(E)=m(D(E))\) whenever measurable. Alterations on the exceptional sets change the image only on \(Z_2\).
+
+Completion matters if the product sigma-algebra is taken to consist only of Borel sets. A Cantor null subset of \([0,1]\) with its dyadic points removed has a non-Borel subset \(N\) (by cardinality). Its inverse image is non-Borel by the Borel isomorphism just proved, although its image \(N\) is Lebesgue measurable.
+
+\textbf{(c)} The series gives \(D(\tau x)=2D(x)-x_1\). Off the exceptional sets this is exactly doubling modulo one. Hence the two transformations agree under this identification modulo null sets.
+
+\itemhead{Exercise 24}{Multiplication on the circle and digit frequencies}{318}{c6-E24}
+\textbf{(a)} Work on \(\R/\mathbb Z\), assigning the endpoint its chosen representative in \((0,1]\). For a measurable \(E\subset[0,1)\) the preimage consists of the disjoint translates \((E+j)/m\), \(j=0,\ldots,m-1\), each of Lebesgue measure \(|E|/m\). Thus \(\tau_m\) preserves Lebesgue measure.
+
+\textbf{(b)} Write \(e_k(x)=e^{2\pi i kx}\). With \(Tf=f\circ\tau_m\) one has \((T^n e_k,e_l)=\mathbf1_{\{m^n k=l\}}\), whose limit is \(\mathbf1_{\{k=0\}}\mathbf1_{\{l=0\}}\). This gives the mixing identity for trigonometric polynomials. Their \(L^2\) density and the isometry of \(T\) extend it to all \(L^2\) pairs as in Exercise~20. Mixing implies ergodicity by taking indicators of invariant sets.
+
+\textbf{(c)} Discard the countable points with ambiguous expansions and endpoints. Digit \(j\) is \(k\) precisely when \(\tau_m^{j-1}x\in I_k=[k/m,(k+1)/m)\). The pointwise ergodic theorem applied to the finitely many indicators \(\mathbf1_{I_k}\) shows simultaneously for every \(0\le k<m\) that
+\[
+ \frac{\#\{1\le j\le N:a_j=k\}}{N}
+ = A_N\mathbf1_{I_k}(x)\longrightarrow |I_k|=\frac1m
+ \qquad\text{for almost every }x .
+\]
+The counting cutoff and the denominator both use \(N\). The same proof with an interval of length \(m^{-r}\) gives frequency \(m^{-r}\) for every word of length \(r\), simultaneously over the countably many words.
+
+\itemhead{Exercise 25}{The Hilbert-space mean ergodic theorem for contractions}{318}{c6-E25}
+Let \(T\) be a contraction on a Hilbert space. By the dual characterization of the norm, \(T^*\) is also a contraction. If \(Tu=u\), then \(\operatorname{Re}(T^*u,u)=\|u\|^2\) and
+\[
+ \|T^*u-u\|^2=\|T^*u\|^2-2\operatorname{Re}(T^*u,u)+\|u\|^2\le0 .
+\]
+Interchanging \(T,T^*\) gives \(\ker(I-T)=\ker(I-T^*)\). Hence the orthogonal complement of the fixed space is \(\overline{\operatorname{ran}(I-T)}\). The averages \(A_n=n^{-1}\sum_{k=0}^{n-1}T^k\) fix every fixed vector. On a vector \((I-T)v\) they give \((v-T^nv)/n\), of norm at most \(2\|v\|/n\). Since \(\|A_n\|\le1\), convergence to zero extends to the range closure. Orthogonal decomposition gives norm convergence to the orthogonal projection onto \(\ker(I-T)\).
+
+\itemhead{Exercise 26}{Maximal and pointwise estimates on an infinite measure space}{318}{c6-E26}
+Write \(Mf=\sup_n A_n|f|\). By the weak \((1,1)\) maximal ergodic theorem (Theorem~5.3) and the split at \(|f|=t/2\),
+\[
+ \mu\{Mf>t\}\le \frac{2A}{t}\int_{\{|f|>t/2\}}|f|\,d\mu .
+\]
+Indeed the low part has maximal function at most \(t/2\), and the high part is integrable for \(f\in L^2\). Multiplication by \(2t\), integration in \(t>0\), and Tonelli give \(\|Mf\|_2^2\le8A\|f\|_2^2\).
+
+\textbf{(a)} Let \(Tg=g\circ\tau\) and \(P\) denote the orthogonal projection of \(L^2\) onto the fixed space. By Exercise~25 the functions \(v+(I-T)g\), where \(Tv=v\) and \(g\in L^2\cap L^\infty\), are dense in \(L^2\). Here bounded truncations approximate every \(L^2\) function. Their averages converge pointwise almost everywhere, by the telescoping formula and \(|g(\tau^n x)|/n\le\|g\|_\infty/n\) off a countable union of null preimages. Write \(\omega(f)=\lim_{N\to\infty}\sup_{j,k\ge N}|A_jf-A_kf|\). For any such approximant \(h\), \(\omega(f)\le2M(f-h)\) almost everywhere. Chebyshev and the strong maximal bound imply \(\mu\{\omega(f)>\delta\}\le32A\|f-h\|_2^2/\delta^2\), which tends to zero. Thus the averages converge almost everywhere. Their \(L^2\) limit is \(Pf\) by the mean ergodic theorem, so an almost everywhere convergent subsequence identifies their pointwise limit as \(Pf\).
+
+\textbf{(b)} Bounded truncations approximate \(f\in L^1\) in \(L^1\) and lie in \(L^1\cap L^2\). For any such approximant \(h\), part (a) and the weak maximal bound imply \(\mu\{\omega(f)>\delta\}\le 2A\|f-h\|_1/\delta\). This gives almost everywhere convergence to a finite function \(P'f\). The limit is invariant, since \(TA_n f=((n+1)A_{n+1}f-f)/n\) and preimages of null sets are null. Fatou and the \(L^1\)-contraction of each \(A_n\) give \(\|P'f\|_1\le\|f\|_1\). Thus \(P'\) is the contractive \(L^1\) extension of \(P\) on \(L^1\cap L^2\). The averages need not converge in \(L^1\) itself: for translation on \(\mathbb Z\) with counting measure and \(f=\mathbf1_{\{0\}}\), they tend pointwise to zero and have \(L^1\)-norm one.
+
+\itemhead{Exercise 27}{A moving-spike sequence with bounded integrals}{319}{c6-E27}
+For the \(L^2\) assertion, \(\sum_n\int |f_n/n|^2\le\sum_n n^{-2}<\infty\), so \(f_n/n\to0\) almost everywhere. For the \(L^1\) example work on \([0,1]\). For \(n\ge3\) put \(\ell_n=1/(n\log n)\). Since \(\sum\ell_n=\infty\), divide these indices into successive finite blocks, ending each block as soon as its length sum reaches one. Within a block place closed intervals of lengths \(\ell_n\) consecutively from zero for all indices except the last. Place the last interval at \([1-\ell_n,1]\). By the stopping rule the last meets the preceding union and each block covers \([0,1]\). For these intervals \(I_n\), set \(f_n=n\log n\,\mathbf1_{I_n}\), taking \(f_1=f_2=0\). Then \(\|f_n\|_1=1\) for \(n\ge3\) and every \(x\) belongs to at least one \(I_n\) per block. On those indices \(f_n(x)/n=\log n\), proving infinite limsup at every point.
+
+\itemhead{Exercise 28}{A divergent Borel--Cantelli conclusion after mixing translates}{319}{c6-E28}
+Write \(p_n=\mu(E_n)\). Choose \(m_n\) inductively, increasing, and put \(B_n=\tau^{-m_n}E_n\). At stage \(n\), mixing against each of the finitely many earlier \(B_j\) allows \(m_n\) so large that
+\[
+ |\mu(B_n\cap B_j)-p_np_j|\le 2^{-n}/n\qquad (j<n).
+\]
+Invariance gives \(\mu(B_n)=p_n\). For fixed \(r\) put \(S=\sum_{n=r}^N\mathbf1_{B_n}\), \(s=\sum_{n=r}^Np_n\). Squaring and using the covariance bounds yields
+\[
+ \int (S-s)^2\,d\mu\le s+2\sum_{n=r}^N (n-r)2^{-n}/n\le s+2.
+\]
+Thus \(\mu\{S=0\}\le(s+2)/s^2\) whenever \(s>0\). For fixed \(r\), \(s\to\infty\) as \(N\to\infty\), so \(\bigcup_{n\ge r} B_n\) has full measure. Taking the countable intersection over \(r\) gives the asserted full-measure limsup.
+
+\clearpage
+\collection{Problems}{ch6pr}
+\itemhead{Problem 1}{Change of variables for a differentiable bijection}{319}{c6-P01}
+\textbf{(a)} A \(C^1\) map is Lipschitz on each closed ball contained in its open domain. Such balls give a countable cover of \(O\), so \(\Phi\) maps Lebesgue null sets to null sets: on a Lipschitz piece, a cube cover gives a cover of its image by balls whose total volume is bounded by a constant times the total cube volume. By inner regularity and exhaustion, every measurable \(E\subset O\) is a countable union of compact sets together with a null set. The compact images and the null remainder give measurability of \(\Phi(E)\).
+
+\textbf{(b)} Set \(\nu(E)=m(\Phi(E))\). Injectivity gives countable additivity. Part (a) gives absolute continuity, and compact sets have finite \(\nu\)-measure. By Radon--Nikodym and Lebesgue differentiation, the density at almost every \(x\) equals the limit of \(\nu(B(x,r))/m(B(x,r))\) as \(r\downarrow0\). We compute this limit even at a singular point. Write \(A=D\Phi(x)\), \(B=B(0,1)\), and \(K_r=(\Phi(x+rB)-\Phi(x))/r\). Differentiability gives
+\[
+ K_r\subset A\overline B+\varepsilon_r\overline B,\qquad \varepsilon_r\longrightarrow0 .
+\]
+The volumes on the right tend to \(m(A\overline B)=|\det A|m(B)\), by continuity of volume on decreasing compact neighborhoods. If \(A\) is singular, this gives a zero limit. If \(A\) is invertible, the inverse function theorem gives a local inverse with derivative \(A^{-1}\) at \(\Phi(x)\). For fixed \(0<\eta<1\) and \(|h|\le1-\eta\),
+\[
+ \Phi^{-1}(\Phi(x)+rAh)=x+rh+o(r)
+\]
+uniformly in \(h\), so \((1-\eta)AB\subset K_r\) for small \(r\). Letting \(\eta\downarrow0\) proves the matching lower bound. Thus \(d\nu=J\,dx\), where \(J=|\det D\Phi|\). The multiplicative inclusions in the printed hint can fail at singular points: \(x\mapsto x^3\) maps an interval centered at zero to a nondegenerate interval although its derivative there is zero.
+
+\textbf{(c)} For Borel \(A'\subset O'\), apply (b) to \(E=\Phi^{-1}(A')\). The integration formula follows for Borel functions by simple approximation, monotone convergence, and taking positive and negative parts. For a Lebesgue integrable \(f\), use a Borel representative and apply the formula also to \(|f|\). Equivalently set the weighted integrand equal to zero on \(\{J=0\}\). Indeed, for a Borel null set \(N\subset O'\), (b) gives \(\int_{\Phi^{-1}(N)}J\,dx=0\), so changing representatives affects the weighted integrand only on a null set. Consequently
+\[
+ \int_{O'} f(y)\,dy=\int_O f(\Phi(x))J(x)\,dx .
+\]
+
+\itemhead{Problem 2}{Invariance of hyperbolic area}{320}{c6-P02}
+For \(\Phi(z)=(az+b)/(cz+d)\), \(a,b,c,d\in\R\) and \(ad-bc=1\), the denominator is nonzero in the upper half-plane. Direct calculation gives
+\[
+ \operatorname{Im}\Phi(z)=\frac{\operatorname{Im}z}{|cz+d|^2},\qquad
+ \Phi'(z)=(cz+d)^{-2},\qquad J_{\R^2}\Phi(z)=|cz+d|^{-4}.
+\]
+The inverse matrix gives an inverse on the same half-plane. By Problem~1 and monotone truncation, for every measurable \(E\),
+\[
+ \int_{\Phi(E)}\frac{du\,dv}{v^2}
+ =\int_E\frac{|cz+d|^{-4}}{(y/|cz+d|^2)^2}\,dx\,dy
+ =\int_E\frac{dx\,dy}{y^2}.
+\]
+
+\itemhead{Problem 3}{Tubular volume of a graph and surface measure on the sphere}{320}{c6-P03}
+\textbf{(a)} First take a ball \(B\) whose closure is contained in \(\Omega\). Let \(H_\delta(x)\) be the set of heights \(t\) for which \((x,t)\) is within \(\delta\) of the graph over \(B\). A nonempty section is an interval: it is the image of the connected set \((B\cap B(x,\delta))\times(-1,1)\) under the continuous map
+\[
+ (u,v)\longmapsto F(u)+v\sqrt{\delta^2-|u-x|^2}.
+\]
+For fixed \(x\in B\), all \(u=x+\delta h\), \(|h|<1\), are allowed for small \(\delta\). Uniformly in \(h\), \(F(x+\delta h)=F(x)+\delta\nabla F(x)\cdot h+o(\delta)\). The upper endpoint of \(H_\delta(x)\), minus \(F(x)\) and divided by \(\delta\), therefore tends to
+\[
+ \sup_{|h|\le1}\big(\nabla F(x)\cdot h+\sqrt{1-|h|^2}\big)
+   =\sqrt{1+|\nabla F(x)|^2},
+\]
+by Cauchy--Schwarz, with equality in the direction of \((\nabla F(x),1)\). The lower endpoint gives the negative of this value. For \(x\notin\overline B\) the section is eventually empty. If \(L=\sup_{\overline B}|\nabla F|\), the oscillation of \(F\) on \(B\cap B(x,\delta)\) is at most \(2L\delta\), so \(|H_\delta(x)|/(2\delta)\le L+1\). For \(\delta<1\) the sections vanish outside a fixed bounded base set. Since \(\partial B\) is null, Fubini and dominated convergence give the tube formula.
+
+\emph{Scope of the ball assumption.} If the ball may reach the boundary of \(\Omega\), the result can fail. In base dimension two take \(B=\Omega=B(0,1)\). On disjoint discs centered at \(x_j=(1-2^{-j},0)\) of radii \(r_j=2^{-3j-4}\), place smooth bumps of heights \(j\), \(j\ge1\). Explicitly sum \(j\eta((x-x_j)/r_j)\), where \(\eta\ge0\) is smooth, supported in the unit disc, and \(\eta(0)=1\). The sum is locally finite and
+\[
+ \int_B\sqrt{1+|\nabla F|^2}\,dx\le |B|+\|\nabla\eta\|_1\sum_{j\ge1}jr_j<\infty .
+\]
+The graph points over the centers have distinct integer heights. Their disjoint radius-\(\delta\) balls lie in the tube for \(0<\delta<1/2\), so its volume is infinite. The same construction works on a strictly larger open ball internally tangent to \(B\) at \((1,0)\), by extension by zero.
+
+\textbf{(b)} For the hemisphere \(F(x)=\sqrt{1-|x|^2}\), so \(\sqrt{1+|\nabla F|^2}=1/F\). The map \((x,r)\mapsto r(x,F(x))\), \(|x|<1\), \(0<r<1\), is a smooth bijection onto the open upper half-ball. Its absolute Jacobian is
+\[
+ r^{d-1}|F(x)-x\cdot\nabla F(x)|=r^{d-1}/F(x).
+\]
+For each Borel base set \(E\), the sector definition in Section~3.2 and Problem~1 give
+\[
+ \sigma(\widehat E)=d\int_E\int_0^1\frac{r^{d-1}}{F(x)}\,dr\,dx
+ =\int_E\frac{dx}{F(x)}=\mu(\widehat E).
+\]
+
+\textbf{(c)} In dimension three \((\theta,\varphi)\mapsto x=(\sin\theta\cos\varphi,\sin\theta\sin\varphi)\) has absolute Jacobian \(\sin\theta\cos\theta\) for \(0<\theta<\pi/2\), while \(F(x)=\cos\theta\). This gives \(d\sigma=\sin\theta\,d\theta\,d\varphi\). The pole and seam are null by the density in (b). Reflection gives the same expression for the lower hemisphere with \(\pi/2<\theta<\pi\), and the equator is null by its sector volume.
+
+\itemhead{Problem 4*}{Uniqueness of rotation-invariant spherical measure}{321}{c6-P04}
+For \(d\ge2\), rotations act transitively on the sphere. Let \(C_r(x)=\{y\in S^{d-1}:|x-y|<r\}\), \(0<r<1\). Rotation invariance makes \(\mu(C_r(x))=a_r\) and \(\sigma(C_r(x))=s_r>0\) independent of \(x\). Integrating the cap indicator with respect to \(\sigma(dx)\mu(dy)\) in both orders gives \(a_r\sigma(S^{d-1})=s_r\mu(S^{d-1})\). Put \(c=\mu(S^{d-1})/\sigma(S^{d-1})\). For continuous \(f\), its cap average \(A_rf(x)=s_r^{-1}\int_{C_r(x)} f\,d\sigma\) tends uniformly to \(f\) by uniform continuity. Fubini gives
+\[
+ \int A_rf\,d\mu=\frac{a_r}{s_r}\int f\,d\sigma=c\int f\,d\sigma .
+\]
+Let \(r\downarrow0\). Equality on continuous functions gives equality on each nonempty closed \(K\) using the bounded approximants \(\max(0,1-n\operatorname{dist}(x,K))\downarrow\mathbf1_K\), and then on all Borel sets by finite-measure uniqueness. In dimension one the same result on \(S^0=\{-1,1\}\) requires invariance under interchange of the points. If rotation means only \(SO(1)\), invariance is vacuous and \(\delta_1\) is a counterexample.
+
+\itemhead{Problem 5*}{Positive functionals on continuous functions of bounded support}{321}{c6-P05}
+\emph{The forward implication needs a hypothesis.} On \(X=(0,1)\) with its usual metric and Lebesgue measure, \(X\) itself is a closed ball in the relative metric. Hence \(f(x)=1/x\) belongs to the printed space while \(\int f=\infty\). The forward assertion requires every function in this space to be integrable. A sufficient geometric hypothesis is that \(X\) be proper (all closed bounded balls compact): each such function is then bounded, its support has finite measure, and integration gives a finite positive linear functional.
+
+\emph{The converse holds on every metric space for the printed space.} Work over the reals and take \(X\ne\varnothing\); the complex case follows by taking real and imaginary parts. Write \(V\) for the space of all continuous real functions with support in some closed ball, and let \(L:V\to\R\) be positive. Each ball of radius \(R\) centered at \(x_0\) admits a cutoff \(b\in V\) equal to one on it, for instance \(b(x)=\min(1,(R+1-d(x,x_0))_+)\).
+
+First suppose \(f_n\in V\) and \(f_n\downarrow0\) pointwise. Choose \(b=1\) on the support of \(f_1\). For \(\varepsilon>0\), the sum \(H=\sum_{n\ge1}(f_n-\varepsilon)_+\) is locally finite: near each point some \(f_N<\varepsilon\), hence so are all later terms. Thus \(H\in V\), even when unbounded. Positivity gives
+\[
+ 0\le L(f_n)\le\varepsilon L(b)+L((f_n-\varepsilon)_+)
+ \le\varepsilon L(b)+L(H)/n.
+\]
+Send \(n\to\infty\) and then \(\varepsilon\downarrow0\) to obtain \(L(f_n)\downarrow0\).
+
+For any \(E\subset X\) put
+\[
+ \mu^*(E)=\inf\left\{\sum_{j\ge1}L(g_j):\ g_j\in V,\ g_j\ge0,\
+                             \sum_{j\ge1}g_j\ge\mathbf1_E\right\}.
+\]
+This is an outer measure by concatenation of covers, and the cutoffs give finiteness on balls. If \(A,B\) are nonempty sets at positive distance, the continuous function \(\theta(x)=d(x,B)/(d(x,A)+d(x,B))\) equals one on \(A\) and zero on \(B\). Splitting any cover of \(A\cup B\) into \(\theta g_j\) and \((1-\theta)g_j\) proves additivity on such pairs. By the metric outer-measure theorem of Section~1 the Borel restriction \(\mu\) of \(\mu^*\) is a measure.
+
+If \(0\le h\le\mathbf1_E\) with \(h\in V\), any covering series above satisfies \((h-\sum_{j=1}^Ng_j)_+\downarrow0\). The continuity just proved gives \(L(h)\le\sum_j L(g_j)\), hence \(L(h)\le\mu^*(E)\). Conversely \(h\in V\) and \(h\ge\mathbf1_E\) imply \(\mu^*(E)\le L(h)\). For bounded \(f\ge0\) in \(V\), set \(h_j=\min(1,(nf-j)_+)\) for \(j=0,1,\ldots\). These vanish for \(j>n\|f\|_\infty\), sum to \(nf\), and satisfy
+\[
+ \mathbf1_{\{f\ge(j+1)/n\}}\le h_j\le\mathbf1_{\{f>j/n\}} .
+\]
+Consequently \(L(f)\) and \(\int f\,d\mu\) lie between the same two level sums, whose difference is at most \(\mu(\{f>0\})/n\). The numerator is finite by bounded support. Thus they agree. For unbounded \(f\ge0\) use \((f-n)_+\downarrow0\) for \(L\) and monotone convergence of \(\min(f,n)\) for \(\mu\). Taking positive and negative parts proves the representation on \(V\).
+
+Finally, for each open \(G\) and a fixed \(x_0\in X\), the functions \(\min(1,(n-d(x,x_0))_+)\min(1,n d(x,G^c))\) increase to \(\mathbf1_G\); for \(G=X\) use one as the second factor. All representing measures therefore agree on open sets. These form an intersection-stable generating class with a countable exhaustion by balls of finite measure, proving uniqueness.
+
+\itemhead{Problem 6}{Ergodicity and mixing for toral automorphisms}{321}{c6-P06}
+\textbf{(a)} Write \(m\) for normalized Lebesgue measure on \(\mathbb T^d\), and \(e_n(x)=e^{2\pi i n\cdot x}\) for \(n\in\mathbb Z^d\). The matrices \(A\) and \(A^{-1}\) have integer entries and give mutually inverse continuous maps on the torus. Put \(B=A^{\mathsf T}\). Since \(e_n\circ A=e_{Bn}\) and \(Bn=0\) precisely when \(n=0\), integration against \(A_*m\) and against \(m\) gives the same result on each character. Trigonometric polynomials are uniformly dense in the continuous functions. Thus the two finite Borel measures agree, and the equality extends to the Lebesgue completion by taking Borel null supersets. The same argument applies to \(A^{-1}\).
+
+\textbf{(b)} Suppose first that no eigenvalue of \(A\) is a root of unity. For every \(n\ne0\) the vectors \(B^k n\), \(k\ge0\), are distinct. A repetition would give \(B^q n=n\) for some \(q\ge1\) by invertibility, forcing an eigenvalue of \(B\), and hence of \(A\), to have \(q\)-th power one. For any fixed \(n,m'\in\mathbb Z^d\),
+\[
+ \int_{\mathbb T^d}e_n(A^k x)\overline{e_{m'}(x)}\,dm(x)
+ =\mathbf1_{\{B^k n=m'\}}.
+\]
+If \(n\ne0\), the right side is zero for all sufficiently large \(k\). If \(n=0\), it equals \(\mathbf1_{\{m'=0\}}\). By linearity, the correlations of trigonometric polynomials thus converge to the product of their means (with conjugation on the second). Their \(L^2\) density, Cauchy--Schwarz and the isometry in (a) pass this conclusion to all \(L^2\) functions. Taking indicators proves mixing. In particular, an invariant set of measure \(t\) satisfies \(t=t^2\), giving ergodicity.
+
+Conversely, if an eigenvalue is a \(q\)-th root of unity, the integer matrix \(B^q-I\) is singular. Row reduction over \(\mathbb Q\) and clearing denominators produce a nonzero \(n\in\mathbb Z^d\) with \(B^q n=n\). Its orbit \(O=\{B^j n:j\ge0\}\) is finite and contains no zero. The invariant trigonometric polynomial \(\sum_{v\in O}e_v\) has mean zero and squared \(L^2\) norm \(|O|\), so it is nonconstant. A nonconstant real or imaginary part has a superlevel set of measure strictly between zero and one. This excludes ergodicity and hence also mixing.
+
+\textbf{(c)} Zero is a fixed point. Its unit point mass and \(m\) are distinct invariant Borel probability measures for every \(d\ge1\).
+
+\itemhead{Problem 7*}{The maximal ergodic lemma with constant one}{321}{c6-P07}
+Let \(\tau\) preserve \(\mu\), and first take real \(f\in L^1(X,\mu)\), as in Theorem~5.3. Write \(S_jf=\sum_{k=0}^{j-1} f\circ\tau^k\), and put \(M_0=0\), \(M_N=\max(0,S_1f,\ldots,S_Nf)\), \(E_N=\{M_N>0\}\). Each \(M_N\) is integrable since it is bounded by \(\sum_{k<N}|f|\circ\tau^k\), with \(k\) starting at zero. Removing the first term of a partial sum gives
+\[
+ M_N=\max(0,f+M_{N-1}\circ\tau),\qquad
+ f\mathbf1_{E_N}\ge M_N-M_{N-1}\circ\tau .
+\]
+The inequality is equality on \(E_N\), and its right side is nonpositive on the complement. Integrate and use measure preservation and \(M_N\ge M_{N-1}\). This gives
+\[
+ \int_{E_N}f\,d\mu\ge\int_X(M_N-M_{N-1})\,d\mu\ge0.
+\]
+The sets \(E_N\) increase to \(E_0^{\#}=\{\sup_{j\ge1}S_jf/j>0\}\), the set denoted by \(E_0\) in the question. Dominated convergence proves \(\int_{E_0^{\#}} f\,d\mu\ge0\). The integrand in the supplied printing is already correct. Some earlier printings use \(f^{\#}\) in this integral, as recorded in the \href{https://assets.press.princeton.edu/releases/m8008_errata.pdf}{authors' errata}. An integrability assumption matters here. On \(\mathbb N\times\{0,1\}\) with counting measure, let \(\tau\) interchange the two points of each pair and set \(f(n,0)=2\), \(f(n,1)=-1\). Every point belongs to \(E_0^{\#}\), while the integral of \(f\) there is undefined.
+
+Now let \(f\ge0\) belong to \(L^1\), and fix \(\alpha>0\). Apply the same finite-horizon argument to \(g=f-\alpha\). Even when \(\mu(X)=\infty\), its partial-sum maximum is bounded by the integrable function \(H_N=\sum_{k=0}^{N-1} f\circ\tau^k\), and \(E_N(g)\subset\{H_N>\alpha\}\) has finite measure. Thus all terms in the integrated inequality exist. We obtain \(\alpha\mu(E_N(g))\le\int_{E_N(g)}f\,d\mu\). Since these sets increase to \(\{f^*>\alpha\}\), monotone convergence yields
+\[
+ \alpha\mu(\{f^*>\alpha\})\le\int_{\{f^*>\alpha\}} f\,d\mu\le\|f\|_1.
+\]
+For general \(f\) apply the result to \(|f|\). The constant one is optimal: on a probability space take \(f=1\) and let \(\alpha\uparrow1\).
+
+\itemhead{Problem 8}{The invariant measure of the Gauss map}{322}{c6-P08}
+Write \(T(x)=\{1/x\}\) for \(x>0\), \(T(0)=0\), and \(d\mu(x)=dx/((1+x)\log 2)\). This density integrates to one. Between consecutive reciprocals the map is continuous, hence measurable. Its inverse branches on \((0,1)\) are \(h_k(t)=1/(k+t)\), \(k\ge1\), with disjoint image intervals. Their omitted endpoints form a countable null set. For any nonnegative measurable \(g\), change variables on each branch and use Tonelli:
+\[
+ \int g(Tx)\,d\mu(x)
+ =\frac1{\log 2}\int_0^1 g(t)
+    \left(\sum_{k=1}^\infty\frac{1}{(k+t)(k+t+1)}\right)dt
+ =\frac1{\log 2}\int_0^1\frac{g(t)}{1+t}\,dt.
+\]
+Indeed the summand is \((k+t)^{-1}-(k+1+t)^{-1}\). Choosing \(g=\mathbf1_E\) gives \(\mu(T^{-1}E)=\mu(E)\). The branch formula also gives this identity on the Lebesgue completion.
+
+\itemhead{Problem 9*}{Ergodicity of the Gauss map}{322}{c6-P09}
+Lebesgue measure \(m\) and \(\mu\) have the same null sets. Let \(E\) satisfy \(T^{-1}E=E\) modulo null sets. Since \(T\) preserves \(\mu\), the same equality holds with \(T^n\) in place of \(T\) for every \(n\).
+
+For a string of positive digits \(a_1,\ldots,a_n\), set \(h=h_{a_1}\circ\cdots\circ h_{a_n}\), with the branches of Problem~8. Its interval \(I=h((0,1))\) consists, up to endpoints, of the numbers whose first \(n\) digits have those values, and \(T^nh(t)=t\). Put \((p_{-1},q_{-1})=(1,0)\), \((p_0,q_0)=(0,1)\), and form \((p_j,q_j)=a_j(p_{j-1},q_{j-1})+(p_{j-2},q_{j-2})\). Direct composition gives
+\[
+ h(t)=\frac{p_n+t p_{n-1}}{q_n+t q_{n-1}},\qquad
+ |h'(t)|=\frac1{(q_n+t q_{n-1})^2},
+\]
+since successive pairs have determinant of modulus one. Now \(q_{n-1}\le q_n\), so \(\sup|h'|\le4\inf|h'|\). Changing variables using invariance of \(E\) gives
+\[
+ \frac{m(I\setminus E)}{m(I)}
+ =\frac{\int_{(0,1)\setminus E}|h'(t)|\,dt}{\int_0^1|h'(t)|\,dt}
+ \ge \frac14\,m((0,1)\setminus E).
+\]
+The change of variables ignores only null sets since each fixed branch is a smooth diffeomorphism with derivative bounded above and bounded away from zero.
+
+If \(m(E)>0\), take an irrational Lebesgue density point \(x\in E\). Its successive digit intervals \(I_n\) contain \(x\) and have length at most \(q_n^{-2}\to0\), as \(q_{n+2}\ge q_{n+1}+q_n\). Their complementary proportions tend to zero: each interval is contained in the centered interval of radius \(|I_n|\) about \(x\), of twice its length. The displayed bound forces \(m((0,1)\setminus E)=0\). Thus every invariant set has \(\mu\)-measure zero or one.
+
+\itemhead{Problem 10*}{Continued fractions, quadratic irrationals and digit averages}{322}{c6-P10}
+Let \(a_0=\lfloor x\rfloor\), which can be zero; the later digits are positive until termination. The book uses trailing zeros to record termination. For an irrational \(x\), write \(t_0=x\) and \(t_{j+1}=1/(t_j-a_j)\), where \(a_j=\lfloor t_j\rfloor\). Thus \(t_j=a_j+1/t_{j+1}\) and \(t_j>1\) for \(j\ge1\).
+
+\textbf{(a) Termination.} If the algorithm stops, working backwards through finitely many additions of integers and reciprocals gives a rational number. Conversely, if a nonzero fractional remainder is \(r=u/v\) in lowest terms, with \(0<u<v\), the next remainder is \((v\bmod u)/u\). Its denominator after reduction is at most \(u<v\) unless it is zero. Positive integer denominators cannot keep decreasing, so every rational terminates.
+
+\textbf{(b) Convergence and best approximation.} Set \((p_{-1},q_{-1})=(1,0)\), \((p_0,q_0)=(a_0,1)\), and use the recurrence of Problem~9. Successive substitutions give the convergent \(x_n=p_n/q_n\) and, for an infinite expansion,
+\[
+ x=\frac{p_n t_{n+1}+p_{n-1}}{q_n t_{n+1}+q_{n-1}},
+ \qquad
+ |q_nx-p_n|=\frac1{q_n t_{n+1}+q_{n-1}}<\frac1{q_{n+1}}.
+\]
+Here \(|p_n q_{n-1}-p_{n-1}q_n|=1\), with alternating sign, and \(t_{n+1}>a_{n+1}\). Thus \(x_n\to x\) with error less than \(1/(q_nq_{n+1})\). For a rational the truncations equal \(x\) from the terminating index onward.
+
+One precise optimality statement is that for integers \(p,q\) with \(0<q<q_{n+1}\), one has \(|qx-p|\ge |q_nx-p_n|\). For an irrational, write \((p,q)=u(p_n,q_n)+v(p_{n+1},q_{n+1})\) with integers \(u,v\), using the unit determinant. If \(v=0\), then \(u\ge1\). If \(v\ne0\), the denominator constraint forces \(u,v\) to be nonzero with opposite signs. The two consecutive errors \(q_nx-p_n\) and \(q_{n+1}x-p_{n+1}\) also have opposite signs, so their multiples by \(u,v\) add in absolute value. This gives the assertion. The same argument applies up to the final convergent of a rational, whose error is zero.
+
+\Needspace{34\baselineskip}
+\textbf{(c) Eventual periodicity.} Rationals are eventually periodic under the trailing-zero convention. For an infinite eventually periodic expansion, a complete quotient \(t_j\) in the periodic tail agrees with \(t_{j+N}\) because their digits agree and (b) determines the value from its digits. Hence \(t_j\) is fixed by the composition of the \(N\) maps \(t\mapsto a+1/t\) for one period. Its integer matrix \(\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)\) has \(C>0\), by multiplication of the individual matrices \(\left(\begin{smallmatrix}a&1\\1&0\end{smallmatrix}\right)\) with \(a\ge1\). Consequently \(Ct_j^2+(D-A)t_j-B=0\). As \(x\) is a rational fractional-linear expression in \(t_j\), its degree over \(\mathbb Q\) is at most two.
+
+Conversely suppose \(x\) is quadratic irrational. Choose an irreducible integral form \(Q(P,R)=A(P-xR)(P-x'R)\) from its minimal polynomial, where \(x'\) is the conjugate. For each \(n\) the complete quotient \(t_{n+1}\) solves
+\[
+ Q(p_n t+p_{n-1},q_n t+q_{n-1})
+   = A_n t^2+B_n t+C_n=0 .
+\]
+The integers \(A_n=Q(p_n,q_n)\) are uniformly bounded: use (b) on the first factor and \(|p_n-x'q_n|\le |p_n-xq_n|+|x-x'|q_n\) on the second. The \(C_n=Q(p_{n-1},q_{n-1})\) are bounded as well. Under an integer linear substitution the discriminant of a binary quadratic form is multiplied by the square of the determinant, as follows from the determinant of its symmetric coefficient matrix. Here that square is one. Thus \(B_n^2-4A_nC_n\) is fixed, so the integers \(B_n\) are bounded too. Only finitely many such polynomials occur, and each is nonzero since the substitution is invertible. Their real roots form a finite set. Two of the complete quotients therefore agree. The subsequent digits and complete quotients are determined by the repeated value, giving eventual periodicity.
+
+\textbf{(d) Almost-sure digit averages.} On \((0,1)\) put \(f(t)=\lfloor 1/t\rfloor\), with \(f(0)=0\). For \(j\ge1\),
+\[
+ \mu\{f\ge j\}=\frac{\log(1+1/j)}{\log 2},\qquad
+ \int\min(f,M)\,d\mu
+ =\sum_{j=1}^M\mu\{f\ge j\}
+ =\frac{\log(M+1)}{\log 2}.
+\]
+By Problem~9 and the pointwise ergodic theorem, the averages of \(\min(f,M)\) along \(T\) converge to this integral for almost every initial point, simultaneously for integer \(M\ge1\). They give lower bounds for the averages of \(f\). Since \(a_k(x)=f(T^{k-1}\{x\})\) for irrational \(x\), letting \(M\to\infty\) shows that \(n^{-1}\sum_{k=1}^n a_k(x)\to+\infty\). The Gauss and Lebesgue measures are equivalent on \((0,1)\), and integer translation extends the assertion to almost every positive real number. A bounded sequence of digits would have bounded averages, so such numbers form a null set. The same theorem applied to \(\mathbf1_{\{f=j\}}\) gives the frequency of each digit \(j\ge1\) as \(\log((j+1)^2/(j(j+2)))/\log 2\) for almost every \(x\).
+

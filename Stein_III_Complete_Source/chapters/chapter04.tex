@@ -1,0 +1,483 @@
+\chapterstart{4}{Hilbert Spaces: An Introduction}
+\collection{Exercises}{ch4ex}
+\itemhead{Exercise 1}{Two inequalities for a positive semidefinite form}{193}{c4-E01}
+The inequalities named in the question are property (iv) of Section~2, not (iii). Property (iii) is positive definiteness, which does not follow from (i) and (ii): the identically zero form on \(\mathbb C\) satisfies both of those assumptions.
+
+Write \(z=(f,g)\) and use linearity in the first argument. Positivity gives, for every scalar \(\lambda\),
+\[
+ 0\le\|f-\lambda g\|^2
+ =\|f\|^2-2\operatorname{Re}(\overline\lambda z)+|\lambda|^2\|g\|^2 .
+\]
+If \(\|g\|>0\), take \(\lambda=z/\|g\|^2\), obtaining \(|z|^2\le\|f\|^2\|g\|^2\). If \(\|g\|=0\), take \(\lambda=t z\), \(t>0\). Then \(2t|z|^2\le\|f\|^2\) for all \(t\), forcing \(z=0\). Thus Cauchy--Schwarz holds in both cases. Finally,
+\[
+ \|f+g\|^2=\|f\|^2+2\operatorname{Re}(f,g)+\|g\|^2
+ \le(\|f\|+\|g\|)^2 .
+\]
+Taking nonnegative square roots proves the triangle inequality.
+
+\itemhead{Exercise 2}{The equality case of Cauchy--Schwarz}{193}{c4-E02}
+If \(g\ne0\), positive definiteness gives \(\|g\|>0\). Put \(c=(f,g)/\|g\|^2\). The expansion in Exercise~1 yields
+\[
+ \|f-cg\|^2=\|f\|^2-\frac{|(f,g)|^2}{\|g\|^2}.
+\]
+Under the equality hypothesis the right side vanishes. Positive definiteness now gives \(f=cg\). Conversely every such multiple attains equality, including \(f=0\).
+
+\itemhead{Exercise 3}{The parallelogram identity}{194}{c4-E03}
+Conjugate symmetry gives \((f,g)+(g,f)=2\operatorname{Re}(f,g)\). Expanding both squares therefore gives
+\[
+ \|f\pm g\|^2=\|f\|^2+\|g\|^2\pm2\operatorname{Re}(f,g).
+\]
+Adding the two expansions proves \(\|f+g\|^2+\|f-g\|^2=2(\|f\|^2+\|g\|^2)\).
+
+\itemhead{Exercise 4}{Completeness and separability of the sequence space}{194}{c4-E04}
+Let \(a^{(n)}\) be a Cauchy sequence in \(\ell^2(\mathbb Z)\). For each \(k\), the bound \(|a_k^{(n)}-a_k^{(m)}|\le\|a^{(n)}-a^{(m)}\|_2\) gives a scalar limit \(a_k\). Fix \(\varepsilon>0\) and choose \(N\) such that the norm on the right is at most \(\varepsilon\) for \(n,m\ge N\). For \(n\ge N\) and any finite \(J\subset\mathbb Z\), passage to the limit in a finite sum gives
+\[
+ \sum_{k\in J}|a_k^{(n)}-a_k|^2
+ =\lim_{m\to\infty}\sum_{k\in J}|a_k^{(n)}-a_k^{(m)}|^2\le\varepsilon^2.
+\]
+Exhausting \(\mathbb Z\) shows \(a-a^{(n)}\in\ell^2\), hence \(a\in\ell^2\), and \(\|a-a^{(n)}\|_2\le\varepsilon\) for \(n\ge N\). This proves completeness. To prove separability, truncate an arbitrary sequence to \(|k|\le K\); its discarded square sum tends to zero. On the finitely many retained coordinates approximate its entries by numbers in \(\mathbb Q+i\mathbb Q\) (or \(\mathbb Q\) over the reals). These finitely supported rational sequences form a countable dense set.
+
+\itemhead{Exercise 5}{The two inclusions between integrable and square-integrable functions}{194}{c4-E05}
+\textbf{(a)} Use \(u(x)=|x|^{-3d/4}\chi_{\{0<|x|\le1\}}\) and \(v(x)=|x|^{-3d/4}\chi_{\{|x|>1\}}\). For \(p=1,2\), the integral of \(|x|^{-3dp/4}\) on \(2^j<|x|\le2^{j+1}\) is bounded above and below by positive constants times \(2^{j(d-3dp/4)}\), since the annulus has volume proportional to \(2^{jd}\). The exponent is \(d/4\) for \(p=1\) and \(-d/2\) for \(p=2\). Summing over \(j<0\) gives \(u\in L^1\setminus L^2\); summing over \(j\ge0\) gives \(v\in L^2\setminus L^1\).
+
+\textbf{(b)} If \(f\) vanishes almost everywhere off \(E\), Cauchy--Schwarz gives
+\(\|f\|_1=\int |f|\chi_E\le\|f\|_2\|\chi_E\|_2=m(E)^{1/2}\|f\|_2\).
+The assumed finite measure makes the right side finite.
+
+\textbf{(c)} If \(|f|\le M\) almost everywhere, then \(\int |f|^2\le M\int|f|\). Taking square roots gives \(\|f\|_2\le M^{1/2}\|f\|_1^{1/2}\).
+
+\itemhead{Exercise 6}{Simple and compactly supported continuous approximants}{194}{c4-E06}
+\textbf{(a)} For \(f\in L^2(\R^d)\), let \(f_N=f\chi_{\{|x|\le N,\ |f(x)|\le N\}}\). Dominated convergence gives \(\|f-f_N\|_2\to0\). At fixed \(N\), round the real and imaginary parts on the ball to a mesh of width \(1/k\), setting the result to zero outside. This gives a finite-valued measurable function \(s_k\) with \(\|s_k-f_N\|_2\le\sqrt{2m(B(0,N))}/k\). Hence square-integrable simple functions are dense.
+
+\textbf{(b)} By (a) it suffices to approximate indicators of bounded measurable sets \(E\) in \(L^2\). For any \(\varepsilon>0\), regularity gives compact \(K\subset E\subset O\) with \(O\) bounded open and \(m(O\setminus K)<\varepsilon^2\). For nonempty \(K\), put \(r=\tfrac12\operatorname{dist}(K,O^c)>0\) and \(u(x)=\max(0,1-\operatorname{dist}(x,K)/r)\). Then \(u\) is continuous with compact support in \(O\), equals one on \(K\), and takes values in \([0,1]\). Thus \(\|\chi_E-u\|_2^2\le m(O\setminus K)<\varepsilon^2\). If \(K\) is empty, take \(u=0\). Finite linear combinations prove the density of \(C_c(\R^d)\).
+
+\itemhead{Exercise 7}{Products of an orthonormal basis}{194}{c4-E07}
+For \(\phi_{k,j}(x,y)=\phi_k(x)\phi_j(y)\), Fubini factors the inner product of two such functions into \((\phi_k,\phi_\ell)(\phi_j,\phi_m)=\delta_{k\ell}\delta_{jm}\). The scalar products in each variable converge absolutely by Cauchy--Schwarz.
+
+To prove completeness, take \(F\) orthogonal to all products. Tonelli gives \(F(x,\cdot)\in L^2(\R^d)\) for almost every \(x\). For each \(j\) form its coefficient \(F_j(x)=\int F(x,y)\overline{\phi_j(y)}\,dy\) on this set, and set it to zero elsewhere. This is measurable by integration (first restrict \(x\) to bounded balls, where absolute integrability follows by Cauchy--Schwarz). The pointwise Cauchy--Schwarz bound gives
+\(\int |F_j(x)|^2\,dx\le\iint |F(x,y)|^2\,dx\,dy\).
+Moreover \(F\overline{\phi_{k,j}}\) is integrable on the product by Cauchy--Schwarz. Hence \((F_j,\phi_k)=(F,\phi_{k,j})=0\) for every \(k\), and completeness in one variable gives \(F_j=0\) almost everywhere. Discarding the countable union of these null sets, we find that \(F(x,\cdot)\) is orthogonal to every \(\phi_j\) for almost every \(x\). Thus \(F(x,\cdot)=0\) in \(L^2\) there, and Tonelli yields \(\|F\|_2=0\). This proves completeness of the product system.
+
+\itemhead{Exercise 8}{A unitary map for a weighted integral}{194}{c4-E08}
+\textbf{(a)} Identify functions equal almost everywhere in the weighted norm. Multiplication by \(\sqrt\eta\) is linear and
+\[
+ (Uf,Ug)_{L^2}=\int_a^b(\sqrt\eta f)\overline{(\sqrt\eta g)}\,dt=(f,g)_\eta .
+\]
+For \(h\in L^2([a,b])\), \(f=h/\sqrt\eta\) is measurable and \(\int|f|^2\eta=\int|h|^2\). Thus \(U\) is onto with the displayed inverse. It transports completeness and separability from ordinary \(L^2\) to \(H_\eta\).
+
+\textbf{(b)} The same reasoning needs only that \(\eta\) be measurable and \(0<\eta<\infty\) almost everywhere. No positive uniform lower bound or finite uniform upper bound is needed; assign any harmless positive finite value on the exceptional null set. If a finite nonnegative weight vanishes on a set of positive measure, the weighted space is still a Hilbert space after identifying functions modulo \(\eta\,dt\), but this multiplication map has range the closed subspace of ordinary \(L^2\) vanishing on \(\{\eta=0\}\).
+
+\itemhead{Exercise 9}{From the circle to the line by the Cayley transform}{195}{c4-E09}
+\textbf{(a)} For real \(x\) set \(\theta=2\arctan x\). Then
+\[
+ \frac{i-x}{i+x}=\frac{1+ix}{1-ix}=e^{i\theta},
+ \qquad \frac{d\theta}{2\pi}=\frac{dx}{\pi(1+x^2)} .
+\]
+The angle runs bijectively over \((-\pi,\pi)\), omitting one point of the circle. For \(UF(x)=F(e^{i\theta})/(\sqrt\pi(i+x))\), the weight in the second identity is exactly the squared modulus of the multiplier times \(dx\). Change of variables gives \((UF,UG)_{L^2(\R)}=(F,G)_{H_1}\). Conversely, for \(h\in L^2(\R)\) define \(F(e^{i\theta})=\sqrt\pi(i+x)h(x)\) with \(x=\tan(\theta/2)\). The same substitution shows \(F\in H_1\) and \(UF=h\); its value at the omitted point is immaterial. This proves unitarity.
+
+\textbf{(b)} The functions \(e^{in\theta}\), \(n\in\mathbb Z\), are an orthonormal basis for the normalized circle measure \(d\theta/(2\pi)\). A unitary map preserves inner products and maps a dense span onto a dense span. Their images \(\bigl((i-x)/(i+x)\bigr)^n/(\sqrt\pi(i+x))\) thus form the claimed orthonormal basis of \(L^2(\R)\).
+
+\itemhead{Exercise 10}{The double orthogonal complement}{195}{c4-E10}
+Put \(M=\overline S\), the smallest closed subspace containing \(S\). By continuity of the inner product, \(M^\perp=S^\perp\). For \(x\in(S^\perp)^\perp\), write \(x=m+n\) using the orthogonal decomposition \(H=M\oplus M^\perp\). Since \(n\in S^\perp\), one has \(0=(x,n)=\|n\|^2\), hence \(x=m\in M\). Conversely, every member of \(M\) is orthogonal to \(M^\perp=S^\perp\). This gives the desired equality.
+
+\itemhead{Exercise 11}{Projections and the separability of closed subspaces}{195}{c4-E11}
+\textbf{(a)} Write \(x=s+t\), \(y=s'+t'\) with \(s,s'\in S\), \(t,t'\in S^\perp\). Then \(Px=s\), so \(P^2x=s=Px\), and \((Px,y)=(s,s')=(x,Py)\), proving \(P^*=P\).
+
+\textbf{(b)} Conversely let \(P=P^*=P^2\). Its range \(S=\ker(I-P)\) is closed, and \(P\) acts identically on \(S\). Also \(x=Px+(I-P)x\) with the second summand in \(\ker P\). A vector \(v\) is orthogonal to \(S\) precisely when \((Py,v)=(y,Pv)=0\) for every \(y\), that is, precisely when \(Pv=0\). Hence this is the orthogonal decomposition and \(P\) is the projection onto \(S\).
+
+\textbf{(c)} If \(D\) is countable and dense in \(H\), then \(P(D)\) is countable and dense in \(S\): for \(s\in S\), take \(d_n\to s\) in \(D\). Orthogonality gives \(\|P(d_n)-s\|=\|P(d_n-s)\|\le\|d_n-s\|\to0\). The inherited inner product makes \(S\) complete since it is closed.
+
+\itemhead{Exercise 12}{Projection onto functions supported in a measurable set}{195}{c4-E12}
+The operator \(Pf=\chi_E f\) is well defined on \(L^2\) classes and has norm at most one. Since \(\chi_E^2=\chi_E=\overline{\chi_E}\), one has \(P^2=P\) and \((Pf,g)=(f,Pg)\). Its range consists precisely of the functions vanishing almost everywhere on \(E^c\): each such function is fixed by \(P\), and every image has that support property. Exercise~11(b) now identifies \(P\) as the required orthogonal projection.
+
+\itemhead{Exercise 13}{When a product of projections is an orthogonal projection}{196}{c4-E13}
+If \(P_1P_2\) is an orthogonal projection, it is self-adjoint and hence \(P_1P_2=(P_1P_2)^*=P_2P_1\). Conversely, commutation makes the product self-adjoint and gives \((P_1P_2)^2=P_1^2P_2^2=P_1P_2\). By Exercise~11(b) it projects orthogonally onto its range. Both \(P_1\) and \(P_2\) fix every vector in that range, since they commute and are idempotent. Thus the range lies in \(S_1\cap S_2\). Each vector in the intersection is fixed by both projections and hence by their product, proving the reverse inclusion.
+
+\itemhead{Exercise 14}{Uniqueness of the Hilbert space completion}{196}{c4-E14}
+Identify \(H_0\) with its isometric dense copy in each of the completions \(H,H'\). For \(f\in H\), take \(f_n\in H_0\) with \(f_n\to f\) in \(H\). The norms on \(H_0\) agree, so \((f_n)\) is Cauchy in \(H'\). Define \(Uf=\lim_n f_n\) there. A second approximating sequence \(g_n\) satisfies \(\|f_n-g_n\|\to0\) in both spaces, giving the same limit. Limits of linear combinations give linearity, and limits of inner products give \((Uf,Ug)_{H'}=(f,g)_H\). Constant sequences show that \(U\) fixes \(H_0\). Its range is closed since an isometry from a complete space has complete range, and it contains the dense subspace \(H_0\). Thus \(U\) is onto and unitary. Its values on \(H_0\) determine it uniquely by continuity.
+
+\itemhead{Exercise 15}{Boundedness of a linear map from a finite-dimensional space}{196}{c4-E15}
+If \(e_1,\ldots,e_m\) is an orthonormal basis of \(H_1\), write \(f=\sum_j a_j e_j\). Linearity, the triangle inequality and Cauchy--Schwarz give
+\[
+ \|Tf\|\le\sum_{j=1}^m |a_j|\|Te_j\|
+ \le\|f\|\left(\sum_{j=1}^m\|Te_j\|^2\right)^{1/2}.
+\]
+The last factor is a finite bound independent of \(f\). The zero-dimensional case gives the zero operator.
+
+\itemhead{Exercise 16}{A bounded analytic function with a dense set of exceptional radii}{196}{c4-E16}
+\textbf{(a)} Use the logarithm of \(1-z\) in the right half-plane. For \(|z|<1\),
+\[
+ F_0(z)=\exp(-i\operatorname{Log}(1-z)),\qquad
+ |F_0(z)|=\exp(\arg(1-z))\le e^{\pi/2}.
+\]
+For \(r=1-e^{-2\pi n}\) the value is \(1\), and for \(r=1-e^{-(2n+1)\pi}\) it is \(-1\). Both sequences approach one, so the radial limit there fails.
+
+\textbf{(b)} In fact every \(0<\delta<1\) works. The majorant \(e^{\pi/2}\sum_{k\ge1}\delta^k\) gives uniform convergence on the open disk, hence a bounded holomorphic sum. Fix \(j\). The points \(e^{i\alpha_k}\) are distinct: the difference of two distinct rationals cannot be an integer multiple of \(2\pi\). For \(k\ne j\), \(1-e^{i(\alpha_j-\alpha_k)}\) has strictly positive real part, so \(F_0(re^{i(\alpha_j-\alpha_k)})\) has a finite limit. The summable majorant lets us pass to the limit in the sum over \(k\ne j\). Along the two sequences in (a), the remaining summand \(\delta^j F_0(r)\) has values \(\delta^j\) and \(-\delta^j\). The full sum therefore has two different limits on the radius of angle \(\alpha_j\). These angles are dense modulo \(2\pi\).
+
+\itemhead{Exercise 17}{Nontangential boundary limits at Lebesgue points}{196}{c4-E17}
+Write \(dm=dt/(2\pi)\) on the circle. By the radial Fatou theorem in Section~3.1, a bounded holomorphic \(F\) has a radial boundary function \(f\) almost everywhere, with \(|f|\le\|F\|_\infty\). For fixed \(w\) in the disk, apply the Poisson formula on the circle of radius \(R>|w|\) to the real and imaginary parts of \(F\). As \(R\uparrow1\), \(P_{w/R}\) converges uniformly to \(P_w\) and the boundary data are uniformly bounded. Dominated convergence yields
+\[
+ F(w)=\int_{\mathbb T}P_w(\xi)f(\xi)\,dm(\xi),
+ \qquad P_w(\xi)=\frac{1-|w|^2}{|\xi-w|^2}.
+\]
+
+Fix a Lebesgue point \(\zeta\) of \(f\) and \(0<s<1\). Each \(w\in\Gamma_s(\zeta)\) has the form \((1-\lambda)\zeta+\lambda v\), with \(|v|\le s\). Thus \(d=1-|w|\ge\lambda(1-s)\) and \(|w-\zeta|\le\lambda(1+s)\le C_s d\). Since \(|\xi-w|\ge d\), we also have \(|\xi-\zeta|\le(1+C_s)|\xi-w|\). Taking \(\xi=\zeta e^{it}\), \(-\pi\le t\le\pi\), gives
+\[
+ P_w(\zeta e^{it})\le C'_s\,\frac{d}{d^2+t^2}.
+\]
+Set \(g(t)=|f(\zeta e^{it})-f(\zeta)|\). Given \(\varepsilon>0\), take \(\eta>0\) with \(\int_{|t|<u}g(t)\,dt\le\varepsilon u\) for all \(0<u\le\eta\). For \(d<\eta/2\), the integral of \(P_w g\) over \(|t|<d\) is at most \(C_s'\varepsilon\). Each annulus \(2^j d\le |t|<2^{j+1}d\) with \(2^{j+1}d\le\eta\) contributes at most \(2C_s'\varepsilon\,2^{-j}\). The unaccounted part lies in \(|t|\ge\eta/2\), where the integral is \(O_s(d\|g\|_1/\eta^2)\). Since \(\int P_w\,dm=1\), these bounds show \(F(w)\to f(\zeta)\) within \(\Gamma_s(\zeta)\). Every Lebesgue point works for every aperture \(s\), and the Lebesgue differentiation theorem gives the assertion almost everywhere.
+
+\itemhead{Exercise 18}{The Banach space of bounded operators}{197}{c4-E18}
+\textbf{(a)} The definition gives \(\|T\|=\sup_{\|v\|\le1}\|Tv\|\). For each such \(v\),
+\(\|(T_1+T_2)v\|\le\|T_1v\|+\|T_2v\|\le\|T_1\|+\|T_2\|\). Taking the supremum proves the triangle inequality.
+
+\textbf{(b)} The norm of an operator is nonnegative, unchanged by a change of sign, and zero only when the operator annihilates every vector. Applied to \(T_1-T_2\) these facts give positivity, symmetry and separation for \(d\); applying (a) to \(T_1-T_3=(T_1-T_2)+(T_2-T_3)\) gives the metric triangle inequality.
+
+\textbf{(c)} If \((T_n)\) is Cauchy in operator norm then \(\sup_n\|T_n\|=M<\infty\), and \(\|T_n v-T_m v\|\le\|T_n-T_m\|\|v\|\). Completeness of \(H\) defines \(Tv=\lim_n T_n v\) for every \(v\). This limit is linear and satisfies \(\|Tv\|\le M\|v\|\). For \(n,m\ge N\) let \(\|T_n-T_m\|\le\varepsilon\). Sending \(m\to\infty\) at each \(v\) gives \(\|(T_n-T)v\|\le\varepsilon\|v\|\), so \(\|T_n-T\|\le\varepsilon\) for \(n\ge N\).
+
+\itemhead{Exercise 19}{The norm of an operator and its adjoint}{197}{c4-E19}
+The identity \(\|u\|=\sup_{\|v\|\le1}|(u,v)|\) gives
+\[
+ \|T\|=\sup_{\|u\|,\|v\|\le1}|(Tu,v)|
+      =\sup_{\|u\|,\|v\|\le1}|(u,T^*v)|=\|T^*\|.
+\]
+Now \(\|Tu\|^2=(T^*Tu,u)\le\|T^*T\|\|u\|^2\). Taking the supremum yields \(\|T\|^2\le\|T^*T\|\); the reverse bound follows from \(\|T^*T\|\le\|T^*\|\|T\|\). Applying the same argument to \(T^*\) gives \(\|TT^*\|=\|T^*\|^2=\|T^*T\|=\|T\|^2\).
+
+\itemhead{Exercise 20}{A weakly convergent subsequence of unit vectors}{197}{c4-E20}
+Work in \(M=\overline{\operatorname{span}}\{f_n:n\ge1\}\), a separable Hilbert space even if the ambient space is larger. Choose an orthonormal basis \((e_j)\) of \(M\). Each scalar sequence \((f_n,e_j)\) is bounded by one. Successive subsequence extraction and diagonalization give a common subsequence for which \((f_{n_k},e_j)\to a_j\) for every \(j\) (in finite dimension only finitely many extractions are needed). Bessel's inequality and passage to the limit on every finite list give \(\sum_j|a_j|^2\le1\). Thus \(f=\sum_j a_j e_j\) exists and has norm at most one. Convergence of the coordinates gives \((f_{n_k}-f,g)\to0\) first for finite linear combinations of basis vectors. Since \(\|f_{n_k}-f\|\le2\), approximating \(g\in M\) by such combinations preserves convergence. For any \(g\in H\), its projection onto \(M\) has the same inner products with \(f_{n_k}-f\). This proves weak convergence in \(H\).
+
+\itemhead{Exercise 21}{Weak, strong, and norm convergence of operators}{198}{c4-E21}
+\textbf{(a)} In \(\ell^2(\mathbb N)\) let \(S e_j=e_{j+1}\). For \(u,v\in\ell^2\), Cauchy--Schwarz gives
+\[
+ |(S^nu,v)|\le\|u\|\Bigl(\sum_{j>n}|v_j|^2\Bigr)^{1/2}\longrightarrow0 .
+\]
+Thus \(S^n\to0\) weakly, while \(\|S^nu\|=\|u\|\) excludes strong convergence to zero. For a second example let \(P_n\) project onto the first \(n\) coordinate axes. Then \(\|(I-P_n)u\|^2=\sum_{j>n}|u_j|^2\to0\), so \(P_n\to I\) strongly. Yet \(\|I-P_n\|=1\), attained at \(e_{n+1}\).
+
+\textbf{(b)} Under the book's separability assumption (Section~2), use these finite-coordinate projections for an orthonormal basis of \(H\), eventually taking \(P_n=I\) if \(H\) is finite-dimensional. Then \(T_n=P_n T\) has finite rank and \(T_n f\to Tf\) for every \(f\).
+
+More generally the exact condition is that \(\overline{T(H)}\) be separable. For sufficiency project onto finite spans of a basis of that range closure. For necessity, the closed span of the ranges of a sequence of finite-rank operators is separable, and it contains every pointwise limit \(Tf\). For example, the identity on \(\ell^2(I)\) for uncountable \(I\) has no such sequence: its unit coordinate vectors form an uncountable \(\sqrt2\)-separated set.
+
+\itemhead{Exercise 22}{Isometries and unitary operators}{198}{c4-E22}
+\textbf{(a)} Let \(T\) be a linear isometry. The polarization identity applied to the equal squared norms \(\|Th\|^2=\|h\|^2\) gives \((Tf,Tg)=(f,g)\) for all \(f,g\). Hence \((f,T^*Tg)=(f,g)\) for every \(f\), so \(T^*Tg=g\).
+
+\textbf{(b)} If \(T\) is onto, its left inverse \(T^*\) is also its inverse: writing \(y=Tx\) gives \(TT^*y=TT^*Tx=Tx=y\). Thus \(T\) is unitary.
+
+\textbf{(c)} The unilateral shift \(S\) from Exercise~21 preserves the norm; its range consists of vectors with first coordinate zero, so it is not onto.
+
+\textbf{(d)} Put \(A=T^*T\). This operator is self-adjoint and positive, with \((Av,v)=\|Tv\|^2\). If \(A\) is unitary then \(A^2=A^*A=I\). Positivity gives \(((A+I)v,v)\ge\|v\|^2\), so \(A+I\) has trivial kernel. Since \((A+I)(A-I)=0\), we get \(A=I\), and consequently \(\|Tv\|^2=(Av,v)=\|v\|^2\).
+
+\itemhead{Exercise 23}{Strong summation of mutually orthogonal operators}{198}{c4-E23}
+Let \(M_k=\overline{T_k^*(H)}\), and let \(P_k\) project orthogonally onto \(M_k\). For \(k\ne j\), \(T_kT_j^*=0\) gives \(M_k\perp M_j\). Also \(T_k^*T_j=0\) gives \(T_k(H)\perp T_j(H)\). Since \(M_k^\perp=\ker T_k\), we have \(T_kf=T_kP_k f\). Hence
+\[
+ \sum_{k\in\mathbb Z}\|T_k f\|^2
+ \le \sum_{k\in\mathbb Z}\|P_k f\|^2\le \|f\|^2,
+\]
+where the last estimate follows from orthogonality of the projections onto the \(M_k\). The vectors \(T_k f\) themselves are orthogonal. The squared norm of a finite tail of their sum is the corresponding sum of squared norms, which tends to zero. Thus the symmetric partial sums converge in \(H\). Their limit depends linearly on \(f\), and its norm squared is \(\sum_k\|T_k f\|^2\le\|f\|^2\), proving \(\|T\|\le1\).
+
+\itemhead{Exercise 24}{Compactness of a Hilbert cube}{198}{c4-E24}
+For \(|a_k|\le c_k\), orthonormality and \(\sum c_k^2<\infty\) ensure that \(\sum a_k e_k\) converges in \(H\). Given a sequence of points in the stated set, choose a diagonal subsequence along which every coefficient converges, say \(a_k^{(n_j)}\to a_k\), using compactness of each scalar disk of radius \(c_k\). Then \(|a_k|\le c_k\), and
+\[
+ \left\|\sum_k(a_k^{(n_j)}-a_k)e_k\right\|^2
+ \le\sum_{k\le N}|a_k^{(n_j)}-a_k|^2+4\sum_{k>N}c_k^2 .
+\]
+Choose \(N\) first to make the tail small, and next \(j\) to control the finite sum. The subsequence converges in norm to a point of the set. Sequential compactness is equivalent to compactness in the norm metric.
+
+\itemhead{Exercise 25}{Compactness of a diagonal operator}{198}{c4-E25}
+For the orthonormal basis \(T\varphi_k=\lambda_k\varphi_k\), write \(P_n\) for the projection onto the first \(n\) basis vectors. Parseval's identity and testing on individual basis vectors give
+\[
+ \|T-P_nT\|=\sup_{k>n}|\lambda_k|.
+\]
+If \(\lambda_k\to0\), then \(T\) is a norm limit of finite-rank operators and hence compact. Conversely, if the diagonal entries do not tend to zero, choose distinct \(k_j\) and \(c>0\) with \(|\lambda_{k_j}|\ge c\) for each \(j\). The images \(T\varphi_{k_j}\) are mutually orthogonal, any two at distance at least \(\sqrt2\,c\), so this bounded input sequence has no norm-convergent image subsequence. This rules out compactness.
+
+\itemhead{Exercise 26}{Schur's weighted kernel bound}{199}{c4-E26}
+Choose \(w\) positive and finite outside a null set and ignore that null set in the integrals. For \(f\in L^2\), Tonelli and the second hypothesis give
+\[
+ \int w(x)\!\int |K(x,y)|\frac{|f(y)|^2}{w(y)}\,dy\,dx
+ \le A\int |f(y)|^2\,dy.
+\]
+The inner integral is therefore finite for almost every \(x\). For these \(x\), use Cauchy--Schwarz with the factors \((|K|w(y))^{1/2}\) and \((|K|/w(y))^{1/2}|f(y)|\). By the first hypothesis,
+\[
+ \left(\int |K(x,y)f(y)|\,dy\right)^2
+ \le A w(x)\int |K(x,y)|\frac{|f(y)|^2}{w(y)}\,dy .
+\]
+This gives absolute convergence a.e., and integration gives \(\|Tf\|_2^2\le A^2\|f\|_2^2\). Linearity follows from the integral and the estimate makes it independent of the chosen representative. Setting \(w=1\) gives the row and column sum test.
+
+\itemhead{Exercise 27}{The Carleman kernel on the half-line}{199}{c4-E27}
+For \(x>0\) take \(w(x)=x^{-1/2}\). Substituting \(y=xu^2\) gives
+\[
+ \frac1\pi\int_0^\infty\frac{y^{-1/2}}{x+y}\,dy
+ =\frac{2x^{-1/2}}{\pi}\int_0^\infty\frac{du}{1+u^2}
+ =x^{-1/2}.
+\]
+The kernel is symmetric, so the other weighted integral satisfies the same identity. The proof of Exercise~26 applies verbatim with both variables in \((0,\infty)\) and \(A=1\), yielding \(\|T\|\le1\).
+
+\itemhead{Exercise 28}{Compactness and the sharp square-integrability threshold}{199}{c4-E28}
+\textbf{(a)} The diagonal can be ignored. Write \(\sigma_{d-1}\) for the surface area of the unit sphere. Uniformly in \(x\in B\), polar integration gives
+\[
+ \int_B |K(x,y)|\,dy
+ \le A\int_{|z|<2}|z|^{-d+\alpha}\,dz
+ =A\sigma_{d-1}2^\alpha/\alpha .
+\]
+The same bound holds for the column integrals. Exercise~26 proves boundedness.
+
+\textbf{(b)} Put \(K_n=K\mathbf1_{\{|x-y|\ge1/n\}}\). This is bounded on the finite-measure set \(B\times B\), hence belongs to \(L^2(B\times B)\); the associated Hilbert--Schmidt operator \(T_n\) is compact. The row and column integrals of \(|K-K_n|\) are at most \(A\sigma_{d-1}n^{-\alpha}/\alpha\). By Exercise~26, \(T_n\to T\) in operator norm, proving compactness.
+
+\textbf{(c) Correction.} The upper bound alone guarantees that \emph{every} such kernel is Hilbert--Schmidt exactly when \(\alpha>d/2\). It gives only a sufficient condition for an individual kernel. Indeed, its squared majorant is integrable near the diagonal precisely when \(\int_0^1r^{2\alpha-d-1}\,dr<\infty\). For \(0<\alpha\le d/2\), even \(K=1\) obeys the bound with \(A=2^{d-\alpha}\), and its operator has rank one. In the other direction the model kernel \(K_0(x,y)=|x-y|^{-d+\alpha}\) is not square-integrable for these exponents: restrict \(x\) to the half-radius ball and integrate over \(|y-x|<1/2\). This includes logarithmic divergence at equality.
+
+For completeness, \(K_0\) cannot represent a Hilbert--Schmidt operator by means of a different square-integrable kernel. For a Hilbert--Schmidt operator \(S\) and an orthonormal basis \((e_j)\), the series \(\sum_j (Se_j)(x)\overline{e_j(y)}\) converges in \(L^2(B\times B)\) since its mutually orthogonal terms have squared norms summing to \(\sum_j\|Se_j\|_2^2<\infty\). Its integral operator agrees with \(S\) on the basis, hence everywhere. Such a kernel and \(K_0\) would both be in \(L^1(B\times B)\) and have identical integrals over all measurable rectangles by testing against indicators. Uniqueness of finite measures on a generating family of rectangles then forces equality a.e., contradicting the divergence above.
+
+\itemhead{Exercise 29}{The closed range of a nonzero scalar minus a compact operator}{199}{c4-E29}
+\textbf{(a)} Write \(A=\lambda I-T\), \(V=\ker A\), with \(\lambda\ne0\). Every image \(Af\) equals \(A(P_{V^\perp}f)\). Moreover \(\|Au\|\ge c\|u\|\) on \(V^\perp\) for some \(c>0\). Otherwise choose unit \(u_j\in V^\perp\) with \(Au_j\to0\). By compactness a subsequence of \(Tu_j\) converges. Since \(\lambda u_j=Tu_j+Au_j\), the corresponding \(u_j\) converge to a unit vector in \(V^\perp\cap V\), a contradiction. Thus whenever \(Au_j\) converges with \(u_j\in V^\perp\), the \(u_j\) are Cauchy and converge to \(u\) with \(Au=\lim_j Au_j\). The range is closed.
+
+\textbf{(b)} On \(\ell^2(\mathbb N)\), let \(Te_n=n^{-1}e_n\). Finite diagonal truncations converge to \(T\) in norm, so \(T\) is compact. The range contains every finite sequence and is dense, but omits \((1/n)_{n\ge1}\), whose only candidate preimage is the sequence of all ones. Thus the range fails to be closed at \(\lambda=0\).
+
+\textbf{(c)} For \(\lambda\ne0\), \((\operatorname{ran}A)^\perp=\ker A^*=\ker(\overline{\lambda}I-T^*)\) by the adjoint identity. The range is closed by (a), so it equals \(H\) exactly when this orthogonal complement is zero.
+
+\itemhead{Exercise 30}{Translation-invariant operators on the circle}{200}{c4-E30}
+Use the normalized measure \(dx/(2\pi)\), the basis \(e_n(x)=e^{inx}\), and \((\tau_h f)(x)=f(x-h)\).
+
+\textbf{(a)} For Fourier coefficients \(a_n\), Parseval gives
+\(\|Tf\|_2^2=\sum_n|\lambda_n a_n|^2\le(\sup_n|\lambda_n|)^2\|f\|_2^2\).
+The square-summable sequence on the right of the multiplier definition specifies a unique element of \(L^2\). Testing each unit vector \(e_n\) gives the reverse norm inequality.
+
+\textbf{(b)} Since \(\tau_h e_n=e^{-inh}e_n\), both compositions act identically on each basis vector. Boundedness of \(T\) and unitarity of translation extend equality from trigonometric polynomials to \(L^2\).
+
+\textbf{(c)} If \(T\) commutes with every \(\tau_h\), write \(Te_n=\sum_m c_m e_m\). Equality of \(\tau_hTe_n\) and \(e^{-inh}Te_n\) gives \((e^{-imh}-e^{-inh})c_m=0\) for every \(h\). For \(m\ne n\) choose \(h=\pi/(m-n)\), obtaining \(c_m=0\). Therefore \(Te_n=\lambda_n e_n\), where \(|\lambda_n|\le\|T\|\). The multiplier formula follows on finite sums and then by norm convergence on the entire space.
+
+\itemhead{Exercise 31}{A periodic primitive and its compact spectral decomposition}{200}{c4-E31}
+\textbf{(a)} Put \(m_f=(2\pi)^{-1}\int_{-\pi}^{\pi}f\), and extend \(f\) periodically. The kernel \(K\) has slope \(-i\) between multiples of \(2\pi\), with an upward jump of \(2\pi i\) at each multiple. For \(0<h<2\pi\), \(K(t+h)-K(t)\) is \(-ih\) plus \(2\pi i\) on the interval \((-h,0)\) modulo \(2\pi\), up to endpoints. Convolution in \(t=x-y\) thus gives
+\[
+ Tf(x+h)-Tf(x)=i\int_x^{x+h}f(y)\,dy-ih\,m_f .
+\]
+Hence \(Tf\) is absolutely continuous and \((Tf)'=i(f-m_f)\) a.e.; in particular this is \(if\) for mean-zero input. Also \(m_{Tf}=0\) by Fubini, since \(m_K=0\).
+
+\textbf{(b)} The bounded kernel \(K(x-y)\) belongs to \(L^2\) on the product circle, so its operator is Hilbert--Schmidt and compact. Since \(K(-t)=\overline{K(t)}\), Fubini shows \((Tf,g)=(f,Tg)\).
+
+\textbf{(c)} Suppose \(Tf=\lambda f\), \(f\ne0\). If \(\lambda=0\), (a) yields \(f=m_f\) a.e., and every constant is killed by \(T\). If \(\lambda\ne0\), then \(m_f=0\) and \(f\) has the absolutely continuous periodic representative \((Tf)/\lambda\). It satisfies \(f'=if/\lambda\) a.e. Thus \(e^{-ix/\lambda}f(x)\) is constant by absolute continuity. Periodicity forces \(1/\lambda=n\in\mathbb Z\setminus\{0\}\). Conversely, for such \(n\), \(Te_n-e_n/n\) has zero derivative by (a) and zero mean, hence vanishes. This proves the claimed classification up to a nonzero scalar.
+
+\textbf{(d)} The compact self-adjoint spectral theorem makes the closed span of the eigenspaces in (c) the whole space, giving completeness independently of Fourier series. Direct integration gives \((e_n,e_m)=\delta_{nm}\) with \(dx/(2\pi)\). With unnormalized \(dx\), the orthonormal vectors are \((2\pi)^{-1/2}e_n\).
+
+\itemhead{Exercise 32}{Multiplication by the coordinate}{201}{c4-E32}
+\textbf{(a)} On \(L^2([0,1])\), \(Tf(t)=tf(t)\) is linear and \(\|Tf\|_2\le\|f\|_2\). Because \(t\) is real, \((Tf,g)=(f,Tg)\). Choose disjoint positive-length intervals \(I_j\subset[1/2,1]\) and normalize their indicators to unit vectors \(u_j\). The \(Tu_j\) are mutually orthogonal, each of norm at least \(1/2\). Their pairwise distances are at least \(1/\sqrt2\), so the image sequence has no convergent subsequence. Thus \(T\) is not compact.
+
+\textbf{(b)} The equation \(Tf=\lambda f\) forces \(f(t)=0\) a.e. off \(\{t:t=\lambda\}\), which is empty or null. Hence \(f=0\).
+
+\itemhead{Exercise 33}{A compact weighted shift without eigenvectors}{201}{c4-E33}
+For the given orthonormal basis put \(T\phi_k=k^{-1}\phi_{k+1}\). Orthogonality gives \(\|Tf\|^2=\sum_{k\ge1}|(f,\phi_k)|^2/k^2\le\|f\|^2\), so the formula defines a bounded operator. Cutting the sum after \(k=N\) gives a finite-rank operator with error norm \(1/(N+1)\); thus \(T\) is compact. The displayed norm formula also shows that \(T\) is injective. If \(Tf=\lambda f\) with \(\lambda\ne0\), its first coordinate gives \((f,\phi_1)=0\) and the subsequent coordinates give \(\lambda(f,\phi_{k+1})=(f,\phi_k)/k=0\) inductively. Thus there is no eigenvector for any eigenvalue.
+
+\itemhead{Exercise 34}{Diagonal expansions of Hilbert--Schmidt kernels}{201}{c4-E34}
+\textbf{(a), (b)} Give the integral operator \(T\) its orthonormal eigenbasis \((\phi_k)\), and write its eigenvalues as \(\lambda_k\). The full product basis consists of \(\phi_j(x)\overline{\phi_k(y)}\) with \emph{independent} indices \(j,k\), by Exercise~7 since the conjugate basis in the second variable is also complete. Fubini and the eigenvector equation give the coefficient
+\[
+ \iint K(x,y)\overline{\phi_j(x)}\phi_k(y)\,dy\,dx
+ =(T\phi_k,\phi_j)=\lambda_k\delta_{jk}.
+\]
+The double integral is absolutely convergent by Cauchy--Schwarz on the product space. Consequently Parseval gives \(\sum_k|\lambda_k|^2=\|K\|_2^2\), and the kernel expansion, convergent in \(L^2\) of the product, is
+\[
+ K(x,y)=\sum_k\lambda_k\phi_k(x)\overline{\phi_k(y)} .
+\]
+For a real symmetric kernel one may choose real eigenfunctions: conjugation preserves each eigenspace, and Gram--Schmidt on its real part yields a real basis whose complex span is the full eigenspace. This gives the book's formula without the conjugation. For an arbitrary complex eigenbasis the bar is essential. For instance the kernel \(K=1\) on \([0,1]^2\) admits the constant \(i\) as its unit eigenfunction of eigenvalue one; the unbarred diagonal term would give \(-1\). Even for a real basis the diagonal tensors alone omit all off-diagonal basis tensors.
+
+\textbf{(c)} In a Hilbert space, the Hilbert--Schmidt norm is defined by the square sum \(\sum_j\|Te_j\|^2=\|T\|_{\rm HS}^2\) for any orthonormal basis, allowing infinity. For compact self-adjoint \(T\), and any basis \((e_j)\), expand \(Te_j\) in the eigenbasis and interchange nonnegative sums:
+\[
+ \sum_j\|Te_j\|^2=\sum_k|\lambda_k|^2\sum_j|(e_j,\phi_k)|^2
+ =\sum_k|\lambda_k|^2 .
+\]
+This proves the criterion, with eigenvalues counted with their multiplicities. On \(L^2\), a finite sum of squares gives the \(L^2\)-convergent kernel expansion from (b), which realizes \(T\); conversely an \(L^2\) kernel gives the same square sum by Parseval.
+
+\itemhead{Exercise 35}{Simultaneous diagonalization and compact normal operators}{201}{c4-E35}
+\textbf{(a)} The spectral theorem decomposes \(H\) as the orthogonal sum of all eigenspaces of \(T_1\), including \(\ker T_1\). If \(T_1u=\mu u\), commutation gives \(T_1T_2u=\mu T_2u\), so the eigenspace is \(T_2\)-invariant. On each of these closed spaces the restriction of \(T_2\) is again compact and self-adjoint. Apply the spectral theorem on each space, including the possibly infinite-dimensional kernel. The union of its orthonormal bases is the required common eigenbasis.
+
+\textbf{(b)} On a complex Hilbert space set \(A=(T+T^*)/2\) and \(B=(T-T^*)/(2i)\). Both are self-adjoint and compact, since the adjoint of a compact operator is compact. Expanding \(T=A+iB\) and \(T^*=A-iB\) shows that normality is equivalent to \(AB=BA\). Part (a) diagonalizes \(A,B\) in one orthonormal basis, and hence diagonalizes \(T\).
+
+\textbf{(c)} Let \(T=\lambda I-U\). Then \(T^*=\overline\lambda I-U^*\), and \(TT^*-T^*T=UU^*-U^*U=0\) by unitarity. Part (b) diagonalizes the compact normal \(T\); \(U=\lambda I-T\) is diagonal in the same basis. Parts (b) and (c) require the complex scalar field for a diagonalization by eigenvectors in \(H\). On \(\R^2\) the quarter-turn \(U(x,y)=(-y,x)\) is a compact normal orthogonal operator with no real eigenvector. Also \(U=I-(I-U)\) with \(I-U\) compact, so it demonstrates the same obstruction in (c).
+
+\clearpage
+\collection{Problems}{ch4pr}
+\itemhead{Problem 1}{An everywhere-defined discontinuous functional}{202}{c4-P01}
+Choose an infinite orthonormal sequence \((e_n)_{n\ge1}\) inductively, taking at each step a unit vector perpendicular to the preceding finite-dimensional span. This sequence is algebraically linearly independent. By the basis extension principle (using choice), extend it to a Hamel basis of \(H\) over its scalar field. Prescribe \(\ell(e_n)=n\) and set \(\ell=0\) on the other basis vectors. Every vector is a unique finite linear combination of basis elements, so these prescriptions define a linear functional on all of \(H\). Since \(\|e_n\|=1\) and \(|\ell(e_n)|=n\), the functional is unbounded. In particular \(e_n/n\to0\) but \(\ell(e_n/n)=1\), proving discontinuity at zero.
+
+\itemhead{Problem 2*}{Mean-square completion and uniformly almost periodic functions}{202}{c4-P02}
+\textbf{(a)} Put \(e_\lambda(x)=e^{i\lambda x}\). The symmetric average of \(e_\lambda\overline{e_\mu}\) on \([-T,T]\) equals \(1\) when \(\lambda=\mu\), and otherwise equals \(\sin(T(\lambda-\mu))/(T(\lambda-\mu))\), which tends to zero. Combining repeated frequencies, and inserting zero coefficients so that the same finite set \(\Lambda\) serves both sums, gives
+\[
+ (f,g)=\sum_{\lambda\in\Lambda} a_\lambda\overline{b_\lambda}.
+\]
+In particular, testing against \(e_\lambda\) recovers the coefficient, so the distinct-frequency representation is unique.
+
+\textbf{(b)} The coefficient formula is an inner product, and averaging \(|f|^2\le\|f\|_\infty^2\) gives the claimed norm bound. Distinct exponentials have distance \(\sqrt2\) in the completion. Their open balls of radius \(1/2\) are pairwise disjoint, so a dense subset would have to meet uncountably many disjoint balls. This proves nonseparability. Uniform approximation by trigonometric polynomials defines a map \(AP\to H\): the approximants are Cauchy in the mean-square norm and their limit in \(H\) is independent of the sequence. We verify injectivity below.
+
+\textbf{(c), (d) The two compactness criteria.} Write \(T_hF(x)=F(x+h)\). For a finite sum of exponentials its translates are totally bounded in the uniform norm, since the coefficients of its translates range in a compact product of circles. Uniform approximation carries this property to every \(F\in AP\): the same uniform error holds for every translate. Conversely, for a bounded continuous \(F\), total boundedness of its translates is exactly the subsequence condition in (d), since bounded continuous functions form a complete space in this norm. Even if boundedness has not been assumed, (d) implies it by evaluating translates at zero along an arbitrary sequence. It also implies uniform continuity: otherwise there are \(x_n\) and \(s_n\to0\) with \(|F(x_n+s_n)-F(x_n)|\ge\varepsilon\). A uniform-limit subsequence of \(T_{x_n}F\) has a continuous limit at zero, contradicting this estimate.
+
+A finite \(\varepsilon\)-net of translates \(T_{t_j}F\) yields relatively dense \(\varepsilon\)-almost periods: for every \(h\), some \(h-t_j\) satisfies \(\|T_{h-t_j}F-F\|_\infty<\varepsilon\). All these candidates lie between \(h-\max t_j\) and \(h-\min t_j\). Sliding this segment inside each interval of length \(\max t_j-\min t_j+2\) proves the assertion. Conversely assume the almost-period condition in (c). Given a tolerance \(\varepsilon>0\), choose length \(L\) for the tolerance \(\varepsilon/3\). For any \(x\) find an almost period \(\tau\in[x-L,x]\). Comparing \(F(x)\) with \(F(x-\tau)\) bounds it by \(\varepsilon/3+\max_{[0,L]}|F|\). For \(|s|<1\) we have
+\[
+ |F(x+s)-F(x)|\le 2\varepsilon/3+
+        |F(x+s-\tau)-F(x-\tau)|.
+\]
+Uniform continuity on \([-1,L+1]\) makes the last term less than \(\varepsilon/3\) for small \(|s|\), uniformly in \(x\). Thus \(h\mapsto T_hF\) is norm-continuous. Every translate \(T_hF\) lies within \(\varepsilon/3\) of some \(T_tF\), \(0\le t\le L\), by choosing an almost period in \([h-L,h]\). This compact family has a finite net, so the translate family is totally bounded.
+
+\textbf{From compact translates to trigonometric approximation.} To finish the converse in both (c) and (d), assume this total boundedness and uniform continuity. On \(\R\) use the translation-invariant pseudometric
+\[
+ d(s,t)=\|T_sF-T_tF\|_\infty.
+\]
+Identify points at distance zero and complete. The resulting metric space \(G\) is compact by total boundedness; addition and negation extend continuously, since \(d(s+t,s'+t')\le d(s,s')+d(t,t')\) and negation is an isometry. The canonical homomorphism \(j:\R\to G\) is continuous with dense image. Since \(|F(t)-F(s)|\le d(s,t)\), there is a continuous \(\Phi\) on \(G\) such that \(\Phi(j(t))=F(t)\).
+
+Here is a proof of the approximation fact needed on \(G\). Push normalized measure on \([-n,n]\) into \(G\) by \(j\), and take a weakly convergent subsequence of these probabilities. Existence follows by diagonal extraction on a countable dense subset of \(C(G)\) and the Riesz representation theorem. The limit \(\mu\) is invariant under \(j(t)\), since translating the averaging interval by any fixed \(t\) changes the averages of a bounded function by at most \(|t|\|\cdot\|_\infty/n\). Density and uniform continuity give invariance under every translation of \(G\). Every nonempty open set has positive measure since finitely many of its translates cover \(G\).
+
+Take a nonnegative, continuous even bump \(b\) of integral one supported in a small symmetric neighborhood of zero; one can normalize a function of the distance to zero. The operator
+\[
+ Bu(x)=\int_G b(x-y)u(y)\,d\mu(y)
+\]
+maps \(L^2(\mu)\) to \(C(G)\) with uniform norm bound \(\|b\|_2\|u\|_2\) (evenness and translation invariance suffice). On the \(L^2\) unit ball its image is equicontinuous by uniform continuity of \(b\), hence relatively compact by Arzel\`a--Ascoli. The real even kernel makes \(B\) self-adjoint. Each nonzero eigenspace is finite dimensional and consists of continuous functions. It is preserved by all translations, which form a commuting family of unitary matrices on that eigenspace. Such a family has a joint orthonormal eigenbasis: split into eigenspaces of any nonscalar member and induct on dimension. A joint eigenfunction \(v\) satisfies \(v(x+y)=\chi(y)v(x)\) everywhere, since both sides are continuous and \(\mu\) has full support. Consequently \(v(0)\ne0\), and \(\chi=v/v(0)\) is a continuous character of \(G\).
+
+Taking the support of \(b\) small makes \(\|B\Phi-\Phi\|_\infty\) arbitrarily small, by uniform continuity. As \(B\) is a uniform-norm contraction, the same is true of \(\|B^2\Phi-\Phi\|_\infty\). By the compact self-adjoint spectral theorem, \(B\Phi\) is an \(L^2\) limit of finite sums of the joint eigenfunctions just found. Applying \(B:L^2\to C(G)\) shows that \(B^2\Phi\) is a uniform limit of finite character sums. Finally, a continuous character of \(\R\) has the form \(e^{i\lambda t}\): a continuous choice of its argument near zero with value zero is locally additive, hence linear by continuity, and subdivision extends the formula globally. Pulling the character sums back by \(j\) proves \(F\in AP\).
+
+For the injectivity claimed in (b), if \(F\in AP\) is nonzero, there are \(c>0\) and a nonempty interval on which \(|F|>2c\). Its translates by \(c\)-almost periods all satisfy \(|F|>c\). By relative density, every block of a fixed sufficiently large length contains one of these translated intervals (choose the shift so the whole interval fits). Hence the lower limit of the symmetric averages of \(|F|^2\) is positive. These averages in fact converge to the squared norm of its image in \(H\), by uniform approximation of \(F\) and the mean formula in (a). Thus \(AP\) embeds in \(H\).
+
+\itemhead{Problem 3}{Radial boundary limits of a bounded harmonic function}{203}{c4-P03}
+Write \(dm(\theta)=d\theta/(2\pi)\) and \(u_R(\theta)=u(Re^{i\theta})\). For \(R_k\uparrow1\) the circle functions \(u_{R_k}\) are uniformly bounded in \(L^2(dm)\). A subsequence converges weakly in \(L^2\) to some \(g\) (equivalently take a diagonal subsequence of the bounded Fourier coefficients and use Bessel's inequality). For \(z\) fixed with \(|z|<R_k\), the Poisson formula on the disc of radius \(R_k\) gives
+\[
+ u(z)=\int P_{z/R_k}(\theta)u_{R_k}(\theta)\,dm(\theta),
+ \qquad P_w(\theta)=\frac{1-|w|^2}{|e^{i\theta}-w|^2}.
+\]
+The kernels converge uniformly to \(P_z\). The uniform bound on the circle functions and their weak convergence now give \(u(z)=\int P_z g\,dm\). At each Lebesgue point of \(g\) its Poisson averages converge radially to \(g\), by the circle approximation-to-the-identity estimate used in Theorem~3.3. Almost every point is such a point. The same proof applies to both components of complex-valued harmonic \(u\).
+
+\itemhead{Problem 4*}{A square-sum criterion for dyadic lacunary series}{203}{c4-P04}
+\textbf{(b)} As is implicit in speaking of a function on the disc, assume that \(\sum_{n\ge0}a_nz^{2^n}\) converges there. A radial limit means a finite complex limit. With \(dm=d\theta/(2\pi)\), set \(F_r(\theta)=F(re^{i\theta})\) and
+\[
+ S_r=\int |F_r|^2\,dm=\sum_{n\ge0}|a_n|^2r^{2\cdot 2^n}.
+\]
+The key fourth-moment bound is \(\int |F_r|^4\,dm\le 2S_r^2\). For a finite sum, Parseval applied to its square proves this: the integer \(2^j+2^k\) determines the unordered pair \(\{j,k\}\) uniquely, by binary expansion, including the case \(j=k\). Thus if \(c_n=a_nr^{2^n}\), the fourth moment is \(\sum_n|c_n|^4+4\sum_{j<k}|c_jc_k|^2\). Uniform convergence at fixed \(r<1\) gives the bound for the series.
+
+If \(\sum |a_n|^2=\infty\) then \(S_r\to\infty\). On \(A_r=\{|F_r|^2>S_r/2\}\) we have \(\int_{A_r}|F_r|^2\,dm\ge S_r/2\). Cauchy--Schwarz and the fourth-moment bound imply \(m(A_r)\ge1/8\) whenever \(S_r>0\). The set \(E\) of angles admitting a finite radial limit is measurable by the Cauchy criterion, using rational radii and continuity. It is invariant under all dyadic rotations \(2\pi k/2^N\), since such a rotation changes only the first \(N\) terms and their difference has a radial limit everywhere. For any nonzero integer \(m\) some such rotation has \(e^{2\pi imk/2^N}\ne1\), forcing the \(m\)-th Fourier coefficient of \(\chi_E\) to vanish. Fourier completeness makes \(\chi_E\) constant almost everywhere, so \(m(E)\) is zero or one. If it were one, then along \(r_k\uparrow1\) the pointwise convergence of \(F_{r_k}\) would give \(\chi_{A_{r_k}}\to0\) almost everywhere because \(S_{r_k}\to\infty\). This contradicts \(m(A_{r_k})\ge1/8\). Hence \(m(E)=0\).
+
+If \(\sum |a_n|^2<\infty\), Parseval gives \(\sup_r S_r<\infty\), so \(F\in H^2\). More explicitly its coefficient sequence is that of a function \(g\in L^2(dm)\), with zero coefficients off the indicated frequencies. The Poisson integral of \(g\) is exactly \(F\), and radial convergence follows at the Lebesgue points of \(g\).
+
+\textbf{(a)} Taking \(a_n=1\) gives the first series in the question, whose square sum diverges. It consequently fails to have a finite radial limit at almost every boundary point.
+
+\itemhead{Problem 5*}{A logarithmic integral criterion for radial limits}{203}{c4-P05}
+Put \(dm=d\theta/(2\pi)\), and let \(M=\sup_{r<1}\int \log^+|F(re^{i\theta})|\,dm(\theta)<\infty\). We first construct a harmonic majorant of \(v=\log^+|F|\). This nonnegative continuous function is subharmonic, being the maximum of \(0\) and \(\log|F|\) (and is zero near a zero of \(F\)). For any \(r_n\uparrow1\) the measures \(v(r_ne^{i\theta})\,dm(\theta)\) have masses bounded by \(M\); on a subsequence they converge weakly to a positive measure \(\nu\) of mass at most \(M\) on the compact circle. The Poisson integral on the disc of radius \(r_n\) majorizes \(v\) there by the subharmonic maximum principle. Since \(P_{z/r_n}\to P_z\) uniformly for fixed \(z\), passing to the limit gives
+\[
+ v(z)\le U(z):=\int P_z(\theta)\,d\nu(\theta),\qquad U(0)\le M.
+\]
+The function \(U\) is nonnegative and harmonic. Choose its harmonic conjugate on the disc, and put \(W=U+i\widetilde U\), \(h=e^{-W}\), \(g=Fh\). Both \(h\) and \(g\) are bounded holomorphic functions, because \(|h|=e^{-U}\le1\) and \(|g|=|F|e^{-U}\le1\). By Theorem~3.3 they have radial limits almost everywhere. Moreover the boundary limit of \(h\) is nonzero almost everywhere. Indeed, at any point where it vanishes, \(U(re^{i\theta})\to+\infty\); but \(\int U(re^{i\theta})\,dm=U(0)\), so Fatou's lemma along \(r_n\uparrow1\) makes that exceptional set null. Taking the quotient \(F=g/h\) proves the finite radial limit assertion.
+
+For every \(s\ge0\) and \(p>0\) one has \(\log^+s\le s^p/p\), by \(p\log s\le e^{p\log s}\) when \(s\ge1\). A uniform \(H^p\) integral bound therefore gives the stated logarithmic bound, including when \(0<p<1\).
+
+\itemhead{Problem 6*}{The Fredholm alternative for a compact operator}{203}{c4-P06}
+Write \(A=\lambda I-T\), where \(T\) is compact and \(\lambda\ne0\). The following finite-dimensional reduction works without any symmetry assumption on \(T\).
+
+\textbf{(b)} Choose a finite-rank \(K\) with \(\|T-K\|<|\lambda|\). Indeed, the image of the unit ball under \(T\) has a finite \(\varepsilon\)-net for any \(0<\varepsilon<|\lambda|\); orthogonally projecting \(T\) onto the span of this net gives an approximation with error at most \(\varepsilon\). Then \(U=\lambda I-(T-K)\) is invertible by the Neumann series, and
+\[
+ A=U(I-R),\qquad R=U^{-1}K.
+\]
+Let \(M=\operatorname{ran}R\), a finite-dimensional subspace. Every vector in \(\ker(I-R)\) lies in \(M\). Also \((I-R)x=y\) is solvable for a given \(y\) exactly when there is \(z\in M\) with \((I-R)z=Ry\), by writing \(x=y+z\). In particular, if \((I-R)|_M\) is invertible, \(I-R\) is both injective and surjective. Conversely, if \(I-R\) is injective, its restriction to \(M\) is injective and hence invertible. If \(I-R\) is surjective, the preimage \(x\) of any \(y\in M\) satisfies \(x=y+Rx\in M\), so the restriction is again invertible. Multiplying by \(U\) gives the claimed equivalence for \(A\).
+
+\textbf{(a)} Since \(T\) is a norm limit of finite-rank maps, so is \(T^*\); in particular \(T^*\) is compact. If \(A\) is injective, (b) makes it surjective, and \(\ker A^*=(\operatorname{ran}A)^\perp=\{0\}\). Conversely, (b) for \(A^*=\overline\lambda I-T^*\) makes it surjective whenever it is injective, giving \(\ker A=(\operatorname{ran}A^*)^\perp=\{0\}\).
+
+\itemhead{Problem 7}{The identity has no absolutely convergent measurable kernel}{204}{c4-P07}
+Suppose such a kernel represented the identity on \(L^2(\R^d)\). Test it on indicators of all half-open dyadic cubes of finite side length. This is a countable family of \(L^2\) functions. Thus, off a single null set of \(x\)'s, simultaneously for all such \(Q\),
+\[
+ \int_Q |K(x,y)|\,dy<\infty,\qquad
+ \int_Q K(x,y)\,dy=\mathbf1_Q(x).
+\]
+Fix one of these \(x\). The first assertion gives local integrability in \(y\), since each bounded set lies in a finite union of unit cubes. For any \(y\ne x\), sufficiently small dyadic cubes containing \(y\) omit \(x\), so the corresponding averages of \(K(x,\cdot)\) are zero. At almost every \(y\) they converge to \(K(x,y)\) by Lebesgue differentiation: the nested cubes are contained in balls centered at \(y\) with comparable volumes. Hence \(K(x,y)=0\) for almost every \(y\); the singleton \(y=x\) is null as well. For a unit cube \(Q\) containing \(x\) this would give \(\int_Q K(x,y)\,dy=0\), contrary to the identity above.
+
+\itemhead{Problem 8*}{Almost orthogonality and the Cotlar--Stein lemma}{204}{c4-P08}
+\emph{Correction.} The printed assumptions bound product norms by \(a_{k-j}\) and \(a^*_{k-j}\), with summability stated for \(a\). Even a common summable majorant of the two products does not imply strong convergence. In \(\ell^2(\mathbb N)\) write \(P_m\) for projection onto the \(m\)-th coordinate. Partition the positive integers into consecutive blocks \(I_m\) of lengths \(2^m\), \(m\ge1\). Put \(T_k=2^{-3m/4}P_m\) for \(k\in I_m\) and \(T_k=0\) for \(k\le0\). Products across blocks vanish. Within \(I_m\) both product norms are \(2^{-3m/2}\), and \(1+|k-j|\le2^m\). Thus \(a_n=(1+|n|)^{-3/2}\) bounds both families and belongs to \(\ell^1\). Yet for \(f=(2^{-m/4})_{m\ge1}\in\ell^2\) each completed block contributes the unit vector \(e_m\) to \(S_N f\). Along block endpoints these partial sums have unbounded norms.
+
+\emph{Correct hypothesis and conclusion.} Suppose \(a,b\) are nonnegative sequences in \(\ell^1(\mathbb Z)\) and
+\[
+ \|T_iT_j^*\|\le a_{i-j}^{\,2},\qquad
+ \|T_i^*T_j\|\le b_{i-j}^{\,2}.
+\]
+Then the symmetric sums converge strongly and their limit satisfies
+\(\|T\|\le(\|a\|_1\|b\|_1)^{1/2}\). In particular a common square-root majorant of sum \(A\) gives the stated bound \(A\).
+
+First let \(S=\sum_{i\in F}T_i\) for a nonempty finite index set \(F\), and \(M=\sup_i\|T_i\|<\infty\) by the diagonal estimate. For an integer \(m\ge1\), expand \((S^*S)^m\). Each word has factors \(T_{i_1}^*T_{i_2}T_{i_3}^*\cdots T_{i_{2m}}\). Grouping positions \(1,2\), then \(3,4\), and so on bounds its norm by \(\prod_{\ell\ {\rm odd}} b_{i_\ell-i_{\ell+1}}^2\) over \(1\le\ell<2m\). Grouping positions \(2,3\), then \(4,5\), and keeping both endpoints separately gives \(M^2\prod_{\ell\ {\rm even}}a_{i_\ell-i_{\ell+1}}^2\). Take the geometric mean of these two bounds. Summing first over the final index and successively towards the first costs at most one \(\ell^1\)-norm for each difference. Therefore
+\[
+ \|S\|^{2m}=\|(S^*S)^m\|
+ \le |F|\,M\,\|b\|_1^m\|a\|_1^{m-1}.
+\]
+Here the norm identity follows from positivity of \(S^*S\) (alternatively take \(m\) a power of two and use the Hilbert-space norm identity repeatedly). Taking \(2m\)-th roots and letting \(m\to\infty\) proves the uniform bound. If either majorant vanishes identically, the diagonal estimates already give \(T_i=0\) for all \(i\).
+
+For strong convergence put \(V=\overline{\operatorname{span}}\{\operatorname{ran}T_j^*:j\in\mathbb Z\}\). For each \(f=T_j^*g\),
+\(\sum_k\|T_k f\|\le\|g\|\sum_n a_n^2<\infty\). The sums therefore converge on the algebraic span, and on \(V^\perp=\bigcap_j\ker T_j\) they vanish. These two spaces together span a dense subspace of the whole Hilbert space. The uniform bound on all finite sums lets us approximate an arbitrary vector by this dense subspace to obtain the Cauchy criterion for \(S_N f\). Completeness gives the strong limit, and the same uniform bound passes to it. For the general row-sum formulation, see T. Tao, \href{https://terrytao.wordpress.com/2011/05/25/the-cotlar-stein-lemma/}{\emph{The Cotlar--Stein lemma}} (2011).
+
+\itemhead{Problem 9}{The Dirichlet Green operator and its eigenfunctions}{204}{c4-P09}
+Let \(L f=f''-q f\), where \(q\ge0\) is real and continuous on \([a,b]\). Functions in the eigenvalue problem satisfy \(f(a)=f(b)=0\).
+
+\textbf{(a)} An eigenfunction \(u\ne0\) of eigenvalue \(\mu\) obeys, by integration by parts,
+\[
+ \mu\int_a^b |u|^2=-\int_a^b(|u'|^2+q|u|^2)<0.
+\]
+Equality would force \(u\) constant and then zero by its boundary data. Thus \(\mu\) is real and strictly negative. For a fixed \(\mu\), a solution of \(u''=(q+\mu)u\) with \(u(a)=0\) is determined by \(u'(a)\) by uniqueness for the initial-value problem. On a nonzero eigenspace the map \(u\mapsto u'(a)\) is injective into the scalar field, so its dimension is one.
+
+\textbf{(b)} For eigenfunctions \(u,v\) of eigenvalues \(\mu,\nu\), the boundary values give
+\[
+ (\mu-\overline\nu)\int_a^b u\overline v
+ =\int_a^b\big((Lu)\overline v-u\overline{Lv}\big)
+ =[u'\overline v-u\overline{v'}]_a^b=0.
+\]
+Distinct eigenvalues are real, so their eigenfunctions are orthogonal.
+
+\textbf{(c)} Take real solutions \(u=\phi_-\), \(v=\phi_+\) with \(u(a)=v(b)=0\) and the indicated nonzero initial derivatives. Rescaling either solution cancels in the kernel. The Wronskian \(w=uv'-u'v\) is constant because \(u''=qu\), \(v''=qv\). If \(w=0\), evaluating at \(a\) gives \(v(a)=0\), which would produce a nonzero Dirichlet eigenfunction of eigenvalue zero, excluded by (a). The kernel \(K(x,y)=u(\min(x,y))v(\max(x,y))/w\) is continuous on the compact square, real and symmetric. It belongs to \(L^2([a,b]^2)\), so its integral operator is Hilbert--Schmidt, compact and self-adjoint.
+
+For \(f\in L^2([a,b])\subset L^1([a,b])\) write
+\[
+ g(x)=Tf(x)=\frac1w\left[v(x)\int_a^x u(y)f(y)\,dy+
+                           u(x)\int_x^b v(y)f(y)\,dy\right].
+\]
+The primitives are absolutely continuous. On differentiating, the two terms arising from their moving endpoints cancel. The remaining formula for \(g'\), with \(v',u'\) in place of the two exterior factors, is continuous; thus \(g\in C^1\) and \(g'\) is absolutely continuous. Differentiating a second time gives \(g''=qg+(v'u-u'v)f/w=qg+f\) almost everywhere. The expression for \(g\) gives \(g(a)=g(b)=0\). For continuous \(f\), the derivatives are classical and \(g\in C^2\), proving \(L(Tf)=f\).
+
+\textbf{(d)} The almost-everywhere formula gives \(\ker T=\{0\}\). If \(Tf=\lambda f\) with \(f\ne0\), then \(\lambda\ne0\) and \(f\) has the continuous representative \(Tf/\lambda\). Applying (c) to that representative shows \(f\in C^2\), \(f(a)=f(b)=0\) and \(Lf=f/\lambda\). Conversely, if \(L u=\mu u\) with the Dirichlet conditions, then \(u-\mu Tu\) solves the homogeneous equation with zero boundary values, hence vanishes by (a). Thus \(Tu=\mu^{-1}u\). By the spectral theorem for compact self-adjoint operators, the eigenvectors for nonzero eigenvalues span the orthogonal complement of \(\ker T\) after closure. This is the whole space, giving the asserted orthonormal basis after normalization.
+
+\itemhead{Problem 10*}{Rodrigues' formula and the Legendre basis}{205}{c4-P10}
+Let \(\varphi_n=D^n(1-x^2)^n\), with \(D=d/dx\), exactly as normalized in the question. It has degree \(n\) and leading coefficient \((-1)^n(2n)!/n!\). For every polynomial \(q\) of degree less than \(n\), integration by parts \(n\) times gives
+\[
+ \int_{-1}^{1}\varphi_n\overline q
+ =(-1)^n\int_{-1}^{1}(1-x^2)^n\overline{q^{(n)}}=0 .
+\]
+The boundary terms vanish because \((1-x^2)^n\) has a zero of order \(n\) at both endpoints. In particular, the \(\varphi_n\) are pairwise orthogonal.
+
+Write \(Lu=D((1-x^2)u')\). Integration by parts shows \((Lu,v)=-\int_{-1}^{1}(1-x^2)u'\overline{v'}=(u,Lv)\) for polynomials \(u,v\). The operator preserves the polynomials of degree at most \(n\), and \(Lx^n=-n(n+1)x^n+n(n-1)x^{n-2}\), with the last term omitted for \(n<2\). Thus \(r=L\varphi_n+n(n+1)\varphi_n\) has degree less than \(n\) or is zero. For every polynomial \(q\) of degree less than \(n\), symmetry gives \((r,q)=(\varphi_n,Lq+n(n+1)q)=0\). Taking \(q=r\) proves the eigenvalue formula (for \(n=0\) it reads \(L1=0\)).
+
+The same \(n\) integrations by parts, taking \(q=\varphi_n\), give
+\[
+ \|\varphi_n\|_2^2=(2n)!\int_{-1}^{1}(1-x^2)^n\,dx
+ =\frac{2^{2n+1}(n!)^2}{2n+1}.
+\]
+For the last equality set \(x=2s-1\) and use \(\int_0^1s^n(1-s)^n\,ds=(n!)^2/(2n+1)!\). The distinct degrees and nonzero leading coefficients show that \(\varphi_0,\ldots,\varphi_n\) span all polynomials of degree at most \(n\). Polynomials are uniformly dense in \(C([-1,1])\), which is dense in \(L^2([-1,1])\). Dividing each \(\varphi_n\) by its norm therefore gives an orthonormal basis.
+
+\itemhead{Problem 11*}{Hermite functions and the inverse harmonic oscillator}{205}{c4-P11}
+\textbf{(a)} Put \(G(x,t)=\exp(-x^2/2+2tx-t^2)\), \(A=x+D\), and \(A^\dagger=x-D\), where \(D=d/dx\). Direct differentiation gives \(A^\dagger G=\partial_tG\) and \(AG=2tG\). Reading the Taylor coefficients of \(t^k/k!\) yields
+\[
+ A^\dagger h_k=h_{k+1},\qquad Ah_k=2k h_{k-1},\qquad Ah_0=0 .
+\]
+The factor \(2k\) is missing in the second printed identity. In fact \(h_0=e^{-x^2/2}\), \(h_1=2x h_0\), and \(Ah_1=2h_0\). If \(h_k=P_ke^{-x^2/2}\), then \(P_{k+1}=2xP_k-P_k'\). Starting with \(P_0=1\), this gives \(\deg P_k=k\) and leading coefficient \(2^k\).
+
+\textbf{(b)} On these rapidly decreasing functions \(L=-D^2+x^2=A^\dagger A+1\). The two ladder formulas give \(Lh_k=(2k+1)h_k\). Integration by parts makes \(A^\dagger\) the adjoint of \(A\) on this family, so \(L\) is symmetric there and distinct eigenvalues give orthogonality. Also
+\[
+ \|h_{k+1}\|_2^2=(A^\dagger h_k,h_{k+1})=(h_k,Ah_{k+1})
+ =2(k+1)\|h_k\|_2^2 .
+\]
+The Gaussian integral \(\|h_0\|_2^2=\sqrt{\pi}\) gives \(c_k=\sqrt{\pi}\,2^k k!\). Set \(H_k=c_k^{-1/2}h_k\).
+
+The one-variable sequence here belongs to \(L^2(\R)\); the occurrence of \(L^2(\R^d)\) in (b) needs this dimension correction. To prove completeness, take \(f\in L^2(\R)\) orthogonal to every \(H_k\). Since the \(P_k\) span the polynomials, all moments of \(g(x)=f(x)e^{-x^2/2}\) vanish. The function
+\[
+ \Phi(z)=\int_\R g(x)e^{2zx}\,dx
+\]
+is entire. Indeed on \(|z|\le R\) each differentiated integrand is bounded by \(|f(x)|(2|x|)^m e^{-x^2/2+2R|x|}\), an integrable function by Cauchy--Schwarz. Its Taylor coefficients at zero are the vanishing moments, so \(\Phi\equiv0\). In particular \(\widehat g(\xi)=\Phi(-\pi i\xi)=0\). Fourier uniqueness for \(g\in L^1(\R)\) gives \(g=0\), hence \(f=0\) almost everywhere. In higher dimensions the corresponding basis is the family of all products \(\prod_{j=1}^d H_{k_j}(x_j)\): their orthonormality follows by Fubini, and their span approximates products of interval indicators, whose linear span is dense.
+
+\textbf{(c)} Write \(\lambda_k=2k+1\). The functions \(H_k(x)H_k(y)\) form an orthonormal sequence in \(L^2(\R^2)\). Therefore the kernel sum converges there, with squared norm \(\sum_{k\ge0}\lambda_k^{-2}<\infty\). Its limit \(K\) is real and symmetric almost everywhere. For almost every \(x\), \(K(x,\cdot)\in L^2\), so \(Tf(x)=\int K(x,y)f(y)\,dy\) is defined by an absolutely convergent integral. The resulting operator is self-adjoint and Hilbert--Schmidt. The operator norm of a kernel tail is at most its \(L^2(\R^2)\) norm by Cauchy--Schwarz. Thus if \(f=\sum a_kH_k\), applying the finite kernels and passing to the limit gives
+\[
+ F=Tf=\sum_{k\ge0}\frac{a_k}{\lambda_k}H_k \qquad\text{in }L^2(\R).
+\]
+
+\textbf{Regularity and the inverse identity.}
+Let \(F_N=\sum_{k=0}^N a_kH_k/\lambda_k\). We have \(F_N\to F\) and \(LF_N\to f\) in \(L^2\). For any finite Hermite sum \(u\), integration by parts gives
+\[
+ \|Lu\|_2^2=\|u''\|_2^2+\|x^2u\|_2^2+2\|xu'\|_2^2-2\|u\|_2^2 .
+\]
+Indeed the cross term is \(2\int x^2|u'|^2+2\int x(|u|^2)'\); the second integral equals \(-2\|u\|_2^2\). Apply the identity to \(u=F_N-F_M\). It makes \((F_N'')\) and \((x^2F_N)\) Cauchy in \(L^2\), and \(\|u'\|_2^2\le\|u\|_2\|u''\|_2\) does the same for \((F_N')\). Write \(g\) for the \(L^2\) limit of \(F_N''\). The limit of \(x^2F_N\) agrees with \(x^2F\) on each bounded interval, hence on the line.
+
+For a rapidly decreasing \(v\), integration of \((|v|^2)'\) from \(-\infty\) gives \(\|v\|_\infty^2\le2\|v\|_2\|v'\|_2\). Use this with \(v=F_N-F_M\) and \(v=F_N'-F_M'\). Both sequences \(F_N,F_N'\) converge uniformly, so their limits give a \(C^1\) representative of \(F\) and its derivative. Passing to the limit in \(F_N'(v)-F_N'(u)=\int_u^v F_N''\) gives \(F'(v)-F'(u)=\int_u^v g\) for every \(u<v\). Over disjoint intervals the sum of these absolute increments is at most \(\|g\|_2\) times the square root of their total length. Thus \(F'\) is absolutely continuous and \(F''=g\) almost everywhere. Taking the \(L^2\) limit of \(LF_N\) now proves \(-F''+x^2F=f\) almost everywhere for every \(f\in L^2(\R)\).
+

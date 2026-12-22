@@ -1,0 +1,378 @@
+\chapterstart{5}{Hilbert Spaces: Several Examples}
+\collection{Exercises}{ch5ex}
+\itemhead{Exercise 1}{Convolution with an integrable kernel}{253}{c5-E01}
+\textbf{(a), (b)} Set \(A(x)=\int_{\R^d}|f(x-y)|^2|k(y)|\,dy\). By Tonelli's theorem and translation invariance,
+\(\int A(x)\,dx=\|f\|_2^2\|k\|_1\). For almost every \(x\), Cauchy--Schwarz with respect to the measure \(|k(y)|\,dy\) now gives
+\[
+ \int |f(x-y)k(y)|\,dy \le A(x)^{1/2}\|k\|_1^{1/2}<\infty .
+\]
+Squaring and integrating proves \(\|f*k\|_2\le\|k\|_1\|f\|_2\).
+
+\textbf{(c), (d)} Choose \(f_n\in L^1\cap L^2\) tending to \(f\) in \(L^2\). Fubini gives \(\widehat{f_n*k}=\widehat f_n\,\widehat k\). The left side tends to \(\widehat{f*k}\) in \(L^2\) by (b) and Plancherel. The right side tends to \(\widehat f\,\widehat k\) in the same space because \(\|\widehat k\|_\infty\le\|k\|_1\). Equality in \(L^2\) gives the required almost-everywhere identity. Thus convolution by \(k\) is the Fourier multiplier with symbol \(\widehat k\).
+
+\itemhead{Exercise 2}{The unitary Mellin transform}{253}{c5-E02}
+Put \(u=\log t\) and \(g(u)=f(e^u)\). Then \(dt/t=du\), and \(f\mapsto g\) is unitary onto \(L^2(\R,du)\), with inverse \(g\mapsto g(\log t)\). On continuous functions of compact support, the book's Fourier convention gives
+\[
+ Mf(x)=\int_\R g(u)e^{ixu}\,du=\widehat g\bigl(-x/(2\pi)\bigr).
+\]
+The map \(h\mapsto(2\pi)^{-1/2}h(-x/(2\pi))\) is unitary onto \(L^2(\R,dx)\) by change of variables. Composing it with the logarithmic substitution and the unitary Plancherel transform gives the claimed unitary extension. The initial test functions are dense since their logarithmic images form \(C_c(\R)\), so the extension is unique.
+
+\itemhead{Exercise 3}{Two boundary-limit proofs in the upper half-plane}{253}{c5-E03}
+\textbf{(a)} Let \(M=\sup |F|\) and \(Q(z)=F(z)/(z+i)\). For \(y>0\),
+\[
+ \int_\R |Q(x+iy)|^2\,dx\le M^2\int_\R\frac{dx}{x^2+(1+y)^2}
+ =\frac{\pi M^2}{1+y}.
+\]
+Hence \(Q\in H^2(\R^2_+)\). Its vertical limit exists almost everywhere by Theorem~2.3 of this chapter. Multiplying by \(x+i(1+y)\) gives the conclusion for \(F\).
+
+\textbf{(b)} Write \(\phi(w)=i(1-w)/(1+w)\) and \(\psi(z)=(i-z)/(i+z)\). By Chapter~4, Exercise~17, \(F\circ\phi\) has nontangential limits outside a null set on the unit circle. Fix a real \(x\) and put \(z=x+iy\). The identities
+\[
+ |\psi(z)-\psi(x)|=\frac{2y}{|z+i|\,|x+i|},\qquad
+ 1-|\psi(z)|^2=\frac{4y}{|z+i|^2}
+\]
+show that \(|\psi(z)-\psi(x)|\le C_x(1-|\psi(z)|)\) as \(y\downarrow0\). Thus the vertical line maps to a nontangential approach. The boundary map \(\phi\) is smooth on each closed arc away from \(-1\), hence carries a null set there to a null set of real numbers. Countably many such arcs cover the circle minus \(-1\), so the limit exists for almost every real \(x\).
+
+\itemhead{Exercise 4}{Slice integrability without a uniform Hardy bound}{253}{c5-E04}
+\emph{Correction.} For the given sign of the exponent, \(F\) does not tend to zero at the origin: \(|F(iy)|=e^{1/y}/(1+y)\). The decay assertion holds as \(|z|\to\infty\) in the upper half-plane, since \(|e^{i/z}|\le e^{1/|z|}\) and \(|z+i|\ge |z|\).
+
+Indeed for \(z=x+iy\) one has
+\[
+ |F(x+iy)|^2=\frac{\exp(2y/(x^2+y^2))}{x^2+(1+y)^2}.
+\]
+For fixed \(y>0\) this is bounded by \(e^{2/y}/(x^2+(1+y)^2)\), an integrable function of \(x\). At \(y=0\) its value is \(1/(1+x^2)\) for \(x\ne0\). In contrast, when \(0<y\le1\) and \(|x|\le y\), the numerator is at least \(e^{1/y}\) and the denominator at most \(5\). Therefore \(\|F(\cdot+iy)\|_2^2\ge (2y/5)e^{1/y}\to\infty\). This excludes \(F\) from \(H^2(\R^2_+)\).
+
+\itemhead{Exercise 5}{Fourier representation and boundary traces on a strip}{253}{c5-E05}
+Write \(F_y(x)=F(x+iy)\). The integral defining the strip norm on p.~253 runs over \(x\in\R\) (the printed \(\R^2\) is a typo). We keep the negative exponent in the representation in part (a).
+
+\textbf{(a)} Suppose first that \(M=\sup_{a<y<b}\|F_y\|_2<\infty\). Use the inverse Fourier transform \(u_y=\mathcal F^{-1}F_y\), in the \(L^2\) sense. For any fixed \(c,y\in(a,b)\) we claim that
+\[
+ e^{-2\pi y\xi}u_y(\xi)=e^{-2\pi c\xi}u_c(\xi)\quad\text{for almost every }\xi .
+\]
+To justify moving the contour, first multiply \(F(z)\) by \(e^{-\varepsilon z^2}\), \(\varepsilon>0\). The mean-value inequality for \(|F|^2\) on discs of fixed small radius \(r\) inside the strip gives \(|F(z)|^2\le 2M^2/(\pi r)\) uniformly between the two horizontal lines. Cauchy's theorem applied to \(F(z)e^{-\varepsilon z^2}e^{2\pi iz\xi}\) on a rectangle between them shows that its two horizontal integrals agree: the vertical sides at \(\pm R\) tend to zero by Gaussian decay. On each line of height \(t=c,y\), the regularized slice tends to \(F_t\) in \(L^2\) by dominated convergence as \(\varepsilon\downarrow0\). Plancherel and boundedness of \(e^{-2\pi t\xi}\) on every compact frequency interval give the claim.
+
+Set \(f=e^{-2\pi c\xi}u_c\). Then \(u_y=e^{2\pi y\xi}f\) in \(L^2\) for each \(y\). Fatou's lemma at \(a\) and \(b\) gives
+\[
+ \int_\R |f(\xi)|^2\bigl(e^{4\pi a\xi}+e^{4\pi b\xi}\bigr)\,d\xi\le 2M^2.
+\]
+Conversely, for any \(f\) satisfying this integrability condition, define
+\[
+ F(z)=\int_\R f(\xi)e^{-2\pi iz\xi}\,d\xi .
+\]
+For \(a<y<b\), on \(\xi>0\) write \(e^{2\pi y\xi}=e^{2\pi b\xi}e^{-2\pi(b-y)\xi}\), and on \(\xi<0\) use \(e^{2\pi a\xi}e^{-2\pi(y-a)|\xi|}\). Cauchy--Schwarz gives absolute convergence, also after insertion of any power of \(\xi\), locally uniformly in the strip. This proves holomorphy. Plancherel gives \(\|F_y\|_2^2=\int |f|^2 e^{4\pi y\xi}\,d\xi\), bounded uniformly by the two endpoint integrals. For the original \(F\) this construction has the same slices in \(L^2\) by the claim, hence pointwise by continuity. This proves both directions.
+
+\textbf{(b)} In the representation split the integral at zero. The part over \(\xi<0\) defines \(G_1\) for all \(y>a\), with squared slice norm bounded by \(\int_{\xi<0}|f|^2 e^{4\pi a\xi}\,d\xi\). The part over \(\xi>0\) defines \(G_2\) for all \(y<b\), bounded in squared slice norm by \(\int_{\xi>0}|f|^2 e^{4\pi b\xi}\,d\xi\). The same exponential decay on compact substrips proves that each extension is holomorphic. Thus \(G_1\in H^2(S_{a,\infty})\), \(G_2\in H^2(S_{-\infty,b})\), and \(F=G_1+G_2\).
+
+\textbf{(c)} For \(t=a,b\), let \(F_t=\mathcal F(e^{2\pi t\xi}f)\) in \(L^2\). Endpoint integrability and dominated convergence give \(e^{2\pi y\xi}f\to e^{2\pi t\xi}f\) in \(L^2\), yielding the claimed norm limits by Plancherel. At \(a\), the upper-half-plane boundary theorem applied after translation to \(G_1\) yields a vertical limit almost everywhere, and \(G_2\) is holomorphic across the line. At \(b\) use the reflected half-plane theorem for \(G_2\) and holomorphy across that line for \(G_1\). At either endpoint, a subsequence of the norm-convergent slices converges pointwise almost everywhere to \(F_t\), identifying the full vertical limit with the same trace.
+
+\itemhead{Exercise 6}{Closure of the space of square-integrable holomorphic functions}{254}{c5-E06}
+Write \(dA=dx\,dy\) and \(d_z=\operatorname{dist}(z,\Omega^c)\). The area mean-value property and Cauchy--Schwarz give, whenever \(0<r<d_z\),
+\[
+ |f(z)|=\left|\frac1{\pi r^2}\int_{D(z,r)} f(w)\,dA(w)\right|
+ \le \frac{1}{\sqrt\pi\,r}\|f\|_{L^2(\Omega)}.
+\]
+Let \(r\uparrow d_z\). If \(\Omega=\mathbb C\), we may let \(r\to\infty\), showing that the space consists only of zero. In general the estimate bounds point evaluation uniformly on each compact subset of \(\Omega\). If \(f_j\) in the holomorphic subspace converges to \(g\) in \(L^2(\Omega)\), apply the estimate to \(f_j-f_k\). The sequence is locally uniformly Cauchy, so its locally uniform limit \(f\) is holomorphic. A subsequence converges to \(g\) almost everywhere, hence \(g=f\) almost everywhere. Thus the subspace is closed, and with the inherited inner product \((f,h)=\int_\Omega f\overline h\,dA\) it is a Hilbert space. A holomorphic representative is unique because a continuous function that vanishes almost everywhere vanishes everywhere on its open domain.
+
+\itemhead{Exercise 7}{Point evaluation and the Bergman kernel}{254}{c5-E07}
+\textbf{(a)} By Exercise~6, evaluation at \(z\) has a Riesz representative \(k_z\in H\) with \(h(z)=(h,k_z)\) and \(\|k_z\|\le c/d_z\), where \(c=1/\sqrt\pi\). Parseval gives the corrected estimate
+\[
+ \sum_n |\phi_n(z)|^2=\sum_n |(\phi_n,k_z)|^2=\|k_z\|^2
+ \le \frac{c^2}{d_z^2}.
+\]
+The first power of \(d_z\) printed in the denominator fails on \(D(0,R)\), \(0<R<1\). The normalized constant \(1/(\sqrt\pi R)\) belongs to an orthonormal basis, and its term alone exceeds \(1/(\pi R)\) at zero.
+
+\textbf{(b), (c)} The series \(\sum_n\phi_n(z)\overline{\phi_n(w)}\) converges absolutely by Cauchy--Schwarz and part (a). The Riesz representatives give
+\[
+ B(z,w)=k_w(z)=\overline{k_z(w)} .
+\]
+Indeed, expand \(k_w\) in the basis with coefficients \((k_w,\phi_n)=\overline{\phi_n(w)}\), then evaluate at \(z\) by continuity. This proves basis independence at every pair of points. Let \(P\) be the orthogonal projection onto \(H\). For \(f\in L^2(\Omega)\),
+\[
+ (Pf)(z)=(Pf,k_z)=(f,k_z)=\int_\Omega B(z,w)f(w)\,dA(w).
+\]
+The integral is absolutely convergent since \(k_z\in L^2\). Thus the stated kernel operator is precisely \(P\).
+
+\textbf{(d)} Let \(f(z)=\sum_{n\ge0}a_n z^n\) on the unit disc. Circle Parseval at radius \(0<r<1\), followed by radial integration and Tonelli, gives
+\[
+ \|f\|_2^2=2\pi\int_0^1\sum_{n\ge0}|a_n|^2r^{2n}\,r\,dr
+ =\pi\sum_{n\ge0}\frac{|a_n|^2}{n+1}.
+\]
+Conversely coefficients with finite right-hand side define a holomorphic function: on \(|z|\le r<1\), use Cauchy--Schwarz and \(\sum(n+1)r^{2n}<\infty\). The norm identity implies convergence of Taylor polynomials in \(H\). Angular orthogonality and \(\|z^n\|_2^2=\pi/(n+1)\) thus give the basis \(e_n(z)=\sqrt{(n+1)/\pi}\,z^n\). The printed multiplier \((n+1)/\sqrt\pi\) gives squared norm \(n+1\), already unequal to one for \(n=1\). Consequently
+\[
+ B(z,w)=\frac1\pi\sum_{n\ge0}(n+1)(z\overline w)^n
+       =\frac1{\pi(1-z\overline w)^2}.
+\]
+
+\itemhead{Exercise 8}{A Fourier representation of the half-plane Bergman space}{255}{c5-E08}
+For \(g\in L^2((0,\infty),d\xi/\xi)\) define
+\[
+ (Ug)(z)=\sqrt{4\pi}\int_0^\infty g(\xi)e^{2\pi i\xi z}\,d\xi .
+\]
+On \(\operatorname{Im}z\ge a>0\) the integral and all its differentiated integrals converge absolutely and uniformly. Indeed, Cauchy--Schwarz reduces the estimate for the derivative of order \(j\) to the finiteness of \(\int_0^\infty\xi^{2j+1}e^{-4\pi a\xi}\,d\xi\). Hence \(Ug\) is holomorphic. The multiplier \(g(\xi)e^{-2\pi y\xi}\) belongs to ordinary \(L^2(d\xi)\) for every \(y>0\) since \(\xi e^{-4\pi y\xi}\) is bounded. Plancherel on horizontal lines and Tonelli now yield
+\[
+ \|Ug\|_{L^2(dA)}^2
+ =4\pi\int_0^\infty |g(\xi)|^2
+       \left(\int_0^\infty e^{-4\pi y\xi}\,dy\right)d\xi
+ =\int_0^\infty |g(\xi)|^2\frac{d\xi}{\xi}.
+\]
+
+For surjectivity take \(f\in H\) and put \(f_y(x)=f(x+iy)\). Given \(a>0\), use the mean-value estimate on each disc of radius \(r=a/2\) centered at \(x+iy\) with \(y\ge a\). Integrating its square in \(x\) counts each point in the disc for a set of centers of length at most \(2r\), giving
+\(\|f_y\|_2^2\le 2\|f\|_{L^2(dA)}^2/(\pi r)\).
+Thus \(z\mapsto f(z+ia)\) is in the half-plane Hardy space. Its Fourier representation (Theorem~2.1 of this chapter) shows that \(\widehat f_y\) vanishes on \(\xi<0\), and that \(e^{2\pi y\xi}\widehat f_y(\xi)\) is independent of the height for all \(y>a\), as an almost-everywhere class. Since \(a\) can be taken below any two positive heights, let \(A(\xi)=e^{2\pi\xi}\widehat f_1(\xi)\) for \(\xi>0\). Every slice has Fourier transform \(A(\xi)e^{-2\pi y\xi}\) there. Plancherel and Tonelli give \(\int_0^\infty |A(\xi)|^2\,d\xi/(4\pi\xi)=\|f\|_{L^2(dA)}^2\). Taking \(g=A/\sqrt{4\pi}\), we obtain \(Ug=f\) by Fourier uniqueness on each slice and continuity. This proves both (34) and unitarity.
+
+\itemhead{Exercise 9}{Adjoint, square, and symmetries of the Hilbert transform}{255}{c5-E09}
+\textbf{(a)} With the book's Fourier convention, \(H\) has multiplier \(m(\xi)=-i\operatorname{sgn}\xi\). Almost everywhere \(\overline m=-m\), \(m^2=-1\), and \(|m|=1\). Conjugating multiplication by \(m\) with the unitary Fourier transform gives \(H^*=-H\), \(H^2=-I\), and \(H^*H=HH^*=I\).
+
+\textbf{(b)} The transform of \(\tau_h f\) is \(e^{-2\pi ih\xi}\widehat f(\xi)\). Multiplication by the exponential commutes with multiplication by \(m\), hence \(H\tau_h=\tau_hH\).
+
+\textbf{(c)} For \(a>0\), \(\widehat{\delta_a f}(\xi)=a^{-1}\widehat f(\xi/a)\). Since \(m(\xi/a)=m(\xi)\) almost everywhere, \(H\delta_a=\delta_a H\).
+
+\itemhead{Exercise 10}{Poisson extensions and the conjugate Poisson kernel}{255}{c5-E10}
+\textbf{(a)} On the Fourier side, \(u(\cdot,y)\) has multiplier \(e^{-2\pi y|\xi|}\) applied to \(\widehat f\), and \(v(\cdot,y)\) has the additional factor \(-i\operatorname{sgn}\xi\). Thus
+\[
+ F(z)=u(x,y)+iv(x,y)=2\int_0^\infty\widehat f(\xi)e^{2\pi i\xi z}\,d\xi.
+\]
+On closed interior substrips \(y\ge a>0\), Cauchy--Schwarz permits differentiation under the integral to all orders. Hence \(F\) is holomorphic. Both extensions are harmonic, and direct differentiation of their multipliers gives \(u_x=v_y\) and \(u_y=-v_x\). For real \(f\), \(Hf\) is real as well since \(m(-\xi)=\overline{m(\xi)}\); thus \(u,v\) are the real and imaginary parts of \(F\). For complex data the same identities hold by complex linearity. As \(y\downarrow0\) the two limits are \(f,Hf\) in \(L^2\) by dominated convergence on the Fourier side. They also hold almost everywhere by the Poisson approximate-identity argument of Section~2 applied separately to \(f,Hf\).
+
+\textbf{(b), (c)} For fixed \(y>0\), the inverse transform of \(2\mathbf1_{(0,\infty)}(\xi)e^{-2\pi y\xi}\) is
+\[
+ 2\int_0^\infty e^{2\pi i\xi(s+iy)}\,d\xi
+ =\frac{i}{\pi(s+iy)}
+ =P_y(s)+iQ_y(s),\qquad Q_y(s)=\frac{s}{\pi(s^2+y^2)} .
+\]
+Convolve with \(f\) and put \(s=x-t\). The Fourier representation in (a) gives
+\[
+ F(z)=\int_\R f(t)\frac{i}{\pi(x-t+iy)}\,dt
+     =\frac1{\pi i}\int_\R\frac{f(t)}{t-z}\,dt .
+\]
+These identities follow first for Schwartz data by Fubini and then for \(L^2\) data by Cauchy--Schwarz on both sides, since the kernels at fixed height and the corresponding Fourier multipliers are in \(L^2\). Subtracting \(u=f*P_y\) from \(F\) gives \(v=f*Q_y\) for complex as well as real \(f\).
+
+\itemhead{Exercise 11}{A rational orthonormal basis of the half-plane Hardy space}{255}{c5-E11}
+Let \(b_n(z)=(\sqrt\pi(z+i))^{-1}((i-z)/(i+z))^n\), initially for \(n\ge0\). Since \(|i-z|\le|i+z|\) in the upper half-plane,
+\[
+ \int_\R |b_n(x+iy)|^2\,dx
+ \le \int_\R\frac{dx}{\pi(x^2+(1+y)^2)}=\frac1{1+y}.
+\]
+Thus each \(b_n\) lies in \(H^2\), with boundary value \(b_n(x)\). On the line the formula makes sense for \emph{all} integers \(n\). By Chapter~4, Exercise~9 the family indexed by \(\mathbb Z\) is an orthonormal basis of \(L^2(\R)\). The note on p.~256 gives the wrong lower index for this full-space assertion: the nonzero function \(b_{-1}(x)=1/(\sqrt\pi(i-x))\) is orthogonal to every \(b_n\), \(n\ge0\).
+
+Identify \(H^2\) isometrically with its boundary subspace in \(L^2(\R)\), whose Fourier transforms vanish on \(({-\infty},0)\). Hence the \(b_n\), \(n\ge0\), are orthonormal in \(H^2\). For \(k\ge1\), direct conjugation on the line gives \(b_{-k}=-\overline{b_{k-1}}\). Its transform is therefore supported in \(({-\infty},0]\), so it is orthogonal to every Hardy boundary value by Plancherel. A Hardy boundary value orthogonal also to all \(b_n\) for \(n\ge0\) is orthogonal to the whole integer-indexed basis and must vanish. Boundary uniqueness finishes the completeness proof.
+
+\itemhead{Exercise 12}{A strip estimate and the whole-space criterion}{256}{c5-E12}
+\textbf{(a)} Suppose \(L\ne0\). A nonzero order-zero operator is multiplication by a constant, so its estimate holds on every open set. If \(L\) has order \(n\ge1\), its top homogeneous polynomial is nonzero in some real direction. Rotate this direction to the first axis and write \(x=(s,x')\). The coefficient \(a\) of \(\partial_s^n\) is then nonzero. Take \(\Omega=(-1,1)\times\R^{d-1}\), an unbounded connected strip since \(d\ge2\).
+
+For \(v\in C_0^\infty(-1,1)\) and \(\lambda\in\mathbb C\), put \(h=v'-\lambda v\). If \(\operatorname{Re}\lambda\le0\), integrate from the left endpoint to get
+\[
+ v(s)=\int_{-1}^s e^{\lambda(s-r)}h(r)\,dr .
+\]
+If \(\operatorname{Re}\lambda>0\), integrate from the right endpoint with a minus sign. In either formula the exponential has modulus at most one. Thus \(\|v\|_2\le2\|v'-\lambda v\|_2\), uniformly in \(\lambda\). On taking the Fourier transform in \(x'\), the operator at each fixed frequency becomes a polynomial in \(\partial_s\) of degree \(n\) with leading coefficient \(a\). Factor it as \(a\prod_{j=1}^n(\partial_s-\lambda_j)\). Each intermediate derivative or linear combination remains compactly supported in \((-1,1)\). Iterating the one-dimensional estimate and using Plancherel in \(x'\) gives
+\(\|u\|_2\le 2^n|a|^{-1}\|Lu\|_2\).
+The exclusion of the zero operator is necessary, as any nonzero test function shows.
+
+\textbf{(b)} If \(m=\inf_{\xi\in\R^d}|P(\xi)|>0\), then Plancherel gives \(\|Lu\|_2=\|P\widehat u\|_2\ge m\|u\|_2\). Conversely, assume the estimate holds with constant \(C\), fix \(\xi_0\in\R^d\), and choose \(\phi\in C_0^\infty(\R^d)\) of norm one. Set \(u_R(x)=R^{-d/2}\phi(x/R)e^{2\pi i x\cdot\xi_0}\). It has norm one. In the Leibniz expansion of \(Lu_R-P(\xi_0)u_R\), every term contains a positive-order derivative of \(\phi(x/R)\), so its \(L^2\) norm is \(O_{L,\phi,\xi_0}(R^{-1})\) for \(R\ge1\). Letting \(R\to\infty\) in the assumed estimate gives \(1\le C|P(\xi_0)|\). In particular, when the estimate holds, its best constant is \(m^{-1}\).
+
+\itemhead{Exercise 13}{An infinite family of smooth homogeneous solutions}{256}{c5-E13}
+Assume first that \(L\) has positive order \(n\). Rotate real coordinates so that the highest homogeneous part of its characteristic polynomial \(P\) is nonzero at \(e_1\). For every positive integer \(k\), the polynomial \(z\mapsto P(z,k,0,\ldots,0)\) has degree \(n\), with leading coefficient independent of \(k\). Choose a complex root \(z_k\). Direct differentiation shows that
+\[
+ u_k(x)=\exp\bigl(2\pi i(z_kx_1+kx_2)\bigr)
+ \quad\text{satisfies}\quad Lu_k=0.
+\]
+Each \(u_k\) is smooth on all of \(\R^d\). Restricting a finite linear relation to \(x_1=x_3=\cdots=x_d=0\) gives a relation between distinct characters \(e^{2\pi i kx_2}\), whose orthogonality on \([0,1]\) forces every coefficient to vanish. This proves the claimed infinite dimension. If order-zero operators are allowed, the exact exception is multiplication by a nonzero constant, for which the kernel is \(\{0\}\) (take \(L=I\)). For \(L=0\) every smooth function solves the equation.
+
+\itemhead{Exercise 14}{Weak differentiation on an interval}{256}{c5-E14}
+Suppose \(G\) is the weak derivative of \(F\). The primitive \(A(x)=\int_a^xG(t)\,dt\) is absolutely continuous on \([a,b]\) and has derivative \(G\) almost everywhere. Integration by parts against compactly supported tests shows that \(U=F-A\) satisfies \(\int_a^bU\phi'=0\) for every \(\phi\in C_0^\infty(a,b)\). A test \(\psi\) of integral zero is the derivative of another such test, namely \(\int_a^x\psi(t)\,dt\). Choose a test \(\rho\) of integral one. Applied to \(\psi=\theta-\rho\int_a^b\theta\), the identity yields
+\[
+ \int_a^b U\theta=c\int_a^b\theta,\qquad c=\int_a^bU\rho,
+ \qquad \theta\in C_0^\infty(a,b).
+\]
+Hence \(U=c\) almost everywhere (for instance, mollify locally and pass to Lebesgue points). The desired representative is \(A+c\), including its endpoint values. Conversely, integrating any such absolutely continuous representative by parts against a compactly supported test gives the weak derivative identity, since changes on a null set do not affect either integral.
+
+\itemhead{Exercise 15}{Weak derivatives under the Fourier transform}{257}{c5-E15}
+Use \((f,h)=\int f\overline h\) and put \(q_\alpha(\xi)=(2\pi i\xi)^\alpha\). The weak derivative identity is \((g,\phi)=(-1)^{|\alpha|}(f,\partial^\alpha\phi)\) for compactly supported smooth \(\phi\). It extends to every Schwartz test by multiplying by \(\chi(x/R)\), where \(\chi\in C_0^\infty\) equals one near zero. The truncated tests and their derivatives through order \(|\alpha|\) converge in \(L^2\) by the Leibniz rule and rapid decay. Taking \(\phi\) to be the inverse Fourier transform of an arbitrary \(\psi\in C_0^\infty(\R^d)\), Plancherel now gives
+\[
+ \int \widehat g\,\overline\psi
+ =(-1)^{|\alpha|}\int \widehat f\,\overline{q_\alpha\psi}
+ =\int q_\alpha\widehat f\,\overline\psi .
+\]
+Both sides are given by locally integrable functions of frequency, so \(q_\alpha\widehat f=\widehat g\) almost everywhere and the product belongs to \(L^2\). Conversely, if the product belongs to \(L^2\), define \(g\) by its inverse Plancherel transform. The same identities, tested with \(\psi=\widehat\phi\) for \(\phi\in C_0^\infty\), give \(\partial^\alpha f=g\) weakly. They also give uniqueness in \(L^2\).
+
+\itemhead{Exercise 16}{The Sobolev embedding above the critical index}{257}{c5-E16}
+By Exercise~15, \(\xi^\alpha\widehat f\in L^2\) for \(|\alpha|\le n\), including \(\alpha=0\). The multinomial expansion of \((1+|\xi|^2)^n\) gives \(\int (1+|\xi|^2)^n|\widehat f|^2<\infty\). Cauchy--Schwarz yields
+\[
+ \|\widehat f\|_1\le
+ \left(\int_{\R^d}(1+|\xi|^2)^{-n}\,d\xi\right)^{1/2}
+ \left(\int_{\R^d}(1+|\xi|^2)^n|\widehat f(\xi)|^2\,d\xi\right)^{1/2}.
+\]
+The first integral converges since \(2n>d\). Fourier inversion of \(\widehat f\in L^1\cap L^2\) therefore gives a representative \(F(x)=\int\widehat f(\xi)e^{2\pi i x\cdot\xi}\,d\xi\) equal to \(f\) almost everywhere. It is bounded by \(\|\widehat f\|_1\) and continuous by dominated convergence.
+
+\itemhead{Exercise 17}{A critical two-dimensional Sobolev counterexample}{257}{c5-E17}
+\textbf{(a)} Write \(r=|x|\) and \(s=\log(1/r)\). Choose \(0<r_0<1/2\) so that \(\eta=1\) on \(B(0,r_0)\). On \(0<r<r_0\) the ordinary gradient is \(-\alpha s^{\alpha-1}x/r^2\). On the rest of its support the cutoff leaves a smooth function with bounded derivatives. Near zero, the squared \(L^2\) integrals of \(f\) and its gradient are, respectively,
+\[
+ 2\pi\int_{\log(1/r_0)}^\infty s^{2\alpha}e^{-2s}\,ds,
+ \qquad 2\pi\alpha^2\int_{\log(1/r_0)}^\infty s^{2\alpha-2}\,ds .
+\]
+Both are finite for \(0<\alpha<1/2\). Integration by parts outside \(B(0,\varepsilon)\) identifies the two ordinary partial derivatives there as weak derivatives up to a boundary term of absolute value at most \(2\pi\varepsilon(\log(1/\varepsilon))^\alpha\|\phi\|_\infty\) for each test \(\phi\). This tends to zero, and the volume integrals converge by local integrability. Thus both weak derivatives are in \(L^2\).
+
+\textbf{(b)} For each \(M>0\) there is a punctured ball around zero on which \(f>M\). Every such ball has positive measure, as does its intersection with any sufficiently small neighborhood of zero. A representative agreeing almost everywhere with \(f\) is therefore unbounded on every neighborhood of zero, ruling out continuity there.
+
+\itemhead{Exercise 18}{Ellipticity and the full derivative estimate}{257}{c5-E18}
+Write \(P=P_n+P_{<n}\), where \(P_n\) is its degree-\(n\) homogeneous part. Take \(n\ge1\) and \(\Omega\ne\varnothing\) open.
+
+\textbf{(a)} Along a ray, \(r^{-n}P(r\omega)\to P_n(\omega)\) uniformly for \(|\omega|=1\), since the lower-degree terms are \(O(r^{-1})\) after division by \(r^n\). The ellipticity inequality thus implies \(|P_n(\omega)|\ge c\) on the sphere. Conversely a nowhere-zero \(P_n\) there has a strictly positive minimum modulus by compactness, which yields the required lower bound on \(|P(r\omega)|\) for all sufficiently large \(r\). The expression printed in (a) differs from \(P_n\) only by the nonzero factor \(i^n\).
+
+\textbf{(b)} Ellipticity gives \(|(2\pi i\xi)^\alpha|\le C(1+|P(\xi)|)\) for \(|\alpha|\le n\). For large \(\xi\) use (a), and on a fixed ball bound the left side by a constant. Multiply by \(|\widehat\phi(\xi)|\), take \(L^2\) norms, and apply Plancherel to get the estimate for every test \(\phi\) extended by zero to \(\R^d\).
+
+\textbf{(c)} Choose \(0\ne\chi\in C_0^\infty(\Omega)\). For any unit \(\omega\) test the estimate on \(\phi_t(x)=\chi(x)e^{2\pi i t\omega\cdot x}\). For \(|\alpha|=n\), applying the Leibniz rule and removing the exponential of modulus one gives
+\[
+ \begin{split}
+ t^{-n}e^{-2\pi i t\omega\cdot x}\partial^\alpha\phi_t
+     &\longrightarrow (2\pi i\omega)^\alpha\chi,\\
+ t^{-n}e^{-2\pi i t\omega\cdot x}L\phi_t
+     &\longrightarrow P_n(\omega)\chi
+ \end{split}
+ \qquad\text{in }L^2 .
+\]
+All terms in the remainders have a factor \(t^{-1}\) or smaller, and \(t^{-n}\|\phi_t\|_2\to0\). Thus \(|(2\pi i\omega)^\alpha|\le C|P_n(\omega)|\). Choose \(j\) with \(|\omega_j|\ge d^{-1/2}\) and \(\alpha=ne_j\). This bounds \(|P_n(\omega)|\) away from zero uniformly, proving ellipticity by (a). A nonzero operator of order zero is a nonzero scalar and satisfies all three assertions directly. If one assigns the zero operator nominal order zero, (b) is automatic for it and cannot imply ellipticity.
+
+\itemhead{Exercise 19}{A removable singularity and incompatible boundary data}{258}{c5-E19}
+\textbf{(a)} Fix \(0<R<1\). Let \(h\) be the Poisson extension to \(|z|<R\) of the boundary values of \(u\) on \(|z|=R\). The function \(w=u-h\) is continuous on the closed disc of radius \(R\), harmonic off the origin, and zero on its outer circle. Take \(u\) real-valued first and let \(M=\sup_{|z|\le R}|w(z)|\). For \(0<\varepsilon<|z|<R\), apply the maximum principle to \(w\) and \(-w\) with the harmonic majorant
+\[
+ b_\varepsilon(z)=M\frac{\log(R/|z|)}{\log(R/\varepsilon)} .
+\]
+This majorant equals \(M\) on the inner circle and zero on the outer circle. Thus \(|w(z)|\le b_\varepsilon(z)\). At every fixed \(0<|z|<R\) the right-hand side tends to zero as \(\varepsilon\downarrow0\). Continuity gives \(w(0)=0\) as well, so \(u=h\) throughout the disc of radius \(R\). For a complex-valued \(u\) apply the same proof to both components.
+
+\textbf{(b)} Prescribe zero on the unit circle and one at the origin. These data are continuous on the boundary of the punctured disc, since the origin is isolated there. A continuous solution would extend by (a) to a harmonic function on the full disc with zero circle values, hence would vanish by the maximum principle. More generally, for circle data \(f\), solvability holds precisely when the prescribed value at the puncture is \((2\pi)^{-1}\int_0^{2\pi} f(e^{i\theta})\,d\theta\), the value at zero of the unique Poisson solution.
+
+\itemhead{Exercise 20}{Dirichlet energy controls the boundary Fourier coefficients}{258}{c5-E20}
+Let \(c_n(r)=(2\pi)^{-1}\int_0^{2\pi}F(re^{i\theta})e^{-in\theta}\,d\theta\). Uniform continuity on the closed disc gives \(c_n(r)\to a_n\) as \(r\uparrow1\) and \(c_n(r)\to0\) as \(r\downarrow0\) for \(n\ne0\). On each interior circle the Fourier coefficients of the radial and angular derivatives are \(c_n'(r)\) and \(in c_n(r)\), respectively. Parseval in the angle and Tonelli give
+\[
+ \int_D |\nabla F|^2\,dA
+ =2\pi\sum_{n\in\mathbb Z}\int_0^1
+ \left(r|c_n'(r)|^2+\frac{n^2}{r}|c_n(r)|^2\right)\,dr .
+\]
+For \(m=|n|>0\), subtracting \(m(|c_n|^2)'\) from the integrand leaves the nonnegative square \(r|c_n'-m c_n/r|^2\). Integration on \([s,t]\subset(0,1)\) therefore bounds the integral there below by \(m(|c_n(t)|^2-|c_n(s)|^2)\). Let \(s\downarrow0\) and \(t\uparrow1\), then sum over \(n\). This gives the claimed estimate with its sharp constant:
+\[
+ 2\pi\sum_{n\in\mathbb Z}|n|\,|a_n|^2
+ \le \int_D|\nabla F|^2\,dA<\infty .
+\]
+For example, \(F(z)=z\) attains equality.
+
+\clearpage
+\collection{Problems}{ch5pr}
+\itemhead{Problem 1}{Exponential type and compact Fourier support}{259}{c5-P01}
+Write \(b=a/(2\pi)\), where \(a\ge0\). Fourier support is understood up to Lebesgue null sets. If \(\widehat F_0\) vanishes off \([-b,b]\), then it is integrable by Cauchy--Schwarz. The formula
+\[
+ F(z)=\int_{-b}^b\widehat F_0(\xi)e^{2\pi i z\xi}\,d\xi
+\]
+defines an entire function by differentiation under the integral on compact sets. Its modulus is bounded by \(\|\widehat F_0\|_1 e^{a|\operatorname{Im}z|}\), and Fourier inversion in \(L^2\) identifies its real restriction with \(F_0\) almost everywhere.
+
+For the converse choose a smooth, compactly supported approximate identity \(\varphi_\varepsilon\) on \(\R\). Set \(G(z)=\int F(z-t)\varphi_\varepsilon(t)\,dt\) for fixed \(\varepsilon>0\). This is entire and satisfies \(|G(z)|\le C_\varepsilon e^{a|z|}\). On the real line \(G=F_0*\varphi_\varepsilon\), so it is in \(L^2\) and \(|G(x)|\le\|F_0\|_2\|\varphi_\varepsilon\|_2\). We claim that
+\[
+ |G(x+iy)|\le C'_\varepsilon e^{a|y|}.
+\]
+In each upper quadrant apply the Phragm\'en--Lindel\"of principle to \(e^{iaz}G(z)\). It is bounded on the real and imaginary boundary rays and has at most exponential growth. For the quadrant argument, if \(\theta\) is its central angle, multiply by \(\exp[-\delta(e^{-i\theta}z)^{3/2}]\), taking the branch centered on that ray. Its modulus is at most \(\exp[-\delta\cos(3\pi/8)|z|^{3/2}]\) throughout the quadrant. The maximum principle on truncated quadrants, followed by \(\delta\downarrow0\), gives the boundary bound throughout. In the lower quadrants use \(e^{-iaz}G(z)\).
+
+Let \(\psi\in C_c^\infty((b,\infty))\), with support in \([b',\infty)\) for some \(b'>b\). Its Fourier transform extends to an entire function, and integration by parts in its defining integral gives, for \(Y\ge0\),
+\[
+ |\widehat\psi(x-iY)|\le C_\psi(1+|x|)^{-2}e^{-2\pi b'Y}.
+\]
+Indeed one can divide by \((2\pi i(x-iY))^2\) when \(|x|\ge1\) and use the undifferentiated integral otherwise. Shift the integral of \(G(z)\widehat\psi(z)\) from the real axis to \(\operatorname{Im}z=-Y\). Cauchy's theorem on rectangles applies since the preceding estimates make the vertical integrals vanish as their real parts tend to \(\pm\infty\). Hence
+\[
+ \left|\int_{\R}\widehat G(\xi)\psi(\xi)\,d\xi\right|
+ =\left|\int_{\R}G(x-iY)\widehat\psi(x-iY)\,dx\right|
+ \le C_{\psi,\varepsilon} e^{-(2\pi b'-a)Y}.
+\]
+Here \(\widehat G\) denotes the Fourier transform of the real restriction, and the equality at \(Y=0\) follows by Plancherel with the bilinear pairing. Letting \(Y\to\infty\) gives zero. For \(\psi\) supported in \((-\infty,-b)\), the same argument shifts upwards. Thus \(\widehat G\) vanishes almost everywhere off \([-b,b]\). Finally \(F_0*\varphi_\varepsilon\to F_0\) in \(L^2\), so Plancherel passes this support property to \(\widehat F_0\).
+
+\itemhead{Problem 2}{Uniform exterior triangles on one-sided Lipschitz graphs}{259}{c5-P02}
+For chart \(j\), write \([a_j,b_j]\) for the graph interval, \(M_j\) for its Lipschitz constant and \(\delta_j\) for the height of its exterior strip. Fix
+\[
+ M=\max_j M_j,\qquad w=\min_j(b_j-a_j)>0,\qquad
+ \delta=\min_j\delta_j>0.
+\]
+Choose \(0<\beta<\pi/2\) with \(\tan\beta<1/(1+M)\) and \(0<\ell<\min\{w/2,\delta/(1+M)\}\). These choices are independent of the boundary point.
+
+Let \(p=(t,\eta(t))\) lie on any one of the covering arcs, using that arc's coordinates. Choose the horizontal sign pointing towards the farther endpoint of its interval, so there is at least \(w/2\) of graph interval available in that direction. Starting from the upward vertical, take all directions making angles between \(0\) and \(\beta\) on this chosen side. If \((h,k)\) has such a direction and length at most \(\ell\), then \(t+h\) is still in the graph interval and \(k\ge M|h|\). Consequently
+\[
+ 0\le k+\eta(t)-\eta(t+h)\le k+M|h|\le (1+M)\ell<\delta .
+\]
+Thus \(p+(h,k)\) belongs to the exterior strip. The triangle with its equal sides of length \(\ell\) on the two bounding rays lies in this sector and has the fixed opening \(\beta\). This also covers endpoints of graph intervals. The outside-triangle condition holds at every boundary point, so Theorem~4.12 gives existence and uniqueness for all continuous boundary data.
+
+\itemhead{Problem 3*}{The Dirichlet problem on a Jordan domain}{259}{c5-P03}
+Write \(\Gamma=\partial\Omega\). The Jordan curve theorem identifies the bounded domain \(\Omega\) with the bounded component of \(\mathbb C\setminus\Gamma\): within the component containing \(\Omega\), the set \(\Omega\) is both open and relatively closed. By the Riemann mapping theorem and the Jordan-domain form of Carath\'eodory's boundary theorem (the result cited in the question), there is a conformal bijection \(\Phi:\mathbb D\to\Omega\) that extends to a homeomorphism \(\overline{\mathbb D}\to\overline\Omega\).
+
+Given \(f\in C(\Gamma)\), put \(g(e^{it})=f(\Phi(e^{it}))\). Its Poisson integral
+\[
+ v(re^{i\theta})=\frac{1}{2\pi}\int_{-\pi}^{\pi}
+ \frac{1-r^2}{1-2r\cos(\theta-t)+r^2}\,g(e^{it})\,dt
+\]
+is harmonic and extends continuously with boundary values \(g\). Indeed, the normalized kernels have unit mass and their mass off any fixed angular neighborhood of zero tends to zero, so uniform continuity of \(g\) gives uniform radial convergence. Define \(u=v\circ\Phi^{-1}\) on \(\overline\Omega\), using the boundary extensions. It is continuous there and has trace \(f\). Conformal invariance gives \(\Delta u=|(\Phi^{-1})'|^2(\Delta v)\circ\Phi^{-1}=0\) in \(\Omega\). The maximum principle, applied to the real and imaginary parts of the difference of two solutions, gives uniqueness.
+
+\itemhead{Problem 4}{The two cusps and the exterior-triangle test}{260}{c5-P04}
+Both boundaries in Figure~11 are simple closed curves. Problem~3 therefore solves the Dirichlet problem for arbitrary continuous data on either one. To compare their exterior geometry, put the cusp tip at the origin and let the positive \(s\)-axis point from the tip along the common tangent into the narrow region. In coordinates \((x,s)\), the two regular branches of each illustrated cusp are locally graphs \(x=g_-(s)\), \(x=g_+(s)\) for \(s\ge0\), with \(g_-<g_+\) for \(s>0\), \(g_\pm(0)=g'_\pm(0)=0\). Their derivatives are bounded on a short interval. Thus \(g_\pm(s)=o(s)\).
+
+The following local models use \(x=\pm s^2\) and place the positive \(s\)-axis horizontally. The triangle shown in II lies outside the domain.
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(125,29)
+\thicklines
+\qbezier(18,15)(33,15)(48,26)
+\qbezier(18,15)(33,15)(48,4)
+\put(34,23){\makebox(0,0){\small$\Omega$}}
+\put(18,15){\circle*{1.1}}
+\put(31,0){\makebox(0,0){\small\sffamily I. Narrow exterior}}
+\qbezier(80,15)(95,15)(110,26)
+\qbezier(80,15)(95,15)(110,4)
+\put(80,15){\circle*{1.1}}
+\put(103,15){\makebox(0,0){\small$\Omega$}}
+\thinlines
+\qbezier(80,15)(74,17)(68,19)
+\qbezier(80,15)(74,13)(68,11)
+\put(68,11){\line(0,1){8}}
+\put(93,0){\makebox(0,0){\small\sffamily II. Narrow interior}}
+\end{picture}
+\end{center}
+
+In Domain~I the narrow region between the branches is the \emph{exterior}. Exterior points approaching the tip have \(|x|/s\to0\). Any nondegenerate triangle based there has interior points arbitrarily near the vertex on at least two distinct rays. These cannot both be tangent rays of the narrow region, so no such exterior triangle exists at that point.
+
+In Domain~II the narrow region is the \emph{interior}. We check uniformity even near the tip. Take \(L\) bounding both branch Lipschitz constants. From a point \((g_+(s),s)\) on the right branch, use the fixed cone of displacements \((h,k)\) with \(h>(L+1)|k|\). If \(s+k\ge0\), then
+\[
+ g_+(s)+h>g_+(s)+L|k|\ge g_+(s+k);
+\]
+if \(s+k<0\), the displaced point is already outside the cusp. On the left branch use \(-h>(L+1)|k|\). The argument applies at the tip as well. Work first in a graph neighborhood and then in a smaller neighborhood of the tip, so both cones can be truncated at one fixed positive length. The remaining compact portion of the boundary is smooth and has a finite cover by one-sided Lipschitz graph charts, which give uniform triangles by the argument of Problem~2. Taking a common smaller opening and side length proves the outside-triangle condition for Domain~II.
+
+\itemhead{Problem 5}{Translation and dilation symmetries of Fourier multipliers}{260}{c5-P05}
+Under the unitary Fourier transform \(\mathcal F\), translation by \(h\) becomes multiplication by \(e^{-2\pi i h\cdot\xi}\). Multiplication operators commute, which proves translation invariance for every Fourier multiplier.
+
+Conversely, suppose \(T\) is bounded and commutes with every translation. Then \(S=\mathcal FT\mathcal F^{-1}\) commutes with multiplication by all characters. For \(\Phi\in C_c^\infty(\R^d)\), Fourier inversion gives
+\[
+ \Phi(\xi)g(\xi)=\int_{\R^d}\widehat\Phi(h)e^{2\pi i h\cdot\xi}g(\xi)\,dh .
+\]
+The integral converges in \(L^2\), since \(\widehat\Phi\in L^1\) and modulation preserves \(\|g\|_2\). Passing \(S\) through the integral proves \(S(\Phi g)=\Phi Sg\). For a bounded measurable set \(E\), convolve \(\mathbf1_E\) with a nonnegative smooth compactly supported approximate identity. The resulting smooth compactly supported functions are bounded by one and converge almost everywhere to \(\mathbf1_E\). Dominated convergence on multiplication by \(g\) and \(Sg\) therefore gives \(S(\mathbf1_E g)=\mathbf1_E Sg\).
+
+Put \(B_N=B(0,N)\). The functions \(S\mathbf1_{B_N}\) agree on smaller balls, since \(\mathbf1_{B_M}S\mathbf1_{B_N}=S\mathbf1_{B_M}\) for \(M\le N\). They define one measurable \(m\), up to a null set. For every measurable \(E\subset B_N\) we now have
+\[
+ S\mathbf1_E=\mathbf1_E m,\qquad
+ \int_E |m|^2\le\|S\|^2 |E|.
+\]
+Taking \(E=B_N\cap\{|m|>\|S\|+\delta\}\) proves \(\|m\|_\infty\le\|S\|\). By linearity and density of boundedly supported simple functions, \(Sg=mg\) on all of \(L^2\), as required. This construction also proves uniqueness of \(m\) almost everywhere.
+
+In one dimension write \(D_r f(x)=f(rx)\), \(r>0\). Since \(\widehat{D_r f}(\xi)=r^{-1}\widehat f(\xi/r)\), commuting with \(D_r\) gives \(m(r\xi)=m(\xi)\) almost everywhere for each fixed \(r\). To handle the exceptional sets, put \(q_\pm(t)=m(\pm e^t)\). For each real \(s\), \(q_\pm(t+s)=q_\pm(t)\) for almost every \(t\). Fubini and the linear change \((t,s)\mapsto(t,u=t+s)\) imply \(q_\pm(u)=q_\pm(t)\) for almost every pair \((t,u)\). Fixing a good \(t\) shows that \(m\) is almost everywhere constant on each half-line. Denote these two constants by \(m_+,m_-\).
+
+\textbf{(a)} Reflection sends a Fourier transform \(g(\xi)\) to \(g(-\xi)\). Commutation gives \(m_-=m_+\), hence \(T=m_+ I\).
+\textbf{(b)} Anticommutation gives \(m_-=-m_+\), hence \(m(\xi)=m_+\operatorname{sgn}\xi\) almost everywhere. With the book's multiplier \(-i\operatorname{sgn}\xi\) for \(H\), this gives \(T=i m_+H\).
+
+\Needspace{24\baselineskip}
+\itemhead{Problem 6}{The strong square-integrable maximal inequality}{260}{c5-P06}
+\textbf{(a)} For \(\alpha>0\) let \(f_1=f\mathbf1_{\{|f|>\alpha/2\}}\) and \(f_2=f-f_1\). Then \(\|f_1\|_1\le(2/\alpha)\|f\|_2^2\) and \(f_2^*\le\alpha/2\). Subadditivity yields \(E_\alpha=\{f^*>\alpha\}\subset\{f_1^*>\alpha/2\}\). The weak \((1,1)\) maximal inequality of Chapter 3 for the uncentered ball maximal function consequently gives
+\[
+ |E_\alpha|\le\frac{2A}{\alpha}\int_{\{|f|>\alpha/2\}}|f(x)|\,dx,
+ \qquad A=3^d .
+\]
+\textbf{(b)} The function \(f\) is locally integrable by Cauchy--Schwarz, and its maximal function is measurable (each strict superlevel set is a union of open balls). Integrate the pointwise identity \((f^*(x))^2=\int_0^\infty 2\alpha\mathbf1_{E_\alpha}(x)\,d\alpha\). Tonelli gives \(\|f^*\|_2^2=2\int_0^\infty\alpha|E_\alpha|\,d\alpha\), initially allowing infinity.
+
+\textbf{(c)} Substitute (a) into (b) and use Tonelli once more. For each \(x\), the admissible levels are \(0<\alpha<2|f(x)|\), whence
+\[
+ \|f^*\|_2^2\le 4A\int_{\R^d}|f(x)|
+     \int_0^{2|f(x)|}d\alpha\,dx
+   =8A\|f\|_2^2 .
+\]
+Thus \(C=\sqrt{8\cdot3^d}\) suffices. For the contrasting endpoint take \(f=\mathbf1_{B(0,1)}\). The ball \(B(0,2|x|)\) gives \(f^*(x)\ge(2|x|)^{-d}\) for \(|x|>1\), whose integral diverges.
+

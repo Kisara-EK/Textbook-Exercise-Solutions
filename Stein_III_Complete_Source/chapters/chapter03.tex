@@ -1,0 +1,447 @@
+\chapterstart{3}{Differentiation and Integration}
+\collection{Exercises}{ch3ex}
+\itemhead{Exercise 1}{Dilated kernels and convergence in the integral norm}{145}{c3-E01}
+\textbf{(a)} Set \(K_\delta(x)=\delta^{-d}\varphi(x/\delta)\), where \(\varphi\in L^1(\R^d)\) and \(\int\varphi=1\). Substitution of \(u=x/\delta\) gives \(\int K_\delta=1\), \(\|K_\delta\|_1=\|\varphi\|_1\), and, for each \(\eta>0\),
+\[
+ \int_{|x|\ge\eta}|K_\delta(x)|\,dx
+ =\int_{|u|\ge\eta/\delta}|\varphi(u)|\,du\longrightarrow0 .
+\]
+These are the three good-kernel conditions.
+
+\textbf{(b)} Suppose \(|\varphi|\le M\) and \(\varphi\) vanishes off \(B(0,R)\). Then \(|K_\delta|\le M\delta^{-d}\) and \(K_\delta(x)=0\) for \(|x|>R\delta\). For \(0<|x|\le R\delta\), the first bound is at most \(MR^{d+1}\delta/|x|^{d+1}\). Together with normalization these are the estimates for an approximation to the identity.
+
+\textbf{(c)} Now let \(K_\delta\) be any good-kernel family and \(f\in L^1\). Each convolution belongs to \(L^1\) by Chapter~2, Exercise~21. Write \(\tau_y f(x)=f(x-y)\). Normalization, the integral triangle inequality and Tonelli give
+\[
+ \|f*K_\delta-f\|_1
+ \le\int_{\R^d}|K_\delta(y)|\,\|\tau_y f-f\|_1\,dy .
+\]
+For any \(\varepsilon>0\), continuity of translation in \(L^1\) gives \(\eta>0\) such that \(\|\tau_y f-f\|_1<\varepsilon\) when \(|y|<\eta\). That portion of the integral is at most \(\varepsilon\sup_\delta\|K_\delta\|_1\). The rest is at most \(2\|f\|_1\int_{|y|\ge\eta}|K_\delta(y)|\,dy\), which tends to zero. Let \(\varepsilon\) tend to zero.
+
+\itemhead{Exercise 2}{Kernels of integral zero at Lebesgue points}{145}{c3-E02}
+In dimension \(d\), condition (iii) means \(\int_{\R^d}K_\delta=0\). Let \(v_d=m(B(0,1))\) and \(H_\delta(x)=(v_d\delta^d)^{-1}\chi_{\{|x|<\delta\}}\). By Exercise~1(b), \(H_\delta\) is an approximation to the identity. The kernels \(H_\delta+K_\delta\) are also an approximation to the identity: they integrate to one and each of their two required pointwise bounds follows by addition. Theorem~2.1 applied to both families gives
+\[
+ f*K_\delta(x)=f*(H_\delta+K_\delta)(x)-f*H_\delta(x)\longrightarrow f(x)-f(x)=0
+\]
+at every Lebesgue point of \(f\), hence almost everywhere. For fixed \(\delta\) these integrals converge absolutely, since the kernels are bounded and \(f\in L^1\).
+
+\itemhead{Exercise 3}{Simultaneous dilations at a density point}{145}{c3-E03}
+For each nonzero real \(a\), let \(D_a=\{t:at\in E\}\). Since zero is a density point of \(E\), the relative measure of \((-r,r)\setminus D_a\) equals the relative measure of \((-|a|r,|a|r)\setminus E\), which tends to zero. For a finite list \(a_1,\ldots,a_k\ne0\), subadditivity for the complementary sets shows that \(D_{a_1}\cap\cdots\cap D_{a_k}\) likewise has density one at zero. It therefore contains points other than zero arbitrarily near zero. Choose such points successively with \(0<|x_{n+1}|<|x_n|/2\). Taking the list \(1,-1\) proves (a), and \(1,-1,2\) gives (b) together with (a). The same proof at any density point \(p\), applied to \(E-p\), yields \(p+a_jx_n\in E\) simultaneously for every \(j,n\).
+
+\itemhead{Exercise 4}{A lower tail bound for the Hardy--Littlewood maximal function}{146}{c3-E04}
+The nonzero hypothesis means \(\|f\|_1>0\). Pointwise nonvanishing at a single point would not suffice: \(f=\chi_{\{0\}}\) has \(f^*=0\) everywhere. Choose \(R\ge1\) with \(\mu=\int_{B(0,R)}|f|>0\). For \(|x|\ge1\), the ball \(B(0,2R|x|)\) contains \(x\) and \(B(0,R)\). Since the maximal function uses all balls containing \(x\),
+\[
+ f^*(x)\ge\frac{\mu}{v_d(2R)^d|x|^d}=\frac{c}{|x|^d}.
+\]
+On each annulus \(2^j<|x|<2^{j+1}\), \(j\ge0\), this lower bound has integral at least \(cv_d(1-2^{-d})>0\). Summing proves \(\int f^*=\infty\).
+
+If \(f\) is supported in the unit ball and \(\|f\|_1=1\), take \(R=\mu=1\), hence \(c=1/(2^dv_d)\). When \(0<\alpha<c/2\), the level set \(\{f^*>\alpha\}\) contains \(1<|x|<(c/\alpha)^{1/d}\). Its measure is at least \(v_d(c/\alpha-1)\ge v_dc/(2\alpha)\). This matches the order of the weak type upper bound with a constant depending only on \(d\).
+
+\itemhead{Exercise 5}{An integrable function with a non-locally-integrable maximal function}{146}{c3-E05}
+Assign \(f(0)=0\), as this value has no effect on the maximal averages. \textbf{(a)} For \(0<r\le1/2\), substitution \(u=\log(1/t)\) gives
+\[
+ \int_0^r\frac{dt}{t(\log(1/t))^2}=\frac1{\log(1/r)}.
+\]
+By symmetry and the support condition, \(\|f\|_1=2/\log 2\).
+
+\textbf{(b)} For \(|x|=r\in(0,1/2]\), the interval \((x-2r,x+2r)\) contains \((0,r)\) when \(x>0\), and its reflection when \(x<0\). Thus \(f^*(x)\ge 1/(4r\log(1/r))\). At zero the averages over \((-r,r)\) are \(1/(r\log(1/r))\) and tend to infinity. The lower bound has divergent integral near zero, since \(\int_0^{1/2} dr/(r\log(1/r))=\int_{\log 2}^\infty du/u=\infty\).
+
+\itemhead{Exercise 6}{An exact distribution identity for the one-sided maximal function}{146}{c3-E06}
+Assume \(f\in L^1(\R)\) and \(\alpha>0\), as in the basic weak type inequality. Put \(G(x)=\int_0^x|f(t)|\,dt-\alpha x\). Then \(G\) is continuous and \(x\in E_\alpha^+=\{f_+^*>\alpha\}\) precisely when \(G(x+h)>G(x)\) for some \(h>0\). By the rising sun lemma (Lemma~3.5), \(E_\alpha^+\) is open and the endpoints of each bounded component \((a_j,b_j)\) satisfy \(G(a_j)=G(b_j)\). All components are bounded: \(f_+^*\le f^*\), since \([x,x+h]\) can be enlarged to open intervals containing \(x\) with arbitrarily small excess length, and the weak type bound for \(f^*\) gives \(m(E_\alpha^+)<\infty\). The component identity reads \(\int_{a_j}^{b_j}|f|=\alpha(b_j-a_j)\). The hint prints the length with the opposite sign, \(a_j-b_j\). Summing over the disjoint components gives \(m(E_\alpha^+)=\alpha^{-1}\int_{E_\alpha^+}|f|\), including the case of an empty level set.
+
+\itemhead{Exercise 7}{A uniform lower bound on interval densities}{147}{c3-E07}
+If the complement of \(E\) in \([0,1]\) had positive measure, Corollary~1.5 would give a density point \(x\) of this complement in \((0,1)\). For \(I_r=(x-r,x+r)\subset[0,1]\) the ratios \(m(E\cap I_r)/m(I_r)\) would then tend to zero. The given lower bound \(\alpha>0\) excludes this. Hence \(m(E)=1\).
+
+\itemhead{Exercise 8}{Countably many translates cover almost all of the line}{147}{c3-E08}
+Choose a density point \(x_0\) of \(A\). For each \(n\ge1\) pick an interval \(I_n\) centered at \(x_0\) of length \(0<\ell_n\le1\) with \(m(I_n\setminus A)\le2^{-n}\ell_n\). The translates \(I_n+k\ell_n\), \(k\in\mathbb Z\), tile the line up to their endpoints. In each tile, the set \(U_n=\bigcup_{k\in\mathbb Z}(A+k\ell_n)\) misses measure at most \(2^{-n}\ell_n\). A bounded interval \(J\) intersects at most \(m(J)/\ell_n+2\) tiles of positive overlap. Therefore
+\[
+ m(J\setminus U_n)\le 2^{-n}(m(J)+2\ell_n)\le2^{-n}(m(J)+2).
+\]
+The union \(U=\bigcup_nU_n\) has \(m(J\setminus U)=0\) by this estimate for every \(n\). Exhausting \(\R\) by bounded intervals proves the assertion, on enumerating the countable collection of shifts \(k\ell_n\).
+
+\itemhead{Exercise 9}{Distance to a closed set near its density points}{147}{c3-E09}
+Let \(x\in F\) be a density point of \(F\); almost every \(x\in F\) has this property. For \(y\ne0\), put \(r=|y|\) and \(s=\delta(x+y)\). Since \(x\in F\), \(s\le r\). The interval \((x+y-s,x+y+s)\) misses \(F\) and lies in \((x-2r,x+2r)\). Hence
+\[
+ 2s\le m\bigl((x-2r,x+2r)\setminus F\bigr)=o(r).
+\]
+Dividing by \(2r\) yields \(\delta(x+y)/|y|\to0\).
+
+\itemhead{Exercise 10}{An increasing function with jumps at the rationals}{147}{c3-E10}
+Enumerate the rationals without repetitions as \(q_1,q_2,\ldots\), and set
+\[
+ F(x)=\sum_{n=1}^\infty 2^{-n}\chi_{[q_n,\infty)}(x).
+\]
+This sum converges uniformly. For \(x<y\) some \(q_n\) lies strictly between \(x\) and \(y\), so \(F(y)-F(x)\ge2^{-n}>0\). At every irrational point all the summands are continuous, hence so is \(F\). At \(q_j\) the series with its \(j\)-th summand omitted is continuous there by the same uniform convergence argument. The omitted term has a jump of \(2^{-j}\), giving exactly the stated discontinuities.
+
+\itemhead{Exercise 11}{Variation and H\"older continuity of an oscillating power}{147}{c3-E11}
+Write \(f(0)=0\) and \(f(x)=x^a\sin(x^{-b})\) on \(0<x\le1\). There
+\[
+ |f'(x)|\le a x^{a-1}+b x^{a-b-1}.
+\]
+If \(a>b\), the right side is integrable. The fundamental theorem on \([\eta,x]\) and \(f(\eta)\to0\) give \(f(x)=\int_0^x f'(t)\,dt\). Thus \(f\) is absolutely continuous and has bounded variation. Conversely, put \(x_k=(\pi/2+k\pi)^{-1/b}\) for \(k\ge1\). These points decrease to zero, and \(f(x_k)=(-1)^k x_k^a\). The variation over the consecutive points \(x_N,\ldots,x_1\) is \(\sum_{k=1}^{N-1}(x_k^a+x_{k+1}^a)\). Since \(x_k^a\) is comparable to \(k^{-a/b}\), these sums are unbounded for \(a\le b\).
+
+For a prescribed \(0<\alpha<1\), take \(a=b=\alpha/(1-\alpha)\). Then \(\alpha=a/(a+1)\). Let \(0\le x<x+h\le1\). If \(x^{a+1}\ge h\), the derivative estimate gives \(|f'(t)|\le 2a/t\) for \(0<t\le1\), and hence
+\[
+ |f(x+h)-f(x)|\le2a h/x\le2a h^{a/(a+1)}.
+\]
+If \(x^{a+1}<h\), then \(x+h\le h^{1/(a+1)}+h\le2h^{1/(a+1)}\). Bounding the two function values separately gives \(|f(x+h)-f(x)|\le2(x+h)^a\le2^{a+1}h^\alpha\). Both cases give the H\"older bound throughout \([0,1]\), while \(a=b\) gives infinite variation.
+
+\itemhead{Exercise 12}{A derivative that exists everywhere and is not integrable}{147}{c3-E12}
+For \(x\ne0\), differentiation gives
+\[
+ F'(x)=2x\sin(x^{-2})-\frac{2}{x}\cos(x^{-2}).
+\]
+At zero the difference quotient is \(h\sin(h^{-2})\to0\). The first term in the derivative is integrable on \([-1,1]\). With \(u=x^{-2}\),
+\[
+ \int_0^1\frac{2}{x}|\cos(x^{-2})|\,dx=\int_1^\infty\frac{|\cos u|}{u}\,du=\infty .
+\]
+Indeed, the integral on \([k\pi,(k+1)\pi]\) is at least \(2/((k+1)\pi)\) for \(k\ge1\). If \(F'\) were integrable, subtracting its integrable first term would make the second term integrable as well. This contradiction proves the assertion.
+
+\itemhead{Exercise 13}{Absolute continuity fails for the Cantor--Lebesgue function}{147}{c3-E13}
+At step \(n\) of the Cantor construction there are \(2^n\) disjoint closed intervals, each of length \(3^{-n}\). The Cantor--Lebesgue function increases by \(2^{-n}\) between the endpoints of each. The total length is therefore \((2/3)^n\), whereas the sum of the absolute endpoint increments equals one. Take \(\varepsilon=1/2\) in the definition of absolute continuity. Every proposed \(\delta>0\) fails when \(n\) is large enough that \((2/3)^n<\delta\).
+
+\itemhead{Exercise 14}{Measurability of upper limits of difference quotients}{147}{c3-E14}
+\textbf{(a)} Extend \(F\) constantly beyond the endpoints to obtain a continuous function on the line. At every interior \(x\), continuity of \(h\mapsto(F(x+h)-F(x))/h\) for \(h>0\) gives
+\[
+ D^+(F)(x)=\inf_{m\ge1}\ 
+     \sup_{\substack{h\in\mathbb Q\\0<h<1/m}}
+     \frac{F(x+h)-F(x)}h.
+\]
+Each fixed-\(h\) quotient is continuous in \(x\), hence the countable operations give a Borel measurable extended-real function. The same expression gives the right-hand upper derivative at \(a\); any endpoint value assigned at \(b\) preserves measurability.
+
+\textbf{(b)} Write \(D\) for the countable set of jump locations of \(J\). The elementary jumps of Section~3.3 are Borel, and their series converges uniformly since \(\sum_n\alpha_n<\infty\). Thus \(J\) is Borel and is continuous off \(D\). Use the countable set \(S=(\mathbb Q\cap[a,b])\cup D\cup\{a,b\}\) of target points. For each \(m\) and each fixed \(s\in S\), put
+\[
+ H_{m,s}(x)=
+ \begin{cases}
+ (J(s)-J(x))/(s-x),&0<|s-x|<1/m,\\
+ -\infty,&\text{otherwise}.
+ \end{cases}
+\]
+These functions are Borel. At fixed \(x\), the supremum of \(H_{m,s}(x)\) over \(s\in S\) equals the supremum of the same difference quotient over all \(s\in[a,b]\) with \(0<|s-x|<1/m\). Every omitted point is a continuity point of \(J\) and can be approached by rational target points still satisfying the strict bounds. Taking the infimum over \(m\) proves Borel measurability of the required two-sided upper limit, with one-sided limits at the endpoints.
+
+\itemhead{Exercise 15}{Continuous increasing summands in the Jordan decomposition}{148}{c3-E15}
+For a real-valued continuous function \(F\) of bounded variation, put \(V(x)=T_F(a,x)\). Additivity of total variation gives \(V(v)-V(u)=T_F(u,v)\ge|F(v)-F(u)|\) for \(u\le v\). To see that \(V\) is continuous from the left at \(x>a\), take a partition of \([a,x]\) whose sum is greater than \(V(x)-\varepsilon\). Replace its last point \(x\) by \(y<x\) approaching \(x\). The partition sums tend to the original one by continuity of \(F\). Hence \(\lim_{y\uparrow x}V(y)\ge V(x)-\varepsilon\). Monotonicity gives the opposite bound, and \(\varepsilon\) is arbitrary. By reflecting the interval the same argument applies to \(T_F(x,b)\) from the right. The identity \(V(x)=V(b)-T_F(x,b)\) then gives right continuity of \(V\). Thus \(F_1=(V+F)/2\) and \(F_2=(V-F)/2\) are continuous and nondecreasing, and their difference is \(F\).
+
+The real-valued convention here is the one in Theorem~3.3. If complex values are allowed, even \(F\equiv i\) cannot be a difference of two real monotone functions. Applying the real decomposition to the two components gives \(F=(U_1-U_2)+i(V_1-V_2)\) with all four functions continuous and nondecreasing.
+
+\itemhead{Exercise 16}{When the integral of the speed equals total variation}{148}{c3-E16}
+\textbf{(a)} The argument works for real- or complex-valued \(F\), and also for curves with values in \(\R^d\). Each real coordinate has bounded variation and hence is differentiable almost everywhere. The increasing function \(V(x)=T_F(a,x)\) also has a derivative almost everywhere. Wherever both derivatives exist, the increment bound \(|F(v)-F(u)|\le V(v)-V(u)\) for \(u<v\) gives \(|F'|\le V'\). The integral bound for derivatives of increasing functions gives, on every subinterval,
+\[
+ \int_u^v |F'|\le \int_u^v V'\le V(v)-V(u)=T_F(u,v).
+\]
+In particular this proves (a) on \([a,b]\).
+
+\textbf{(b)} If \(F\) is absolutely continuous, the fundamental theorem gives \(F(v)-F(u)=\int_u^v F'\) (componentwise in the vector case). The sum of the chord lengths over any partition is then at most \(\int_a^b|F'|\). Taking the supremum and using (a) yields equality.
+
+Conversely, \(V(x)-\int_a^x|F'|\) is nondecreasing by the subinterval inequality of (a). Equality on \([a,b]\) makes its values at both endpoints zero, so it vanishes identically. Therefore
+\[
+ |F(v)-F(u)|\le V(v)-V(u)=\int_u^v |F'|
+ \qquad(a\le u\le v\le b).
+\]
+On disjoint intervals these bounds sum to the integral of the \(L^1\) function \(|F'|\) on their union, which is arbitrarily small as their total length tends to zero. This gives absolute continuity in the defining sense. Taking \(F=z\), whose total variation is the length of the parametrized curve, gives the asserted equivalence for arc length.
+
+\itemhead{Exercise 17}{Maximal domination of convolution with an approximation to the identity}{148}{c3-E17}
+Use the bounds in Section~2,
+\(\lvert K_\varepsilon(y)\rvert\le A\varepsilon^{-d}\) and
+\(\lvert K_\varepsilon(y)\rvert\le A\varepsilon |y|^{-d-1}\).
+Write \(v_d=m(B(0,1))\). For every \(r>0\),
+\(\int_{|y|<r}|f(x-y)|\,dy\le v_d r^d f^*(x)\).
+On \(|y|<\varepsilon\) the first kernel bound therefore gives at most \(Av_d f^*(x)\) toward \(\int|f(x-y)K_\varepsilon(y)|\,dy\). On each annulus \(2^j\varepsilon\le |y|<2^{j+1}\varepsilon\), \(j\ge0\), the contribution is at most
+\[
+ \frac{A\varepsilon}{(2^j\varepsilon)^{d+1}}\,
+ v_d(2^{j+1}\varepsilon)^d f^*(x)
+ =A v_d 2^d\,2^{-j} f^*(x).
+\]
+Summing gives a bound uniform in \(\varepsilon>0\), proving the claim. For each fixed \(\varepsilon\) the convolution itself exists at every \(x\) by the uniform kernel bound and integrability of \(f\).
+
+\itemhead{Exercise 18}{The digit and piecewise linear constructions of the Cantor function}{148}{c3-E18}
+For \(x\) in the Cantor set choose its ternary expansion \(x=\sum_{j\ge1}2b_j3^{-j}\) with \(b_j\in\{0,1\}\). The stage-\(n\) interval containing \(x\) has binary index \(k=\sum_{j=1}^n b_j2^{n-j}\), counting from zero on the left. By the piecewise linear construction, its endpoint values are \(k/2^n\) and \((k+1)/2^n\), and later stages keep those endpoint values. Indeed, each step bisects the range on a retained interval and gives its middle gap the common midpoint value. The uniform limit at \(x\) lies in this closed dyadic interval for every \(n\). So does the digit-series value \(\sum_{j\ge1} b_j2^{-j}\), since the tail is between zero and \(2^{-n}\). The interval lengths tend to zero, so the values agree on the Cantor set, including all gap endpoints. On each complementary interval both definitions extend the common endpoint value constantly. Hence the functions agree on \([0,1]\).
+
+\itemhead{Exercise 19}{Images of null sets and measurable sets under absolute continuity}{148}{c3-E19}
+\textbf{(a)} It suffices that \(f\) be absolutely continuous on each compact interval. Let \(N\) be null and work first with \(N_R=N\cap[-R,R]\). On \([-R-1,R+1]\), \(f'\) is integrable and \(f(v)-f(u)=\int_u^v f'\). Given \(\varepsilon>0\), outer regularity and absolute continuity of the integral provide an open \(O\) with \(N_R\subset O\subset(-R-1,R+1)\) and \(\int_O|f'|<\varepsilon\). Decompose \(O\) into its countably many disjoint component intervals \(I_j\). For each \(j\), the diameter of \(f(I_j)\) is at most \(\int_{I_j}|f'|\) by the fundamental theorem. Hence
+\[
+ m^*(f(N_R))\le\sum_j\operatorname{diam} f(I_j)
+ \le\int_O |f'|<\varepsilon .
+\]
+Thus \(f(N_R)\) is null. A countable union over positive integers \(R\) gives the result for \(N\).
+
+\textbf{(b)} For any measurable \(E\), write \(E=K\cup N\), where \(K\) is a countable union of compact sets and \(N\) is null. This follows by inner regularity on the bounded portions \(E\cap[-R,R]\). Continuity makes \(f(K)\) a countable union of compact sets, and (a) makes \(f(N)\) null. Their union \(f(E)\) is Lebesgue measurable.
+
+\itemhead{Exercise 20}{Nonmeasurable inverse images under an absolutely continuous map}{149}{c3-E20}
+\textbf{(a)} Choose a closed nowhere dense set \(C\subset[a,b]\) of positive measure containing the endpoints, as in Chapter~1, Exercise~4 (rescaled to \([a,b]\)). Put \(K=[a,b]\setminus C\) and \(F(x)=\int_a^x\chi_K(t)\,dt\). This \(F\) is absolutely continuous, with \(F'=\chi_K\) almost everywhere. In particular \(F'=0\) on a subset of \(C\) of full measure in \(C\). Every interval of positive length in \([a,b]\) contains an open subinterval of \(K\), so \(F\) is strictly increasing.
+
+\textbf{(b)} Write \(A=F(a)\), \(B=F(b)\). The component intervals of \(K\) have disjoint images, each of the same length as its preimage, since \(F\) has slope one throughout the interval. Their total image length is \(m(K)=B-A\). Hence the compact set \(F(C)\), disjoint from these open image intervals, is null. Choose one representative from each class modulo rational differences in \(C\), obtaining \(V\subset C\). Its rational translates are pairwise disjoint and cover \(C\) when all rational shifts are allowed. If \(V\) were measurable, a bounded interval containing the translates with shifts in \([-1,1]\cap\mathbb Q\) would force \(m(V)=0\); all rational translates would then have null union, contradicting \(m(C)>0\). Now \(E=F(V)\subset F(C)\) is measurable and null, but injectivity gives \(F^{-1}(E)=V\).
+
+\textbf{(c)} For any nondecreasing absolutely continuous \(F\), let \(w=F'\) wherever its finite derivative exists and \(w=0\) elsewhere. This is a nonnegative measurable function. For a Borel subset \(H\) of the range set \(\nu(H)=\int_{F^{-1}(H)}w(x)\,dx\). This defines a finite Borel measure. For \(A\le y\le B\), let \(v\) be the last point of the nonempty compact level set \(F^{-1}(\{y\})\). Then \(F^{-1}([A,y])=[a,v]\) and
+\[
+ \nu([A,y])=\int_a^v F'(x)\,dx=F(v)-F(a)=y-A.
+\]
+Finite Borel measures on an interval are determined by their values on these initial intervals (take differences to obtain half-open intervals, then use the monotone class theorem). Thus \(\nu(H)=m(H)\) throughout the Borel sets of \([A,B]\). In particular, for open \(O\subset\R\) the left side of the identity in the hint is \(m(O\cap[A,B])\).
+
+If \(N\subset[A,B]\) is Borel and null, the equality \(\int_{F^{-1}(N)}w=0\) implies \(m(F^{-1}(N)\cap\{w>0\})=0\). For a Lebesgue measurable \(E\), choose a Borel \(H\) such that \(E\mathbin{\triangle} H\) is contained in a Borel null set \(N\). On \(\{w>0\}\) the two inverse images then differ only on a subset of the preceding null set. Completeness of Lebesgue measure proves the assertion.
+
+\itemhead{Exercise 21}{Substitution for a nondecreasing absolutely continuous map}{149}{c3-E21}
+\textbf{(a)} Use the function \(w\) from Exercise~20(c) and define the weighted composite to be zero where \(w=0\). For each measurable \(E\subset[A,B]\), \(\chi_E(F(x))w(x)\) is measurable: it agrees with \(w\) on the measurable set \(F^{-1}(E)\cap\{w>0\}\) and vanishes elsewhere. Its integral is \(m(E)\). Indeed this is Exercise~20(c)'s Borel measure identity for a Borel representative of \(E\), and the weighted indicators agree almost everywhere by the same null-set argument.
+
+\textbf{(b)} By linearity the formula holds for nonnegative simple functions. If \(f\ge0\) is measurable, choose such functions \(s_n\uparrow f\). The weighted composites \(s_n(F)w\) increase to \(f(F)w\), including on \(\{w=0\}\) under the stated convention. This proves measurability in (a) and, by monotone convergence on both intervals,
+\[
+ \int_a^b f(F(x))w(x)\,dx=\int_A^B f(y)\,dy .
+\]
+Positive and negative parts, and real and imaginary parts when appropriate, give measurability for general finite measurable \(f\). For integrable \(f\), the identity applied first to \(|f|\) proves absolute integrability; subtraction then gives the desired formula for \(f\). Flat portions of \(F\) require no separate inverse.
+
+\itemhead{Exercise 22}{Integration by parts and the Fourier boundary term}{149}{c3-E22}
+Continuity on the compact interval makes \(F,G\) bounded. On any subinterval \([u,v]\),
+\[
+ |F(v)G(v)-F(u)G(u)|
+ \le \|F\|_\infty|G(v)-G(u)|+\|G\|_\infty|F(v)-F(u)|.
+\]
+For a disjoint family of subintervals, sum this inequality and use absolute continuity of both factors or, explicitly, require each sum of increments to be less than \(\varepsilon/(1+\|F\|_\infty+\|G\|_\infty)\). Thus \(FG\) is absolutely continuous.
+
+\textbf{(a)} Wherever both derivatives exist, \((FG)'=F'G+FG'\). The two terms are integrable by boundedness of \(F,G\). The fundamental theorem applied to \(FG\) gives \(\int_a^b F'G=F(b)G(b)-F(a)G(a)-\int_a^b FG'\).
+
+\textbf{(b), (c)} Write \(a_n\) for the Fourier coefficients of \(F\), and \(b_n\) for those of \(F'\). For every \(n\in\mathbb Z\), integration by parts against \(e^{-inx}\) yields
+\[
+ b_n=in a_n+\frac{(-1)^n}{2\pi}\bigl(F(\pi)-F(-\pi)\bigr).
+\]
+Equal endpoint values give the announced Fourier coefficients \(in a_n\); the notation \(\sim\) here records the coefficients. With unequal endpoint values the extra term persists, including at \(n=0\). For \(F(x)=x\), for example, \(b_0=1\) and \(b_n=0\) for \(n\ne0\), whereas the coefficients \(in a_n\) alone would give zero at \(n=0\).
+
+\itemhead{Exercise 23}{Monotonicity from the upper right Dini derivative}{150}{c3-E23}
+\textbf{(a)} The right derivative in the hypothesis is needed at \(x\in[a,b)\), where right increments are available. Write \(D^+F(x)=\limsup_{h\downarrow0}(F(x+h)-F(x))/h\). If \(F(v)<F(u)\) for some \(a\le u<v\le b\), choose \(\eta>0\) small enough that \(G(x)=F(x)-F(u)+\eta(x-u)\) satisfies \(G(v)<0=G(u)\). By continuity \(G\) attains its maximum on \([u,v]\), at some \(c<v\). For every sufficiently small \(h>0\), \(G(c+h)\le G(c)\), so \(D^+G(c)\le0\). But \(D^+G(c)=D^+F(c)+\eta\ge\eta\). This contradiction proves \(F(u)\le F(v)\).
+
+\textbf{(b)} By the mean value theorem on \([u,v]\), \(|F(v)-F(u)|\le M(v-u)\). Summing this bound over disjoint intervals proves absolute continuity directly.
+
+\itemhead{Exercise 24}{The absolutely continuous, continuous singular, and jump parts}{150}{c3-E24}
+\textbf{(a)} Form the jump function \(J\) as in Section~3.3, using at each discontinuity \(t\) the two increments \(F(t)-F(t-)\) and \(F(t+)-F(t)\). More explicitly, the contribution at \(t\) is
+\[
+ [F(t)-F(t-)]\chi_{[t,b]}+[F(t+)-F(t)]\chi_{(t,b]} .
+\]
+Use \(F(a-)=F(a)\), \(F(b+)=F(b)\) to include possible endpoint jumps. The sum of all the increments is bounded by \(F(b)-F(a)\), so the series converges uniformly. Lemma~3.13 gives that \(H=F-J\) is continuous and nondecreasing, and Theorem~3.14 gives \(J'=0\) almost everywhere. Set
+\[
+ F_J=J,\qquad F_A(x)=\int_a^x H'(t)\,dt,\qquad F_C=H-F_A .
+\]
+For any \(a\le u<v\le b\), the derivative inequality for increasing functions (Corollary~3.7 on \([u,v]\)) gives \(0\le\int_u^v H'\le H(v)-H(u)\). Thus \(F_A\) and \(F_C\) are nondecreasing. The integral makes \(F_A\) absolutely continuous with \(F_A'=H'\) almost everywhere, so \(F_C\) is continuous with derivative zero almost everywhere.
+
+\textbf{(b)} The continuous terms contribute no one-sided jumps. All one-sided increments of the jump part are therefore determined by \(F\), and its defining sum determines it up to a constant. In any such decomposition \(F_A'=F'\) almost everywhere, since the other two derivatives vanish almost everywhere. The fundamental theorem determines the absolutely continuous part up to a constant. Subtracting from \(F\) proves the same uniqueness for \(F_C\); the three additive constants must sum to zero.
+
+\itemhead{Exercise 25}{Prescribing a null set of infinite derivatives}{150}{c3-E25}
+\textbf{(a)} Take open sets \(O_n\supset E\) with \(m(O_n)<2^{-n}\) and put \(f=\sum_{n\ge1}\chi_{O_n}\). Monotone convergence gives \(\int_{\R^d} f=\sum_n m(O_n)<\infty\). Thus \(f\) is finite almost everywhere and can be given a finite value on its null set of infinities without changing any ball average. Given \(x\in E\) and \(N\), the finite intersection \(\bigcap_{n=1}^N O_n\) contains a ball \(B(x,r)\) on which \(f\ge N\) almost everywhere. Every ball containing \(x\) with diameter less than \(r\) lies in \(B(x,r)\). All these averages are at least \(N\). Since for balls in fixed dimension volume tending to zero implies diameter tending to zero, the required lower limit is \(+\infty\).
+
+\textbf{(b)} In one dimension let \(F(x)=\int_{-\infty}^x f(t)\,dt\). It is nondecreasing and absolutely continuous by absolute continuity of the Lebesgue integral. At each \(x\in E\), for every \(N\) the averages of \(f\) over both \([x-h,x]\) and \([x,x+h]\) are at least \(N\) once \(h>0\) is sufficiently small. These are the respective difference quotients of \(F\); both lower Dini derivatives are therefore \(+\infty\).
+
+\itemhead{Exercise 26}{Outer measure from ball covers of arbitrarily small diameter}{151}{c3-E26}
+Since balls are measurable, countable subadditivity gives \(m^*(E)\le m_B^*(E)\). Fix \(\delta,\varepsilon>0\) and suppose \(m^*(E)<\infty\). Choose open \(O\supset E\) of measure less than \(m^*(E)+\varepsilon/2\). All open balls of diameter less than \(\delta\) with closure in \(O\) give a Vitali covering of \(O\). Given \(\eta>0\), Corollary~3.10 supplies finitely many disjoint such balls covering \(O\) up to a remainder \(R\) with \(m(R)<\eta\). The selected balls have total volume at most \(m(O)\). One may use open balls even if the covering theorem uses closed ones, since the finitely many spherical boundaries are null.
+
+Cover \(R\) by cubes of total volume less than \(2\eta\). Subdivide the cubes into cubes small enough that each fits inside an open ball of diameter less than \(\delta\) and volume at most \(c_d\) times its own volume: a cube of side \(s\) fits in the concentric open ball of radius \(\sqrt d\,s\). Subdivision preserves total cube volume. The resulting balls, together with those first selected, cover \(E\) with total volume less than \(m^*(E)+\varepsilon/2+2c_d\eta\). Choose \(2c_d\eta<\varepsilon/2\). If \(m^*(E)=\infty\), the first inequality forces \(m_B^*(E)=\infty\), and a countable cover of \(\R^d\) by balls of diameter less than \(\delta\) is available. Finally a rotation preserves ball radii and volumes, so applying it and its inverse to ball covers proves rotation invariance of outer measure.
+
+\itemhead{Exercise 27}{Tangent lines almost everywhere with respect to arc length}{151}{c3-E27}
+Let \(\gamma:[0,L]\to\R^2\) be the arc-length parametrization of the rectifiable curve. The zero-length case is vacuous. Theorem~4.3 gives that \(\gamma\) is \(1\)-Lipschitz and, outside a parameter set \(N\) of measure zero including both endpoints, its derivative exists with \(|\gamma'(s)|=1\). At each such \(s\),
+\[
+ \gamma(s+h)-\gamma(s)=h\gamma'(s)+o(|h|).
+\]
+Thus the unoriented line through \(\gamma(s)\) and \(\gamma(s+h)\) tends to \(\gamma(s)+\R\gamma'(s)\). This proves the assertion for arc-length-almost every parameter, allowing repeated visits.
+
+One can also state the result for the image itself. Outside a set of one-dimensional Hausdorff measure zero in \(\Gamma=\gamma([0,L])\), all image secants through a point \(p\) converge to a single unoriented line as their other endpoint tends to \(p\). First, \(\gamma(N)\) has zero one-dimensional Hausdorff measure: cover \(N\) by short intervals of arbitrarily small total length and use the Lipschitz bound on their image diameters. Next, there are only countably many pairs \(s\ne t\) outside \(N\) with \(\gamma(s)=\gamma(t)\) and nonparallel velocities. In fact each such pair is isolated in the zero set of \((u,v)\mapsto\gamma(u)-\gamma(v)\): its linear part \(h\gamma'(s)-k\gamma'(t)\) has norm at least \(c(|h|+|k|)\) for some \(c>0\), whereas the error is \(o(|h|+|k|)\). Each isolated pair can be identified by a rational open rectangle containing it and no other zero. Discard their countably many image points as well.
+
+For any remaining \(p\), all its preimages are regular and all their tangent lines are parallel. Given \(p_j\in\Gamma\setminus\{p\}\) tending to \(p\), write \(p_j=\gamma(s_j)\). Every subsequence of the parameters has a further subsequence tending to a preimage of \(p\), by compactness and continuity. Along this further subsequence the displayed expansion gives convergence of the secant lines to the common tangent at \(p\). This proves convergence for the original sequence.
+
+\itemhead{Exercise 28}{Length and one-dimensional Minkowski content in Euclidean space}{151}{c3-E28}
+\textbf{(a) Coordinate variation and speed.}
+Let \(z=(z_1,\ldots,z_d):[a,b]\to\R^d\) be continuous. Write \(L\) for the supremum of the sums of Euclidean chord lengths over partitions. For each \(i\),
+\[
+  \operatorname{Var}(z_i)\le L\le\sum_{j=1}^d\operatorname{Var}(z_j).
+\]
+Indeed \(|v_i|\le |v|\le\sum_j |v_j|\) for every increment \(v\). Thus rectifiability is equivalent to bounded variation of every coordinate (Theorem~3.1).
+
+If the coordinates are absolutely continuous, \(v=z'\) exists almost everywhere, belongs to \(L^1([a,b];\R^d)\), and \(z(t)-z(u)=\int_u^t v\) for \(u<t\). The triangle inequality on each partition gives \(L\le\int_a^b|v|\). For the reverse inequality take the dyadic partitions of \([a,b]\), and let \(v_n\) be the average of \(v\) on each cell. The chord sum on this partition is exactly \(\int|v_n|\). The differentiation theorem gives \(v_n\to v\) almost everywhere (each cell containing \(t\) lies in the centered interval of twice its length). By Fatou, \(\int|v|\le\liminf_n\int|v_n|\le L\). This proves the analogue of Theorem~4.1.
+
+For an arbitrary rectifiable \(z\), put \(s(t)=L(z|_{[a,t]})\). Length is additive on consecutive intervals by refining and concatenating partitions. The function \(s\) is continuous. Indeed, for any \(\varepsilon>0\), fix a partition with chord sum greater than \(L-\varepsilon\), and insert \(t\). For \(u\) sufficiently close to \(t\) no other partition point lies strictly between \(u\) and \(t\). Inserting \(u\) leaves at most \(\varepsilon\) of possible improvement by any further refinement. Hence \(|s(u)-s(t)|\le|z(u)-z(t)|+\varepsilon\). Thus \(s\) maps onto \([0,L]\). Since \(|z(u)-z(t)|\le|s(u)-s(t)|\), the equation \(w(s(t))=z(t)\) defines a \(1\)-Lipschitz parametrization \(w\). It has length exactly \(L\) by transferring partitions through the nondecreasing surjection \(s\), omitting repeated values. Its coordinates are absolutely continuous, \(|w'|\le1\) almost everywhere, and the formula just proved gives \(\int_0^L|w'|=L\). Hence \(|w'|=1\) almost everywhere, as in Theorem~4.3. The case \(L=0\) is a constant curve.
+
+\textbf{(b) Volume of the tubular neighborhood.}
+Let \(\omega_j\) denote the volume of the unit \(j\)-ball, with \(\omega_0=1\). Write \(M_*,M^*\) for the lower and upper limits of \(m_d(\Gamma^\delta)/(\omega_{d-1}\delta^{d-1})\), respectively. For a quasi-simple parametrization, meaning one that is injective outside a finite set of parameter values, \(L\le M_*\) as extended numbers. In particular finite lower content implies rectifiability (Proposition~4.5).
+
+To see this, consider any subarc whose endpoints have distance \(D>0\). Its projection onto the line through the two endpoints covers the interval between them. Every perpendicular section of the open \(\delta\)-neighborhood above that interval contains a \((d-1)\)-ball of radius \(\delta\), centered at a point of the subarc. Fubini therefore gives a volume at least \(D\omega_{d-1}\delta^{d-1}\). Start with any partition and refine it to include the finite exceptional parameter set. Shorten each subinterval slightly at both ends so that the sum of the new chords decreases by less than \(\varepsilon\), using continuity. The shortened subarcs have pairwise disjoint compact images by injectivity on the remaining parameters. For all sufficiently small \(\delta\) their neighborhoods are disjoint, so the preceding lower bounds add. Dividing by \(\omega_{d-1}\delta^{d-1}\) and passing to the lower limit bounds the original chord sum by \(M_*+\varepsilon\). Take the supremum and let \(\varepsilon\downarrow0\).
+
+For every rectifiable curve, \(M^*\le L\) (Proposition~4.7). In fact for a polygonal path \(P\) of length \(\ell\) and radius \(r>0\),
+\[
+ m_d(P^r)\le \omega_d r^d+\ell\,\omega_{d-1}r^{d-1}.
+\]
+The neighborhood of a single segment consists of a cylinder and two half-balls, with total volume \(|e|\omega_{d-1}r^{d-1}+\omega_d r^d\) for an edge of length \(|e|\). Begin with the \(r\)-ball about the initial vertex. At each step the ball about the shared vertex already belongs to the preceding neighborhood, so adding the edge increases volume by at most the cylinder term. This proves the estimate, including retraced edges. For each \(\varepsilon>0\), uniform continuity gives a partition with oscillation less than \(\varepsilon\) on each cell. The polygonal path through its vertices has length at most \(L\), and \(\Gamma^\delta\subset P^{\delta+\varepsilon}\). Apply the estimate and send \(\varepsilon\downarrow0\) at fixed \(\delta\), then divide and let \(\delta\downarrow0\). In particular the content of a quasi-simple rectifiable curve exists and equals its length.
+
+\itemhead{Exercise 29}{The area of a neighborhood of a H\"older curve}{151}{c3-E29}
+In the plane, let \(|z(t)-z(u)|\le A|t-u|^\alpha\). For \(A>0\) partition \([a,b]\) into at most \(1+(b-a)(A/\delta)^{1/\alpha}\) subintervals of length at most \((\delta/A)^{1/\alpha}\). The image of each lies within distance \(\delta\) of its left endpoint image. Hence the \(\delta\)-neighborhood of the whole curve is covered by that many disks of radius \(2\delta\), and
+\[
+ m_2(\Gamma^\delta)
+ \le 4\pi\delta^2\bigl[1+(b-a)(A/\delta)^{1/\alpha}\bigr]
+ =O(\delta^{2-1/\alpha})\qquad(0<\delta\le1).
+\]
+For \(A=0\) the curve is a point and the same bound follows from \(m_2(\Gamma^\delta)=\pi\delta^2\). The analogous estimate for \(d\)-dimensional volume in \(\R^d\) is \(O(\delta^{d-1/\alpha})\).
+
+\itemhead{Exercise 30}{Translation and derivative tests for bounded variation}{151}{c3-E30}
+Set \(V=\sup_{a<b}\operatorname{Var}_{[a,b]}F<\infty\) and \(T(x)=\sup_{u<x}\operatorname{Var}_{[u,x]}F\). Then \(0\le T\le V\) and \(T(y)-T(x)\ge |F(y)-F(x)|\) for \(x<y\), by adjoining \(y\) to partitions ending at \(x\). In particular \(T\) and \(T-F\) are increasing for real \(F\), which gives measurability of \(F\) (apply this to the two components for complex \(F\)).
+
+\textbf{(a)} For \(h>0\), integrate the preceding inequality on \([-R,R]\). For \(R>h\),
+\[
+ \int_{-R}^{R}|F(x+h)-F(x)|\,dx
+ \le \int_R^{R+h}T(u)\,du-\int_{-R}^{-R+h}T(u)\,du\le hV.
+\]
+Monotone convergence as \(R\to\infty\) proves (a); substitution gives the same estimate with \(|h|\) for negative \(h\).
+
+\textbf{(b)} Given \(\varphi\in C_c^1(\R)\), \(\|\varphi\|_\infty\le1\), translation gives
+\[
+ \int_\R F(x)\frac{\varphi(x+h)-\varphi(x)}{h}\,dx
+ =\int_\R\frac{F(x-h)-F(x)}{h}\varphi(x)\,dx.
+\]
+The right side has absolute value at most \(V\) by (a). For \(0<|h|\le1\) the integrand on the left vanishes off a fixed compact set and is bounded by \(\|F\|_\infty\|\varphi'\|_\infty\). Dominated convergence proves \(|\int F\varphi'|\le V\). Thus the same constant \(A=V\) works in both parts.
+
+\itemhead{Exercise 31}{Length of the graph of the Cantor--Lebesgue function}{152}{c3-E31}
+Let \(L(x)\) be the length of \(t\mapsto(t,F(t))\) on \([0,x]\). Both coordinates increase, so every chord length is at most its horizontal increment plus its vertical increment. Summing gives \(L(x)\le x+F(x)\).
+
+For the reverse inequality, cut \([0,x]\) at the endpoints of the finitely many open gaps deleted in the first \(n\) Cantor stages, clipping every gap to \([0,x]\). The total horizontal length of the gap pieces is at least \(x-(2/3)^n\), since the total length of all surviving stage-\(n\) intervals in \([0,1]\) is \((2/3)^n\). On each gap the graph is horizontal, including the endpoints by continuity. On all remaining pieces the chord lengths are at least the vertical increments, which add up to \(F(x)-F(0)=F(x)\), since the gaps make no contribution to this increase. Thus \(L(x)\ge x-(2/3)^n+F(x)\). Passing to the limit proves \(L(x)=x+F(x)\), in particular \(L(1)=2\).
+
+\itemhead{Exercise 32}{A derivative characterization of Lipschitz functions}{152}{c3-E32}
+Suppose \(f\) is \(M\)-Lipschitz. On any finite family of disjoint intervals the sum of its absolute increments is at most \(M\) times the sum of their lengths. This is absolute continuity, and the a.e.\ differentiability theorem on each \([-n,n]\) gives differentiability almost everywhere on \(\R\). At every point of differentiability the difference quotient bound gives \(|f'|\le M\). Conversely, absolute continuity on each compact interval already suffices. If \(|f'|\le M\) almost everywhere, the fundamental theorem for absolutely continuous functions gives, for \(x<y\),
+\[
+ |f(y)-f(x)|=\left|\int_x^y f'(t)\,dt\right|\le M(y-x).
+\]
+This yields the same global Lipschitz constant for every pair.
+
+\clearpage
+\collection{Problems}{ch3pr}
+\itemhead{Problem 1}{A disjoint Vitali cover up to a null set}{152}{c3-P01}
+Let \(0<m^*(E)<\infty\), fix \(\eta>0\) and take an open \(U\supset E\) with \(m(U)<(1+\eta)m^*(E)\). Restrict the Vitali family to balls with closure in \(U\). This is still a fine cover of \(E\), since a ball of sufficiently small diameter containing \(x\in E\) has closure in \(U\).
+
+Select a disjoint sequence greedily: at each step take an available ball \(B_j\) of radius \(r_j\) greater than half the supremum of the available radii, and discard every ball meeting it. These suprema are finite since the balls lie in \(U\). Disjointness gives \(\sum_j|B_j|\le m(U)\), so in an infinite selection \(r_j\to0\). In that case every candidate is selected or discarded at a finite step; otherwise its positive radius would be bounded by \(2r_j\) at every step.
+
+Remove the null set \(\bigcup_j\partial B_j\) from consideration. At any remaining point \(x\in E\setminus\bigcup_j B_j\), and for every \(N\), fineness gives a candidate containing \(x\) and missing the first \(N\) closed balls. It meets some selected \(B_j\) with \(j>N\), having radius at most \(2r_j\) when selected or discarded. Hence \(x\in 5B_j\), where the dilation is about the center of \(B_j\). The outer measure of the uncovered set is at most \(5^d\sum_{j>N}|B_j|\), which tends to zero. If selection stops after finitely many balls, the same small-ball argument implies that only boundary points can remain. This covers arbitrary \(E\), without requiring its measurability.
+
+If a literally infinite sequence is desired, choose \(p\) such that \(m^*(E\cap B(p,r))>0\) for all \(r>0\). Such a point exists, since otherwise a countable basis would cover \(E\) by countably many open sets whose intersections with \(E\) are null. Use only candidates whose closures avoid \(p\). They still form a fine cover of \(E\setminus\{p\}\). A finite selection leaves a neighborhood of \(p\) disjoint from its closures and containing points of \(E\setminus\{p\}\), so the algorithm cannot stop there. The single point \(p\) has zero measure.
+
+\itemhead{Problem 2}{Covering a union of intervals with two disjoint families}{152}{c3-P02}
+From the given finite family remove redundant intervals until no interval can be removed without changing the union. Order the surviving intervals \(J_i=(a_i,b_i)\) by increasing left endpoint. No interval is contained in another, so both \(a_i\) and \(b_i\) are strictly increasing (with the usual extended endpoints for unbounded intervals).
+
+If \(J_i\) meets \(J_j\) for \(j\ge i+2\), their overlapping union is the whole interval \((a_i,b_j)\); it contains \(J_{i+1}\). This would make \(J_{i+1}\) redundant. Thus only consecutive indices can intersect. The odd-indexed and even-indexed intervals are therefore separately pairwise disjoint, and together they have exactly the original union. Intervals which just touch at an endpoint are disjoint because they are open.
+
+\itemhead{Problem 3*}{Besicovitch covering by finitely many disjoint families}{153}{c3-P03}
+Discard balls whose centers are outside \(E\). If \(E\) is empty there is nothing to select. If one remaining ball has radius larger than \(\operatorname{diam}E\), this ball covers \(E\). In the other case let \(R=\operatorname{diam}E>0\). We give a selection and a coloring of its balls, using \(q=3/2\).
+
+\textbf{Selection.} Process the radius bands \((Rq^{-k-1},Rq^{-k}]\), \(k=0,1,\ldots\), in that order. Within a band, as long as some ball has its center outside all balls already selected, select one such ball. This process terminates in each band: centers selected there are separated by at least \(Rq^{-k-1}\), and a bounded set contains only finitely many points with this separation, by packing disjoint balls of half that radius. Thus the selected balls are finite or form a sequence \(B_i=B(x_i,r_i)\). Every \(x\in E\) is covered by the end of the band containing a ball centered at \(x\). For \(i<j\) the construction gives
+\[
+ |x_i-x_j|\ge r_i,\qquad r_j\le q r_i .
+\]
+The weak distance inequality suffices for either open or closed balls.
+
+\textbf{Counting intersections.} Fix a selected ball \(B_n\), abbreviate \(r=r_n\), and consider the earlier balls meeting it. Those with \(r_i\le16r\) have centers in the ball of radius \(17r\) about \(x_n\). Each has radius at least \(r/q=2r/3\), so any two of their centers are separated by at least \(2r/3\). The disjoint open balls of radius \(r/3\) about these centers fit in a ball of radius \(17r+r/3\). There are therefore at most \(52^d\) of them.
+
+For the earlier intersecting balls with \(r_i>16r\), put \(t_i=|x_i-x_n|\) and \(u_i=(x_i-x_n)/t_i\). We have \(r_i\le t_i\le r_i+r\). For two such indices \(i<j<n\),
+\[
+ |t_i u_i-t_j u_j|=|x_i-x_j|\ge r_i\ge t_i-r .
+\]
+Squaring and rearranging gives
+\[
+ u_i\cdot u_j\le \frac{t_j}{2t_i}+\frac{r}{t_j}
+ \le \frac{q}{2}+\frac{1}{32}+\frac{1}{16}=\frac{27}{32},
+\]
+where \(t_j\le r_j+r\le q r_i+r\) and \(t_i\ge r_i>16r\). Consequently \(|u_i-u_j|>1/2\). Balls of radius \(1/4\) about these unit vectors have disjoint interiors and lie in the ball of radius \(5/4\) about zero. This bounds the number of large earlier neighbors by \(5^d\), independently of \(n\).
+
+\textbf{Coloring.} In selection order, give each ball a color different from the colors of all earlier balls it meets. The bound just proved supplies an available color among \(N=52^d+5^d+1\). Each color class consists of pairwise disjoint original balls, and their combined union covers \(E\).
+
+\itemhead{Problem 4}{Secant slopes of convex functions}{153}{c3-P04}
+Work throughout on the open interval \((a,b)\), including in the epigraph definition. Write \(s(u,v)=(\varphi(v)-\varphi(u))/(v-u)\) for \(u<v\). Convexity applied to \(v\) as a convex combination of \(u,w\) gives
+\[
+ s(u,v)\le s(u,w)\le s(v,w)\qquad(u<v<w).
+\]
+Thus each secant slope increases (in the non-strict sense) as either endpoint moves to the right. This gives the two slope inequalities in the question.
+
+\textbf{(a), (b)} Given a compact interval \([\alpha,\beta]\subset(a,b)\), fix \(u<\alpha\le\beta<v\) in the domain. For \(\alpha\le x<y\le\beta\) the secant bounds give
+\(s(u,\alpha)\le s(x,y)\le s(\beta,v)\). The larger absolute value of these two fixed bounds is a Lipschitz constant. This proves local continuity and absolute continuity on every such compact interval.
+
+\textbf{(c)} At every interior point \(x\), monotonicity of the secant slopes and their local boundedness yield finite one-sided derivatives
+\[
+ \varphi'_-(x)=\sup_{u<x}s(u,x),\qquad
+ \varphi'_+(x)=\inf_{v>x}s(x,v).
+\]
+For \(x<y\) one has
+\(\varphi'_-(x)\le\varphi'_+(x)\le s(x,y)\le\varphi'_-(y)\).
+Thus \(\varphi'_+\) is nondecreasing. Each point where \(\varphi'_-(x)<\varphi'_+(x)\) contributes a nonempty open interval between the two derivatives; these intervals are pairwise disjoint and each contains a rational, so there are only countably many such points. Everywhere else \(\varphi'(x)=\varphi'_+(x)=D^+\varphi(x)\). The everywhere-defined monotone representative in the question is the right derivative; for example \(\varphi(x)=|x|\) has no ordinary derivative at zero. Applying the fundamental theorem for absolutely continuous functions on \([x,y]\subset(a,b)\) gives
+\[
+ \varphi(y)-\varphi(x)=\int_x^y\varphi'(t)\,dt
+                       =\int_x^y\varphi'_+(t)\,dt.
+\]
+
+\textbf{(d)} If \(\psi\) is nondecreasing, it is bounded and integrable on compact subintervals. For \(\varphi(x)=\int_c^x\psi(t)\,dt\) and \(u<v<w\), the slopes \(s(u,v)\) and \(s(v,w)\) are the averages of \(\psi\) on the two consecutive intervals. The first is at most \(\psi(v)\) and the second at least \(\psi(v)\). Rearranging \(s(u,v)\le s(v,w)\) yields the convexity inequality at \(v\).
+
+\itemhead{Problem 5}{An everywhere finite derivative and absolute continuity}{153}{c3-P05}
+Let \(V(x)=\int_a^x |F'(t)|\,dt\), with arbitrary endpoint values assigned to the integrand. This is an increasing absolutely continuous function. There is a null set \(E\subset(a,b)\) outside which \(V'(x)=|F'(x)|\). By Exercise~25 choose an increasing absolutely continuous \(\Phi\) with \(D^+\Phi(x)=+\infty\) for every \(x\in E\).
+
+For each \(\delta>0\) and either sign, put \(H_\delta=V\pm F+\delta\Phi\). At \(x\notin E\) in the interior, the derivative of \(V\pm F\) is \(|F'|\pm F'\ge0\); all right difference quotients of \(\Phi\) are nonnegative. Hence \(D^+H_\delta(x)\ge0\). At \(x\in E\) all right difference quotients of \(V\) are nonnegative, while those of \(\pm F\) converge to a finite number because \(F\) is differentiable there as well. The unbounded right quotients of \(\delta\Phi\) therefore give \(D^+H_\delta(x)=+\infty\). Exercise~23(a) now makes \(H_\delta\) nondecreasing on each interior compact interval, and continuity extends this to \([a,b]\). Letting \(\delta\downarrow0\) shows that \(V+F\) and \(V-F\) are both nondecreasing.
+
+In particular, whenever \(a\le u<v\le b\),
+\[
+ |F(v)-F(u)|\le V(v)-V(u)=\int_u^v|F'(t)|\,dt.
+\]
+The same bound summed over finitely many disjoint intervals proves absolute continuity of \(F\), by the absolute continuity of the integral of \(|F'|\). The fundamental theorem for absolutely continuous functions gives \(F(b)-F(a)=\int_a^b F'(t)\,dt\). The everywhere-finite derivative hypothesis is used at the points of \(E\). With differentiability only almost everywhere the Cantor--Lebesgue function is a counterexample.
+
+\itemhead{Problem 6*}{Translation estimates and bounded variation}{154}{c3-P06}
+Write \(\Delta_h F(x)=F(x+h)-F(x)\), and take \(F\) bounded and measurable. We first prove the comparison in \(\R^d\). Assume
+\(\|\Delta_hF\|_1\le A|h|\) for all \(h\). For a coordinate vector \(e_j\) and a test function \(\phi\in C_c^1(\R^d)\) with \(\|\phi\|_\infty\le1\), a translation gives
+\[
+ \int \frac{\Delta_{t e_j} F(x)}{t}\phi(x)\,dx
+ =\int F(x)\frac{\phi(x-t e_j)-\phi(x)}{t}\,dx .
+\]
+For \(0<|t|<1\) the last difference quotient is uniformly bounded and supported in a fixed compact set, so dominated convergence gives the limit \(-\int F\partial_j\phi\). The left side has absolute value at most \(A\), proving (b\(^{\prime}\)).
+
+Conversely, assume (b\(^{\prime}\)) with constant \(A\). The fundamental theorem of calculus along the segment \(x-sh\), followed by Fubini on a bounded region, gives
+\[
+ \int\Delta_h F(x)\phi(x)\,dx
+ =-\sum_{j=1}^d h_j\int_0^1\!\int F(x)\,\partial_j\phi(x-sh)\,dx\,ds.
+\]
+Each translated test function has the same supremum bound. Thus the absolute value is at most \(A\sum_j|h_j|\). This bounds \(\|\Delta_h F\|_1\) by the same quantity: test against smooth mollifications of \(\mathbf1_{B(0,R)}\operatorname{sgn}(\Delta_hF)\). The tests are compactly supported, bounded by one, and converge in \(L^1\) to the stated test; \(\Delta_hF\) is bounded. For complex functions use the conjugate phase. Now let \(R\uparrow\infty\). Since \(\sum_j|h_j|\le\sqrt d\,|h|\), this proves (a\(^{\prime}\)) with constant \(\sqrt d\,A\).
+
+\emph{The constants.} The two conditions characterize the same class. A common prescribed constant in both implications would give a false assertion for Euclidean \(|h|\). In fact the factor \(\sqrt d\) is optimal. For \(F=\mathbf1_{[0,1]^d}\), integration in coordinate \(j\) gives \(\big|\int F\partial_j\phi\big|\le2\). But for \(h=t(1,\ldots,1)/\sqrt d\), \(0<t<1\), the two cubes have overlap of volume \((1-t/\sqrt d)^d\), so
+\[
+ \frac{\|\Delta_hF\|_1}{|h|}
+ =\frac{2[1-(1-t/\sqrt d)^d]}{t}\longrightarrow 2\sqrt d .
+\]
+With \(\sum_j|h_j|\) as the norm on the right, the same \(A\) works in both directions.
+
+\emph{The one-dimensional representative.} By the comparison just proved, either hypothesis of Exercise~30 gives \(\|\Delta_hF\|_1\le A|h|\) in dimension one. Let \(F_\epsilon=F*\rho_\epsilon\) for a nonnegative smooth compactly supported mollifier of mass one. Fubini and the triangle inequality give \(\|\Delta_hF_\epsilon\|_1\le A|h|\). Fatou's lemma applied to \(h^{-1}\Delta_hF_\epsilon\) gives \(\int_{\R}|F_\epsilon'|\le A\). On the full-measure set \(D\) of Lebesgue points, \(F_\epsilon(x)\to F(x)\). For any finite increasing string \(x_0,\ldots,x_m\) in \(D\), summing the fundamental theorem for \(F_\epsilon\) and taking the limit yields
+\[
+ \sum_{i=1}^m|F(x_i)-F(x_{i-1})|\le A .
+\]
+For each \(x\), the right limit \(G(x)=\lim_{D\ni y\downarrow x}F(y)\) exists: failure of the Cauchy criterion would produce arbitrarily many disjoint ordered pairs tending to \(x\), with a fixed positive variation on each pair. For \(x\in D\) this limit equals \(F(x)\), since \(D\) has full measure and the right-hand means of \(|F(y)-F(x)|\) tend to zero there. In an arbitrary partition of an interval, approximate each node from the right by points of \(D\) preserving their order. The last bound passes to the limit for \(G\). Its variation on every interval is at most \(A\), and it agrees almost everywhere with \(F\).
+
+\itemhead{Problem 7}{A lacunary Fourier series with no derivative}{154}{c3-P07}
+The series \(f_1(x)=\sum_{n\ge0}2^{-n}e^{2\pi i2^n x}\) converges uniformly, so its sum is bounded and continuous.
+
+\textbf{(a)} For \(0<\alpha<1\), \(|e^{it}-1|\le\min(2,|t|)\le 2^{1-\alpha}|t|^\alpha\). Hence
+\[
+ |f_1(x)-f_1(y)|\le 2^{1-\alpha}(2\pi)^\alpha |x-y|^\alpha
+       \sum_{n\ge0}2^{-n(1-\alpha)}.
+\]
+The geometric series converges for every indicated exponent.
+
+\textbf{(b)*} Choose a smooth function \(b\) supported in \((3/4,3/2)\) with \(b(1)=1\), and let \(\psi\) be its inverse Fourier transform, with the \(2\pi\) convention of Chapter~2. Integration by parts gives rapid decay of \(\psi\). Fourier inversion gives \(\widehat\psi=b\), so \(\int\psi=0\) and \(\int t\psi(t)\,dt=0\) by evaluating \(b,b'\) at zero. At a putative differentiability point \(x\) consider
+\[
+ 2^n\int_{\R}\psi(t)\,[f_1(x-2^{-n}t)-f_1(x)]\,dt .
+\]
+For fixed \(t\) the scaled difference tends to \(-t f_1'(x)\). Differentiability bounds \(|f_1(x-h)-f_1(x)|/|h|\) for small \(h\), and boundedness of \(f_1\) bounds the same quotient away from \(h=0\). Dominated convergence, with majorant \(C|t\psi(t)|\), therefore makes the integral tend to zero. On the other hand, insert the uniformly convergent series and use \(\int\psi=0\). The term of frequency \(2^k\) acquires the multiplier \(b(2^{k-n})\), which is zero unless \(k=n\), when it equals one. The displayed expression is exactly \(e^{2\pi i2^n x}\), of modulus one. This contradiction excludes every \(x\). If \(f_1\) were of bounded variation on any nondegenerate interval, its real and imaginary parts would each be differentiable almost everywhere there. This would give points of differentiability of \(f_1\).
+
+\itemhead{Problem 8*}{Rectangular averages with arbitrarily large local values}{155}{c3-P08}
+Write \(M_{\mathcal R}\) for the uncentered maximal operator over axis-parallel rectangles. In the formula of the book \(x-R\) ranges over all such rectangles containing \(x\). The domain in (b) must be \(\R^2\). In one dimension interval averages of an integrable function tend to its value almost everywhere by the differentiation theorem.
+
+\textbf{(a)} For \(0<s<1/8\), let \(g_s=s^{-1}\mathbf1_{[0,s]^2}\). Its integral is \(s\). Put
+\[
+ H_s=\{(u,v):2s<u<1/2,\ s<v<s/u\},\qquad
+ p_s=m(H_s)=s\log(1/(4s))-s(1/2-2s).
+\]
+For \(x=(u,v)\in H_s\) the rectangle \([0,u]\times[0,v]\) contains \(x\) and the support of \(g_s\). Its average is \(s/(uv)>1\), and its diameter is less than one. If open rectangles are used, enlarge it slightly about its center; both strict inequalities persist. As \(p_s/s\to\infty\), the claimed weak bound already fails at level \(1\).
+
+\textbf{(b)} First construct a nonnegative function on the unit torus \(\mathbb T^2=\R^2/\mathbb Z^2\), equipped with area one. Regard \(g_s\) as periodic. At every point of \(H_s\) the same short rectangle witnesses an average greater than one. For any \(N\), some \(N\) translates of \(H_s\) leave uncovered area at most \((1-p_s)^N\): choose their translation vectors independently and uniformly on the torus. A fixed point has that probability of being missed by all of them, so Fubini gives it as the expected uncovered area.
+
+At step \(k\ge1\), take \(N=\lceil k/p_s\rceil\), with \(s=s_k\) small enough that \(kNs\le2^{-k}\). This is possible since \(s/p_s\to0\). Choose vectors \(z_1,\ldots,z_N\) as above. The function \(G_k(y)=k\sum_{j=1}^N g_s(y-z_j)\) has integral \(kNs\) on the torus. Except on a set of area at most \(e^{-k}\), some translated rectangle of diameter less than one containing \(y\) has \(G_k\)-average greater than \(k\). These rectangles can equivalently be lifted to the plane with the periodic integrand.
+
+Now set \(h_k(x)=G_k(kx)\). Multiplication by the integer \(k\) preserves normalized torus measure, as is seen by dividing the unit square into \(k^2\) equal squares. Thus \(\int h_k\le2^{-k}\), and the exceptional set still has area at most \(e^{-k}\). Lifting a witnessing rectangle through \(kx\) and dividing all lengths by \(k\) gives a rectangle through \(x\) of diameter less than \(1/k\) with \(h_k\)-average greater than \(k\). The sum \(H=\sum_{k\ge1}h_k\) belongs to \(L^1(\mathbb T^2)\) by nonnegativity. Since \(\sum e^{-k}<\infty\), almost every \(x\) belongs to only finitely many exceptional sets. For each such \(x\), the averages of \(H\) on the corresponding rectangles exceed \(k\) for all sufficiently large \(k\).
+
+Finally extend \(H\) periodically to the plane and put \(f(x)=e^{-|x_1|-|x_2|}H(x)\). The supremum of the exponential weight on each integer unit square is summable over those squares, so \(f\in L^1(\R^2)\). For each fixed \(x\) the weight has a strictly positive lower bound on \(B(x,1)\). Almost every point of the plane inherits the torus conclusion by countably many translations. On its witnessing rectangles the averages of \(f\) therefore tend to infinity, as required.
+
+\emph{Historical reference.} S. Saks proved the planar divergence result in \href{https://doi.org/10.4064/fm-22-1-257-261}{\emph{Remark on the differentiability of the Lebesgue indefinite integral}}, Fund. Math. \textbf{22} (1934), 257--261.
+

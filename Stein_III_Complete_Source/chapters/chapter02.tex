@@ -1,0 +1,303 @@
+\chapterstart{2}{Integration Theory}
+\collection{Exercises}{ch2ex}
+\itemhead{Exercise 1}{A disjoint refinement of a finite family}{89}{c2-E01}
+For each nonempty subset \(S\subseteq\{1,\ldots,n\}\), define
+\[
+ D_S=\left(\bigcap_{i\in S}F_i\right)\setminus
+             \left(\bigcup_{i\notin S}F_i\right).
+\]
+If \(S\) contains every index, the union being subtracted is empty. A point \(x\) belongs to \(D_S\) exactly when \(S=\{i:x\in F_i\}\). Each \(x\in\bigcup_{i=1}^nF_i\) therefore belongs to exactly one of the \(D_S\), and \(F_k\) is the union of precisely those nonempty pieces for which \(k\in S\). Equivalently, it is the union of all pieces contained in \(F_k\). Enumerating the \(D_S\) gives the required \(2^n-1\) indexed pieces, some of which may be empty.
+
+\itemhead{Exercise 2}{Continuity of dilations in the integral norm}{90}{c2-E02}
+Write \(D_\delta f(x)=f(\delta x)\) for \(\delta>0\). The measure scaling \(m(\delta^{-1}E)=\delta^{-d}m(E)\) first gives the integral scaling for nonnegative simple functions and then for all nonnegative measurable functions by monotone approximation. In particular,
+\(\|D_\delta h\|_1=\delta^{-d}\|h\|_1\).
+For a continuous function \(u\) supported in a ball \(B(0,R)\), \(u(\delta x)\to u(x)\) for every \(x\). When \(1/2<\delta<2\), the differences are bounded by \(2\|u\|_\infty\) and vanish off \(B(0,2R)\), so dominated convergence gives \(\|D_\delta u-u\|_1\to0\).
+
+Given \(\varepsilon>0\), density of continuous compactly supported functions in \(L^1(\R^d)\) provides such a \(u\) with \(\|f-u\|_1<\varepsilon\). The triangle inequality gives
+\[
+ \|D_\delta f-f\|_1
+ \le(\delta^{-d}+1)\|f-u\|_1+\|D_\delta u-u\|_1 .
+\]
+The limit superior is at most \(2\varepsilon\). Letting \(\varepsilon\) decrease to zero proves the claim.
+
+\itemhead{Exercise 3}{Integrating a periodic function over one period}{90}{c2-E03}
+Set \(T=2\pi\). Any interval \(I\) of length \(T\) agrees up to its endpoints with \([a,a+T)\). Translate this interval by an integer multiple of \(T\) so that its left endpoint \(r\) lies in \([-\pi,\pi)\). Translation invariance of Lebesgue measure and periodicity preserve the integral in this step. Splitting at \(\pi\) and substituting \(u=x-T\) in the second piece give
+\[
+ \int_I f(x)\,dx
+ =\int_r^\pi f(x)\,dx+\int_\pi^{r+T} f(x)\,dx
+ =\int_r^\pi f(x)\,dx+\int_{-\pi}^r f(u)\,du
+ =\int_{-\pi}^\pi f(x)\,dx.
+\]
+The same splitting for \(|f|\) shows that both pieces are absolutely integrable. Choices of values at the endpoints do not affect these integrals.
+
+\itemhead{Exercise 4}{Integrating a weighted tail integral}{90}{c2-E04}
+For \(f\in L^1([0,b])\), put \(g(x)=\int_x^b f(t)t^{-1}\,dt\) for \(0<x\le b\). On \([0,b]^2\), put \(K(x,t)=f(t)/t\) for \(0<x\le t\le b\) and \(K=0\) elsewhere. For each \(x>0\), the integral defining \(g(x)\) is absolutely convergent, since \(1/t\le1/x\) on \([x,b]\). Tonelli's theorem applied to \(|K|\) gives
+\[
+ \int_{[0,b]^2}|K(x,t)|\,d(x,t)
+  =\int_{(0,b]}\frac{|f(t)|}{t}
+                      \left(\int_0^t dx\right)dt
+  =\int_0^b |f(t)|\,dt<\infty.
+\]
+Set \(g(0)=0\). Fubini's theorem now gives measurability and \(\|g\|_1\le\|f\|_1\). Integrating \(K\) first in \(x\) instead yields
+\(\int_0^b g(x)\,dx=\int_{(0,b]}(f(t)/t)t\,dt=\int_0^b f(t)\,dt\).
+
+\itemhead{Exercise 5}{The distance to a closed set in a singular integral}{90}{c2-E05}
+Let \(F\subseteq\R\) be closed with complement of finite measure. Write \(\delta(x)=\operatorname{dist}(x,F)\) and \(I(x)=\int_{\R}\delta(y)|x-y|^{-2}\,dy\).
+
+\textbf{(a)} Since \(m(\R\setminus F)<\infty\), \(F\) is nonempty. For every \(z\in F\), the triangle inequality gives \(\delta(x)\le |x-y|+|y-z|\). Take the infimum in \(z\), then interchange \(x\) and \(y\). This gives \(|\delta(x)-\delta(y)|\le|x-y|\), hence continuity.
+
+\textbf{(b)} Put the integrand equal to zero on the diagonal \(y=x\), which has no effect on any of the one-dimensional integrals. For \(x\notin F\), closedness gives \(a=\delta(x)>0\). If \(|y-x|<a/2\), part (a) yields \(\delta(y)\ge a/2\). The integral of \((a/2)|x-y|^{-2}\) over this punctured interval diverges, so \(I(x)=\infty\).
+
+\textbf{(c)} For fixed \(y\notin F\), every \(x\in F\) satisfies \(|x-y|\ge\delta(y)>0\). Consequently
+\[
+ \int_F\frac{\delta(y)}{|x-y|^2}\,dx
+ \le 2\delta(y)\int_{\delta(y)}^\infty r^{-2}\,dr=2 .
+\]
+For \(y\in F\) the integrand vanishes. The nonnegative kernel is measurable by (a), so Tonelli's theorem gives \(\int_F I(x)\,dx\le2m(\R\setminus F)<\infty\). This proves finiteness almost everywhere on \(F\).
+
+\itemhead{Exercise 6}{Tall continuous spikes and uniform continuity at infinity}{91}{c2-E06}
+\textbf{(a)} For \(n\ge1\) let \(r_n=1/(4n^3)\) and put
+\[
+ f(x)=e^{-|x|}+\sum_{n=1}^{\infty} n\max\{1-|x-n|/r_n,0\}.
+\]
+The triangular spikes have disjoint supports, and each compact interval meets only finitely many of them. Hence \(f\) is continuous and strictly positive. The \(n\)-th triangle has area \(nr_n=1/(4n^2)\), so \(\int_{\R} f=2+\sum_{n\ge1}1/(4n^2)<\infty\). Since \(f(n)\ge n\), its limit superior at \(+\infty\) is infinite.
+
+\textbf{(b)} If \(f(x)\) did not tend to zero as \(|x|\to\infty\), there would be \(\varepsilon>0\) and points \(x_j\) with \(|x_j|\to\infty\) and \(|f(x_j)|\ge\varepsilon\). Uniform continuity supplies a single \(r>0\) for which \(|f(x)-f(x_j)|<\varepsilon/2\) whenever \(|x-x_j|<r\). Pass to a subsequence whose intervals \((x_j-r,x_j+r)\) are disjoint. On each, \(|f|\ge\varepsilon/2\), giving at least \(r\varepsilon\) to \(\int_\R |f|\) each time, contrary to integrability.
+
+\itemhead{Exercise 7}{The graph of a Lebesgue-measurable function}{91}{c2-E07}
+For \(n\ge1\), partition the real line into the half-open intervals \(I_{n,j}=[j2^{-n},(j+1)2^{-n})\), \(j\in\mathbb Z\). In the product space put
+\[
+ G_n=\bigcup_{j\in\mathbb Z}f^{-1}(I_{n,j})\times I_{n,j}.
+\]
+Each factor is Lebesgue measurable, so each product and its countable union are measurable by Proposition~3.6. A point \((x,y)\) belongs to all \(G_n\) precisely when \(y=f(x)\): membership puts both numbers in an interval of length \(2^{-n}\) for every \(n\). This also excludes any \(x\) where \(f(x)\) is infinite. Thus \(\Gamma=\bigcap_{n\ge1}G_n\) is measurable. Its section at each \(x\) contains at most one point. Applying Tonelli's theorem to \(\chi_\Gamma\) now gives \(m_{d+1}(\Gamma)=\int_{\R^d}m_1(\Gamma_x)\,dx=0\).
+
+\itemhead{Exercise 8}{Uniform continuity of the indefinite integral}{91}{c2-E08}
+Write \(F(x)=\int_{-\infty}^x f(t)\,dt\), and let \(\varepsilon>0\). Since \(|f|\) is integrable, dominated convergence gives an \(M>0\) for which \(\int_{\{|f|>M\}}|f|<\varepsilon/2\). Whenever \(x<y\),
+\[
+ |F(y)-F(x)|\le\int_x^y|f(t)|\,dt
+ \le M(y-x)+\int_{\{|f|>M\}}|f|.
+\]
+Hence \(|x-y|<\varepsilon/(2M)\) suffices for \(|F(y)-F(x)|<\varepsilon\), independently of the location of the two points.
+
+\itemhead{Exercise 9}{Tchebychev's inequality}{91}{c2-E09}
+For \(\alpha>0\), the pointwise inequality \(\alpha\chi_{E_\alpha}\le f\) holds on \(E_\alpha=\{f>\alpha\}\) by its definition and on its complement by nonnegativity. Integration gives \(\alpha m(E_\alpha)\le\int f\). Dividing by \(\alpha\) proves the estimate.
+
+\itemhead{Exercise 10}{Dyadic tests for integrability and two power laws}{91}{c2-E10}
+Assume \(f\) is nonnegative and measurable. Each finite positive value belongs to exactly one interval \((2^j,2^{j+1}]\), \(j\in\mathbb Z\). Consequently the disjoint sets \(F_j=\{2^j<f\le2^{j+1}\}\) have union \(\{0<f<\infty\}\). If \(f\) is finite only almost everywhere, the union identity with \(\{f>0\}\) printed in the text is correspondingly an almost-everywhere identity. For example, a function equal to \(+\infty\) at one point and zero elsewhere has all \(F_j\) empty. Modifying \(f\) on its null infinite-value set leaves all the integrals and measures below unchanged.
+
+Integrating the bounds for \(f\) on its dyadic bands and summing by monotone convergence gives
+\[
+ \sum_{j\in\mathbb Z}2^j m(F_j)\le\int f
+ \le 2\sum_{j\in\mathbb Z}2^j m(F_j).
+\]
+Also \(E_{2^k}=\{f>2^k\}=\bigcup_{j\ge k}F_j\) up to the same null set. Rearrangement of nonnegative sums gives the exact identity
+\[
+ \sum_{k\in\mathbb Z}2^k m(E_{2^k})
+ =\sum_{j\in\mathbb Z}m(F_j)\sum_{k\le j}2^k
+ =2\sum_{j\in\mathbb Z}2^j m(F_j).
+\]
+These two displays prove all the equivalences, also when a sum diverges.
+
+For the power supported on the unit ball, the value at the origin has no effect. If \(a\le0\) the function is bounded there. If \(a>0\), the superlevel volume at \(2^k\) is \(v_d\) for \(k<0\) and \(v_d2^{-kd/a}\) for \(k\ge0\), using \(m(B_r)=v_dr^d\). Spheres have measure zero, as follows by trapping them in shells of arbitrarily small volume. The negative indices give a finite sum, and the nonnegative ones give \(v_d\sum_{k\ge0}2^{k(1-d/a)}\), finite exactly for \(a<d\).
+
+For the power on \(\{|x|>1\}\), if \(b\le0\) its value is at least one on an infinite-measure set. If \(b>0\), all superlevel sets at \(2^k\) are empty for \(k\ge0\). For \(k<0\) they are the shells \(1<|x|<2^{-k/b}\), of volume \(v_d(2^{-kd/b}-1)\). Their weighted volumes are asymptotic to \(v_d2^{k(1-d/b)}\) as \(k\to-\infty\). The series converges exactly for \(1-d/b>0\), or \(b>d\); at \(b=d\) its terms do not even tend to zero.
+
+\itemhead{Exercise 11}{Testing the sign of an integrable function}{91}{c2-E11}
+For \(n\ge1\), take \(E_n=\{x:f(x)\le-1/n\}\). The assumed lower bound and monotonicity of the integral yield \(0\le\int_{E_n}f\le-m(E_n)/n\). Hence \(m(E_n)=0\) for every \(n\). Their union is \(\{f<0\}\), proving \(f\ge0\) almost everywhere. If all the integrals vanish, apply the same reasoning to both \(f\) and \(-f\), giving \(f=0\) almost everywhere.
+
+\itemhead{Exercise 12}{Norm convergence with pointwise divergence everywhere}{92}{c2-E12}
+Take \(f=0\). At stage \(j\ge1\), partition \([-j,j)^d\) into half-open cubes of side \(1/j\), and list the indicator of each cube exactly once. Concatenate these finite lists in order of increasing \(j\) to obtain \((f_n)\). Each indicator at stage \(j\) has \(L^1\)-norm \(j^{-d}\). Since its stage index tends to infinity with \(n\), \(\|f_n-f\|_1\to0\).
+
+Fix any \(x\in\R^d\). For all sufficiently large \(j\), it belongs to \([-j,j)^d\) and belongs to exactly one cube at that stage, including when it lies on a grid hyperplane. The stage therefore contributes one value \(1\) at \(x\) and also at least one value \(0\). This happens at every sufficiently large stage, so \(f_n(x)\) has no limit at any point of \(\R^d\).
+
+\itemhead{Exercise 13}{A nonmeasurable sum of measurable sets}{92}{c2-E13}
+Let \(N\subset[0,1]\) be a non-Lebesgue-measurable set, such as a selector for equivalence modulo rational translation. In \(\R^2\) take \(A=\{0\}\times[0,1]\) and \(B=N\times\{0\}\). Both are subsets of null line segments and are Lebesgue measurable by completeness. Their sum is exactly \(N\times[0,1]\). If this bounded set were measurable, Fubini's theorem applied to its indicator would imply that for almost every height \(y\) its horizontal section is measurable in \(\R\). Yet at every height \(y\in[0,1]\) this section is \(N\). The exceptional heights would have measure at least one, a contradiction.
+
+\itemhead{Exercise 14}{The exact volume of the Euclidean unit ball}{92}{c2-E14}
+\textbf{(a)} The upper half-disk is the region under \(x\mapsto\sqrt{1-x^2}\) on \([-1,1]\), up to its null boundary (Exercise~7). Corollary~3.8 gives its area as the integral of that function. Reflection gives the same area for the lower half-disk. With \(x=\sin\theta\) we obtain
+\[
+ v_2=2\int_{-1}^1\sqrt{1-x^2}\,dx
+     =2\int_{-\pi/2}^{\pi/2}\cos^2\theta\,d\theta=\pi.
+\]
+
+\textbf{(b)} In \(\R^d\), \(d\ge2\), the section at first coordinate \(x\in(-1,1)\) is a \((d-1)\)-ball of radius \(\sqrt{1-x^2}\). Outside this interval the slices of the open ball are empty. Using the scaling of ball volumes, the same slicing formula and symmetry give
+\[
+ v_d=2v_{d-1}\int_0^1(1-x^2)^{(d-1)/2}\,dx .
+\]
+
+\textbf{(c)} Substitute \(u=x^2\) into the recurrence. The beta integral \(B(s,t)=\Gamma(s)\Gamma(t)/\Gamma(s+t)\) gives
+\[
+ \frac{v_d}{v_{d-1}}
+ =\int_0^1u^{-1/2}(1-u)^{(d-1)/2}\,du
+ =\frac{\sqrt{\pi}\,\Gamma((d+1)/2)}{\Gamma(d/2+1)} .
+\]
+Since \(v_1=2=\sqrt{\pi}/\Gamma(3/2)\), induction yields \(v_d=\pi^{d/2}/\Gamma(d/2+1)\) in every dimension.
+
+\itemhead{Exercise 15}{An integrable series unbounded on every interval}{92}{c2-E15}
+Let \(f(x)=x^{-1/2}\) for \(0<x<1\) and \(f(x)=0\) elsewhere. For an enumeration \((r_n)\) of the rationals set \(F(x)=\sum_{n\ge1}2^{-n}f(x-r_n)\). Its partial sums increase, since every summand is nonnegative. By monotone convergence and translation invariance,
+\[
+ \int_{\R} F(x)\,dx
+ =\sum_{n=1}^{\infty}2^{-n}\int_{\R}f(x-r_n)\,dx
+ =\sum_{n=1}^{\infty}2^{-n}\int_0^1 u^{-1/2}\,du=2.
+\]
+In particular the series has a finite sum almost everywhere. Now fix an interval \(I\) with nonempty interior and \(M>0\). Choose \(r_n\) in the interior of \(I\), and take \(0<\eta<\min\{1,(2^{-n}/M)^2\}\) small enough that \((r_n,r_n+\eta)\subset I\). Throughout this subinterval \(F(x)\ge 2^{-n}(x-r_n)^{-1/2}>M\). A null exceptional set cannot contain that subinterval. Thus every representative equal to \(F\) almost everywhere exceeds every proposed bound somewhere in \(I\).
+
+\itemhead{Exercise 16}{The integral under independent coordinate dilations}{93}{c2-E16}
+Let \(D x=(\delta_1x_1,\ldots,\delta_dx_d)\), with each \(\delta_j\ne0\), and set \(J=\prod_j|\delta_j|\). Chapter~1, Exercise~7 applied to the positive coordinate factors gives the measure scaling. Reflections in coordinate hyperplanes preserve Lebesgue measure and measurability, as they carry cube covers and open sets to cube covers and open sets. Applying these facts to \(D^{-1}\) gives \(m(D^{-1}E)=J^{-1}m(E)\) for every Lebesgue measurable \(E\). Consequently
+\[
+ \int_{\R^d} h(Dx)\,dx=J^{-1}\int_{\R^d}h(x)\,dx
+\]
+first for \(h=\chi_E\), then for nonnegative simple \(h\) by linearity, and for arbitrary nonnegative measurable \(h\) by increasing simple approximation. Taking \(h=|f|\) proves integrability of \(f\circ D\). Taking positive and negative parts of \(f\) proves the asserted identity, with real and imaginary parts treated separately for complex \(f\).
+
+\itemhead{Exercise 17}{Two orders of integration give different answers}{93}{c2-E17}
+Let \(I_n=[n,n+1)\), \(n\ge0\). On \(I_n\times I_n\) the function is \(a_n=\sum_{k=0}^n b_k\), and on \(I_n\times I_{n+1}\) it is \(-a_n\). Each horizontal or vertical slice is a bounded step function supported in at most two unit intervals, hence is integrable.
+
+\textbf{(a)} For \(x\in I_n\), the slice \(f_x\) equals \(a_n\chi_{I_n}-a_n\chi_{I_{n+1}}\). Its integral in \(y\) is zero. For \(x<0\) the slice vanishes, so integrating these slice integrals in \(x\) also gives zero.
+
+\textbf{(b)} For \(y\in I_0\) the integral in \(x\) is \(a_0=b_0\). For \(y\in I_n\) with \(n\ge1\), the slice in \(x\) equals \(a_n\chi_{I_n}-a_{n-1}\chi_{I_{n-1}}\), of integral \(a_n-a_{n-1}=b_n\). For \(y<0\) it vanishes. Thus \(y\mapsto\int f(x,y)\,dx\) is the nonnegative step function \(\sum_{n\ge0}b_n\chi_{I_n}(y)\), with integral \(\sum_{n\ge0}b_n=s\).
+
+\textbf{(c)} The defining rectangles are disjoint and each has area one. Monotone convergence yields \(\int_{\R^2}|f|=2\sum_{n\ge0}a_n=\infty\), since \(a_n\ge b_0>0\). This explains why Fubini's equality of the two iterated integrals does not apply.
+
+\itemhead{Exercise 18}{Integrability from integrable differences}{93}{c2-E18}
+Fubini's theorem applied to \(H(x,y)=|f(x)-f(y)|\) gives a \(y_0\in[0,1]\) for which \(\int_0^1|f(x)-f(y_0)|\,dx<\infty\). Since \(f(y_0)\) is finite, the triangle inequality yields
+\[
+ \int_0^1|f(x)|\,dx
+ \le \int_0^1|f(x)-f(y_0)|\,dx+|f(y_0)|<\infty .
+\]
+
+\itemhead{Exercise 19}{Integrating the measures of the level sets}{93}{c2-E19}
+On \(\R^d\times(0,\infty)\) consider \(H(x,\alpha)=\chi_{\{\alpha<|f(x)|\}}\). It is measurable: its defining set is the union over positive rationals \(q\) of the products \(\{x:|f(x)|>q\}\times(0,q)\). At fixed \(x\) its integral in \(\alpha\) is the length \(|f(x)|\). At fixed \(\alpha\) its integral in \(x\) is \(m(E_\alpha)\). Hence Tonelli's theorem gives
+\[
+ \int_{\R^d}|f(x)|\,dx=\int_0^\infty m(E_\alpha)\,d\alpha.
+\]
+The same argument gives an equality of extended real numbers for any measurable \(f\).
+
+\itemhead{Exercise 20}{Every slice of a Borel set is Borel}{93}{c2-E20}
+Fix \(y\in\R\). The map \(i_y:\R\to\R^2\) defined by \(i_y(x)=(x,y)\) is continuous, and \(E^y=i_y^{-1}(E)\). The sets in \(\R^2\) with Borel inverse image under \(i_y\) form a \(\sigma\)-algebra, since inverse images commute with complements and countable unions. It contains every open set by continuity, hence every Borel set. This argument works for each \(y\). It also yields Borel measurability of each slice of a Borel function by composition with \(i_y\).
+
+\itemhead{Exercise 21}{Convolution in the space of integrable functions}{94}{c2-E21}
+\textbf{(a)} By Proposition~3.9, Lebesgue measurability of \(f\) implies joint measurability of \((x,y)\mapsto f(x-y)\). Corollary~3.7, with the coordinates interchanged, gives joint measurability of \((x,y)\mapsto g(y)\). The product \(H(x,y)=f(x-y)g(y)\) is therefore measurable (with the usual convention \(0\cdot\infty=0\) for nonnegative extended functions).
+
+\textbf{(b)} Take \(f,g\in L^1(\R^d)\), using finite-valued representatives after modification on a null set if needed. Tonelli's theorem and translation invariance give
+\[
+ \iint_{\R^d\times\R^d}|H(x,y)|\,dx\,dy
+ =\int_{\R^d}|g(y)|\left(\int_{\R^d}|f(x-y)|\,dx\right)dy
+ =\|f\|_1\|g\|_1<\infty.
+\]
+
+\textbf{(c)} Under the integrability assumption of (b), Fubini's theorem gives \(\int|H(x,y)|\,dy<\infty\) for almost every \(x\). Thus the convolution integral exists absolutely there and defines a measurable function, with value zero assigned on the exceptional set. Measurability alone would not suffice here: \(f=g=1\) gives an infinite integral for every \(x\).
+
+\textbf{(d)} The integral triangle inequality followed by (b) yields
+\[
+ \|f*g\|_1\le\int_{\R^d}\int_{\R^d}|H(x,y)|\,dy\,dx=\|f\|_1\|g\|_1 .
+\]
+If \(f,g\ge0\), the inner integral of \(H\) already equals that of \(|H|\). Hence equality holds.
+
+\textbf{(e)} Since \(|e^{-2\pi i x\cdot\xi}|=1\), the transform obeys \(|\widehat f(\xi)|\le\|f\|_1\). For \(\xi_j\to\xi\) the integrands defining \(\widehat f(\xi_j)\) converge pointwise to the integrand for \(\widehat f(\xi)\) and are dominated by \(|f|\). Dominated convergence proves continuity. For every fixed \(\xi\), multiplying \(H(x,y)\) by \(e^{-2\pi i x\cdot\xi}\) leaves its absolute value unchanged, so (b) justifies Fubini. Substituting \(u=x-y\) in the inner integral gives
+\[
+ \begin{aligned}
+ \widehat{f*g}(\xi)
+ &=\int_{\R^d}g(y)\int_{\R^d} f(x-y)e^{-2\pi i x\cdot\xi}\,dx\,dy\\
+ &=\int_{\R^d}g(y)e^{-2\pi i y\cdot\xi}\,dy
+    \int_{\R^d}f(u)e^{-2\pi i u\cdot\xi}\,du
+ =\widehat f(\xi)\widehat g(\xi).
+ \end{aligned}
+\]
+
+\itemhead{Exercise 22}{Decay of the Fourier transform at infinity}{94}{c2-E22}
+Use the convention \(\widehat f(\xi)=\int_{\R^d}f(x)e^{-2\pi i x\cdot\xi}\,dx\). For \(\xi\ne0\), put \(h=\xi/(2|\xi|^2)\). Translation in the integral gives
+\[
+ \int_{\R^d} f(x-h)e^{-2\pi i x\cdot\xi}\,dx
+ =e^{-2\pi i h\cdot\xi}\widehat f(\xi)=-\widehat f(\xi).
+\]
+Subtracting this identity from the defining integral gives
+\(2|\widehat f(\xi)|\le \|f-f(\,\cdot-h)\|_1\).
+Since \(|h|=1/(2|\xi|)\), Proposition~2.5 on continuity of translations in \(L^1\) makes the right side tend to zero as \(|\xi|\to\infty\).
+
+\itemhead{Exercise 23}{The convolution algebra has no integrable identity}{94}{c2-E23}
+Suppose \(I\in L^1(\R^d)\) satisfies \(f*I=f\) almost everywhere for every \(f\in L^1(\R^d)\). Taking Fourier transforms and applying Exercise~21(e) gives \(\widehat f(\xi)\widehat I(\xi)=\widehat f(\xi)\) for every \(\xi\). To test at a prescribed \(\xi_0\), choose \(f(x)=e^{2\pi i x\cdot\xi_0}\chi_{[0,1]^d}(x)\). Then \(\widehat f(\xi_0)=1\). Consequently \(\widehat I(\xi_0)=1\) at every \(\xi_0\in\R^d\), contrary to the decay at infinity proved in Exercise~22.
+
+\itemhead{Exercise 24}{Uniform continuity and decay of convolution}{95}{c2-E24}
+\textbf{(a)} Let \(f\in L^1(\R^d)\) and take \(g\) measurable and bounded (an essential bound suffices). The convolution integral converges absolutely for each \(x\), since \(\int |f(x-y)g(y)|\,dy\le \|f\|_1\|g\|_\infty\). Its increment satisfies
+\[
+ |(f*g)(x+h)-(f*g)(x)|
+ \le \|g\|_\infty\int_{\R^d}|f(z+h)-f(z)|\,dz.
+\]
+The right side is independent of \(x\) and tends to zero by Proposition~2.5. This gives uniform continuity on \(\R^d\).
+
+\textbf{(b)} With \(g\) also in \(L^1\), Exercise~21(d) yields \(H=f*g\in L^1(\R^d)\). If \(H\) did not vanish at infinity, there would be \(\eta>0\) and \(x_j\) with \(|x_j|\to\infty\) and \(|H(x_j)|\ge\eta\). Uniform continuity gives one radius \(r>0\) such that \(|H|\ge\eta/2\) on every ball \(B(x_j,r)\). Passing to a subsequence with pairwise disjoint balls would force \(\int |H|=\infty\). Hence \(H(x)\to0\) as \(|x|\to\infty\).
+
+\itemhead{Exercise 25}{A Gaussian mixture with a prescribed Fourier transform}{95}{c2-E25}
+Fix \(\varepsilon>0\). For \(s>0\) set \(K_s(x)=s^{-d/2}e^{-\pi|x|^2/s}\). The Gaussian transform formula of Section~4 gives \(\int K_s=1\) and \(\widehat K_s(\xi)=e^{-\pi s|\xi|^2}\) in the convention of Exercise~22. Define
+\[
+ h(x)=\frac{\pi^\varepsilon}{\Gamma(\varepsilon)}
+       \int_0^\infty K_s(x)e^{-\pi s}s^{\varepsilon-1}\,ds.
+\]
+The integrand is nonnegative. Tonelli's theorem and the substitution \(u=\pi s\) give
+\[
+ \int_{\R^d} h(x)\,dx
+ =\frac{\pi^\varepsilon}{\Gamma(\varepsilon)}
+   \int_0^\infty e^{-\pi s}s^{\varepsilon-1}\,ds=1.
+\]
+Thus \(h\) is finite almost everywhere and belongs to \(L^1\), after assigning any finite value where the defining integral diverges. The same finite double integral bounds the absolute integral after multiplication by \(e^{-2\pi i x\cdot\xi}\), so Fubini gives, for each \(\xi\),
+\[
+ \widehat h(\xi)=\frac{\pi^\varepsilon}{\Gamma(\varepsilon)}
+ \int_0^\infty e^{-\pi s(1+|\xi|^2)}s^{\varepsilon-1}\,ds
+ =(1+|\xi|^2)^{-\varepsilon}.
+\]
+In the last equality the substitution is \(u=\pi(1+|\xi|^2)s\). This normalization realizes precisely the function in the question.
+
+\clearpage
+\collection{Problems}{ch2pr}
+\itemhead{Problem 1}{Decay of Fourier coefficients and averages with varying phase}{95}{c2-P01}
+Extend \(f\) by zero off \([0,2\pi]\), calling the resulting \(L^1(\R)\) function \(g\). With the Fourier transform convention of Exercise~22,
+\[
+ \int_0^{2\pi} f(x)e^{-inx}\,dx=\widehat g\bigl(n/(2\pi)\bigr).
+\]
+The Riemann--Lebesgue lemma from that exercise gives convergence to zero as \(|n|\to\infty\).
+
+For any measurable \(E\subset[0,2\pi]\), apply this conclusion to \(\chi_E\) at the frequencies \(-2n\). The identity \(2\cos^2 t=1+\cos(2t)\) gives
+\[
+ \int_E\cos^2(nx+u_n)\,dx-\frac{m(E)}2
+ =\frac12\operatorname{Re}\!\left(e^{2iu_n}\int_E e^{2inx}\,dx\right).
+\]
+Its absolute value is at most \(\tfrac12|\int_E e^{2inx}\,dx|\), which tends to zero independently of the real phases \(u_n\).
+
+\itemhead{Problem 2}{The Cantor--Lebesgue theorem for trigonometric series}{95}{c2-P02}
+Let \(A_n(x)=a_n\cos(nx)+b_n\sin(nx)\). Wherever the series converges its terms \(A_n(x)\) tend to zero. The convergence set is measurable by the Cauchy criterion for the measurable partial sums. By periodicity its positive measure gives a measurable subset of \([0,2\pi]\) of positive measure on which \(A_n\to0\). Egorov's theorem on this finite-measure set gives a measurable subset \(E\) of positive measure on which \(A_n\to0\) uniformly. In particular,
+\[
+ \int_E |A_n|^2\le m(E)\sup_{x\in E}|A_n(x)|^2\longrightarrow 0.
+\]
+For real coefficients put \(r_n=(a_n^2+b_n^2)^{1/2}\) and choose a phase \(u_n\) with \(A_n(x)=r_n\cos(nx+u_n)\), taking \(u_n=0\) when \(r_n=0\). Problem~1 gives
+\[
+ \int_E\cos^2(nx+u_n)\,dx\longrightarrow m(E)/2>0.
+\]
+For all sufficiently large \(n\), it follows that \(r_n^2\,m(E)/4\le\int_E|A_n|^2\). Hence \(r_n\to0\), which forces both coefficients to tend to zero. For complex coefficients apply the real result to the real and imaginary parts of the convergent series separately.
+
+\itemhead{Problem 3}{Convergence in measure and convergence in the integral norm}{95}{c2-P03}
+If \(\|f_k-f\|_1\to0\), then for every fixed \(\varepsilon>0\) Chebyshev's inequality gives
+\[
+ m\{x:|f_k(x)-f(x)|>\varepsilon\}
+ \le \varepsilon^{-1}\|f_k-f\|_1\longrightarrow0.
+\]
+For the converse, let \(Q_k=\{x\in(0,1)^d:x_1<1/k\}\) and set \(f_k=k\chi_{Q_k}\). Each \(f_k\) belongs to \(L^1(\R^d)\). For every \(\varepsilon>0\), the set where \(|f_k|>\varepsilon\) has measure at most \(m(Q_k)=1/k\), so \(f_k\to0\) in measure. On the other hand \(\|f_k\|_1=k\,m(Q_k)=1\) for every \(k\).
+
+\itemhead{Problem 4}{Volume under a linear map}{96}{c2-P04}
+\textbf{(a)} Let \(S(x,y)=(x+ay,y)\), and write \(E^y=\{u:(u,y)\in E\}\). At height \(y\) the section of \(S(E)\) equals \(E^y+ay\). The image is measurable by Chapter~1, Exercise~8, and almost every section of \(E\) is measurable. Tonelli's theorem and translation invariance on the line give
+\[
+ m(S(E))=\int_{\R}\!\left(\int_{\R}\chi_E(x-ay,y)\,dx\right)dy
+        =\int_{\R}\!\left(\int_{\R}\chi_E(u,y)\,du\right)dy=m(E).
+\]
+The inner differential in the first integral is \(dx\). Nonnegativity permits \(m(E)=\infty\).
+
+\textbf{(b)} For the lower shear \((x,y)\mapsto(x,y+ax)\), integrate in \(y\) first. In any dimension, the elementary shear that replaces \(x_i\) by \(x_i+a x_j\), \(i\ne j\), preserves volume by the same argument: fixing the other coordinates turns it into a translation in \(x_i\). A coordinate interchange also preserves volume, since it sends cube covers to cube covers of identical cost in either direction. The same is true for sign changes. Chapter~1, Exercise~7 therefore gives the factor \(\prod_i|d_i|\) for a diagonal map with nonzero entries \(d_i\).
+
+The proposed triangular factorization can require a row interchange. For instance, the two-dimensional coordinate swap has both diagonal entries zero. A product \(U\Delta V\) with \(U\) unit upper triangular, \(V\) unit lower triangular and \(\Delta\) invertible diagonal has nonzero bottom-right entry; reversing the triangular types gives nonzero top-left entry. Instead, reduce any invertible \(L\) to the identity by Gaussian elimination using row additions, row interchanges and nonzero row scalings. The inverses of these operations have the same respective types. On each elementary factor the volume multiplier is the absolute determinant by the preceding computations. Composition and multiplicativity of determinants now yield \(m(L(E))=|\det L|\,m(E)\).
+
+If \(L\) is singular, its range lies in a hyperplane \(v\cdot x=0\) with \(v\ne0\). In a coordinate with \(v_i\ne0\) every line section of that hyperplane is a singleton. Tonelli gives the hyperplane measure zero, hence \(m(L(E))=0\) for every \(E\), including ones of infinite measure. In the determinant formula for this case take \(0\cdot\infty=0\). Finally, an orthogonal transformation has absolute determinant one, which proves invariance under rotations.
+
+\itemhead{Problem 5}{Ordering the real line with countable initial segments}{96}{c2-P05}
+Assume the continuum hypothesis and the well-ordering principle. Fix a well-order \(<_{0}\) of \(\R\) and write \(I_y=\{x:x<_{0}y\}\). If every \(I_y\) is at most countable, this order already works. Otherwise let \(y_0\) be the least \(y\) for which \(I_y\) is uncountable. The continuum hypothesis gives a bijection \(\phi:\R\to I_{y_0}\). Define \(x\prec y\) when \(\phi(x)<_{0}\phi(y)\). This transports a well-order to \(\R\). For each \(y\), the initial segment at \(y\) maps bijectively onto \(I_{\phi(y)}\). Since \(\phi(y)<_{0}y_0\), the minimality of \(y_0\) makes that segment at most countable.
+
+The hypothesis is also necessary in ZFC, even if one asks only for a linear order. Indeed, fix a subset \(T\subset\R\) of cardinality \(\aleph_1\), the least uncountable cardinal. It must be cofinal in any order with countable initial segments: a point strictly above every element of \(T\) would have uncountably many predecessors. The whole line is thus the union, over \(t\in T\), of the at most countable sets \(\{x:x\preceq t\}\). Hence \(|\R|\le\aleph_1\), and uncountability forces equality.
+
