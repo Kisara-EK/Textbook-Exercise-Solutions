@@ -1,0 +1,2192 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=24mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,enumitem,xcolor,fancyhdr,needspace,tikz}
+\definecolor{ink}{HTML}{213547}
+\definecolor{teal}{HTML}{00777D}
+\definecolor{gold}{HTML}{9B5917}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={Falconer | The Geometry of Fractal Sets | Complete Solutions},pdfauthor={Worked solutions}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\textcolor{teal}{Falconer}\enspace /\enspace Worked solutions}
+\fancyhead[R]{\footnotesize\sffamily\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{topsep=3pt,itemsep=3pt,leftmargin=*}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Hs}{\mathcal H^s}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\spt}{\operatorname{spt}}
+\newcommand{\smallhead}[1]{\par\smallskip\noindent{\bfseries\color{teal}#1}\par\nopagebreak}
+\newcommand{\exercise}[2]{\par\needspace{7\baselineskip}\phantomsection\label{ex:#1}\pdfbookmark[1]{#1 #2}{ex#1}\vspace{6pt}{\large\bfseries\color{ink}#1\quad #2}\par\nopagebreak}
+\newcommand{\chapterstart}[2]{\clearpage\pdfbookmark[0]{#1. #2}{chapter#1}\markright{#1\quad #2}{\LARGE\bfseries\color{ink}#1\quad #2\par}\vspace{5pt}}
+\newcommand{\exlink}[1]{\hyperref[ex:#1]{#1}}
+\newcommand{\correction}{\textbf{\textcolor{gold}{Correction.}}\ }
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Contents and conventions}{contents}
+{\small\sffamily\bfseries\color{teal}WORKED SOLUTIONS\hfill CHAPTERS 1--8\par}
+\vspace{7mm}
+{\LARGE\bfseries\color{ink}The Geometry of Fractal Sets\par}
+\vspace{2mm}
+{\large\itshape K. J. Falconer\par}
+\vspace{3mm}
+Cambridge Tracts in Mathematics 85, first published 1985.\\
+Prepared against the supplied corrected paperback edition.\par
+\vspace{5mm}
+{\Large\bfseries Complete exercise solutions\par}
+\medskip
+{\small\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Chapter & Book exercise pages & Exercises & Solution page\\
+\midrule
+\hyperlink{chapter1.0}{1\quad Measure and dimension} & 18--19 & 9 & \pageref{ex:1.1}\\
+\hyperlink{chapter2.0}{2\quad Basic density properties} & 27 & 5 & \pageref{ex:2.1}\\
+\hyperlink{chapter3.0}{3\quad Structure of sets of integral dimension} & 53 & 8 & \pageref{ex:3.1}\\
+\hyperlink{chapter4.0}{4\quad Structure of sets of non-integral dimension} & 63 & 3 & \pageref{ex:4.1}\\
+\hyperlink{chapter5.0}{5\quad Comparable net measures} & 74 & 4 & \pageref{ex:5.1}\\
+\hyperlink{chapter6.0}{6\quad Projection properties} & 93--94 & 3 & \pageref{ex:6.1}\\
+\hyperlink{chapter7.0}{7\quad Besicovitch and Kakeya sets} & 112 & 5 & \pageref{ex:7.1}\\
+\hyperlink{chapter8.0}{8\quad Miscellaneous examples of fractal sets} & 149 & 8 & \pageref{ex:8.1}\\
+\midrule
+Total && 45 &\\
+\bottomrule
+\end{tabular*}}
+\smallhead{Exercise index}
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}r*{9}{r}@{}}
+\toprule
+\textbf{Ch.} & \multicolumn{9}{l}{\textbf{Exercises}}\\
+\midrule
+1 & \exlink{1.1} & \exlink{1.2} & \exlink{1.3} & \exlink{1.4} & \exlink{1.5} & \exlink{1.6} & \exlink{1.7} & \exlink{1.8} & \exlink{1.9}\\
+2 & \exlink{2.1} & \exlink{2.2} & \exlink{2.3} & \exlink{2.4} & \exlink{2.5} &  &  &  & \\
+3 & \exlink{3.1} & \exlink{3.2} & \exlink{3.3} & \exlink{3.4} & \exlink{3.5} & \exlink{3.6} & \exlink{3.7} & \exlink{3.8} & \\
+4 & \exlink{4.1} & \exlink{4.2} & \exlink{4.3} &  &  &  &  &  & \\
+5 & \exlink{5.1} & \exlink{5.2} & \exlink{5.3} & \exlink{5.4} &  &  &  &  & \\
+6 & \exlink{6.1} & \exlink{6.2} & \exlink{6.3} &  &  &  &  &  & \\
+7 & \exlink{7.1} & \exlink{7.2} & \exlink{7.3} & \exlink{7.4} & \exlink{7.5} &  &  &  & \\
+8 & \exlink{8.1} & \exlink{8.2} & \exlink{8.3} & \exlink{8.4} & \exlink{8.5} & \exlink{8.6} & \exlink{8.7} & \exlink{8.8} & \\
+\bottomrule
+\end{tabular*}}
+\smallhead{Conventions}
+Hausdorff measure uses the covering cost $(\diam U)^s$. An $s$-set is measurable with finite positive $\mathcal H^s$ measure. Balls are closed, and spherical densities have denominator $(2r)^s$. Thus $\mathcal H^1$ is length and $\mathcal H^n=(2^n/\omega_n)\mathcal L^n$. An unqualified curve follows the book's injective parametrization convention. Theorem numbers refer to the book, while the links above refer to its numbered chapter-end exercises.
+
+This edition contains all 45 numbered exercises. The following page records corrections and additional results used in the proofs.
+\clearpage
+\pdfbookmark[0]{Corrections and dependencies}{corrections}
+\markright{Corrections and dependencies}
+{\LARGE\bfseries\color{ink}Corrections and dependencies\par}
+\smallhead{Printed assertions requiring a qualification}
+\begin{description}[style=nextline,leftmargin=12mm,labelwidth=10mm,font=\bfseries\color{teal}]
+\item[\exlink{1.4}] An arbitrary Vitali class need not admit an almost-everywhere disjoint cover for a general measure. A two-point-set example disproves the statement. A centered-ball version is proved using the geometric Besicovitch covering theorem.
+\item[\exlink{2.2}] The scale limit is $r\downarrow0$. The printed $r\to\infty$ makes the density zero for every $s$-set.
+\item[\exlink{2.4}] Nonsingular differentiable maps need not preserve spherical densities. A shear gives a counterexample. A conformal derivative together with local isolation of the relevant inverse branch gives the valid density identity.
+\item[\exlink{6.1}] Inner capacity is subadditive for Borel sets. For arbitrary sets, a Bernstein partition disproves the printed assertion. Failure of additivity concerns the nontrivial range $0<t<n$.
+\item[\exlink{8.1}] Point-dependent constants ensure $\sigma$-finite $\mathcal H^s$ measure in the graph range. The finite-measure conclusion can fail, already at $s=1$.
+\item[\exlink{8.2}] A graph over all of $\mathbb R$ has infinite length. The restriction to any nondegenerate compact interval is a 1-set.
+\item[\exlink{8.4}] The conclusion requires $s\ge1$. Constant functions disprove it when $0<s<1$. A variation parameter proves the corrected bound without continuity assumptions.
+\item[\exlink{8.5}] A three-dimensional family of 64 linear contractions satisfies all printed hypotheses but has a singleton attractor. The stated positive lower bound therefore fails. A valid bound with an ambient-dimension factor is proved.
+\item[\exlink{8.8}] Nonzero fixed and periodic points prevent universal orbit density. A symbolic criterion characterizes dense orbits, which form a residual set of full Cantor measure.
+\end{description}
+\smallhead{Other conventions and external results}
+Exercise \exlink{7.2} assumes the direction set is nonempty. Exercise \exlink{8.6} allows tangent packing balls with disjoint interiors and takes the residual set inside $V$. The boundary convention in \exlink{8.7} changes the set only by a countable union of segments of zero measure at its critical exponent.
+
+Exercise \exlink{4.3} uses the classical isothermal-coordinate theorem and proves the resulting density comparison. Exercise \exlink{5.2} identifies the descriptive-set measurability result for general sections and also gives a direct argument in the finite-measure case. Bibliographic references accompany these proofs.
+\chapterstart{1}{Measure and dimension}
+\exercise{1.1}{Upper limits of measurable sets}
+Put $F_k=\bigcup_{j\ge k}E_j$. Then $F_k$ decreases to
+$\limsup_jE_j$, and $\mu(F_1)<\infty$ by hypothesis. Continuity from
+above therefore gives
+\[
+ \mu(\limsup_jE_j)=\lim_{k\to\infty}\mu(F_k)
+ \ge\lim_{k\to\infty}\sup_{j\ge k}\mu(E_j)
+ =\limsup_{j\to\infty}\mu(E_j).
+\]
+The finiteness assumption matters. For Lebesgue measure on $\mathbb R$,
+the intervals $E_j=[j,j+1)$ have measure one and empty upper limit.
+
+\exercise{1.2}{Borel measurability implies metric additivity}
+Let $A,B\subset X$ satisfy $d(A,B)=d>0$. The function
+$x\mapsto d(x,A)$ is continuous, so
+\[
+ O=\{x\in X:d(x,A)<d/2\}
+\]
+is open. It contains $A$ and is disjoint from $B$. Since $O$ is
+$\nu$-measurable, the Carath\'eodory identity applied to the test set
+$A\cup B$ yields
+\[
+ \nu(A\cup B)=\nu((A\cup B)\cap O)+\nu((A\cup B)\setminus O)
+ =\nu(A)+\nu(B).
+\]
+Empty sets cause no difficulty. This proves that $\nu$ is a metric outer
+measure, including when one of the displayed values is infinite.
+
+\exercise{1.3}{Translations and dilations of Hausdorff measure}
+Write $\mathcal H^s_\delta$ for the covering outer measure with cost
+$(\operatorname{diam}U)^s$. Translation takes $\delta$-covers of $E$
+bijectively to $\delta$-covers of $a+E$, preserving all diameters. Thus
+\[
+ \mathcal H^s_\delta(a+E)=\mathcal H^s_\delta(E),
+ \qquad \mathcal H^s(a+E)=\mathcal H^s(E).
+\]
+If $E$ is $\mathcal H^s$-measurable and $T\subset\mathbb R^n$ is arbitrary,
+apply the Carath\'eodory identity for $E$ to $T-a$. Translation invariance
+then gives
+\[
+ \mathcal H^s(T)
+ =\mathcal H^s(T\cap(a+E))+\mathcal H^s(T\setminus(a+E)).
+\]
+Hence $a+E$ is measurable. Translation by $-a$ proves the converse.
+
+For a nonzero real scalar $c$, dilation takes $\delta/|c|$-covers of $E$
+bijectively to $\delta$-covers of $cE$, and multiplies each cost by $|c|^s$.
+Consequently
+\[
+ \mathcal H^s_\delta(cE)=|c|^s\mathcal H^s_{\delta/|c|}(E),
+ \qquad \boxed{\mathcal H^s(cE)=|c|^s\mathcal H^s(E)}.
+\]
+The printed formula uses $c>0$. The same change of test sets proves
+preservation of measurability under nonzero dilations. When $c=0$ and
+$s>0$, the image has measure zero directly. This case should be stated
+separately if $\mathcal H^s(E)=\infty$, to avoid the undefined product
+$0\cdot\infty$. For $s=0$, a zero dilation does not preserve counting
+measure.
+
+\exercise{1.4}{A missing restriction in the general-measure covering claim}
+\smallhead{Counterexample to the printed statement}
+The book defines a Vitali class only by the existence of arbitrarily
+small positive-diameter members containing each point. This condition is
+insufficient even for Lebesgue measure and closed members. Take
+$E=[0,1]$, $\mu=\mathcal L^1$, and
+\[
+ \mathcal V=\bigl\{\{x,x+1/k\}:x\in[0,1],\ k\in\mathbb N\bigr\}.
+\]
+Every member is closed and has diameter $1/k$, so $\mathcal V$ is a Vitali
+class for $E$. The union of any countable subcollection is countable.
+It therefore leaves a subset of $E$ of measure one uncovered, whether or
+not the selected members are disjoint.
+
+\smallhead{A valid version for general Borel measures}
+Let $\mu$ be a Borel measure on $\mathbb R^n$, let $E$ be measurable with
+$\mu(E)<\infty$, and suppose $\mathcal V$ contains closed balls centered
+at every $x\in E$ with arbitrarily small positive radii. Then a finite or
+countable pairwise disjoint subfamily covers $\mu$-almost all of $E$.
+
+We derive this from the geometric Besicovitch covering theorem
+(Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces},
+1995, Theorem~2.7(2)). Its
+needed form says that there is an integer $N=N(n)$ such that a bounded
+set $A$, equipped with a closed ball of radius at most one centered at
+each point of $A$, is covered by the union of at most $N$ countable
+families, each consisting of pairwise disjoint chosen balls. This is a
+geometric result independent of $\mu$.
+
+Suppose finitely many disjoint balls have already been selected and let
+$K$ be their union. Put $F=E\setminus K$. If $\mu(F)=0$, stop. Otherwise
+choose a bounded measurable $A\subset F$ with
+$\mu(A)\ge\mu(F)/2$, using continuity from below along bounded balls.
+Because $K$ is closed, every $x\in A$ has positive distance from $K$.
+Select an admissible ball centered at $x$ of radius less than one and
+less than half this distance. If $K$ is empty, omit the latter restriction.
+Apply the geometric theorem to these balls. At least one of its $N$
+disjoint families covers a subset of $A$ of measure at least $\mu(A)/N$.
+By continuity from below, a finite subfamily covers measure at least
+$\mu(A)/(2N)$. Add this finite subfamily to the previous selection.
+All the new balls avoid $K$, and the new remainder satisfies
+\[
+ \mu(F_{\mathrm{new}})
+ \le\left(1-\frac1{4N}\right)\mu(F).
+\]
+Iteration gives a countable disjoint family with uncovered measure zero.
+Thus the centered-ball correction works for arbitrary Borel measures,
+without a doubling hypothesis. The missing geometric restriction in the
+printed exercise cannot simply be removed.
+
+\exercise{1.5}{Lebesgue density from Vitali covering}
+Write $m=\mathcal L^n$. Fix $0<\alpha<1$ and a bounded measurable set
+\[
+ A=\left\{x\in E\cap[-k,k]^n:
+       \liminf_{r\downarrow0}\frac{m(E\cap B(x,r))}{m(B(x,r))}
+       <\alpha\right\}.
+\]
+This set is measurable. For example, the ball averages are continuous
+in the centre at each fixed positive radius, and their continuity in the
+radius allows one to test the condition using rational radii.
+Given $\varepsilon>0$, choose an open set $G\supset A$ with
+$m(G)<m(A)+\varepsilon$. The closed balls centred in $A$, contained in $G$, and satisfying
+$m(E\cap B)\le\alpha m(B)$ form a Vitali class for $A$. Theorem~1.10
+selects pairwise disjoint balls $B_i$ covering $A$ up to a null set.
+Indeed, the alternative $\sum_i(\operatorname{diam}B_i)^n=\infty$
+is impossible because the balls lie in $G$ and $m(G)<\infty$.
+Consequently,
+\[
+ m(A)\le\sum_i m(E\cap B_i)
+ \le\alpha\sum_i m(B_i)
+ \le\alpha m(G)<\alpha\bigl(m(A)+\varepsilon\bigr).
+\]
+Letting $\varepsilon\downarrow0$ gives $m(A)=0$. A countable union over
+$k$ and rational $\alpha<1$ proves that the lower density is $1$ at
+almost every point of $E$. The upper density is at most $1$, so the
+density exists there and equals $1$. Apply the same argument to
+$\mathbb R^n\setminus E$ to obtain density $0$ for $E$ at almost every
+point of its complement. This proves both assertions of Theorem~1.13.
+
+\exercise{1.6}{The planar isodiametric inequality}
+We may replace the convex set by its closure. If its diameter $d$ is
+infinite the claim is immediate, and if the closure has empty interior
+its area is zero. Otherwise, translate a boundary point to the origin
+and rotate a supporting line so that the compact convex set lies in the
+upper half-plane. Its radial function $r(\theta)$, set equal to zero
+on missing rays, is defined for $0\le\theta\le\pi$ and satisfies
+\[
+ \mathcal L^2(U)\le\frac12\int_0^\pi r(\theta)^2\,d\theta.
+\]
+The endpoints on the rays with angles $\theta$ and $\theta+\pi/2$
+belong to the closure of $U$. Since these rays are perpendicular,
+\[
+ r(\theta)^2+r(\theta+\pi/2)^2\le d^2
+ \qquad(0\le\theta\le\pi/2).
+\]
+Integration therefore yields
+\[
+ \mathcal L^2(U)
+ \le\frac12\int_0^{\pi/2}
+       \bigl(r(\theta)^2+r(\theta+\pi/2)^2\bigr)\,d\theta
+ \le\frac{\pi d^2}{4}.
+\]
+A disc of diameter $d$ attains equality.
+
+\exercise{1.7}{Steinhaus's theorem and differences of two sets}
+Choose density points $x\in E$ and $y\in E'$, which exist by
+Exercise~1.5. For sufficiently small $r>0$, the intervals
+$I=(x-r,x+r)$ and $J=(y-r,y+r)$ satisfy
+\[
+ \mathcal L^1(I\setminus E)<r/4,
+ \qquad \mathcal L^1(J\setminus E')<r/4.
+\]
+Put $t_0=y-x$. If $|h|<r$, then
+$J-(t_0+h)=I-h$, and the overlap $I\cap(I-h)$ has length
+$2r-|h|>r$. Removing the points outside $E$ and outside
+$E'-(t_0+h)$ removes less than $r/2$ of this overlap. Hence there
+exists $a\in E$ such that $a+t_0+h\in E'$. Thus
+\[
+ (t_0-r,t_0+r)\subset E'-E.
+\]
+For $E'=E$, choose the same density point twice to get
+$(-r,r)\subset E-E$.
+
+\exercise{1.8}{Density bounds and Hausdorff measure}
+Let $\nu(B)=\mu(E\cap B)$ for Borel sets $B$. This is a finite Borel
+measure with total mass $\mu(E)$, even if $E$ itself is only
+$\mu$-measurable. Both limit symbols in the printed exercise are
+\emph{upper} limits.
+
+\smallhead{(a) An upper density bound gives positive measure}
+Let
+\[
+ E_j=\{x\in E:\nu(B(x,r))\le cr^s
+                    \text{ whenever }0<r<1/j\}.
+\]
+The strict upper-density hypothesis implies $E_j\uparrow E$.
+These sets are $\mu$-measurable. The condition on the radii may be
+tested on rational radii, and $x\mapsto\nu(B(x,r))$ is Borel.
+Take any cover $\{U_i\}$ of $E_j$ with
+$0<d_i=\operatorname{diam}U_i<1/j$. Discard sets missing $E_j$,
+and choose $x_i\in U_i\cap E_j$. Then $U_i\subset B(x_i,d_i)$,
+so countable subadditivity gives
+\[
+ \mu(E_j)\le\sum_i\nu(B(x_i,d_i))
+       \le c\sum_i d_i^s.
+\]
+The density bound also implies $\nu(\{x\})=0$ for $x\in E$, so zero-diameter covering sets can be discarded. Taking the infimum over covers and then passing to the Hausdorff
+measure yields $\mathcal H^s(E)\ge\mu(E_j)/c$. Finally,
+\[
+ \mathcal H^s(E)\ge\frac{\mu(E)}c>0.
+\]
+
+\smallhead{(b) A positive upper density gives finite measure}
+Here is a proof using only the elementary $5r$ covering lemma,
+avoiding the unrestricted formulation of Exercise~1.4.
+Fix a bounded portion $E\cap[-k,k]^n$ and $\delta>0$.
+At every point of this portion there are arbitrarily small balls
+$B(x,r)$ with
+\[
+ r<\delta/10,
+ \qquad \nu(B(x,r))>cr^s.
+\]
+Apply Lemma~1.9 to these balls. It gives pairwise disjoint balls
+$B_i=B(x_i,r_i)$ whose concentric fivefold enlargements cover the
+portion. Their diameters are less than $\delta$, and therefore
+\[
+ \mathcal H^s_\delta(E\cap[-k,k]^n)
+ \le\sum_i(10r_i)^s
+ \le\frac{10^s}{c}\sum_i\nu(B_i)
+ \le\frac{10^s}{c}\mu(E).
+\]
+Let $\delta\downarrow0$ and then $k\to\infty$. Hausdorff outer
+measure is continuous on increasing sequences by its regularity
+and Lemma~1.3, so this argument requires no additional
+$\mathcal H^s$-measurability assumption on $E$. We obtain
+\[
+ \mathcal H^s(E)\le\frac{10^s}{c}\mu(E)<\infty.
+\]
+The factor $10^s$ suffices for the exercise and is not asserted to
+be optimal.
+
+\exercise{1.9}{Even decimal digits and the exact Hausdorff measure}
+Use the compact digit set
+\[
+ E=\left\{\sum_{j=1}^\infty a_j10^{-j}:
+                    a_j\in\{0,2,4,6,8\}\right\},
+ \qquad s=\frac{\log5}{\log10}.
+\]
+Its convex hull is $[0,L]$, where $L=8/9$.
+At level $k$ the set lies in $5^k$ disjoint intervals of length
+$L10^{-k}$. Thus
+\[
+ \mathcal H^s(E)\le
+ \lim_{k\to\infty}5^k(L10^{-k})^s=L^s.
+\]
+To obtain the matching bound, normalize the hull by putting
+$F=L^{-1}E$. Each construction interval of $F$ is replaced by
+five equal, equally spaced intervals of one tenth its length,
+with the two outside intervals meeting its endpoints. Since
+$5(1/10)^s=1$, this is precisely the construction of
+Theorem~1.15, with $m=5$ at every step. That theorem gives
+$\mathcal H^s(F)=1$. Scaling, as established in Exercise~1.3,
+therefore proves the exact identities
+\[
+ \boxed{\dim_H E=\frac{\log5}{\log10},\qquad
+        \mathcal H^s(E)=\left(\frac89\right)^s.}
+\]
+In particular, the upper and lower bounds coincide.
+If a convention for terminating decimal expansions changes membership
+at ambiguous endpoints, it changes only a countable set. Since $s>0$,
+neither the dimension nor the displayed Hausdorff measure changes.
+
+\smallhead{An independent lower bound}
+Here is a direct verification of the sharp constant. Put $K=(9/8)E$,
+$\ell=1/10$, and $g=1/8$. At every step the construction of $K$ retains
+five intervals of relative length $\ell$, separated by gaps of relative
+length $g$. Let $\mu_N$ be the probability measure uniformly distributed
+on the $N$th-stage intervals, each of which has mass $5^{-N}$.
+We claim that
+\[
+ \mu_N(I)\le |I|^s
+ \quad\text{for every interval }I\text{ and every }N\ge0.
+\]
+For $N=0$ this follows from $\mu_0(I)\le\min\{1,|I|\}$.
+Suppose the assertion holds at stage $N-1$. Within any first-stage
+interval it follows by similarity, since $\ell^s=1/5$.
+If $I$ meets $k\ge2$ first-stage intervals, trim its endpoints to their
+union. Write $a,b\le\ell$ for its lengths inside the first and last
+intervals. The intermediate $k-2$ intervals are entirely covered, so
+\[
+ \mu_N(I)\le a^s+b^s+(k-2)\ell^s,
+ \qquad |I|=a+b+(k-2)\ell+(k-1)g.
+\]
+The difference
+\[
+ a^s+b^s+(k-2)\ell^s
+ -\bigl(a+b+(k-2)\ell+(k-1)g\bigr)^s
+\]
+is increasing separately in $a$ and $b$, because $s<1$ and the
+quantity in parentheses exceeds both $a$ and $b$. Its maximum therefore
+occurs at $a=b=\ell$. At that point its nonpositivity is precisely
+\[
+ \frac{k}{5}\le\left(\frac{9k}{40}-\frac18\right)^s,
+ \qquad 1\le k\le5.
+\]
+This follows from concavity in $k$ and equality at $k=1,5$.
+The induction is complete.
+
+The measures $\mu_N$ converge weakly to the probability measure $\mu$
+on $K$ assigning mass $5^{-j}$ to every level-$j$ cylinder. For a closed
+interval $I$, apply the open-set inequality for weak convergence to an
+$\varepsilon$-enlargement of $I$, then let $\varepsilon\downarrow0$.
+This gives $\mu(I)\le |I|^s$. Taking closed interval hulls in any cover
+of $K$ now yields $\mathcal H^s(K)\ge\mu(K)=1$, which is the desired
+sharp lower bound.
+
+\chapterstart{2}{Basic density properties}
+\exercise{2.1}{Lower densities of the Cantor set}
+Let $C$ be the middle-third Cantor set and $s=\log2/\log3$. By
+Theorem~1.14, $\mathcal H^s(C)=1$. Every level-$k$ basic interval $I$
+has length $\ell_k=3^{-k}$ and satisfies
+$\mathcal H^s(C\cap I)=2^{-k}=\ell_k^s$ by similarity invariance.
+Distinct level-$k$ basic intervals are separated by gaps of length at least
+$\ell_k$. Consequently, if $x\in C$ and $I_k$ is its level-$k$ interval,
+$B_{\ell_k}(x)\cap C$ contains no point of another basic interval, apart
+from possible endpoints. Singletons have zero $\mathcal H^s$-measure, so
+\[
+ \frac{\mathcal H^s(C\cap B_{\ell_k}(x))}{(2\ell_k)^s}\le 2^{-s}.
+\]
+Taking this sequence of radii proves
+$\underline D^s(C,x)\le2^{-s}<1$. If $x\notin C$, closedness of $C$
+gives zero density at $x$. Thus the asserted bound holds for every $x$,
+and every point of $C$ is irregular.
+
+\exercise{2.2}{Upper cubical densities}
+\smallhead{Correction to the limiting scale}
+The printed limit $r\to\infty$ must be replaced by $r\downarrow0$.
+Indeed, an $s$-set has finite total $\mathcal H^s$-measure, so the printed
+large-scale limit is zero, contradicting the positive claimed lower bound.
+
+Let $S_r(x)$ be the closed axis-parallel cube of side $r$ centred at $x$,
+and put
+\[
+ Q^s(E,x)=\limsup_{r\downarrow0}
+ \frac{\mathcal H^s(E\cap S_r(x))}{(\sqrt n\,r)^s}.
+\]
+Every $S_r(x)$ is convex and contains $x$, so
+$Q^s(E,x)\le D_c^s(E,x)=1$ at almost every $x\in E$, by Theorem~2.3.
+On the other hand $B_{r/2}(x)\subset S_r(x)$, whence
+\[
+ Q^s(E,x)\ge n^{-s/2}\overline D^s(E,x)
+ \ge 2^{-s}n^{-s/2}
+\]
+at almost every $x\in E$, by Corollary~2.5. These are the required bounds.
+
+\exercise{2.3}{Upper hemispherical densities}
+Fix a unit vector $\theta$ and let
+\[
+ H_r(x)=\{y:|y-x|\le r,\ (y-x)\cdot\theta\ge0\}.
+\]
+We prove the bound for the closed hemisphere, as specified in the book.
+Choose $0<a<2^{-s}$ and $\rho>0$, and define the measurable set
+\[
+ F_\rho=\{x\in E:\mathcal H^s(E\cap H_r(x))
+                 \le a(2r)^s\text{ for every }0<r<\rho\}.
+\]
+To see the required measurability directly, for fixed $r$ the mass of the
+translated compact set $H_r(x)$ is upper semicontinuous in $x$.
+The intersection of these measurable conditions may be taken over rational
+$r$, since decreasing radii converge to the corresponding closed hemisphere.
+Take any compact $K\subset F_\rho$. Given $\varepsilon>0$, cover $K$
+by closed sets $U_i$ of diameter $d_i<\rho$ with
+\[
+ \sum_i d_i^s\le\mathcal H^s(K)+\varepsilon.
+\]
+Discard empty intersections. Zero-diameter intersections are singletons and
+have zero measure. For every remaining $i$, compactness supplies
+$x_i\in K\cap U_i$ minimizing $x\cdot\theta$. Thus
+\[
+ K\cap U_i\subset H_{d_i}(x_i),\qquad
+ \mathcal H^s(K\cap U_i)\le a(2d_i)^s.
+\]
+It follows that
+\[
+ \mathcal H^s(K)\le 2^sa\bigl(\mathcal H^s(K)+\varepsilon\bigr).
+\]
+Letting $\varepsilon\downarrow0$ and using $2^sa<1$ proves
+$\mathcal H^s(K)=0$. Inner regularity for the finite measure
+$\mathcal H^s\!\restriction E$ now gives $\mathcal H^s(F_\rho)=0$.
+If the upper hemispherical density is less than $2^{-s}$, the point belongs
+to some $F_{1/m}$ for some rational $a<2^{-s}$. Taking these countable
+unions proves
+\[
+ \overline D^s(E,x,\theta,\pi/2)\ge2^{-s}
+ \quad\text{for }\mathcal H^s\text{-almost every }x\in E.
+\]
+Every sector with aperture $\phi>\pi/2$ contains the closed hemisphere,
+so the same lower bound holds for those apertures.
+
+\exercise{2.4}{Densities under differentiable changes of coordinates}
+\smallhead{The statement needs additional hypotheses}
+A nonsingular derivative need not preserve spherical density. In
+$\mathbb R^2$ take the compact $2$-set
+\[
+ E=\{(u,v):u^2+v^2\le1,\ u\ge0,\ v\ge0\},\qquad
+ \psi(u,v)=(u+v,v).
+\]
+At the origin $E$ is a sector of angle $\pi/2$, whereas $\psi(E)$ agrees
+near the origin with a sector of angle $\pi/4$. Theorem~1.12 gives
+$\mathcal H^2=(4/\pi)\mathcal L^2$. Hence both upper and lower densities
+exist and
+\[
+ D^2(E,0)=\frac14,\qquad
+ D^2(\psi(E),0)=\frac18.
+\]
+Here $\psi$ is a global linear diffeomorphism.
+\begin{center}
+\begin{tikzpicture}[x=2.5cm,y=2.5cm,>=stealth,font=\small]
+ \begin{scope}
+  \fill[teal!13] (0,0)--(1,0) arc[start angle=0,end angle=90,radius=1]--cycle;
+  \draw[teal,thick] (0,0)--(1,0) arc[start angle=0,end angle=90,radius=1]--cycle;
+  \draw[->,ink!65] (-.12,0)--(1.25,0) node[right] {$u$};
+  \draw[->,ink!65] (0,-.12)--(0,1.22) node[above] {$v$};
+  \draw[gold,thick] (.22,0) arc[start angle=0,end angle=90,radius=.22];
+  \node[gold] at (.31,.29) {$\pi/2$};
+  \node[ink] at (.55,.64) {$E$};
+  \node[below left,inner sep=2pt] at (0,0) {$0$};
+  \node[ink,anchor=north] at (.55,-.27) {$D^2(E,0)=1/4$};
+ \end{scope}
+ \draw[->,ink,thick] (1.55,.5)--(2.25,.5)
+  node[midway,above] {$\psi$};
+ \node[ink,align=center] at (1.90,.16) {$(u,v)\mapsto$\\$(u+v,v)$};
+ \begin{scope}[shift={(2.75,0)}]
+  \fill[teal!13] (0,0)--plot[domain=0:90,samples=65] ({cos(\x)+sin(\x)},{sin(\x)})--cycle;
+  \draw[teal,thick] (0,0)--plot[domain=0:90,samples=65] ({cos(\x)+sin(\x)},{sin(\x)})--cycle;
+  \draw[->,ink!65] (-.12,0)--(1.65,0) node[right] {$u$};
+  \draw[->,ink!65] (0,-.12)--(0,1.22) node[above] {$v$};
+  \draw[gold,thick] (.31,0) arc[start angle=0,end angle=45,radius=.31];
+  \node[gold] at (.46,.16) {$\pi/4$};
+  \node[ink] at (1.03,.49) {$\psi(E)$};
+  \node[below left,inner sep=2pt] at (0,0) {$0$};
+  \node[ink,anchor=north] at (.75,-.27) {$D^2(\psi(E),0)=1/8$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+
+There is a further issue when $\psi$ is only locally invertible. Consider
+\[
+ \psi(u,v)=e^u(\cos v,\sin v),\qquad
+ E=\{(u,0):|u|\le\eta\}\cup
+   \{(0,2\pi+v):|v|\le\eta\},\quad 0<\eta<1.
+\]
+The derivative is a similarity at every point and its determinant is
+$e^{2u}>0$. Nevertheless $D^1(E,(0,0))=1$, while the image consists near
+$(1,0)$ of a radial interval and a transverse circular arc, giving
+$D^1(\psi(E),(1,0))=2$. Other preimages can therefore affect the density.
+
+\smallhead{A corrected invariance statement}
+Suppose $\psi$ is a $C^1$ diffeomorphism of $\mathbb R^n$ and
+$D\psi(x)=\lambda O$, with $\lambda>0$ and $O$ orthogonal. Then both
+upper and lower spherical densities of any $s$-set $E$ are preserved at
+$x$. In particular, the printed conclusion holds for a conformal
+$C^1$ diffeomorphism. Only a neighbourhood of $x$ is relevant, provided
+no other part of $\psi(E)$ accumulates at $\psi(x)$.
+
+Here is a proof which also records what holds for general invertible
+derivatives. Let $m>0$ and $M$ be the smallest and largest singular values
+of $D\psi(x)$. For any $0<\varepsilon<m$, differentiability with continuous
+derivative gives a ball $U$ about $x$ on which
+\[
+ (m-\varepsilon)|y-z|\le|\psi(y)-\psi(z)|
+       \le(M+\varepsilon)|y-z|\qquad(y,z\in U).
+\]
+For sufficiently small $r$, continuity of the inverse ensures that all
+preimages of $B_r(\psi(x))$ lie in $U$. By Lipschitz distortion of
+Hausdorff measure and these distance bounds,
+\begin{align*}
+ &(m-\varepsilon)^s
+ \mathcal H^s\bigl(E\cap B_{r/(M+\varepsilon)}(x)\bigr)\\
+ &\hspace{18mm}\le\mathcal H^s\bigl(\psi(E)\cap B_r(\psi(x))\bigr)\\
+ &\hspace{18mm}\le(M+\varepsilon)^s
+ \mathcal H^s\bigl(E\cap B_{r/(m-\varepsilon)}(x)\bigr).
+\end{align*}
+Divide by $(2r)^s$, take either limsup or liminf, and let
+$\varepsilon\downarrow0$. For $\mathcal D^s$ denoting either density,
+\[
+ \left(\frac mM\right)^s\mathcal D^s(E,x)
+ \le\mathcal D^s(\psi(E),\psi(x))
+ \le\left(\frac Mm\right)^s\mathcal D^s(E,x).
+\]
+If $D\psi(x)=\lambda O$, then $m=M=\lambda$, proving equality.
+The image has locally finite $\mathcal H^s$-measure near $\psi(x)$,
+which suffices for these densities even when its total measure is infinite.
+
+\exercise{2.5}{Recovering the Lebesgue density theorem}
+Write $c_n=\mathcal L^n(B_1)/2^n$. By Theorem~1.12,
+$\mathcal L^n=c_n\mathcal H^n$, so for every Lebesgue-measurable set $A$
+\[
+ \frac{\mathcal L^n(A\cap B_r(x))}{\mathcal L^n(B_r(x))}
+ =\frac{\mathcal H^n(A\cap B_r(x))}{(2r)^n}.
+\]
+Let $Q_k=[-k,k]^n$. The sets $E\cap Q_k$ and $Q_k\setminus E$ have
+finite $\mathcal H^n$-measure. Corollary~2.4 applies to each set of positive
+measure, and its conclusion is immediate for a null set. It gives
+\[
+ \overline D^n(E\cap Q_k,x)=0
+       \quad\text{for almost every }x\notin E\cap Q_k,
+\]
+and the analogous assertion for $Q_k\setminus E$.
+For almost every $x\in E\cap\operatorname{int}Q_k$, the latter assertion
+and the equality $\mathcal H^n(B_r(x))=(2r)^n$ imply
+\[
+ \frac{\mathcal L^n(E\cap B_r(x))}{\mathcal L^n(B_r(x))}
+ =1-\frac{\mathcal H^n((Q_k\setminus E)\cap B_r(x))}{(2r)^n}
+ \longrightarrow1.
+\]
+For almost every $x\in\operatorname{int}Q_k\setminus E$, the first
+assertion gives a limit of zero. The interiors of the $Q_k$ exhaust
+$\mathbb R^n$, and a countable union of the exceptional null sets remains
+null. This proves Theorem~1.13 without any boundedness or finite-measure
+assumption on $E$.
+
+
+\chapterstart{3}{Structure of sets of integral dimension}
+\exercise{3.1}{Enclosing the image of a function of bounded variation}
+Let $V=\operatorname{Var}(\psi;[a,b])<\infty$ and put
+$v(t)=\operatorname{Var}(\psi;[a,t])$. Additivity of variation gives,
+for $a\le s\le t\le b$,
+\[
+ |\psi(t)-\psi(s)|\le\operatorname{Var}(\psi;[s,t])=v(t)-v(s).
+\]
+Consequently the rule $g(v(t))=\psi(t)$ defines a well-defined
+$1$-Lipschitz map on $A=v([a,b])\subset[0,V]$. The set $A$ need not
+be an interval because $\psi$ need not be continuous. Extend $g$
+uniquely by continuity to $\overline A$. Since $0,V\in A$, every
+component $(\alpha,\beta)$ of $[0,V]\setminus\overline A$ has
+endpoints in $\overline A$. On this interval define
+\[
+ g(u)=\frac{\beta-u}{\beta-\alpha}g(\alpha)
+        +\frac{u-\alpha}{\beta-\alpha}g(\beta).
+\]
+Each inserted segment is parametrized with speed at most one.
+The resulting map on $[0,V]$ is globally $1$-Lipschitz. Indeed, for
+points in the same inserted interval this is immediate. For points
+$u<w$ in different intervals, join $u$ to the next endpoint in
+$\overline A$, use the Lipschitz estimate on $\overline A$, and then
+join the last endpoint to $w$. The three parameter lengths add to
+$w-u$. The same argument covers points already in $\overline A$.
+
+Thus $g$ is continuous, its image $\Gamma$ contains every $\psi(t)$,
+and every partition satisfies
+\[
+ \sum_i|g(u_i)-g(u_{i-1})|\le\sum_i(u_i-u_{i-1})=V.
+\]
+It is therefore a possibly self-intersecting rectifiable curve of
+length at most $V$. Lipschitz distortion of Hausdorff measure gives
+\[
+ \mathcal H^1(\psi([a,b]))\le\mathcal H^1(\Gamma)
+ \le\mathcal H^1([0,V])=V<\infty.
+\]
+If $V=0$, use the constant curve.
+
+\exercise{3.2}{Connectedness and the topologist's sine continuum}
+Suppose an arcwise connected set $E$ were the disjoint union of two
+nonempty relatively open sets $U$ and $W$. An arc in $E$ joining a
+point of $U$ to a point of $W$ would have a parametrization whose
+inverse images of $U$ and $W$ separate its parameter interval. This
+contradicts connectedness of an interval. Hence $E$ is connected.
+
+For the converse failure, take
+\[
+ T=\{(x,\sin(1/x)):0<x\le1\}\cup(\{0\}\times[-1,1]).
+\]
+The graph over $(0,1]$ is connected as a continuous image of an
+interval, and $T$ is its closure. Thus $T$ is connected. It is also
+closed and bounded, hence compact, so it is a continuum.
+
+There is no continuous path in $T$ from $(0,0)$ to
+$(1,\sin1)$. To see this, suppose $\gamma(t)=(x(t),y(t))$ were such
+a path on $[0,1]$, and let $t_0$ be the last time when $x(t)=0$.
+This time exists by compactness, and $t_0<1$. For $t>t_0$ we have
+$x(t)>0$ and $y(t)=\sin(1/x(t))$. On every interval
+$(t_0,t_0+\varepsilon)$ the continuous function $x$ assumes all
+sufficiently small positive values. Some of these values make
+$\sin(1/x)=1$, and others make it $-1$. We can therefore find two
+sequences tending to $t_0$ on which $y$ equals $1$ and $-1$,
+respectively, contradicting continuity at $t_0$. In particular, $T$
+is not arcwise connected. This is consistent with Lemma~3.12,
+whose finite $\mathcal H^1$ hypothesis is essential.
+
+\exercise{3.3}{The Hausdorff distance is a metric}
+For nonempty compact subsets $E,F$ of $\mathbb R^n$, the definition
+using closed parallel bodies is equivalent to
+\[
+ d_H(E,F)=\max\left\{\sup_{x\in E}\operatorname{dist}(x,F),
+                         \sup_{y\in F}\operatorname{dist}(y,E)\right\}.
+\]
+The two suprema are finite by boundedness. Nonnegativity and symmetry
+are immediate. If $d_H(E,F)=0$, every point of $E$ has distance zero
+from the closed set $F$, so $E\subset F$. Interchanging the sets
+proves equality. Conversely $d_H(E,E)=0$.
+
+For the triangle inequality, let $E,F,G$ be nonempty compact sets.
+For every $x\in E$ choose $y\in F$ realizing
+$|x-y|=\operatorname{dist}(x,F)$, which is possible by compactness.
+Then
+\[
+ \operatorname{dist}(x,G)
+ \le |x-y|+\operatorname{dist}(y,G)
+ \le d_H(E,F)+d_H(F,G).
+\]
+Taking the supremum over $x\in E$ gives one directed estimate.
+The same argument with $E$ and $G$ interchanged gives the other,
+and hence
+\[
+ d_H(E,G)\le d_H(E,F)+d_H(F,G).
+\]
+This verifies the metric axioms on the collection specified in the book.
+The restriction to closed sets matters, since a set and its closure
+have Hausdorff distance zero.
+
+\exercise{3.4}{Unbounded length in a Hausdorff-convergent sequence}
+Let $E=[0,1]\times\{0\}$ and, for $j\ge1$, let
+\[
+ E_j=E\cup\bigcup_{k=1}^{j^2}
+       \left(\{k/j^2\}\times[0,1/j]\right).
+\]
+Each $E_j$ is a finite union of compact segments attached to the
+common base $E$, so it is a continuum. Since $E\subset E_j$ and
+the teeth have height $1/j$,
+\[
+ d_H(E_j,E)=1/j\longrightarrow0.
+\]
+Distinct teeth are disjoint, and each meets the base at a single point.
+These intersection points have zero $\mathcal H^1$-measure, whence
+\[
+ \mathcal H^1(E_j)=1+j^2\frac1j=1+j\longrightarrow\infty,
+ \qquad \mathcal H^1(E)=1.
+\]
+Thus the lower semicontinuity theorem for the length of continua
+cannot be strengthened to continuity.
+
+\begin{center}
+\begin{tikzpicture}[x=5.9cm,y=3.3cm,font=\small]
+ \foreach \j/\shift in {3/0,7/1.4}{
+  \begin{scope}[shift={(\shift,0)}]
+   \pgfmathtruncatemacro{\teeth}{\j*\j}
+   \draw[teal,very thick] (0,0)--(1,0);
+   \foreach \k in {1,...,\teeth}{
+    \draw[ink,line width=.35pt] ({\k/\teeth},0)--({\k/\teeth},{1/\j});
+   }
+   \draw[ink] (0,-.015)--(0,.015);
+   \node[below] at (0,0) {$0$};
+   \node[below] at (1,0) {$1$};
+   \draw[<->,gold] (1.055,0)--(1.055,{1/\j})
+     node[midway,right] {$1/\j$};
+   \node[ink] at (.5,.49) {$E_{\j}$};
+  \end{scope}
+ }
+\end{tikzpicture}
+
+{\small The combs for $j=3$ and $j=7$, drawn at the same scales.
+The base is $E$, and $E_j$ has $j^2$ teeth of height $1/j$.}
+\end{center}
+
+\exercise{3.5}{Approximating a finite-length continuum by trees}
+Put $L=\mathcal H^1(E)$. If $L=0$, Lemma~3.4 makes $E$ a singleton,
+and the assertions are immediate. Suppose $L>0$. By Lemma~3.12,
+any two points of $E$ can be joined by an arc in $E$. Every such arc is
+rectifiable by Lemma~3.2.
+
+Choose a root $p\in E$ and a countable dense sequence in $E$. Starting
+with $F_0=\{p\}$, join each successive point not already in $F_{j-1}$
+to $F_{j-1}$ by an arc $\Gamma_j\subset E$ which meets $F_{j-1}$
+only at its terminal point. Such an arc is obtained by stopping a
+joining arc at its first intersection with $F_{j-1}$. If the point
+is already present, take $\Gamma_j=\varnothing$ and leave the tree unchanged. Each $F_j$ is a finite
+tree, and $G=\bigcup_jF_j$ is dense in $E$. The added arcs are disjoint
+apart from endpoints, so
+\[
+ \sum_j\mathcal H^1(\Gamma_j)=\mathcal H^1(G)\le L,
+ \qquad T_N:=\mathcal H^1(G\setminus F_N)\longrightarrow0.
+\]
+
+We verify that the remaining set $E\setminus G$ is null, as in the
+proof of Lemma~3.13. Fix $N$ and $\delta>0$. Around each
+$x\in E\setminus G$ consider arbitrarily small balls $B_r(x)$ with
+$r<\delta/10$ and $r<\operatorname{dist}(x,F_N)$. By density, some
+$y\in G$ lies within $r/2$ of $x$. The path in $G$ from $y$ to the
+root exits $B_r(x)$, and its portion up to the first exit has length
+at least $r/2$. Since the ball avoids $F_N$,
+\[
+ \mathcal H^1\bigl((G\setminus F_N)\cap B_r(x)\bigr)\ge r/2.
+\]
+The $5r$ covering lemma selects disjoint such balls $B_{r_i}(x_i)$
+whose fivefold enlargements cover $E\setminus G$. Hence
+\[
+ \mathcal H^1_\delta(E\setminus G)
+ \le\sum_i10r_i
+ \le20\sum_i\mathcal H^1\bigl((G\setminus F_N)\cap B_{r_i}(x_i)\bigr)
+ \le20T_N.
+\]
+First let $\delta\downarrow0$, then $N\to\infty$. This gives
+$\mathcal H^1(E\setminus G)=0$ and therefore
+$\mathcal H^1(E\setminus F_N)=T_N\to0$, proving the first assertion.
+
+\smallhead{A curve of length at most twice the measure}
+The trees $F_N$ converge to $E$ in the Hausdorff metric. Indeed, a
+path from $x\in E$ to $F_N$, stopped at its first intersection with
+$F_N$, shows that
+\[
+ \operatorname{dist}(x,F_N)\le\mathcal H^1(E\setminus F_N).
+\]
+Traverse each edge of the finite tree $F_N$ twice, once in each
+direction, starting and ending at the root. Parametrizing the resulting
+walk at constant speed on $[0,1]$ gives a surjection
+$\gamma_N:[0,1]\to F_N$ with Lipschitz constant
+$2\mathcal H^1(F_N)\le2L$. Arzel\`a--Ascoli gives a uniformly
+convergent subsequence with limit $\gamma:[0,1]\to E$, still
+$2L$-Lipschitz. Hausdorff convergence of the ranges implies
+$\gamma([0,1])=E$. For example, if $x_N\in F_N$ tends to $x\in E$,
+write $x_N=\gamma_N(t_N)$ and pass to a subsequence with $t_N\to t$.
+Then $\gamma(t)=x$. Finally, every partition of $[0,1]$ has total
+chord length at most $2L$, so the length of this possibly
+self-intersecting curve is at most $2\mathcal H^1(E)$.
+
+\exercise{3.6}{Uniformly small intersections with thin neighbourhoods}
+Write $\nu=\mathcal H^1\!\restriction E$, a finite measure. Suppose
+the assertion fails for some $\varepsilon,c>0$. There are
+$\delta_j\downarrow0$ and continua $F_j$ such that
+\[
+ \mathcal H^1(F_j)<c,
+ \qquad \nu([F_j]_{\delta_j})\ge\varepsilon.
+\]
+Choose $R$ with $\nu(\mathbb R^2\setminus B_R(0))<\varepsilon/2$.
+For large $j$, the set $[F_j]_{\delta_j}$ meets $B_R(0)$, so $F_j$
+meets $B_{R+1}(0)$. Lemma~3.4 gives
+$\operatorname{diam}F_j\le\mathcal H^1(F_j)<c$, whence all these
+continua lie in the fixed ball $B_{R+c+1}(0)$.
+
+By Blaschke selection and Theorem~3.18, a subsequence converges in
+the Hausdorff metric to a continuum $F$ with $\mathcal H^1(F)\le c$.
+Theorem~3.14 covers $F$, apart from a null set, by countably many
+rectifiable curves. Since $E$ is irregular, Theorem~3.25 says that
+it meets every such curve in a null set. Thus $\nu(F)=0$.
+If $\eta_j=\delta_j+d_H(F_j,F)$, then $\eta_j\to0$ and
+\[
+ [F_j]_{\delta_j}\subset[F]_{\eta_j}.
+\]
+For every $\rho>0$ the right side is eventually contained in $[F]_\rho$.
+Since these closed neighbourhoods decrease to $F$, finiteness of $\nu$
+and continuity from above imply
+\[
+ \limsup_j\nu([F_j]_{\delta_j})
+ \le\lim_{\rho\downarrow0}\nu([F]_\rho)=\nu(F)=0.
+\]
+This contradicts the fixed lower bound $\varepsilon$.
+
+\exercise{3.7}{A compact set of dimension two containing no regular 1-set}
+We construct a compact Lebesgue-null set $A\subset[0,1]$ of dimension
+one and set $F=A\times A$. Use the binary digit description
+\[
+ A=\left\{\sum_{j=1}^{\infty}a_j2^{-j}:
+ a_j\in\{0,1\},\ a_j=0\text{ whenever }j\text{ is a square}\right\}.
+\]
+This is compact, since the digit space is compact and the displayed
+series defines a continuous map. Put $q(k)=\lfloor\sqrt{k}\rfloor$.
+There are $2^{k-q(k)}$ admissible prefixes of length $k$, so $A$ is
+covered by that many intervals of length $2^{-k}$. Consequently
+$\mathcal L^1(A)\le2^{-q(k)}\to0$.
+
+Give each unrestricted digit probability $1/2$, independently, and let
+$\mu$ be the resulting probability measure on $A$. Every dyadic
+interval of length $2^{-k}$ has mass at most $2^{-k+q(k)}$.
+Endpoint ambiguities cause no difficulty, since $\mu$ has no atoms.
+An interval $I$ with $2^{-k-1}<|I|\le2^{-k}$ meets at most three
+such intervals. For every $0<t<1$,
+\[
+ \mu(I)\le3\,2^{-k+q(k)}\le C_t|I|^t,
+\]
+because $q(k)-(1-t)k$ is bounded above. The product probability measure
+$\mu\times\mu$ therefore satisfies
+\[
+ (\mu\times\mu)(B_r(z))\le C_t^2(2r)^{2t}.
+\]
+The mass distribution principle gives $\dim_HF\ge2t$ for all $t<1$.
+As $F\subset\mathbb R^2$, this proves $\dim_HF=2$.
+
+\smallhead{Why every rectifiable curve meets $F$ in length zero}
+Let $\gamma:[0,L]\to\mathbb R^2$ be an arc-length parametrization
+of a rectifiable curve. It is Lipschitz and
+$|\gamma'(u)|=1$ for almost every $u$. We use the elementary fact that
+if $h$ is a real Lipschitz function and $A$ is Lebesgue-null, then
+\[
+ h'(u)=0\quad\text{for almost every }u\in h^{-1}(A).
+\]
+For completeness, where $h'(u)\ne0$ there are integers $m,k$ such that
+$|h(v)-h(u)|\ge |v-u|/m$ whenever $|v-u|<1/k$.
+Group these points according to $m,k$ and intersect with countably
+many intervals of length less than $1/k$. On each resulting subset,
+$h$ has an $m$-Lipschitz inverse. If its image lies in the null set $A$,
+that subset is null. Countable union proves the fact.
+
+Apply this fact to both coordinates of $\gamma$ on
+$T=\gamma^{-1}(A\times A)$. Both coordinate derivatives vanish almost
+everywhere on $T$, whereas $|\gamma'|=1$ almost everywhere on
+$[0,L]$. Thus $\mathcal L^1(T)=0$ and
+$\mathcal H^1(\gamma(T))=0$ by Lipschitz invariance of null sets.
+Therefore $F$ meets every rectifiable curve in length zero.
+Any 1-set $E\subset F$ is consequently a $Z$-set in the book's
+terminology, and Theorem~3.23 makes it irregular, as required.
+
+\exercise{3.8}{A totally disconnected regular 1-set}
+Let $C\subset[0,1]$ be the Smith--Volterra Cantor set. At stage $k$
+remove from the centre of each of the $2^{k-1}$ remaining intervals
+an open interval of length $4^{-k}$. The total removed length is
+\[
+ \sum_{k=1}^{\infty}2^{k-1}4^{-k}=\frac12,
+ \qquad \mathcal L^1(C)=\frac12.
+\]
+The lengths of the component intervals tend to zero. Thus $C$ is
+compact and totally disconnected. Put $E=C\times\{0\}$.
+Then $E$ is totally disconnected and
+$\mathcal H^1(E)=\mathcal L^1(C)=1/2$. At almost every $x\in C$,
+the one-dimensional Lebesgue density theorem gives
+\[
+ \lim_{r\downarrow0}
+ \frac{\mathcal H^1(E\cap B_r((x,0)))}{2r}
+ =\lim_{r\downarrow0}
+ \frac{\mathcal L^1(C\cap[x-r,x+r])}{2r}=1.
+\]
+Hence $E$ is a regular 1-set. This shows that total disconnectedness
+alone does not imply irregularity.
+
+\chapterstart{4}{Structure of sets of non-integral dimension}
+\exercise{4.1}{An explicit bound for the lower spherical density}
+Put
+\[
+ K_s=\left(1+2^{s/(s-1)}\right)^{s-1},\qquad 0<s<1.
+\]
+We show that $\underline D^s(E,x)\le K_s$ for almost every $x\in E$.
+Suppose instead that the set where the lower density exceeds $K_s$
+has positive measure. By uniformization and inner regularity, there
+are $a>K_s$, $\rho>0$, and a compact set $F\subset E$ of positive
+$\mathcal H^s$-measure such that
+\[
+ \mathcal H^s(E\cap B_t(x))\ge a(2t)^s
+ \qquad(x\in F,\ 0<t<\rho).
+\]
+Choose an accumulation point $y\in F$ at which
+$\overline D^s(E,y)\le1$, using Corollary~2.5. Such a point exists
+because $\mathcal H^s$ has no atoms and $\mathcal H^s(F)>0$.
+There are distinct $x_j\in F$ with $r_j=|x_j-y|\downarrow0$.
+
+Fix $0<\eta<1$. The balls $B_{(1-\eta)r_j}(y)$ and
+$B_{\eta r_j}(x_j)$ meet in at most one point, hence their intersection
+has zero $\mathcal H^s$-measure. Their union lies in
+$B_{(1+\eta)r_j}(y)$. Consequently, for all sufficiently large $j$,
+\[
+ a\bigl((1-\eta)^s+\eta^s\bigr)
+ \le \frac{\mathcal H^s(E\cap B_{(1+\eta)r_j}(y))}{(2r_j)^s}.
+\]
+Taking the upper limit on the right gives
+\[
+ a\le \frac{(1+\eta)^s}{(1-\eta)^s+\eta^s}.
+\]
+\begin{center}
+\begin{tikzpicture}[x=2.1cm,y=2.1cm,font=\small]
+ \draw[ink!55,dashed] (0,0) circle (1.22);
+ \filldraw[fill=teal!10,draw=teal,thick] (0,0) circle (.78);
+ \filldraw[fill=gold!15,draw=gold,thick] (1,0) circle (.22);
+ \draw[ink] (0,0)--(1,0);
+ \fill[ink] (0,0) circle (.018) (1,0) circle (.018);
+ \node[below left] at (0,0) {$y$};
+ \node[below right] at (1,0) {$x$};
+ \node[above] at (.5,0) {$r$};
+ \node[teal] at (-.08,.4) {$(1-\eta)r$};
+ \node[gold,above right] at (1.10,.17) {$\eta r$};
+ \node[ink!75,above] at (0,1.22) {enclosing radius $(1+\eta)r$};
+\end{tikzpicture}
+\end{center}
+
+Write $t=\eta/(1-\eta)$. The right-hand expression becomes
+$(1+2t)^s/(1+t^s)$. Its derivative has the sign of
+$2-t^{s-1}$, so its minimum occurs at
+$t=2^{1/(s-1)}$. At this value $2t=t^s$ and the minimum equals
+\[
+ (1+t^s)^{s-1}=K_s.
+\]
+This contradicts $a>K_s$ and proves the required bound. In particular,
+$K_s<1$, giving a quantitative form of irregularity in this range.
+
+\exercise{4.2}{Open and closed hemispheres}
+Write $\mu=\mathcal H^s\!\restriction E$ and, for a fixed unit vector
+$\theta$, set
+\[
+ H_r^+(x)=\{z:|z-x|\le r,\ (z-x)\cdot\theta>0\}.
+\]
+We use the extremal-point argument in the proof of Theorem~4.4.
+For an open hemisphere the required disjointness remains valid all
+the way to aperture $\pi/2$.
+
+Suppose that the lower hemispherical density is positive on a set
+of positive $\mu$-measure. There exist $\alpha,\rho_0>0$ and a compact
+$F\subset E$ of positive measure such that
+\[
+ \mu(H_r^+(x))\ge\alpha r^s
+ \qquad(x\in F,\ 0<r<\rho_0).
+\]
+The sets used in this uniformization are measurable. Integration of
+the indicator of $H_r^+(x)$ makes its mass Borel in $x$, and radii may
+be restricted to rational values by continuity from above.
+By Corollaries~2.5 and~2.6 choose $y\in F$ for which
+\[
+ c=\limsup_{r\downarrow0}\frac{\mu(B_r(y))}{r^s}
+ \quad\text{satisfies }0<c<\infty,\qquad
+ \mu((E\setminus F)\cap B_r(y))=o(r^s).
+\]
+Given $\varepsilon>0$, choose $\rho_1<\rho_0$ so that for $0<r<\rho_1$
+\[
+ \mu(B_r(y))\le(c+\varepsilon)r^s,\qquad
+ \mu((E\setminus F)\cap B_r(y))\le\varepsilon r^s.
+\]
+Choose $0<\rho<\rho_1/2$ with
+$\mu(B_\rho(y))\ge(c-\varepsilon)\rho^s$. A point
+$x\in F\cap B_\rho(y)$ maximizing $x\cdot\theta$ exists by compactness.
+The sets $F\cap B_\rho(y)$ and $F\cap H_r^+(x)$ are disjoint, and
+both lie in $B_{\rho+r}(y)$. For $0<r<\rho$ this gives
+\[
+ (c-2\varepsilon)\rho^s+\alpha r^s
+ \le(c+2\varepsilon)(\rho+r)^s.
+\]
+For each fixed $0<\gamma<1$, put $r=\gamma\rho$ and let
+$\varepsilon\downarrow0$. We obtain
+\[
+ \alpha\gamma^s\le c\bigl((1+\gamma)^s-1\bigr)
+ \le cs\gamma.
+\]
+This is impossible for sufficiently small $\gamma$, since $s<1$.
+Therefore
+\[
+ \liminf_{r\downarrow0}\frac{\mu(H_r^+(x))}{(2r)^s}=0
+ \quad\text{for almost every }x\in E.
+\]
+
+\smallhead{Why the boundary must be excluded}
+For any $0<s<1$, put $q=2^{-1/s}<1/2$ and let $C_q\subset[0,1]$
+be the two-interval Cantor set with contraction ratio $q$.
+Theorem~1.15 gives $\mathcal H^s(C_q)=1$.
+Take $E=C_q\times\{0\}\subset\mathbb R^2$ and $\theta=(0,1)$.
+For each $x\in E$ and $0<r<1$, choose $k$ with
+$q^k\le r<q^{k-1}$. The level-$k$ cylinder containing $x$ lies in
+$B_r(x)$ and has measure $q^{ks}$. Hence
+\[
+ \frac{\mathcal H^s(E\cap B_r(x))}{(2r)^s}
+ \ge\left(\frac q2\right)^s>0.
+\]
+The closed upper hemisphere contains all of $E\cap B_r(x)$ because
+$E$ lies on its boundary hyperplane. Its lower density is therefore
+positive at every point of $E$. The open hemisphere contains none of $E$.
+
+\exercise{4.3}{Nonintegral-dimensional sets on a smooth surface}
+We use the classical isothermal-coordinate theorem for smooth surfaces.
+It states that a smooth surface $M\subset\mathbb R^3$ has local
+parametrizations $\psi:U\subset\mathbb R^2\to M$ satisfying
+\[
+ D\psi(u)^T D\psi(u)=\lambda(u)^2 I_2,\qquad\lambda(u)>0.
+\]
+Thus $D\psi(u)$ is a similarity from the parameter plane to the tangent
+plane at every point of a fixed chart. A reference for this theorem is
+S.-S.~Chern, \emph{An elementary proof of the existence of isothermal
+parameters on a surface}, Proc. Amer. Math. Soc. \textbf{6} (1955),
+771--782, \href{https://doi.org/10.2307/2032933}{doi:10.2307/2032933}.
+
+\smallhead{Density preservation in an isothermal chart}
+Restrict a chart to a sufficiently small compact disc $D\Subset U$,
+on which both the parametrization and its inverse are Lipschitz.
+Let $A\subset D$ be $\mathcal H^s$-measurable and fix $u\in D$.
+For every $\varepsilon\in(0,\lambda(u))$, the continuity of $D\psi$
+gives, in a sufficiently small neighbourhood of $u$,
+\[
+ (\lambda(u)-\varepsilon)|v-w|
+ \le|\psi(v)-\psi(w)|
+ \le(\lambda(u)+\varepsilon)|v-w|.
+\]
+Continuity of the inverse on $\psi(D)$ excludes remote preimages
+from sufficiently small balls about $\psi(u)$. Combining the preceding
+inequality with Lipschitz distortion of Hausdorff measure gives
+\begin{align*}
+ &(\lambda(u)-\varepsilon)^s
+ \mathcal H^s\bigl(A\cap B_{r/(\lambda(u)+\varepsilon)}(u)\bigr)\\
+ &\quad\le\mathcal H^s\bigl(\psi(A)\cap B_r(\psi(u))\bigr)\\
+ &\quad\le(\lambda(u)+\varepsilon)^s
+ \mathcal H^s\bigl(A\cap B_{r/(\lambda(u)-\varepsilon)}(u)\bigr)
+\end{align*}
+for all sufficiently small $r$. Divide by $(2r)^s$, take either
+upper or lower limits, and then let $\varepsilon\downarrow0$.
+Both spherical densities of $A$ at $u$ equal the corresponding
+densities of $\psi(A)$ at $\psi(u)$. This argument uses the
+similarity of the derivative explicitly.
+
+\smallhead{Reduction to the planar theorem}
+Choose countably many such compact chart discs $D_j$ whose images
+cover $M$, and put
+\[
+ E_j=E\cap\psi_j(D_j),\qquad A_j=\psi_j^{-1}(E_j).
+\]
+Bi-Lipschitz distortion implies $\mathcal H^s(A_j)<\infty$.
+If $\mathcal H^s(E_j)=0$, discard that piece. Every remaining $A_j$
+is a plane $s$-set. A smooth surface has Hausdorff dimension at most
+two by its countable Lipschitz charts, so the only nonintegral
+possibilities are $0<s<1$ and $1<s<2$. By Theorem~4.11, $A_j$ is
+irregular. The density identity just proved and preservation of null
+sets under $\psi_j$ show that $E_j$ is irregular as well.
+Finally, Corollary~2.6 gives
+\[
+ \mathcal H^s((E\setminus E_j)\cap B_r(x))=o(r^s)
+ \quad\text{for almost every }x\in E_j.
+\]
+Hence the upper and lower densities of $E$ and $E_j$ agree at almost
+every point of $E_j$. The countable covering by the $E_j$ proves
+that $E$ is irregular whenever $s$ is not an integer.
+
+\chapterstart{5}{Comparable net measures}
+\exercise{5.1}{The product of an s-set and an interval}
+Let $I=[0,1]$ and initially assume $0<s\le1$. Corollary~5.9 gives
+\[
+ \mathcal H^{s+1}(E\times I)
+ \ge b\,\mathcal H^s(E)\mathcal H^1(I)
+ =b\,\mathcal H^s(E)>0.
+\]
+For the upper bound, cover $E$ by intervals $J_i$ of positive lengths
+$d_i<\delta<1$, with
+$\sum_i d_i^s\le\mathcal H^s(E)+\varepsilon$.
+The rectangle $J_i\times I$ is covered by at most
+$\lceil1/d_i\rceil\le2/d_i$ squares of side $d_i$. Each square has
+diameter $\sqrt2\,d_i$, so
+\[
+ \mathcal H^{s+1}_{\sqrt2\delta}(E\times I)
+ \le\sum_i\frac2{d_i}(\sqrt2\,d_i)^{s+1}
+ \le2^{(s+3)/2}\bigl(\mathcal H^s(E)+\varepsilon\bigr).
+\]
+Let $\delta$ and $\varepsilon$ decrease to zero. This proves finiteness
+without requiring $E$ to be bounded.
+
+We must also check measurability, since the hypothesis allows
+$\mathcal H^s$-measurable sets which are not Borel. Choose a Borel hull
+$G\supset E$ with $\mathcal H^s(G\setminus E)=0$. The same covering
+argument gives $\mathcal H^{s+1}((G\setminus E)\times I)=0$.
+Thus $E\times I$ differs from the Borel set $G\times I$ by a null
+set and is $\mathcal H^{s+1}$-measurable. It is therefore an
+$(s+1)$-set. If $s=0$, then $E$ is a nonempty finite set and its
+product with $I$ is a finite disjoint union of unit segments, which
+proves the assertion directly.
+
+\exercise{5.2}{The integrated section inequality}
+Identify a vertical section with
+$E_x=\{y:(x,y)\in E\}$, and let $b=b(s,t)>0$ be the constant in
+Theorem~5.8. We prove
+\[
+ \boxed{\mathcal H^{s+t}(E)\ge
+ b\int_{\mathbb R}\mathcal H^t(E_x)\,d\mathcal H^s(x).}
+\]
+Put $f(x)=\mathcal H^t(E_x)$. Take a nonnegative simple function
+$g=\sum_{i=1}^m c_i\mathbf1_{A_i}\le f$, where the sets $A_i$ are
+pairwise disjoint and $c_i>0$. Choose these sets in the
+$\sigma$-algebra generated by analytic sets. The measurability
+justification below guarantees that such simple functions increase
+to $f$. Their lifted sets
+\[
+ E^{(i)}=E\cap(A_i\times\mathbb R)
+\]
+are $\mathcal H^{s+t}$-measurable and pairwise disjoint. Indeed,
+products of analytic sets with $\mathbb R$ are analytic, and every
+analytic set is Hausdorff-measurable. For $x\in A_i$ the section
+$E^{(i)}_x$ equals $E_x$ and has measure at least $c_i$. Apply
+Theorem~5.8 with any constant less than $c_i$ and then take its limit
+to obtain
+\[
+ \mathcal H^{s+t}(E^{(i)})\ge b c_i\mathcal H^s(A_i).
+\]
+Finite additivity and monotonicity now give
+\[
+ \mathcal H^{s+t}(E)\ge
+ \sum_{i=1}^m\mathcal H^{s+t}(E^{(i)})
+ \ge b\sum_{i=1}^m c_i\mathcal H^s(A_i)
+ =b\int g\,d\mathcal H^s.
+\]
+Taking increasing simple approximations proves the desired inequality.
+
+\smallhead{Why the integrand is measurable}
+This point requires care because fractional Hausdorff measure on
+$\mathbb R$ is generally not $\sigma$-finite. A theorem of Dellacherie
+states that, for analytic subsets of a product of Polish spaces,
+$x\mapsto\mathcal H^t(E_x)$ is measurable with respect to the
+$\sigma$-algebra generated by analytic sets. A precise reference is
+P.~Mattila and R.~D.~Mauldin, \emph{Measure and dimension functions:
+measurability and densities}, Math. Proc. Cambridge Philos. Soc.
+\textbf{121} (1997), 81--100, Remark~6.2. The discussion following Theorem~1.5 of the textbook
+then gives $\mathcal H^s$-measurability. This establishes the ordinary
+integral in the displayed statement for every Borel $E$.
+
+For the substantive case $\mathcal H^{s+t}(E)<\infty$, the following
+argument proves the needed measurability using the textbook alone.
+Choose increasing compact sets $K_j\subset E$ such that
+$N=E\setminus\bigcup_jK_j$ has zero $\mathcal H^{s+t}$-measure.
+For each $a>0$, Theorem~5.8 applied to $N$ and
+$A_a=\{x:\mathcal H^t(N_x)>a\}$ gives $\mathcal H^s(A_a)=0$.
+Hence $\mathcal H^t(N_x)=0$ outside a null set.
+For a compact $K$, the function $x\mapsto\mathcal H^t(K_x)$ is Borel.
+To see this, for each scale use finite covers of $K_x$ by open
+intervals with rational endpoints. The condition that a specified
+finite collection covers $K_x$ is open in $x$, by compactness of $K$.
+The infima of the corresponding covering costs are measurable, and
+letting the scale decrease to zero gives the claim. Consequently
+\[
+ \mathcal H^t(E_x)=\lim_{j\to\infty}\mathcal H^t((K_j)_x)
+ \quad\text{for }\mathcal H^s\text{-almost all }x.
+\]
+One may thus prove the inequality first for the compact $K_j$ by the
+simple-function argument and then use monotone convergence. This also
+shows directly that no finiteness assumption on the base measure is
+being hidden in an appeal to Fubini's theorem.
+
+\exercise{5.3}{The difference set under equal-length covering bounds}
+At a construction stage choose the stated cover by $N_j$ intervals of
+a common positive length $\ell_j\le\delta_j$, where
+$\delta_j\downarrow0$ and
+\[
+ N_j\ell_j^s\le c.
+\]
+Since $E\subset E_j$, the products of these intervals cover
+$E\times E$ by $N_j^2$ squares of diameter $\sqrt2\,\ell_j$.
+It follows that
+\[
+ \mathcal H^{2s}_{\sqrt2\ell_j}(E\times E)
+ \le N_j^2(\sqrt2\,\ell_j)^{2s}
+ \le2^s c^2.
+\]
+Thus $\mathcal H^{2s}(E\times E)\le2^s c^2<\infty$.
+The map $q(x,y)=x-y$ is $\sqrt2$-Lipschitz and has image
+$F=E-E$. Lipschitz distortion of Hausdorff measure gives
+\[
+ \mathcal H^{2s}(F)\le 2^s\mathcal H^{2s}(E\times E)
+ \le2^{2s}c^2.
+\]
+Since $E$ is an $s$-set, $\dim_HE=s$, and therefore
+\[
+ \dim_H(E-E)\le\min\{1,2s\}\le2\dim_HE.
+\]
+The equal-length covers are used to control the product at the same
+scales. A Hausdorff-dimension bound for each factor alone would not
+supply this upper bound, as Theorem~5.11 illustrates.
+
+\exercise{5.4}{A full-measure set containing no positive product}
+The complement of $G$ is
+\[
+ \mathbb R^2\setminus G
+ =\bigcup_{q\in\mathbb Q}\{(x,y):y-x=q\}.
+\]
+Each set in this countable union is a line and has zero plane
+Lebesgue measure. Thus $G$ is Borel and has full plane measure.
+Suppose that $A\times B\subset G$, with $A$ and $B$ Lebesgue
+measurable and both of positive measure. Exercise~1.7 implies that
+$B-A$ contains a nonempty open interval. Choose a rational number
+$q$ in that interval and points $a\in A$, $b\in B$ with $b-a=q$.
+Then $(a,b)\in A\times B$ but $(a,b)\notin G$, a contradiction.
+
+\chapterstart{6}{Projection properties}
+\exercise{6.1}{Subadditivity of capacity and its measurability qualification}
+\smallhead{A qualification for the book's inner capacity}
+For compact sets the book defines $C_t(K)$ using probability measures
+supported on $K$, with energy
+\[
+ I_t(\mu)=\iint |x-y|^{-t}\,d\mu(x)\,d\mu(y),
+ \qquad C_t(K)=\sup_{\mu(K)=1} I_t(\mu)^{-1}.
+\]
+For arbitrary sets it then takes the supremum of $C_t(K)$ over compact
+subsets. With this \emph{inner} definition, the printed subadditivity
+assertion needs a measurability hypothesis. We first prove the requested
+inequality for Borel sets, and then explain the failure for arbitrary sets.
+Throughout, $t>0$ and $1/\infty=0$.
+
+\smallhead{Subadditivity for Borel sets}
+We will use the following consequence of inner regularity. If a finite
+Borel measure $\nu$ is concentrated on a Borel set $A$ and has finite
+energy, then
+\[
+ \nu(A)^2\le C_t(A)I_t(\nu).                                      \tag{6.1a}
+\]
+Indeed, choose compact $K_j\subset A$ with
+$\nu(K_j)\to\nu(A)$. Normalizing $\nu|_{K_j}$ gives
+$\nu(K_j)^2\le C_t(K_j)I_t(\nu|_{K_j})\le C_t(A)I_t(\nu)$,
+and then pass to the limit.
+
+Put $a=C_t(E)$ and $b=C_t(E')$. If either is infinite there is nothing
+to prove. Let $K\subset E\cup E'$ be compact and let $\mu$ be a
+probability measure supported on $K$ with finite energy. Split it into
+$\mu_1=\mu|_E$ and $\mu_2=\mu|_{K\setminus E}$, with masses $p$ and
+$1-p$. The kernel is nonnegative, so (6.1a) and Cauchy--Schwarz give
+\[
+ I_t(\mu)\ge I_t(\mu_1)+I_t(\mu_2)
+ \ge\frac{p^2}{a}+\frac{(1-p)^2}{b}
+ \ge\frac1{a+b}.
+\]
+If $a=0$, (6.1a) forces $p=0$, and the corresponding term is omitted.
+The same applies to $b=0$. If both vanish there can be no finite-energy
+probability measure on $K$. Taking the supremum first over $\mu$ and
+then over compact $K$ proves
+\[
+ \boxed{C_t(E\cup E')\le C_t(E)+C_t(E').}
+\]
+
+\smallhead{Strict inequality for disjoint compact sets}
+Take $0<t<1$, $E=[0,1]$ and $E'=[2,3]$ in $\mathbb R$. Write
+$a=C_t([0,1])$. The uniform probability measure on $[0,1]$ has energy
+$2/((1-t)(2-t))$, whereas every probability measure on that interval
+has energy at least $1$. Thus $0<a\le1$.
+For a finite-energy probability measure on $E\cup E'$ of masses $p,1-p$,
+all cross distances are at most $3$, giving
+\begin{align*}
+ I_t(\mu)
+ &\ge\frac{p^2+(1-p)^2}{a}+2\cdot3^{-t}p(1-p)\\
+ &\ge\frac1{2a}+\frac{3^{-t}}2.
+\end{align*}
+The last inequality uses $p(1-p)\le1/4$ and $a^{-1}>3^{-t}$.
+Consequently
+\[
+ C_t(E\cup E')\le\frac{2a}{1+3^{-t}a}<2a=C_t(E)+C_t(E').
+\]
+This also gives strict inequality for any $0<t<n$ in $\mathbb R^n$.
+Take two congruent disjoint balls, whose common capacity $a$ is positive
+by Theorem~6.4(a) and finite by boundedness. If $D$ is the diameter of
+their union, the same argument gives
+$C_t(E\cup E')\le2a/(1+D^{-t}a)<2a$.
+Thus additivity fails in the nontrivial range $0<t<n$.
+For $t\ge n$, Theorem~6.4(b) gives zero capacity for every compact
+subset of $\mathbb R^n$, so the book's inner capacity is identically zero.
+
+\smallhead{Why arbitrary sets cannot be allowed}
+Partition $[0,1]$ into two Bernstein sets $A,B$, meaning that each set
+meets every nonempty perfect subset of $[0,1]$. Such a partition can be
+constructed by enumerating the perfect subsets and choosing two previously
+unchosen points from each, assigning one to $A$ and one to $B$, and finally
+assigning all remaining points. There are at most continuum many perfect
+sets, each of cardinality continuum, so this transfinite selection is possible.
+Neither $A$ nor $B$ contains a nonempty perfect set. Every uncountable
+compact subset of $\mathbb R$ contains a nonempty perfect subset, so their
+compact subsets are all countable. A probability measure on a countable
+set has an atom, and hence infinite $t$-energy. Thus
+\[
+ C_t(A)=C_t(B)=0,
+ \qquad C_t(A\cup B)=C_t([0,1])>0\quad(0<t<1).
+\]
+This disproves the unrestricted formulation with definition (6.3).
+
+\exercise{6.2}{Poincare's integral-geometric length formula}
+Choose the unit normal $v_\theta=(-\sin\theta,\cos\theta)$ and write
+\[
+ L(t,\theta)=\{x:x\cdot v_\theta=t\},
+ \quad 0\le\theta<\pi,\quad t\in\mathbb R.
+\]
+The parameter $t$ is a \emph{signed} distance. This convention represents
+almost every unoriented line exactly once. Let
+$n(t,\theta)=\#(\Gamma\cap L(t,\theta))$, allowing the value infinity.
+The definition of a curve in Chapter~3 is injective. Thus an arc-length
+parametrization $\gamma:[0,L]\to\Gamma$ is injective and Lipschitz, with
+$|\gamma'(u)|=1$ almost everywhere and $L=\mathcal H^1(\Gamma)$.
+
+\smallhead{The one-dimensional counting identity}
+For a Lipschitz function $f:[0,L]\to\mathbb R$, one has
+\[
+ \int_{\mathbb R}\#f^{-1}(t)\,dt
+   =\operatorname{Var}(f)=\int_0^L|f'(u)|\,du.                 \tag{6.2a}
+\]
+Here is a useful elementary justification of the first equality. Choose
+nested partitions with dense union, and count the partition intervals whose
+endpoint values strictly straddle $t$. Outside the countable set of partition
+values, these counts increase under refinement. They converge to
+$\#f^{-1}(t)$ except possibly at endpoint values and values of local maxima
+or minima. The latter exceptional values form a countable set, since each
+is the maximum or minimum on some interval with rational endpoints.
+To verify the convergence, finitely many distinct nonexceptional preimages
+have disjoint neighbourhoods, each containing values on both sides of $t$.
+A sufficiently fine partition detects a crossing in every such neighbourhood.
+Conversely, each detected crossing contains a distinct preimage by the
+intermediate value theorem. The integral of a partition count is the sum
+of the absolute endpoint increments. Monotone convergence and the definition
+of variation prove the first equality. The second is the usual variation
+formula for absolutely continuous functions.
+
+Apply (6.2a) to $f_\theta(u)=\gamma(u)\cdot v_\theta$. Injectivity gives
+$\#f_\theta^{-1}(t)=n(t,\theta)$, and hence
+\[
+ \int_{\mathbb R}n(t,\theta)\,dt
+   =\int_0^L|\gamma'(u)\cdot v_\theta|\,du.
+\]
+The counting function is measurable. For instance, the condition that at
+least $q$ distinct parameter values lie on a line is a countable union of
+closed conditions obtained by requiring their mutual distances to be at
+least $1/j$ and using compactness of $[0,L]^q$.
+Tonelli's theorem is therefore applicable. Since a fixed vector $w$ satisfies
+$\int_0^\pi|w\cdot v_\theta|\,d\theta=2|w|$, we obtain
+\[
+ \boxed{L(\Gamma)=\frac12\int_0^\pi\int_{-\infty}^{\infty}
+                 n(t,\theta)\,dt\,d\theta.}
+\]
+For a parametrized path that retraces its image, the same calculation uses
+intersection multiplicity to recover the path length. The book's injective
+curve convention already ensures that simple point counting is appropriate.
+
+\exercise{6.3}{A noncollinear self-similar irregular 1-set}
+Number the columns and rows by $0,\ldots,k-1$, and let $j_i$ be the row
+chosen in column $i$. The construction is the compact invariant set
+\[
+ E=\bigcup_{i=0}^{k-1}S_i(E),\qquad
+ S_i(x,y)=\bigl((x+i)/k,(y+j_i)/k\bigr).
+\]
+Its horizontal projection is $[0,1]$, since every base-$k$ digit is allowed
+in the first coordinate. Conversely, at level $m$ it is covered by $k^m$
+squares of side $k^{-m}$. Consequently
+\[
+ 1\le\mathcal H^1(E)\le\sqrt2,
+\]
+so $E$ is a compact 1-set.
+
+\smallhead{A uniform obstruction to every tangent line}
+The fixed points $p_i=(i,j_i)/(k-1)$ belong to $E$. They are the images
+of the selected square centres under a single homothety and translation.
+The hypothesis therefore supplies three noncollinear fixed points,
+$p_{i_1},p_{i_2},p_{i_3}$. There is a number $\eta>0$ such that every
+line $\ell$ has distance at least $\eta$ from one of these three points.
+Indeed, otherwise a limiting line would contain all three. Equivalently,
+the triangle they span has strictly positive minimum width.
+
+Choose an integer $q$ with $\sqrt2\,k^{-q}<\eta/2$.
+The set $S_i^q(E)$ is contained in
+$B(p_i,\sqrt2\,k^{-q})$ and has measure
+$k^{-q}\mathcal H^1(E)$. Thus for every line $\ell$, one of the three
+sets $S_{i_a}^q(E)$ lies at distance at least $\eta/2$ from $\ell$.
+
+Fix $x\in E$ and any line $\ell$ through $x$. At every level $m$ choose
+an address word $w$ of length $m$ for which $x\in S_w(E)$.
+Apply the preceding observation to the inverse image $S_w^{-1}(\ell)$.
+It supplies a set
+\[
+ A_m=S_wS_{i_a}^q(E)\subset E\cap B(x,r_m),
+ \qquad r_m=\sqrt2\,k^{-m},
+\]
+with
+\[
+ \operatorname{dist}(A_m,\ell)\ge(\eta/2)k^{-m},
+ \qquad \mathcal H^1(A_m)=k^{-(m+q)}\mathcal H^1(E).
+\]
+Choose $0<\phi<\pi/2$ so that $\sin\phi<\eta/(2\sqrt2)$.
+Every point of $A_m$ lies outside the double cone of angle $\phi$ about
+$\ell$ with vertex $x$, while
+\[
+ r_m^{-1}\mathcal H^1(A_m)
+   =\frac{k^{-q}}{\sqrt2}\mathcal H^1(E)>0.
+\]
+Since $r_m\downarrow0$, the tangency condition (3.4) fails for $\ell$.
+This argument works at every $x$ and for every line. There are no tangents
+anywhere in $E$.
+
+\smallhead{Conclusion}
+If the regular part $R$ of $E$ had positive measure, Corollary~2.10 and
+Theorem~3.27 would give a tangent to $R$ at almost every point of $R$.
+Corollary~2.4, applied to $E\setminus R$, also gives
+$\mathcal H^1((E\setminus R)\cap B(x,r))=o(r)$ at almost every such point.
+A tangent to $R$ would then be a tangent to $E$, a contradiction.
+Thus the regular part is null and $E$ is an irregular 1-set.
+
+\begin{center}
+\begin{tikzpicture}[x=3.65cm,y=3.65cm,font=\small]
+ \begin{scope}[shift={(0,0)}]
+  \draw[ink!45,line width=.35pt] (0,0) rectangle (1,1);
+  \foreach \t in {1,2}{
+   \draw[ink!20,line width=.25pt] ({\t/3},0)--({\t/3},1);
+   \draw[ink!20,line width=.25pt] (0,{\t/3})--(1,{\t/3});
+  }
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({0/3},{0/3}) rectangle ({1/3},{1/3});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({1/3},{2/3}) rectangle ({2/3},{3/3});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({2/3},{0/3}) rectangle ({3/3},{1/3});
+  \fill[gold] ({(0+.5)/3},{(0+.5)/3}) circle[radius=1.2pt];
+  \fill[gold] ({(1+.5)/3},{(2+.5)/3}) circle[radius=1.2pt];
+  \fill[gold] ({(2+.5)/3},{(0+.5)/3}) circle[radius=1.2pt];
+  \node[ink,anchor=north] at (.5,-.06) {Stage 1};
+ \end{scope}
+ \begin{scope}[shift={(1.4,0)}]
+  \draw[ink!45,line width=.35pt] (0,0) rectangle (1,1);
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({0/9},{0/9}) rectangle ({1/9},{1/9});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({1/9},{2/9}) rectangle ({2/9},{3/9});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({2/9},{0/9}) rectangle ({3/9},{1/9});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({3/9},{6/9}) rectangle ({4/9},{7/9});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({4/9},{8/9}) rectangle ({5/9},{9/9});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({5/9},{6/9}) rectangle ({6/9},{7/9});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({6/9},{0/9}) rectangle ({7/9},{1/9});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({7/9},{2/9}) rectangle ({8/9},{3/9});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({8/9},{0/9}) rectangle ({9/9},{1/9});
+  \node[ink,anchor=north] at (.5,-.06) {Stage 2};
+ \end{scope}
+ \begin{scope}[shift={(2.8,0)}]
+  \draw[ink!45,line width=.35pt] (0,0) rectangle (1,1);
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({0/27},{0/27}) rectangle ({1/27},{1/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({1/27},{2/27}) rectangle ({2/27},{3/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({2/27},{0/27}) rectangle ({3/27},{1/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({3/27},{6/27}) rectangle ({4/27},{7/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({4/27},{8/27}) rectangle ({5/27},{9/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({5/27},{6/27}) rectangle ({6/27},{7/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({6/27},{0/27}) rectangle ({7/27},{1/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({7/27},{2/27}) rectangle ({8/27},{3/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({8/27},{0/27}) rectangle ({9/27},{1/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({9/27},{18/27}) rectangle ({10/27},{19/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({10/27},{20/27}) rectangle ({11/27},{21/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({11/27},{18/27}) rectangle ({12/27},{19/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({12/27},{24/27}) rectangle ({13/27},{25/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({13/27},{26/27}) rectangle ({14/27},{27/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({14/27},{24/27}) rectangle ({15/27},{25/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({15/27},{18/27}) rectangle ({16/27},{19/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({16/27},{20/27}) rectangle ({17/27},{21/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({17/27},{18/27}) rectangle ({18/27},{19/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({18/27},{0/27}) rectangle ({19/27},{1/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({19/27},{2/27}) rectangle ({20/27},{3/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({20/27},{0/27}) rectangle ({21/27},{1/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({21/27},{6/27}) rectangle ({22/27},{7/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({22/27},{8/27}) rectangle ({23/27},{9/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({23/27},{6/27}) rectangle ({24/27},{7/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({24/27},{0/27}) rectangle ({25/27},{1/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({25/27},{2/27}) rectangle ({26/27},{3/27});
+  \filldraw[fill=teal!20,draw=teal,line width=.35pt] ({26/27},{0/27}) rectangle ({27/27},{1/27});
+  \node[ink,anchor=north] at (.5,-.06) {Stage 3};
+ \end{scope}
+\end{tikzpicture}
+
+{\small A $k=3$ example with selected rows $(0,2,0)$, counted from the bottom.
+Each retained square is replaced by a scaled copy of the first stage.}
+\end{center}
+
+
+\smallhead{References for results beyond the textbook}
+M. Salo, \emph{Topics in Differential Geometry}, Theorem~4.2 (isothermal coordinates), p.~77. \href{https://users.jyu.fi/~salomi/teaching/aom2022/Topics_geometry_lectures.pdf}{Lecture notes}.
+
+P. Mattila and R. D. Mauldin, \emph{Measure and dimension functions\textemdash measurability and densities}, Remark~6.2, recording Dellacherie's theorem on the Hausdorff measures of sections. \href{https://sites.math.unt.edu/~mauldin/papers/no97.pdf}{Author's preprint}.
+
+\chapterstart{7}{Besicovitch and Kakeya sets}
+\exercise{7.1}{A moving needle in higher dimensions}
+Fix $\varepsilon>0$ and write $\mathbb R^n=\mathbb R^2\times
+\mathbb R^{n-2}$. By Theorem~7.6, choose a measurable planar set $K$
+with
+\[
+ \mathcal L^2(K)<2^{-(n-2)}\varepsilon
+\]
+in which a unit segment can be continuously reversed. Its direction
+passes through every unoriented planar direction during this motion.
+Set
+\[
+ E=K\times[-1,1]^{n-2}.
+\]
+Then $\mathcal L^n(E)=2^{n-2}\mathcal L^2(K)<\varepsilon$.
+We verify the motion requirement for directions outside the original plane.
+
+Let $v=(v_\parallel,v_\perp)$ be any unit vector. Choose the unit planar
+vector $u=v_\parallel/|v_\parallel|$ if this component is nonzero,
+and choose any $u$ otherwise. By the planar motion, reach a segment
+\[
+ I=\{c+tu:-1/2\le t\le1/2\}\subset K.
+\]
+If $v_\perp\ne0$, put $w=v_\perp/|v_\perp|$ and choose
+$\alpha\in[0,\pi/2]$ with
+$\cos\alpha=|v_\parallel|$ and $\sin\alpha=|v_\perp|$.
+Rotate the segment continuously through the family
+\[
+ I_\beta=\{(c+t\cos\beta\,u,\ t\sin\beta\,w):
+                       -1/2\le t\le1/2\},
+ \qquad 0\le\beta\le\alpha.
+\]
+Each planar projection is contained in $I$, and each remaining coordinate
+has absolute value at most $1/2$. Thus every $I_\beta$ lies in $E$.
+The final segment has direction $v$, with sign immaterial for an
+unoriented segment. If $v_\perp=0$, the planar motion already suffices.
+All these motions start from the same initial segment, so reversing and
+concatenating them permits movement between any two desired directions.
+The case $n=2$ is Theorem~7.6 itself.
+
+\exercise{7.2}{The dimension of a family of full lines}
+Assume $S\ne\varnothing$ and put $d=\dim_H S$. If $d=0$, one line
+already gives $\dim_H F\ge1$. We may therefore suppose $d>0$.
+Replace $F$ by a $G_\delta$ hull $G$ with
+$\dim_HG=\dim_HF$. Such a hull exists by the defining covers for
+Hausdorff measure, applied to a sequence of exponents decreasing to
+$\dim_HF$. This replacement allows us to retain the stated generality
+of an arbitrary, possibly nonmeasurable, set $F$.
+
+Parametrize nonvertical lines by
+\[
+ L(a,b)=\{(x,a+bx):x\in\mathbb R\},\qquad
+ A=\{(a,b):L(a,b)\subset G\}.
+\]
+The parameter set $A$ is Borel. Indeed, write $G=\bigcap_jO_j$ with
+$O_j$ open. For fixed $j,m$, the condition
+\[
+ \{(x,a+bx):|x|\le m\}\subset O_j
+\]
+is open in $(a,b)$, by compactness of the segment and continuous
+dependence on its parameters. Intersecting these conditions over
+$j,m\in\mathbb N$ gives $A$.
+
+The slope projection of $A$ contains
+$\{\tan\theta:\theta\in S,\ \theta\ne\pi/2\}$.
+Removing one direction does not change the positive dimension $d$.
+On a countable covering by intervals away from $\pi/2$, the slope
+map and its inverse are locally Lipschitz. Thus this slope set has
+dimension $d$, and
+\[
+ \dim_H A\ge d.
+\]
+By Theorem~6.8, for almost every $c\in\mathbb R$ the set
+\[
+ A_c=\{a+bc:(a,b)\in A\}
+\]
+has dimension $\min\{1,\dim_H A\}\ge d$. Here $A_c$ is a similarity
+image of the orthogonal projection of $A$ in direction $(1,c)$.
+The angular parametrization $c\mapsto\arctan c$ preserves null sets
+locally, so the projection theorem applies for almost every $c$.
+
+Each vertical section $G_c=\{y:(c,y)\in G\}$ contains $A_c$.
+For every $0<t<d$ we therefore have
+$\mathcal H^t(G_c)=\infty$ for almost every $c\in[0,1]$.
+Applying Theorem~5.8 with base exponent $1$, fibre exponent $t$,
+and any fixed positive lower bound for these section measures gives
+$\mathcal H^{1+t}(G)>0$. Hence
+\[
+ \dim_HF=\dim_HG\ge1+t.
+\]
+Letting $t\uparrow d$ proves
+\[
+ \boxed{\dim_HF\ge1+\dim_HS.}
+\]
+If $S$ is empty, the hypothesis imposes no restriction on $F$ and the
+assertion is understood with this vacuous case excluded.
+
+\exercise{7.3}{Distinct lines through every point of the horizontal axis}
+Let $A\subset[0,1]^2$ be the compact irregular 1-set constructed in
+Exercise~6.3, for example with $k=3$ and selected rows $(0,2,0)$.
+Its projection on the first coordinate is $[0,1]$. For each
+$(a,b)\in A$, use the dual line
+\[
+ \ell(a,b)=\{(a+bt,t):t\in\mathbb R\},
+ \qquad N=\bigcup_{(a,b)\in A}\ell(a,b).
+\]
+The line $\ell(a,b)$ intersects the horizontal axis only at $(a,0)$.
+Thus $N$ contains a line through every point of $[0,1]\times\{0\}$.
+
+We check directly that $N$ is null. It is a countable union of compact
+sets, since for each $m$ the map
+\[
+ ((a,b),t)\longmapsto(a+bt,t)
+\]
+is continuous on the compact set $A\times[-m,m]$.
+Its section at height $t$ is
+\[
+ \{a+bt:(a,b)\in A\},
+\]
+a similarity image of the projection of $A$ in direction $(1,t)$.
+Since $A$ is irregular, Theorem~6.13 gives zero length for almost
+every such section. Fubini's theorem yields $\mathcal L^2(N)=0$.
+
+Finally put
+\[
+ N_* = \bigcup_{j\in\mathbb Z}\bigl(N+(j,0)\bigr).
+\]
+This is a Borel null set, and it contains a complete nonhorizontal
+line through every point of the horizontal axis. Choose one such
+line for each point. Lines assigned to different points are necessarily
+different, because a nonhorizontal line has only one intersection
+with that axis. This proves the stated distinctness requirement.
+
+\exercise{7.4}{Infinite area of a family of polar lines}
+A translation and dilation reduce the reference circle to the unit circle
+centred at the origin. The polar line of $p=(u,v)\ne0$ is
+\[
+ L_p=\{(x,y):ux+vy=1\}.
+\]
+The possible point $p=0$ is omitted, since it has no finite polar line
+and its removal cannot change a dimension greater than one.
+Removing the line $v=0$ also leaves a set of dimension greater than one.
+On $v\ne0$, introduce the parameter change
+\[
+ \Phi(u,v)=(a,b)=(1/v,-u/v),
+ \qquad L_p=\{(x,a+bx):x\in\mathbb R\}.
+\]
+This is a smooth diffeomorphism onto $a\ne0$, with inverse
+$(a,b)\mapsto(-b/a,1/a)$. On a countable cover by bounded regions
+away from the singular lines, it is bi-Lipschitz. Thus
+$P=\Phi(E\setminus\{v=0\})$ is Borel and $\dim_HP>1$.
+
+By Corollary~6.6(b), choose a probability measure $\mu$, supported on
+a compact subset $K\subset P$, with finite $1$-energy. The quantitative
+estimate in the proof of Theorem~6.8(b), together with Plancherel's
+identity, says that the orthogonal projections of $\mu$ have densities
+$g_\theta$ for almost every $\theta$, and
+\[
+ M:=\int_0^\pi\|g_\theta\|_{L^2(\mathbb R)}^2\,d\theta<\infty.
+                                                               \tag{7.4a}
+\]
+Here $g_\theta$ is the density of the pushforward under
+$(a,b)\mapsto a\cos\theta+b\sin\theta$. The bound is by a constant
+multiple of $I_1(\mu)$, exactly as in that projection proof.
+
+Let
+\[
+ F=\bigcup_{(a,b)\in K}\{(x,a+bx):x\in\mathbb R\}.
+\]
+Compactness of $K$ shows that $F$ is closed. Its vertical section at $x=c$
+is the compact set $F_c=\{a+cb:(a,b)\in K\}$. For almost every
+$c>0$, the pushforward of $\mu$ under $(a,b)\mapsto a+cb$ has a
+probability density $h_c$ supported in $F_c$. With
+$\theta=\arctan c$ and $\lambda=(1+c^2)^{1/2}$, scaling gives
+\[
+ h_c(y)=\lambda^{-1}g_\theta(y/\lambda),
+ \qquad \|h_c\|_2^2=\lambda^{-1}\|g_\theta\|_2^2.
+\]
+For $R\ge1$, use $dc=\lambda^2d\theta$ and $\lambda\le3R$ when
+$R\le c\le2R$ to get
+\[
+ \int_R^{2R}\|h_c\|_2^2\,dc\le3RM.
+\]
+Since $h_c$ has mass one, Cauchy--Schwarz gives
+$\mathcal L^1(F_c)\|h_c\|_2^2\ge1$. A second application of
+Cauchy--Schwarz, followed by Fubini, therefore yields
+\[
+ \mathcal L^2\bigl(F\cap([R,2R]\times\mathbb R)\bigr)
+ =\int_R^{2R}\mathcal L^1(F_c)\,dc
+ \ge\frac{R^2}{\int_R^{2R}\|h_c\|_2^2\,dc}
+ \ge\frac{R}{3M}.
+\]
+Let $R\to\infty$. Then $\mathcal L^2(F)=\infty$, proving the claim
+because every line in $F$ is one of the requested polar lines.
+The full union is Lebesgue-measurable as well, since it is the projection
+of the Borel incidence set $\{(p,z):p\in E\setminus\{0\},\ p\cdot z=1\}$
+and hence is analytic.
+
+\exercise{7.5}{A circular maximal estimate rules out the proposed null set}
+Let $C$ denote the middle-third Cantor set and write
+\[
+ Mf(x)=\sup_{r\in C}\frac1{2\pi}
+       \int_0^{2\pi}f\bigl(x+(1+r)(\cos\theta,\sin\theta)\bigr)\,d\theta.
+\]
+For nonnegative $f$, the given estimate is
+$\|Mf\|_2\le A\|f\|_2$, with a constant $A$ independent of $f$.
+
+Suppose a plane null set $N$ contains, for every centre $x$, an entire
+circle of radius $1+r_x$ for some $r_x\in C$. Restrict the centres to
+$B_1(0)$. All these circles lie in $B_3(0)$, since $0\le r_x\le1$.
+For any $\varepsilon>0$, choose an open set
+\[
+ N\cap B_3(0)\subset G\subset B_4(0),
+ \qquad \mathcal L^2(G)<\varepsilon,
+\]
+and put $f=\mathbf1_G$. At every centre $x\in B_1(0)$ the selected
+circle is entirely inside $G$, so its average of $f$ equals one.
+Consequently $Mf(x)\ge1$ there. The maximal inequality implies
+\[
+ \pi\le\|Mf\|_2^2\le A^2\|f\|_2^2
+ =A^2\mathcal L^2(G)<A^2\varepsilon.
+\]
+Choosing $\varepsilon<\pi/A^2$ gives a contradiction.
+
+The use of an open neighbourhood ensures that actual pointwise circle
+averages are being tested. For fixed radius the average of $\mathbf1_G$
+is lower semicontinuous in the centre by Fatou's lemma, so the supremum
+is measurable. Equivalently, continuous nonnegative functions increasing
+to $\mathbf1_G$, followed by monotone convergence, justify the same
+application if the maximal estimate is initially stated for continuous
+functions. No measurable choice of the radii $r_x$ is required.
+
+\chapterstart{8}{Miscellaneous examples of fractal sets}
+\exercise{8.1}{Pointwise constants and the extent of the conclusion}
+\smallhead{The finite-measure conclusion needs a qualification}
+On $[0,1]$, allowing the constant in (8.1) to depend arbitrarily on
+$x$ does not retain the conclusion $\mathcal H^s(\Gamma)<\infty$.
+Already for $s=1$, take
+\[
+ f(0)=0,\qquad f(x)=x\sin(x^{-2})\quad(0<x\le1).
+\]
+At $x=0$ we have $|f(h)-f(0)|\le h$. At each $x>0$, the derivative
+is bounded on $[x,1]$, so the mean value theorem gives
+$|f(x+h)-f(x)|\le c(x)h$ whenever $x+h\le1$. Thus the hypothesis
+holds with a common $h_0=1$ and a finite constant at every point.
+However, at
+\[
+ x_j=(\pi/2+j\pi)^{-1/2},\qquad f(x_j)=(-1)^j x_j,
+\]
+the sum of successive absolute increments diverges, since
+$\sum_jx_j=\infty$. Hence $f$ has infinite variation. The graph is
+a continuous injective curve, and its length, equivalently its
+$\mathcal H^1$ measure by Lemma~3.2, is infinite.
+
+\smallhead{A correct pointwise version}
+In the usual graph range $1\le s<2$, the pointwise hypothesis implies
+that the graph has $\sigma$-finite $\mathcal H^s$ measure and
+$\dim_H\Gamma\le s$. A uniform bound on $c(x)$ recovers the finite
+measure conclusion of Theorem~8.1.
+
+To prove the pointwise version, write $\alpha=2-s$ and
+\[
+ A_m=\{x\in[0,1]:c(x)\le m\},\qquad
+ \Gamma_m=\{(x,f(x)):x\in A_m\}.
+\]
+Partition $[0,1]$ into intervals of length at most $h<h_0$.
+For any two points $x,y$ of $A_m$ in the same interval, apply the
+hypothesis at the smaller of them to obtain
+$|f(y)-f(x)|\le mh^\alpha$. The corresponding portion of the graph
+therefore lies in a rectangle of width at most $h$ and height at
+most $mh^\alpha$. It can be covered by at most
+$mh^{\alpha-1}+2$ squares of side $h$. Taking, for example, $h=1/N$
+gives
+\[
+ \mathcal H^s_{\sqrt2h}(\Gamma_m)
+ \le N\bigl(mh^{\alpha-1}+2\bigr)(\sqrt2h)^s
+ =2^{s/2}\bigl(m+2h^{s-1}\bigr).
+\]
+Thus each $\Gamma_m$ has finite Hausdorff outer measure. Taking
+Borel hulls of these sets produces a countable cover of the graph
+by sets of finite $\mathcal H^s$ measure, proving both assertions.
+The hypothesis also makes $f$ right-continuous away from the right
+endpoint, so its graph is Borel. This ensures the stated
+$\sigma$-finiteness in the usual measurable sense.
+
+\exercise{8.2}{Graphs of continuously differentiable functions}
+\smallhead{Correction of the global domain}
+The printed domain is $\mathbb R$. With the book's definition of a
+1-set, which requires finite positive measure, the assertion is
+false. Indeed, horizontal projection is $1$-Lipschitz and maps the
+entire graph onto $\mathbb R$, so
+\[
+ \mathcal H^1(\operatorname{graph}f)
+ \ge\mathcal H^1(\mathbb R)=\infty.
+\]
+This already occurs for $f\equiv0$.
+
+The correct assertion is that the graph over each nondegenerate
+compact interval is a 1-set. If $f\in C^1(\mathbb R)$ and $a<b$,
+put $\gamma(x)=(x,f(x))$ for $x\in[a,b]$. The map is injective
+and Lipschitz, with Lipschitz constant at most
+$\sqrt{1+\|f'\|_{L^\infty([a,b])}^2}$. Its image $\Gamma_{a,b}$
+is compact, and projection together with the Lipschitz bound gives
+\[
+ 0<b-a\le\mathcal H^1(\Gamma_{a,b})
+ \le(b-a)\sqrt{1+\|f'\|_{L^\infty([a,b])}^2}<\infty.
+\]
+More precisely, the arc-length formula gives
+\[
+ \mathcal H^1(\Gamma_{a,b})
+ =\int_a^b\sqrt{1+|f'(x)|^2}\,dx.
+\]
+The full graph is consequently a locally finite, $\sigma$-finite
+countably rectifiable curve of infinite total length and Hausdorff dimension one.
+
+\exercise{8.3}{The upper dimension of the Weierstrass graph}
+Put $\alpha=2-s\in(0,1)$ and write the function in (8.3) as
+\[
+ f(x)=\sum_{j=1}^\infty\lambda^{-\alpha j}\sin(\lambda^j x),
+ \qquad\lambda>1.
+\]
+The series converges uniformly. For sufficiently small $h>0$, choose
+$J\ge1$ so that $\lambda^J\le h^{-1}<\lambda^{J+1}$.
+Using the Lipschitz bound for sine in the low-frequency terms and
+the bound $2$ in the remaining terms yields
+\begin{align*}
+ |f(x+h)-f(x)|
+ &\le h\sum_{j=1}^J\lambda^{(1-\alpha)j}
+       +2\sum_{j>J}\lambda^{-\alpha j}\\
+ &\le C_{\lambda,\alpha}
+       \bigl(h\lambda^{(1-\alpha)J}
+                    +\lambda^{-\alpha(J+1)}\bigr)
+ \le C_{\lambda,\alpha}h^\alpha.
+\end{align*}
+The constant is independent of $x$. Theorem~8.1 therefore implies
+finite $\mathcal H^s$ measure for the graph over $[0,1]$, and hence
+\[
+ \dim_H\operatorname{graph}(f|_{[0,1]})\le s.
+\]
+The same covering argument applies on every bounded interval.
+A countable union of such restrictions gives the bound $s$ also
+for the graph over the whole real line.
+
+\exercise{8.4}{A graph bound from finite power variation}
+The claim is valid for $s\ge1$, with no continuity assumption on
+$f$. The range restriction is needed. For $0<s<1$, the constant
+function $f=0$ has every displayed variation sum equal to zero,
+whereas its graph is a unit segment of infinite $\mathcal H^s$ measure.
+
+Assume $s\ge1$. Let $V(x)$ be the supremum of the sums of $s$th
+powers of increments over partitions of $[0,x]$, and put $V(0)=0$.
+The hypothesis gives $V(1)\le c$. Concatenating two partitions
+shows that, for $0\le x<y\le1$,
+\[
+ V(y)-V(x)\ge |f(y)-f(x)|^s.
+\]
+Define the strictly increasing parameter $w(x)=x+V(x)$ and set
+$g(w(x))=(x,f(x))$ on $A=w([0,1])\subset[0,1+c]$.
+Since $|y-x|^s\le y-x$ in this range,
+\[
+ |g(w(y))-g(w(x))|
+ \le\sqrt2\,|w(y)-w(x)|^{1/s}.
+\]
+Partition $[0,1+c]$ into intervals of length at most $\delta$.
+Their intersections with $A$ map to a cover of the graph by at
+most $(1+c)/\delta+1$ sets of diameter at most
+$\sqrt2\,\delta^{1/s}$. Consequently
+\[
+ \mathcal H^s_{\sqrt2\delta^{1/s}}(\Gamma)
+ \le2^{s/2}(1+c+\delta).
+\]
+Letting $\delta\downarrow0$ gives the quantitative conclusion
+\[
+ \boxed{\mathcal H^s(\Gamma)\le2^{s/2}(1+c)<\infty.}
+\]
+The parameter image $A$ may have gaps when $f$ is discontinuous,
+but the covering argument applies to its intersections with the
+partition intervals and needs no extension across those gaps.
+
+\exercise{8.5}{Bi-Lipschitz contractions and a correction to the lower bound}
+For a single map, the invariant set is a singleton and the corrected bounds below are immediate. Assume that there are at least two maps. Put
+\[
+ R=\max_j(r_j/q_j),\qquad q_* =\max_jq_j,
+ \qquad \beta=\frac{\log R}{\log(1/q_*)},
+ \qquad\sum_jq_j^s=\sum_jr_j^t=1.
+\]
+The printed exponent is $s'=s-\beta$. In arbitrary ambient dimension
+this lower bound is false. The following example satisfies all the
+stated contraction and open-set hypotheses.
+
+\smallhead{A counterexample in three dimensions}
+For $0\le i,j\le7$, take the $64$ linear maps
+\[
+ \psi_{ij}(x,y,z)
+ =\left(\frac{x+iz}{32},\frac{y+jz}{32},\frac z4\right),
+ \qquad
+ V=\{(x,y,z):0<z<1,\ 0<x<z,\ 0<y<z\}.
+\]
+In the coordinates $(x/z,y/z,z)$, the image of $V$ under $\psi_{ij}$
+has first two coordinates in
+$(i/8,(i+1)/8)\times(j/8,(j+1)/8)$ and third coordinate in $(0,1/4)$.
+Thus the images are pairwise disjoint open subsets of $V$.
+Write $\psi_{ij}=T_{ij}/4$, where
+\[
+ T_{ij}=\begin{pmatrix}1/8&0&i/8\\0&1/8&j/8\\0&0&1\end{pmatrix},
+ \qquad
+ T_{ij}^{-1}=\begin{pmatrix}8&0&-i\\0&8&-j\\0&0&1\end{pmatrix}.
+\]
+Their Frobenius norms satisfy
+$\|T_{ij}\|_F<2$ and $\|T_{ij}^{-1}\|_F<16$.
+Consequently the bounds in the exercise hold with
+$q_{ij}=1/64$ and $r_{ij}=1/2$.
+All maps fix the origin and are strict contractions, so their compact
+invariant set is $E=\{0\}$. However,
+\[
+ s=1,\quad t=6,\quad R=32,\quad
+ s'=1-\frac{\log32}{\log64}=\frac16>0=\dim_HE.
+\]
+This directly contradicts the asserted lower estimate.
+
+\smallhead{A valid bound under the stated hypotheses}
+The covering argument of Theorem~8.6 does prove
+\[
+ \boxed{\max\{0,s-n\beta\}\le\dim_HE\le\min\{n,t\}.}
+\]
+Here is the complete modification. For a finite word $w=(j_1,\ldots,j_k)$,
+write $q_w=\prod_{a=1}^kq_{j_a}$, $r_w=\prod_{a=1}^kr_{j_a}$,
+$\psi_w=\psi_{j_1}\circ\cdots\circ\psi_{j_k}$, and
+$E_w=\psi_w(E)$, $V_w=\psi_w(V)$.
+The upper bound follows by covering $E$ with its level-$k$ pieces,
+whose diameters are at most $r_w\diam E$. The sum of their $t$th
+powers is at most $(\diam E)^t(\sum_jr_j^t)^k=(\diam E)^t$.
+Their maximum diameter tends to zero, so $\mathcal H^t(E)<\infty$.
+
+For the lower bound let $\mu$ be the pushforward of the Bernoulli
+probability measure on the coding space with probabilities $q_j^s$.
+A word $w$ has coding mass $q_w^s$. This does not assert that images
+of cylinders are disjoint.
+Choose a ball $B(a,c)\subset V$ and put $D=\diam V$ and
+$q_{\min}=\min_jq_j$.
+Each $V_w$ contains a ball of radius $cq_w$ and has diameter at most
+$Dr_w$. The inradius assertion follows from the lower Lipschitz bound.
+More explicitly, a globally bi-Lipschitz map $\mathbb R^n\to\mathbb R^n$
+is onto and is a homeomorphism, by invariance of domain and properness.
+Its inverse distance estimate shows that
+$B(\psi_w(a),cq_w)\subset\psi_w(B(a,c))$.
+
+Fix $0<\rho<1$ and stop each infinite word at the first prefix $w$
+with $q_w\le\rho$. These words form a finite antichain, and
+\[
+ q_{\min}\rho<q_w\le\rho,
+ \qquad |w|\le1+\frac{\log(1/\rho)}{\log(1/q_*)},
+ \qquad r_w\le R^{|w|}q_w\le R\rho^{1-\beta}.
+\]
+The open sets $V_w$ for stopping words are disjoint, by the open set
+condition and injectivity. Also $E_w\subset\overline{V_w}$.
+If $E_w$ meets a ball $B_\rho(x)$, then $V_w$ lies in the concentric
+ball of radius $\rho+DR\rho^{1-\beta}$. Comparing the volumes of
+the disjoint interior balls of radius $cq_{\min}\rho$ shows that
+at most $C\rho^{-n\beta}$ stopping words have this property.
+Summing their coding masses gives
+\[
+ \mu(B_\rho(x))\le C\rho^{-n\beta}\rho^s
+                   =C\rho^{s-n\beta}.
+\]
+When $s-n\beta>0$, the mass distribution principle proves the lower
+bound. Otherwise nonnegativity of Hausdorff dimension suffices.
+The factor $n$ enters through the volume comparison and cannot be
+omitted in the stated generality. For similarities one has $R=1$,
+so this argument recovers the usual sharp dimension formula.
+
+\exercise{8.6}{Double-radius balls and the packing exponent}
+We use the usual osculatory-packing boundary convention. Ball interiors
+are disjoint, tangency is allowed, and each ball is largest among those
+whose interiors lie in the remaining region. Strict containment of a
+largest closed ball in an open region would not be possible. Write
+$B_i=\overline B(c_i,r_i)$ and $B_i'=\overline B(c_i,2r_i)$.
+Since $V$ is bounded and the ball interiors are disjoint,
+$\sum_i r_i^n<\infty$. In particular $r_i\to0$.
+Maximality at successive stages also gives $r_{i+1}\le r_i$.
+
+Fix $x\in V$ and put $d=\operatorname{dist}(x,\mathbb R^n\setminus V)>0$.
+Suppose that $x\notin\bigcup_iB_i'$. Choose $j$ with $r_j<d$.
+For every $i<j$,
+\[
+ \operatorname{dist}(x,B_i)=|x-c_i|-r_i>r_i\ge r_j.
+\]
+There are only finitely many previous balls, so a closed ball centred
+at $x$ with radius slightly larger than $r_j$ lies in $V$ and avoids
+all of them. This contradicts the choice of $B_j$. Hence
+\[
+ V\subset\bigcup_{i=1}^\infty B_i'.
+\]
+
+For the dimension assertion use the printed residual set
+$F=V\setminus\bigcup_{i=1}^\infty B_i$.
+For every $N$ the same argument, applied inside the open remaining
+region $V\setminus\bigcup_{i\le N}B_i$, gives
+\[
+ F\subset\bigcup_{i>N}B_i'.
+\]
+Let $e=\inf\{t:\sum_i(2r_i)^t<\infty\}$ be the packing exponent.
+If $t>e$, these tail covers have maximum diameter tending to zero and
+\[
+ \sum_{i>N}(\diam B_i')^t
+ =\sum_{i>N}(4r_i)^t\longrightarrow0.
+\]
+Thus $\mathcal H^t(F)=0$ for every $t>e$, proving $\dim_HF\le e$.
+The residual here is taken inside $V$ as in the exercise. An arbitrary
+outer boundary $\partial V$ is not added to it.
+
+\exercise{8.7}{The triangular residual set}
+Let $T$ be the closed equilateral triangle of side one, with vertices
+$v_1,v_2,v_3$, and define
+\[
+ S_i(x)=\frac{x+v_i}{2}\qquad(i=1,2,3).
+\]
+Removing the central open inverted triangle leaves the three triangles
+$S_i(T)$. Repeating the operation in each retained triangle gives
+exactly the construction in Figure~8.4. Its compact residual set is
+\[
+ K=\bigcap_{k=0}^{\infty}\ 
+     \bigcup_{i_1,\ldots,i_k}S_{i_1}\circ\cdots\circ S_{i_k}(T).
+\]
+It satisfies $K=S_1(K)\cup S_2(K)\cup S_3(K)$.
+The open interiors $S_i(\operatorname{int}T)$ are pairwise disjoint
+and contained in $\operatorname{int}T$, so the open set condition holds.
+All three similarity ratios are $1/2$. By Theorem~8.6,
+\[
+ 0<\mathcal H^s(K)<\infty,
+ \qquad 3\cdot2^{-s}=1,
+ \qquad s=\frac{\log3}{\log2}.
+\]
+Thus $K$ is an $s$-set. If the packing convention removes closed
+triangles, or omits the outer boundary, the resulting residual differs
+from $K$ only along countably many line segments. Since $s>1$, that
+difference has zero $\mathcal H^s$-measure. The same $s$-set conclusion
+therefore holds with either boundary convention.
+
+\exercise{8.8}{The Cantor invariant set and the correction to orbit density}
+The map in the question is
+\[
+ f(x)=\frac32(1-|2x-1|)
+ =\begin{cases}3x,&x\le1/2,\\3(1-x),&x\ge1/2.\end{cases}
+\]
+In particular $f(0)=0$.
+\begin{center}
+\begin{tikzpicture}[x=4cm,y=3cm,font=\small]
+ \draw[->,ink!60] (-.08,0)--(1.2,0) node[right] {$x$};
+ \draw[->,ink!60] (0,-.08)--(0,1.7) node[above] {$y$};
+ \draw[teal,thick] (0,0)--(.5,1.5)--(1,0);
+ \draw[ink!60,dashed] (0,0)--(1.08,1.08) node[right] {$y=x$};
+ \draw[ink!40,dotted] (.5,0)--(.5,1.5)--(0,1.5);
+ \node[left] at (0,1.5) {$3/2$};
+ \node[below] at (.5,0) {$1/2$};
+ \node[below] at (1,0) {$1$};
+ \node[below left] at (0,0) {$0$};
+ \fill[gold] (.75,.75) circle (.025);
+ \node[gold,above right] at (.75,.75) {$(3/4,3/4)$};
+ \node[teal] at (.18,1.05) {$y=f(x)$};
+\end{tikzpicture}
+\end{center}
+
+
+\smallhead{The invariant set and escape outside it}
+Let $E$ be the middle-third Cantor set and define
+\[
+ g_0(y)=y/3,\qquad g_1(y)=1-y/3.
+\]
+These are the two inverse branches of $f$ on $[0,1]$, and their images
+are the disjoint intervals $[0,1/3]$ and $[2/3,1]$.
+Since $1-E=E$, the usual Cantor identity also reads
+\[
+ E=g_0(E)\cup g_1(E).
+\]
+Thus each of the two parts maps onto $E$, proving $f(E)=E$.
+Equivalently, if $E_m$ denotes the $m$th stage of the Cantor construction,
+then
+\[
+ E_m=\{x\in[0,1]:f^j(x)\in[0,1]\text{ for }0\le j\le m\},
+ \qquad E=\bigcap_{m=0}^\infty E_m.
+\]
+This follows inductively from the two inverse branches, with $E_0=[0,1]$.
+Consequently a point of $[0,1]\setminus E$ eventually leaves $[0,1]$.
+Its first value outside this interval is greater than $1$, and its next
+value is negative. A point initially greater than $1$ also becomes
+negative in one step. Once $z<0$, all subsequent values are $3z,3^2z,\ldots$.
+This proves
+\[
+ f^m(x)\longrightarrow-\infty\qquad(x\notin E).
+\]
+
+\smallhead{Counterexamples to the universal density claim}
+The claim that every $x\in E\setminus\{0\}$ has a dense orbit is false.
+For example, $1\in E$ and $f(1)=0$. There is also a nonzero fixed point,
+\[
+ \frac34=0.202020\ldots{}_3\in E,\qquad f(3/4)=3/4.
+\]
+Thus excluding points which eventually reach zero would still not suffice.
+
+\smallhead{An exact criterion for a dense orbit}
+Put $\Sigma=\{0,1\}^{\mathbb N}$. For $\omega=(\omega_1,\omega_2,\ldots)$,
+the nested intervals
+\[
+ g_{\omega_1}\circ\cdots\circ g_{\omega_m}([0,1])
+\]
+have diameter $3^{-m}$ and intersect in a single point $\pi(\omega)\in E$.
+They are precisely the level-$m$ Cantor intervals, although their order
+can be reversed. Distinct finite branch words give disjoint intervals,
+so $\pi$ is a continuous bijection from the compact space $\Sigma$ onto
+$E$, hence a homeomorphism. If $\sigma$ removes the first symbol, then
+\[
+ f\circ\pi=\pi\circ\sigma.
+\]
+In this coding, $\omega_j$ records which of the two surviving intervals
+contains $f^{j-1}(x)$. The reversal in $g_1$ is essential, so these
+branch symbols should not simply be identified with successive ternary
+digits without accounting for orientation.
+
+The cylinder sets specified by finite initial words form a basis for
+$\Sigma$. Therefore the orbit of $x=\pi(\omega)$ is dense in $E$ if and
+only if every finite binary word occurs somewhere as a consecutive block
+in $\omega$. This criterion includes an explicit construction. Concatenate
+all finite binary words in increasing order of length to obtain an itinerary
+whose corresponding point has a dense orbit.
+
+\smallhead{Dense orbits are typical, but not universal}
+For a finite word $w$, let $U_w$ be the set of itineraries in which $w$
+occurs at some position. This is open and dense, since any specified finite
+prefix can be followed by $w$. Thus the set of dense-orbit itineraries is
+\[
+ \bigcap_{w\text{ a finite binary word}}U_w,
+\]
+a dense $G_\delta$ set. Density also follows directly by appending the
+preceding concatenation after any finite prefix.
+
+Give the symbols independent probabilities $1/2,1/2$. For a word of
+length $k$, the probability that it is absent from the first $N$ disjoint
+blocks of length $k$ is $(1-2^{-k})^N$, which tends to zero. A countable
+intersection over all words shows that almost every itinerary has a dense
+orbit. Under $\pi$, this is the usual uniform Cantor probability measure,
+which assigns mass $2^{-m}$ to each level-$m$ interval. Hence dense orbits
+form both a residual subset of $E$ and a subset of full Cantor measure.
+These are valid replacements for the printed assertion.
+
+
+\end{document}
