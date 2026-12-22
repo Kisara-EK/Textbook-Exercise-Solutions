@@ -1,7 +1,0 @@
-PASS: quadratic term is lambda*x^2/2.
-PASS: cubic term is -(a*x+d*y)*(x^2+y^2)/2.
-PASS: restoring-tilt stationary forcing on the test slice is -a*y^2/2.
-PASS: reduced quartic coefficient is -(lambda^2+3*lambda*gamma+a^2)/(8*lambda).
-PASS: rank-zero quartic term is -3*gamma*(x^2+y^2)^2/8.
-PASS: the signed three-charge example has moments 0,0,1, gamma=-1, and zero strict-quartic numerator.
-These are exact algebra checks, not a proof certification of the full mechanical argument.
