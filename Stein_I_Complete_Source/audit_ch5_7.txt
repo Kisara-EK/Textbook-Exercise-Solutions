@@ -1,0 +1,195 @@
+STEIN--SHAKARCHI, FOURIER ANALYSIS: AN INTRODUCTION
+FINAL OMISSIONS AUDIT: CHAPTERS 5--7
+Date: 5 November 2026
+
+Authoritative evidence
+----------------------
+Original uploaded PDF: Fourier Analysis an introduction (Elias M. Stein).pdf
+PDF SHA256:
+0c3fac40baa1145fe3fa98b88dc63339222b01785166781f61051b99e114d4ba
+Current solution file: Stein_I_Working_Draft.tex
+Audited full-file SHA256 before Chapter 8 integration:
+1ed6dd2bd264c0177e28c18f30939b291a3fa5333c0ac01581c7e4606e8c7d38
+Source printed pages: Chapter 5, 161--174; Chapter 6, 207--217;
+Chapter 7, 236--240. PDF page = printed page +17.
+
+The numbered inventory was reconstructed directly from the original PDF's
+exercise/problem sections, independently of the existing CSV. The complete
+original text was re-extracted. Chapter 5 and Chapter 6 extracts agree
+exactly, ignoring whitespace and inserted page labels, with the complete
+source texts used in their earlier content reviews. Chapter 7's five pages
+were re-read from the original extraction; their rendered images and the
+FFT/character-definition context had also been inspected in the preceding
+review. Current solutions, not status labels alone, determine coverage.
+Chapter 5 Exercises 1--23 and Problems 1--3 were freshly read in full;
+Problems 4--8 were matched exactly to their previously fully read fragments.
+The complete current Chapters 6--7 match the versions already fully read
+against the original source. All subsidiary claims were reconciled again
+with those unchanged solution texts. Prior audits served as cross-checks,
+not as substitutes for the original numbered inventory or actual content.
+
+Counts independently verified
+-----------------------------
+Chapter 5: E5.1--E5.23 + P5.1--P5.8 = 23 + 8 = 31.
+Chapter 6: E6.1--E6.15 + P6.1--P6.8 = 15 + 8 = 23.
+Chapter 7: E7.1--E7.13 + P7.1--P7.4 = 13 + 4 = 17.
+Total for this review: 51 Exercises + 20 Problems = 71 items.
+All 71 appear exactly once in the actual body and in the CSV, marked Complete.
+No missing or duplicated ID was found. All 12 starred Problems are covered:
+P5.3--P5.8; P6.4, P6.5, P6.6, P6.8; P7.2, P7.4.
+The source has no separate drawing request in these chapters. Its figures
+illustrate the oversampling cutoff and parabolic boundary; their mathematical
+content is addressed. E7.11 explicitly requests six multiplication tables,
+and all six are actually present and correct.
+
+CHAPTER 5: ALL-PARTS COVERAGE
+----------------------------
+E5.1: (a)--(c), period-L coefficients/expansion, infinite Riemann sums,
+  inversion; restriction to the fundamental interval for fixed L stated.
+E5.2: Both transforms and both removable values at zero.
+E5.3: (a)--(b), global Holder estimate and failure of every stronger
+  1/|xi|^(1+epsilon) decay for the cusp, not only moderate decrease.
+E5.4: (a)--(c), smooth bump/flat endpoints, transition and plateau,
+  strict monotonicity on each required interval.
+E5.5: (a)--(b), continuity, decay at infinity, and uniqueness; both
+  suggested translation and multiplication identities are also justified.
+E5.6: F^4=I, all four possible eigenvalues, actual nonzero examples
+  attaining each, and a method generating further eigenfunctions.
+E5.7: Absolute convergence, continuity and moderate-decay estimate.
+E5.8: Gaussian-weighted exponential uniqueness through convolution.
+E5.9: Convolution identity, all good-kernel properties and uniform limit.
+E5.10: Normalization bound, good kernels, polynomial-on-the-interval
+  property and uniform approximation; full Weierstrass deduction included.
+E5.11: Joint boundary continuity and joint |x|+t infinity limit, with
+  both estimates sufficient to control all approaches to infinity.
+E5.12: Heat PDE, every fixed-x zero limit and an explicit discontinuity path.
+E5.13: Strip uniqueness, closed-strip infinity condition and complex case.
+E5.14: Fejer periodization and its integer/removable values.
+E5.15: (a)--(b), reciprocal-square sum, cotangent expansion, symmetric
+  convention, constant at 1/2 and extension to all noninteger alpha.
+E5.16: Kernel/convolution formula and symmetric periodization, including
+  the half endpoint frequencies and integer x values.
+E5.17: (a)--(c), both improper ends, recurrence, factorials and half-values.
+E5.18: Theta/gamma/zeta identity, both tail bounds and termwise integration.
+E5.19: (a)--(c), Poisson identity, BOTH expansions in (b) and all even zeta values.
+E5.20: (a)--(c), uniqueness from samples, sinc reconstruction, oversampled
+  reconstruction with its exact prefactor and kernel, improved tail order,
+  lambda->1 limit, removable values, and norm/sample Parseval identity.
+E5.21: Impossibility of simultaneous compact support except for zero.
+E5.22: Centered interval-product bound for nonzero f; translated-centered
+  formulation; explicit counterexample to keeping the old origin weights
+  while moving intervals. The additional off-center sentence is addressed.
+E5.23: (a)--(c), L>=I from uncertainty, all nested (b)(i)--(iii), and
+  quadratic-parameter converse proof with normalization and constants.
+P5.1: Log substitution, drifted equation, Gaussian integral and dv/v
+  solution, PDE and boundary justification, sufficient wider data class.
+P5.2: Both reductions, final integral and terminal limit; missing ds*/s*
+  in the source corrected and disproved by a constant-data check.
+P5.3: (a)--(e), A/B and zero mode, correct f1 datum, both L2 limits,
+  actual kernel-transform proof including a=0, both convolution terms,
+  harmonicity, uniform boundary limits and uniform horizontal decay.
+P5.4: (a)--(d), formal PDE, proved derivative estimate, actual convergence
+  and mixed derivatives, flat zero boundary, valid a>1 growth estimate,
+  and nonzero examples for every epsilon>0.
+P5.5: (a)--(c), both extremum principles, perturbation, top-edge one-sided
+  derivative, stated lower bound and epsilon limit.
+P5.6: Gaussian-growth uniqueness, explicit barrier and time iteration,
+  endpoints and complex case; finite-time scope and a delayed counterexample
+  to an unrestricted later-time interpretation.
+P5.7: (a)--(e), Rodrigues, degree/Schwartz/examples, completeness,
+  scaled Fourier eigenvalues, Hermite eigenvalues, orthogonality and norms.
+P5.8: (a)--(c), exact dyadic truncation, all (b)(i)--(iii), BOTH moments,
+  translated local derivative recovery, and nowhere differentiability of
+  BOTH the real and imaginary parts at alpha=1.
+
+CHAPTER 6: ALL-PARTS COVERAGE
+----------------------------
+E6.1: (a)--(c), orthogonality, determinant, angle and both complex forms;
+  the source's sign inconsistency is explicitly corrected.
+E6.2: (a)--(b), fixed axis and proper orthogonal plane restriction.
+E6.3: Surface-measure invariance under all orthogonal maps.
+E6.4: (a)--(b), areas, volumes, relation and numerical special cases.
+E6.5: General positive-definite Gaussian integral with determinant.
+E6.6: Full d-dimensional bound; sharpness and equality cases additionally given.
+E6.7: Smooth heat convolution, PDE and joint boundary continuity; the
+  optional existence/L2 and uniform-Schwartz uniqueness analogues included.
+E6.8: (a)--(b), subordination including zero, exact Poisson kernel,
+  good-kernel properties, harmonicity and Dirichlet boundary limits.
+E6.9: Both radiality implications, including any C2 competing solution
+  with the same data via the later proved uniqueness theorem.
+E6.10: Direct physical-space energy proof, boundary-term justification,
+  uniform Schwartz bounds, complex values and C2 uniqueness qualification.
+E6.11: Kirchhoff expression, radius measure, gradient term, initial limits.
+E6.12: Radon duality, both coordinates and integrability/Jacobian;
+  duplicated basis vector in hint corrected.
+E6.13: Gaussian X-ray transform and direction independence.
+E6.14: Slice identity and injectivity at every frequency.
+E6.15: Full angular duality, convergence and correct bilinear pairing.
+P6.1: (a)--(i), all recurrences and derivative identities, ODE, series
+  and addition; negative orders and all relevant zero-argument issues handled.
+P6.2: (a)--(d), integer consistency, both half-order formulas, endpoint
+  order limit, three stated dimensions AND the extra all-dimensional formula.
+P6.3: (a)--(d), moving-domain energy, product/divergence steps, flux bound,
+  whole closed cone including apex, complex case, dependence and uniqueness.
+P6.4: (a)--(e), corrected radial operator, equivalence, intertwining,
+  full d'Alembert solution, center limit and constant, final formula,
+  regularity, both initial data and dimension-three check.
+P6.5: Correct even-dimensional formula and all constants/indices;
+  hemisphere projection; cutoff/finite-propagation justification for
+  non-Schwartz lifts; both initial conditions and d=2 verification.
+P6.6: Individual plane wave, both initial conditions and complete Radon
+  superposition, normalizations, differentiation and reconstruction.
+P6.7: (a)--(d), integer powers, smoothness, explicit counterexample to
+  rapid decrease for every noninteger power, all Poisson normal derivatives.
+P6.8: (a)--(b), both constants, all dimensions including d=1, derived
+  multiplier and explicit extension beyond the original Schwartz domain;
+  convergent genuine Schwartz approximants justify the operation.
+
+CHAPTER 7: ALL-PARTS COVERAGE
+----------------------------
+E7.1: (a)--(b), periodicity and fixed-frequency convergence.
+E7.2: Uniform coefficient estimate over the entire specified range.
+E7.3: Second-order estimate and unlettered inversion deduction from
+  finite inversion, reaching every x without using the target theorem.
+E7.4: Classification, unique residue, converse and dual isomorphism.
+E7.5: Continuous circle characters, frequency integrality and isomorphism.
+E7.6: Continuous real characters, real frequencies and isomorphism.
+E7.7: (a)--(b), unitarity, full inner-product interpretation and inversion
+  with the correct sign and normalization.
+E7.8: (a)--(b), both Parseval identities, reconstruction, both kernel
+  forms, all sample/removable values and uniqueness from samples.
+E7.9: (a)--(b), exact 6N log_3 N count and general integer-radix count;
+  power-table and normalization costs included in the stated model.
+E7.10: Both cyclic/isomorphic implications, including the trivial group.
+E7.11: Six complete multiplication tables and all cyclicity decisions.
+E7.12: Zero/nonzero dichotomy and the denominator-|G| root assertion.
+E7.13: (a)--(c), convolution theorem, sum over characters, D values,
+  exact inversion, unit mass and concentration.
+P7.1: CRT, explicit inverse and both order-one edge cases.
+P7.2: Full primary proof, uniqueness and requested invariant-factor
+  deduction; divisibility, invariant-factor uniqueness and trivial-factor
+  convention, including the empty product.
+P7.3: (a)--(c), cyclic dual, both product-dual directions and group self-duality.
+P7.4: Full prime-field cyclicity proof, order/root arguments and p=2.
+
+Omissions and qualifications
+----------------------------
+No missing numbered exercise/problem, lettered subpart, unlettered request,
+starred item or requested table/drawing was found in Chapters 5--7.
+No coverage repair is required within this 71-item scope.
+
+The following are correctly addressed qualifications, not outstanding
+unproved general cases: E5.1's periodic interval; E5.22's zero function and
+uncentered-weight counterexample; P5.2's measure typo; P5.3's second boundary
+datum; P5.4's growth parameter; P5.6's finite-time scope; E6.1's angle sign;
+P6.1/P6.2's order/argument conventions; P6.4/P6.5's radial/even-dimensional
+misprints; P6.8's operator domain; P7.2's trivial-factor ambiguity.
+Their corrected assertions, counterexamples or explicit domain extensions
+are actually present in the solution text. This audit does not label false
+literal source statements as proved.
+
+This is a completeness audit with mathematical spot checks and previously
+completed independent content reviews retained only after exact text checks.
+It is not a claim of formal verification of every proof. Chapter 8 integration
+may change the whole-file hash; the reviewed Chapters 5--7 body should then
+be compared against the batch08 baseline to preserve this result.

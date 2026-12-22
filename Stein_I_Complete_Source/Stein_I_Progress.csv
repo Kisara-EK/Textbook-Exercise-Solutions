@@ -1,0 +1,171 @@
+id,chapter,collection,number,starred,source_pdf_page,source_printed_page,status,part_coverage
+E1.1,1,Exercise,1,False,40,23,Complete,All printed parts
+E1.2,1,Exercise,2,False,40,23,Complete,All printed parts
+E1.3,1,Exercise,3,False,41,24,Complete,All printed parts
+E1.4,1,Exercise,4,False,41,24,Complete,All printed parts
+E1.5,1,Exercise,5,False,43,26,Complete,All printed parts
+E1.6,1,Exercise,6,False,43,26,Complete,All printed parts
+E1.7,1,Exercise,7,False,43,26,Complete,All printed parts
+E1.8,1,Exercise,8,False,43,26,Complete,All printed parts
+E1.9,1,Exercise,9,False,44,27,Complete,All printed parts
+E1.10,1,Exercise,10,False,44,27,Complete,All printed parts
+E1.11,1,Exercise,11,False,44,27,Complete,All printed parts
+P1.1,1,Problem,1,False,45,28,Complete,All printed parts
+E2.1,2,Exercise,1,False,75,58,Complete,All printed parts
+E2.2,2,Exercise,2,False,76,59,Complete,All parts; false pointwise converse corrected with counterexample
+E2.3,2,Exercise,3,False,76,59,Complete,All printed parts
+E2.4,2,Exercise,4,False,76,59,Complete,All printed parts
+E2.5,2,Exercise,5,False,76,59,Complete,All parts; intended 0<delta<=pi stated
+E2.6,2,Exercise,6,False,76,59,Complete,All printed parts
+E2.7,2,Exercise,7,False,77,60,Complete,All printed parts
+E2.8,2,Exercise,8,False,77,60,Complete,All printed parts
+E2.9,2,Exercise,9,False,78,61,Complete,All printed parts
+E2.10,2,Exercise,10,False,78,61,Complete,All printed parts
+E2.11,2,Exercise,11,False,78,61,Complete,All printed parts
+E2.12,2,Exercise,12,False,79,62,Complete,All printed parts
+E2.13,2,Exercise,13,False,79,62,Complete,All printed parts
+E2.14,2,Exercise,14,False,79,62,Complete,All printed parts
+E2.15,2,Exercise,15,False,80,63,Complete,All printed parts
+E2.16,2,Exercise,16,False,80,63,Complete,All printed parts
+E2.17,2,Exercise,17,False,80,63,Complete,All printed parts
+E2.18,2,Exercise,18,False,81,64,Complete,All printed parts
+E2.19,2,Exercise,19,False,81,64,Complete,All parts; bounded solution and nonuniqueness without growth condition
+E2.20,2,Exercise,20,False,81,64,Complete,All printed parts
+P2.1,2,Problem,1,False,82,65,Complete,All parts; endpoint qualification and exact jumps proved
+P2.2,2,Problem,2,False,83,66,Complete,All printed parts
+P2.3,2,Problem,3,True,83,66,Complete,Full Littlewood theorem; all Fourier consequences including uniform form
+E3.1,3,Exercise,1,False,104,87,Complete,All printed parts
+E3.2,3,Exercise,2,False,105,88,Complete,All printed parts
+E3.3,3,Exercise,3,False,105,88,Complete,All printed parts
+E3.4,3,Exercise,4,False,105,88,Complete,All printed parts
+E3.5,3,Exercise,5,False,105,88,Complete,All printed parts
+E3.6,3,Exercise,6,False,106,89,Complete,All printed parts
+E3.7,3,Exercise,7,False,106,89,Complete,All printed requests; full alpha range by Fejer means
+E3.8,3,Exercise,8,False,106,89,Complete,All printed parts
+E3.9,3,Exercise,9,False,107,90,Complete,All parts; real Parseval calculation and complex extension
+E3.10,3,Exercise,10,False,107,90,Complete,Energy conservation at stated regularity; fixed-end conditions explicit
+E3.11,3,Exercise,11,False,107,90,Complete,All printed parts
+E3.12,3,Exercise,12,False,108,91,Complete,All printed parts
+E3.13,3,Exercise,13,False,108,91,Complete,All printed parts
+E3.14,3,Exercise,14,False,108,91,Complete,All printed parts
+E3.15,3,Exercise,15,False,108,91,Complete,All printed parts
+E3.16,3,Exercise,16,False,109,92,Complete,All printed parts
+E3.17,3,Exercise,17,False,110,93,Complete,All printed parts
+E3.18,3,Exercise,18,False,110,93,Complete,All printed parts
+E3.19,3,Exercise,19,False,111,94,Complete,All printed parts
+E3.20,3,Exercise,20,False,111,94,Complete,Missing limit corrected; exact maximum and limiting Gibbs overshoot proved
+P3.1,3,Problem,1,False,112,95,Complete,All parts; sign index and kernel factor corrected
+P3.2,3,Problem,2,False,112,95,Complete,All printed parts
+P3.3,3,Problem,3,False,113,96,Complete,All printed parts
+P3.4,3,Problem,4,False,114,97,Complete,All printed parts
+P3.5,3,Problem,5,False,115,98,Complete,All parts through printed p99; conditional series and index exceptions justified
+E4.1,4,Exercise,1,False,137,120,Complete,All printed parts
+E4.2,4,Exercise,2,False,137,120,Complete,All printed parts
+E4.3,4,Exercise,3,False,138,121,Complete,All requests; overlapping finite unions and continuous-graph interpretation
+E4.4,4,Exercise,4,False,139,122,Complete,Both directions and equality; stationary-curve extension justified
+E4.5,4,Exercise,5,False,139,122,Complete,All printed parts
+E4.6,4,Exercise,6,False,139,122,Complete,All printed parts
+E4.7,4,Exercise,7,False,140,123,Complete,All printed parts
+E4.8,4,Exercise,8,False,140,123,Complete,All printed parts
+E4.9,4,Exercise,9,False,140,123,Complete,All printed parts
+E4.10,4,Exercise,10,False,140,123,Complete,Both parts; Riemann or L2 meaning and L1-only counterexample
+E4.11,4,Exercise,11,False,141,124,Complete,All printed parts
+E4.12,4,Exercise,12,False,141,124,Complete,Numbered observation fully derived including rescaling and Poisson comparison
+E4.13,4,Exercise,13,False,141,124,Complete,All printed parts
+P4.1,4,Problem,1,True,142,125,Complete,Both parts and all equality/example discussion; parametrization and closure qualifications
+P4.2,4,Problem,2,True,142,125,Complete,All parts; higher rational coefficients handled on residue classes
+P4.3,4,Problem,3,True,143,126,Complete,All positive noninteger powers via iterated fixed differences
+P4.4,4,Problem,4,False,143,126,Complete,All printed parts
+P4.5,4,Problem,5,False,144,127,Complete,All parts including scalar theorem and full partial-sum indices
+P4.6,4,Problem,6,False,145,128,Complete,All printed parts
+E5.1,5,Exercise,1,False,178,161,Complete,All parts; Fourier-series equality restricted to fundamental interval
+E5.2,5,Exercise,2,False,178,161,Complete,All printed parts
+E5.3,5,Exercise,3,False,179,162,Complete,Both parts; integrable-transform inversion justified
+E5.4,5,Exercise,4,False,179,162,Complete,All printed parts
+E5.5,5,Exercise,5,False,179,162,Complete,All printed parts
+E5.6,5,Exercise,6,False,180,163,Complete,All printed parts
+E5.7,5,Exercise,7,False,180,163,Complete,All printed parts
+E5.8,5,Exercise,8,False,180,163,Complete,All printed parts
+E5.9,5,Exercise,9,False,180,163,Complete,All printed parts
+E5.10,5,Exercise,10,False,180,163,Complete,All printed parts
+E5.11,5,Exercise,11,False,181,164,Complete,All printed parts
+E5.12,5,Exercise,12,False,181,164,Complete,All printed parts
+E5.13,5,Exercise,13,False,181,164,Complete,All printed parts
+E5.14,5,Exercise,14,False,181,164,Complete,All printed parts
+E5.15,5,Exercise,15,False,182,165,Complete,Both parts; reciprocal series summed symmetrically
+E5.16,5,Exercise,16,False,182,165,Complete,Symmetric periodization including values at integers
+E5.17,5,Exercise,17,False,182,165,Complete,All printed parts
+E5.18,5,Exercise,18,False,183,166,Complete,All printed parts
+E5.19,5,Exercise,19,False,183,166,Complete,All printed parts
+E5.20,5,Exercise,20,False,184,167,Complete,All parts; sampling and oversampling normalizations checked
+E5.21,5,Exercise,21,False,184,167,Complete,All printed parts
+E5.22,5,Exercise,22,False,185,168,Complete,Nonzero hypothesis and recentered noncentral version explicit
+E5.23,5,Exercise,23,False,185,168,Complete,All printed parts
+P5.1,5,Problem,1,False,186,169,Complete,All printed parts
+P5.2,5,Problem,2,False,187,170,Complete,Logarithmic Jacobian corrected; source formula tested on constant payoff
+P5.3,5,Problem,3,True,187,170,Complete,All parts; f1 boundary transform corrected and kernel transform proved
+P5.4,5,Problem,4,True,188,171,Complete,All parts; derivative estimate and convergence; a>1 for zero-data growth construction
+P5.5,5,Problem,5,True,189,172,Complete,All printed parts
+P5.6,5,Problem,6,True,189,172,Complete,Gaussian-growth uniqueness on stated finite time slab; later-time qualification
+P5.7,5,Problem,7,True,190,173,Complete,"All five parts; completeness, eigenvalues and exact norms"
+P5.8,5,Problem,8,True,191,174,Complete,All parts; translated derivative limit and both real and imaginary nowhere differentiability
+E6.1,6,Exercise,1,False,224,207,Complete,All parts; column-vector complex rotation angle corrected
+E6.2,6,Exercise,2,False,225,208,Complete,All printed parts
+E6.3,6,Exercise,3,False,225,208,Complete,All printed parts
+E6.4,6,Exercise,4,False,225,208,Complete,All printed parts
+E6.5,6,Exercise,5,False,226,209,Complete,All printed parts
+E6.6,6,Exercise,6,False,226,209,Complete,All printed parts
+E6.7,6,Exercise,7,False,226,209,Complete,Full heat solution plus d-dimensional existence and uniqueness analogues
+E6.8,6,Exercise,8,False,226,209,Complete,Both parts; Fourier subordination proof and Poisson normalization
+E6.9,6,Exercise,9,False,227,210,Complete,All printed parts
+E6.10,6,Exercise,10,False,227,210,Complete,All printed parts
+E6.11,6,Exercise,11,False,228,211,Complete,All printed parts
+E6.12,6,Exercise,12,False,228,211,Complete,All printed parts
+E6.13,6,Exercise,13,False,228,211,Complete,All printed parts
+E6.14,6,Exercise,14,False,229,212,Complete,All printed parts
+E6.15,6,Exercise,15,False,229,212,Complete,All printed parts
+P6.1,6,Problem,1,False,229,212,Complete,All nine parts; negative-order and zero-argument qualifications
+P6.2,6,Problem,2,False,230,213,Complete,All parts and radial Fourier formula in every dimension
+P6.3,6,Problem,3,False,230,213,Complete,All parts; finite propagation and uniqueness for general C2 solutions
+P6.4,6,Problem,4,True,232,215,Complete,All parts; corrected radial operator and intertwining proof
+P6.5,6,Problem,5,True,233,216,Complete,Corrected even-dimensional descent formula and normalization
+P6.6,6,Problem,6,True,233,216,Complete,Plane waves and complete Radon superposition formula
+P6.7,6,Problem,7,False,234,217,Complete,All parts; fractional powers and nonrapid example
+P6.8,6,Problem,8,True,234,217,Complete,Both parts; all dimensions and non-Schwartz domain extension
+E7.1,7,Exercise,1,False,253,236,Complete,All printed parts
+E7.2,7,Exercise,2,False,253,236,Complete,All printed parts
+E7.3,7,Exercise,3,False,253,236,Complete,Coefficient bound and circle inversion derived from finite inversion
+E7.4,7,Exercise,4,False,254,237,Complete,All printed parts
+E7.5,7,Exercise,5,False,254,237,Complete,Continuous character classification and dual group isomorphism
+E7.6,7,Exercise,6,False,254,237,Complete,Continuous character classification and dual group isomorphism
+E7.7,7,Exercise,7,False,254,237,Complete,All printed parts
+E7.8,7,Exercise,8,False,255,238,Complete,All printed parts
+E7.9,7,Exercise,9,False,255,238,Complete,Both parts; explicit complex arithmetic count including roots of unity
+E7.10,7,Exercise,10,False,255,238,Complete,All printed parts
+E7.11,7,Exercise,11,False,255,238,Complete,All six multiplication tables and cyclicity classifications
+E7.12,7,Exercise,12,False,255,238,Complete,All printed parts
+E7.13,7,Exercise,13,False,256,239,Complete,All three parts; convolution and dual orthogonality
+P7.1,7,Problem,1,False,256,239,Complete,All printed parts
+P7.2,7,Problem,2,True,257,240,Complete,Primary and invariant-factor decompositions with uniqueness; trivial factors omitted
+P7.3,7,Problem,3,False,257,240,Complete,All printed parts
+P7.4,7,Problem,4,True,257,240,Complete,Full proof of cyclicity of the multiplicative group of a prime field
+E8.1,8,Exercise,1,False,292,275,Complete,All printed parts
+E8.2,8,Exercise,2,False,292,275,Complete,All printed parts
+E8.3,8,Exercise,3,False,292,275,Complete,All printed parts
+E8.4,8,Exercise,4,False,293,276,Complete,Multiplicativity and all three phi-function formula parts
+E8.5,8,Exercise,5,False,293,276,Complete,All printed parts
+E8.6,8,Exercise,6,False,293,276,Complete,"All five character tables, 14 characters, and reality/parity classifications"
+E8.7,8,Exercise,7,False,293,276,Complete,All printed parts
+E8.8,8,Exercise,8,False,294,277,Complete,All printed parts
+E8.9,8,Exercise,9,False,294,277,Complete,All printed parts
+E8.10,8,Exercise,10,False,294,277,Complete,Quantitative Dirichlet asymptotic including bounded complex Euler logarithms
+E8.11,8,Exercise,11,False,294,277,Complete,"Direct nonvanishing for every nonprincipal character modulo 3,4,5,6"
+E8.12,8,Exercise,12,False,295,278,Complete,All printed parts
+E8.13,8,Exercise,13,False,295,278,Complete,All printed parts
+E8.14,8,Exercise,14,False,295,278,Complete,Convergence and exact sums; extra printed factor i corrected
+E8.15,8,Exercise,15,False,295,278,Complete,All three finite Fourier summation identities including odd sequences
+E8.16,8,Exercise,16,False,296,279,Complete,All printed parts
+P8.1,8,Problem,1,True,296,279,Complete,All five exact L-values; odd modulo-8 character identified by its coefficient pattern
+P8.2,8,Problem,2,False,297,280,Complete,All printed parts
+P8.3,8,Problem,3,False,297,280,Complete,Corrected polynomial and reciprocal Euler-factor identities with multiplicities
+P8.4,8,Problem,4,False,297,280,Complete,Explicit nonnegative multiplicative coefficients and absolute convergence

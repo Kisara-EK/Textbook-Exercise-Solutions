@@ -1,0 +1,47 @@
+STEIN I — INDEPENDENT SOURCE-TO-SOLUTION OMISSION AUDIT, CHAPTERS 1–4
+Audit date: 2026-11-05
+
+Scope and method
+Read the uploaded original textbook's complete end-of-chapter Exercises and Problems, independently recounting their numbered items, lettered parts, starred problems, and additional unlettered requests. Compared these against the actual cumulative solution bodies, not just the progress CSV. Checked requested drawings and concrete extra conclusions. This is a substantive coverage audit, not a new formal verification of every proof.
+Source: upload/Fourier Analysis an introduction (Elias M. Stein).pdf.
+Source ranges: Ch1 PDF40–45/printed23–28; Ch2 PDF75–84/printed58–67; Ch3 PDF104–116/printed87–99; Ch4 PDF137–145/printed120–128. Context immediately preceding collections was distinguished from exercises.
+Audited master: Stein_I_Working_Draft.tex, SHA256 1ed6dd2bd264c0177e28c18f30939b291a3fa5333c0ac01581c7e4606e8c7d38.
+At completion, all four chapter bodies were byte-for-byte identical to the body extracts read during this audit.
+
+Independent counts and ID coverage
+Chapter 1: Exercises E1.1–E1.11 = 11; Problems P1.1 = 1; total 12.
+Chapter 2: Exercises E2.1–E2.20 = 20; Problems P2.1–P2.3 = 3; total 23.
+Chapter 3: Exercises E3.1–E3.20 = 20; Problems P3.1–P3.5 = 5; total 25.
+Chapter 4: Exercises E4.1–E4.13 = 13; Problems P4.1–P4.6 = 6; total 19.
+TOTAL: 64 Exercises + 15 Problems = 79 numbered items.
+Every listed ID occurs exactly once in the actual TeX body and exactly once in Stein_I_Progress.csv. No missing, extra, or duplicate IDs in this scope. All are marked Complete. CSV starting-page pointers agree with the original source. Starred source problems are exactly P2.3 and P4.1, P4.2, P4.3; their solutions are included.
+
+Chapter 1 coverage details — no omissions found
+E1.1(a–e), E1.2(a–c), E1.3(a–c), and E1.4(a–i) are all covered. In particular E1.4 includes the polar-form/quadrant qualification, complex rotations, Euler sine/cosine formulas, addition/product-to-sum identities, and the traveling-/standing-wave connection.
+E1.5 includes both exponential integration and all sine/cosine orthogonality variants; E1.6 the oscillator equation; E1.7 amplitude/phase; E1.8 the second-order remainder and centered difference; E1.9 plucked-string coefficients and missing harmonics; E1.10 both polar Laplacian and gradient norm; E1.11 all radial modes including n=0.
+P1.1 includes the rectangle boundary-value solution and the explicitly requested comparison with Chapter 5 Problem 3's strip. Boundary compatibility and convergence are discussed.
+No additional drawing request was found in this chapter.
+
+Chapter 2 coverage details — no omissions found
+E2.1 includes both translation formulas. E2.2(a–e), E2.4(a–b), E2.6(a–d), E2.7(a–b), E2.9(a–c), E2.13(a–d), E2.14(a–b), and E2.17(a–b) are all covered; E2.3, E2.5, E2.8, E2.10–12, E2.15–16, E2.18–20 have their full unlettered requests covered.
+The explicitly requested graphs in E2.4(a) and E2.6(a) are actual TikZ drawings, not merely descriptions.
+Additional checked conclusions include: the two sums in E2.6(d); E2.8 and E2.9 convergence at every point including jumps/endpoints; both strict summability implications in E2.13; E2.18 harmonicity at the origin as well as radial limits; E2.19 both sine-series and integral formulas; E2.20 interior harmonicity, zero mode, and both uniform boundary comparisons.
+P2.1(a–c) includes dense discontinuities, nowhere monotonicity, and the precise discontinuities of Riemann's centered-sawtooth example. P2.2(a–b) includes the unlettered sharper asymptotic 4/pi^2 log N + O(1), not only the lower bound. P2.3(a–b), the uniform theorem, and all Fourier consequences (i–iii) are present with proofs.
+Relevant source qualifications are addressed rather than left as apparent gaps: E2.2(e)'s pointwise converse needs continuity/a.e. interpretation; E2.5's tent requires the intended parameter range; E2.19 lacks uniqueness without growth control; periodic endpoint compatibility is needed for uniform statements. The solution gives explicit qualifications/counterexamples and proves the valid conclusions.
+
+Chapter 3 coverage details — no omissions found
+E3.1–3 and E3.5–7 have their complete constructions/conclusions. E3.4(a–c), E3.8(a–b), E3.11(a–c), E3.15(a–c), and E3.16(a–d) are covered. E3.9–10, E3.12–14, and E3.17–20 have all unlettered requests covered.
+Specific checks: E3.3 fails to converge at every point including endpoints; E3.5 genuinely rules out any Riemann-integrable norm limit; E3.7 includes the further n^(-alpha) assertion for all 0<alpha<1; E3.8 supplies all four zeta sums; E3.9 gives Fourier coefficients and Parseval identity, with the complex-parameter extension; E3.10 conserves the specified energy at the stated data regularity; E3.11 gives equality cases and sharpness; E3.16 includes Bernstein's full alpha>1/2 conclusion; E3.17 approximation bounds are uniform in the partition; E3.18 constructs the requested arbitrarily slow subsequence; E3.19 is uniform in both variables; E3.20 proves the corrected Gibbs limit and the approximately 8.949% value.
+E3.18(a–e) in the source is a recap of previous decay results, not five new independent tasks. Those results are proved in their earlier exercise locations, and E3.18 proves the new requested construction.
+P3.1(a–c), P3.2(a–d), P3.3(a–d), P3.4(a–e), and P3.5(a–e) are all covered. P3.2 includes Gram–Schmidt identification and mean-square completeness; P3.3 includes both cotangent identities and the improper integral; P3.4 includes all initial Bernoulli values, recurrence, odd vanishing, both expansions, and general even zeta formula; P3.5 includes power sums, uniqueness, the extra unit-interval integral, sine/cosine expansions, and the final complex Fourier formula with valid index and endpoint conventions.
+The source's missing N→infinity limit in E3.20 and the inconsistent sign-variable/factor in P3.1(a) were also rechecked visually against PDF111/112 (printed94/95). The solution explicitly diagnoses and repairs them. P3.5(c)'s m=0 exception and the j=0 Fourier exception are also expressly handled.
+No drawing request was found in this chapter.
+
+Chapter 4 coverage details — no omissions found
+E4.1(a–b), E4.2(a–b), E4.10(a–b), and E4.13(a–b) are covered. Every unlettered exercise E4.3–9 and E4.11–12 is substantively answered.
+Specific checks: E4.3 includes orientation and the extra finite-union assertion, including overlapping domains via inclusion–exclusion and continuous min/max, without assuming finitely many graph crossings. E4.4 proves both implications and equality cases, including nonregular auxiliary curves by approximation. E4.6 gives the O(1/N) frequencies. E4.8 proves the hinted sum–integral error and both power estimates. E4.10 has uniform and mean-square conclusions, with the book's Riemann-integrability convention clarified. E4.12 is an expository numbered item; its rescaling, transformed equation/kernel, and Poisson analogy are all worked out. E4.13 proves the nonzero limit as well as the second-moment bound.
+P4.1(a–b) and all unlettered continuations are present: equality/constant width, the qualified a1 equivalence in normal-angle parametrization, derivative representation and bounds on r, the cos(5t) example, and the h(3t) Reuleaux triangle. Explicit parametrizations, vertices, arc radii, diameter and perimeter are supplied. The textbook illustrates these examples but does not ask the reader to draw them; their substantive geometric assertions are covered. The construction's necessary first-harmonic closure condition is explained.
+P4.2(a–d) includes the general polynomial with a nonleading irrational coefficient, not just an irrational leading coefficient. P4.3 proves the full noninteger sigma>0 range. P4.4(a–b) includes exact tail cancellation and the requested lower bound. P4.5(a–e) includes every displayed identity/estimate, continuity and jump limits, both uniform conclusions, all partial-sum indices, and the scalar Tauberian conclusion. P4.6 proves the coefficient decay and everywhere/uniform convergence, with the relative-extremum convention stated.
+
+Result
+No omitted numbered item, requested lettered subpart, unlettered extra conclusion, starred problem, or explicit drawing request was found in Chapters 1–4. No master edits were needed in this audit. This conclusion concerns coverage against this uploaded edition; it does not claim a fresh complete proof verification of all 79 solutions.

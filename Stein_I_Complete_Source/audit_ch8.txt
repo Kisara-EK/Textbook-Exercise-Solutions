@@ -1,0 +1,47 @@
+CHAPTER 8 COVERAGE AND MATHEMATICAL CROSS-REVIEW
+Source: uploaded Stein--Shakarchi, printed pages 275--280.
+Inventory: 16 Exercises + 4 Problems = 20 numbered items.
+Result: all 20 present exactly once in the four fragments; all lettered and unlettered requests covered.
+No unresolved proof gaps found in this review.
+
+ID | Status | Coverage checked
+E8.1 | Complete | Finite Euler product dominates every finite harmonic sum; nonnegative expansion justified.
+E8.2 | Complete | Separate Euclidean constructions for primes 3k+2 and 6k+5.
+E8.3 | Complete | Unit-group CRT: homomorphism, injectivity, explicit surjectivity, modulus 1.
+E8.4 | Complete | Multiplicativity before subparts; (a) prime, (b) prime powers, (c) product formula; n=1.
+E8.5 | Complete | GCD partition gives the full divisor sum; n=1.
+E8.6 | Complete | All five character tables; (a) reality and (b) parity for all 14 characters; exhaustiveness.
+E8.7 | Complete | (a) disc/half-plane equivalence; (b) continuous logarithm branch fixed by value at 1.
+E8.8 | Complete | (a) zeta pole by integral comparison; (b) prime sum with uniform higher-power remainder.
+E8.9 | Complete | Principal L-function residue phi(q)/q and bounded remainder; q=1.
+E8.10 | Complete | Orthogonality, principal contribution, bounded nonprincipal Euler logs with local branch proof.
+E8.11 | Complete | Direct nonvanishing for every nonprincipal character modulo 3,4,5,6, including both nonreal mod-5 characters.
+E8.12 | Complete | Positive real Euler product, continuity, and assumed nonvanishing imply strict positivity at 1.
+E8.13 | Complete | Both directions of periodic-series convergence criterion, including complex nonzero mean.
+E8.14 | Complete | Symmetric F convergence including jumps/endpoints, its Fourier coefficients, one-sided E, logarithmic evaluation, corrected F/2 factor.
+E8.15 | Complete | (a) finite inversion and zero-frequency removal; (b) odd residue pairing; (c) odd spectral pairing; q=1 and even-q self-pair.
+E8.16 | Complete | Explicit mod-3 finite transform, ordinary sum and exact value pi/(3 sqrt(3)).
+P8.1 | Complete | All five parts (a)--(e): exact values, printed coefficient patterns, identified characters; mod-7 Gauss-sum sign fixed.
+P8.2 | Complete | (a) divisor product; (b) infinitely many values 2; (c) every power of log along an explicit infinite subsequence.
+P8.3 | Complete | Character-value multiplicities and corrected polynomial identity; reciprocal Euler-factor version and domain specified.
+P8.4 | Complete | Explicit nonnegative integer multiplicative coefficients; finite-prime expansion and absolute convergence justified.
+
+Special checks:
+- E8.6: programmatic checks of all actual TeX character values: multiplication, distinctness, unit labels, reality and parity.
+- E8.10: local logarithm and Euler logarithm differ by a constant multiple of 2 pi i on a connected interval, so the imaginary part is controlled.
+- E8.14: visual source check confirms printed i F/2 typo; correct relation uses F/2 because F is already imaginary.
+- E8.15: odd pairing is valid for arbitrary complex coefficients; no unjustified rearrangement of an infinite series.
+- P8.1(b): two odd characters exist modulo 8; the printed signs specify the intended one.
+- P8.1(c): Gauss-sum calculation checks the positive sign, not only its modulus.
+- P8.3: visual source check confirms incorrect reciprocal/exponent on the printed right side; corrected identity is product(1-chi(p) z)=(1-z^f)^g.
+- P8.4: positivity and absolute convergence verified through finite prime sets bounded by zeta(sigma)^phi(q).
+
+Audited fragment SHA-256 values:
+e1_7.tex  b39e498d74e69f4f997f6ee3d986b36e2015cba6afe75bbc1586263854924917
+e8_16.tex  3b492864fa9e696a917d22f219999284887f0c52225be5c86dd0f831db8d4f9c
+p1.tex  2ebfb95f4fd145e2a2433cf59585ed086d0968e518888fa0df65e6b7498d55d2
+p2_4.tex  d2bdba1762f4577baa1501c5c823befe1da57d572a2888d7f4316aae213e1276
+
+Post-review layout adjustment: a needspace command before E8.2 keeps its heading with its solution; mathematical text is unchanged. The recorded fragment hash includes this change.
+
+A second layout-only needspace command keeps P8.1(b) and its defining polynomial together; its recorded fragment hash includes this change.
