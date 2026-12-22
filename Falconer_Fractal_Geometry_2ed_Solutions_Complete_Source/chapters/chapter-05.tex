@@ -1,0 +1,221 @@
+\chapterstart{5}{Local structure of fractals}
+\exercise{5.1}{Lebesgue density from the Hausdorff-density theorem}
+In the book's normalization $\mathcal H^2=(4/\pi)\mathcal L^2$, so
+\[
+ \frac{\mathcal H^2(A\cap B(x,r))}{(2r)^2}
+ =\frac{\mathcal L^2(A\cap B(x,r))}{\pi r^2}.
+\]
+Let $F\subset\R^2$ be Borel. Localize first to a bounded open square
+$Q$, and apply Proposition~5.1(a) to $F\cap Q$. It gives density zero
+at almost every point of $Q\setminus F$. If $F\cap Q$ has zero
+measure, its density is zero everywhere, so the positive-measure
+requirement in the definition of a $2$-set causes no problem.
+Apply the proposition also to $Q\setminus F$. At almost every
+$x\in F\cap Q$ its density is zero. For sufficiently small $r$ the
+ball $B(x,r)$ lies in $Q$, and
+\[
+ \frac{\mathcal L^2(F\cap B(x,r))}{\pi r^2}
+ =1-\frac{\mathcal L^2((Q\setminus F)\cap B(x,r))}{\pi r^2}
+ \longrightarrow1.
+\]
+A countable family of such squares covers the plane. Taking the union
+of the exceptional null sets proves (5.1): the density is $1$ almost
+everywhere on $F$ and $0$ almost everywhere off $F$.
+
+\exercise{5.2}{Density under a one-dimensional smooth change of variables}
+The derivative bounds make $f$ an increasing bi-Lipschitz homeomorphism
+of $\R$ onto itself. Thus $f(F)$ is again an $s$-set.
+Fix any $x\in\R$, put $a=f'(x)>0$, and choose $0<\varepsilon<a$.
+On a sufficiently small interval about $x$, the mean value theorem gives
+\[
+ (a-\varepsilon)|u-v|\le|f(u)-f(v)|
+ \le(a+\varepsilon)|u-v|.
+\]
+Consequently, for every subset $A$ of this interval,
+\[
+ (a-\varepsilon)^s\mathcal H^s(A)
+ \le\mathcal H^s(f(A))
+ \le(a+\varepsilon)^s\mathcal H^s(A).
+\]
+For all sufficiently small $r>0$, monotonicity also gives
+\[
+ B\left(x,\frac r{a+\varepsilon}\right)
+ \subset f^{-1}(B(f(x),r))
+ \subset B\left(x,\frac r{a-\varepsilon}\right).
+\]
+Combining the two estimates sandwiches the density quotient of $f(F)$
+between
+\[
+ \left(\frac{a-\varepsilon}{a+\varepsilon}\right)^s
+ \frac{\mathcal H^s(F\cap B(x,r/(a+\varepsilon)))}
+      {(2r/(a+\varepsilon))^s}
+\]
+and
+\[
+ \left(\frac{a+\varepsilon}{a-\varepsilon}\right)^s
+ \frac{\mathcal H^s(F\cap B(x,r/(a-\varepsilon)))}
+      {(2r/(a-\varepsilon))^s}.
+\]
+Take lower limits, and then let $\varepsilon\downarrow0$. This proves
+$\underline D^s(f(F),f(x))=\underline D^s(F,x)$.
+Taking upper limits instead proves the corresponding identity for
+$\overline D^s$. The argument holds at every $x$, including points
+outside $F$, and also allows infinite densities.
+
+\exercise{5.3}{A lower-density bound for the Cantor set}
+Let $C$ be the middle-third Cantor set, $s=\log2/\log3$, and
+$h=\mathcal H^s(C)$. Its level-$k$ interval cover gives $h\le1$.
+If $x\in C$, let $I_k$ be its level-$k$ basic interval, of length
+$\ell_k=3^{-k}$. Every other level-$k$ interval is at distance at least
+$\ell_k$ from $I_k$. Thus $B(x,\ell_k)$ meets $C$ only in $I_k$,
+apart from at most finitely many endpoints, which have zero
+$\mathcal H^s$-measure. Scaling gives
+\[
+ \mathcal H^s(C\cap B(x,\ell_k))
+ \le \mathcal H^s(C\cap I_k)=h\ell_k^s.
+\]
+Since $\ell_k\downarrow0$,
+\[
+ \underline D^s(C,x)\le\frac h{2^s}\le2^{-s}<1.
+\]
+For $x\notin C$, closedness gives density zero. Hence the asserted bound
+holds at every point, and no point of $C$ is regular. In particular,
+$C$ is an irregular $s$-set.
+
+\exercise{5.4}{Density bounds for the separated four-square dust}
+Write $F$ for the dust in Figure~0.4 and $h=\mathcal H^1(F)$.
+It is a $1$-set, and the level-$k$ cover by $4^k$ squares of side
+$\ell_k=4^{-k}$ gives $0<h\le\sqrt2$.
+Each basic piece in a level-$k$ square is a similarity copy of $F$,
+so has measure $h\ell_k$. Distinct level-$k$ squares are separated
+by at least $\ell_k$.
+
+For $x\in F$, the ball $B(x,\ell_k)$ meets no other level-$k$ square
+except possibly at single points. Indeed, if another convex square had
+two points in this ball, their midpoint would have distance less than
+$\ell_k$ from $x$, contradicting separation. These finitely many points
+have zero length. Therefore
+\[
+ \underline D^1(F,x)\le\frac h2\le\frac1{\sqrt2}<1.
+\]
+For a uniform lower bound, choose $k$ so that
+$\sqrt2\ell_k\le r<4\sqrt2\ell_k$. The entire level-$k$ piece
+containing $x$ lies in $B(x,r)$, and hence
+\[
+ \frac{\mathcal H^1(F\cap B(x,r))}{2r}
+ \ge\frac{h\ell_k}{2r}>\frac h{8\sqrt2}.
+\]
+Along the particular radii $r=\sqrt2\ell_k$, the same inclusion
+gives $\overline D^1(F,x)\ge h/(2\sqrt2)$ at every $x\in F$.
+For an upper bound, take $0<2r<1$ and choose $k$ with
+$\ell_{k+1}\le2r<\ell_k$. A ball of diameter $2r$ meets at most
+one level-$k$ square, so the same quotient is at most
+$h\ell_k/(2r)\le4h$. Thus at every $x\in F$,
+\[
+ 0<\frac h{8\sqrt2}\le\underline D^1(F,x)
+ \le\frac h2<1,
+ \qquad \frac{h}{2\sqrt2}\le\overline D^1(F,x)\le4h.
+\]
+Proposition~5.1 gives the sharper almost-everywhere bounds
+$1/2\le\overline D^1(F,x)\le1$.
+The strict upper bound for the lower density already proves that $F$
+is irregular. These arguments use the actual separated-square
+construction, and do not require a four-corner placement.
+
+\exercise{5.5}{A sharper bound for lower densities below dimension one}
+Put
+\[
+ c_s=\bigl(1+2^{s/(s-1)}\bigr)^{s-1},\qquad 0<s<1,
+ \qquad \mu=\mathcal H^s|_F.
+\]
+Suppose, for a contradiction, that $\underline D^s(F,x)>c_s$ on a
+set of positive $\mathcal H^s$-measure. Then there are $a>c_s$,
+$r_0>0$, and a Borel set $E\subset F$ of positive measure such that
+\[
+ \mu(B(x,r))\ge a(2r)^s
+ \quad(x\in E,\ 0<r<r_0).
+\]
+To obtain such an $E$, use countably many choices of $a$ and $r_0$;
+the conditions can first be imposed at rational radii and then extended
+to all radii by monotonicity. Choose a cluster point $y\in E$ with
+$\overline D^s(F,y)\le1$, possible by Proposition~5.1 and the fact
+that an $s$-set has no atoms.
+
+Fix $\alpha>0$. For points $x\in E\setminus\{y\}$ approaching $y$,
+write $|x-y|=(1+\alpha)r$. The balls $B(y,r)$ and $B(x,\alpha r)$
+are disjoint except for one point, and both lie in
+$B(y,(1+2\alpha)r)$. Since a singleton has zero $\mu$-measure,
+\[
+ a(2r)^s(1+\alpha^s)
+ \le\mu(B(y,(1+2\alpha)r)).
+\]
+Divide by $(2r)^s$ and take an upper limit along these radii. The choice
+of $y$ yields
+\[
+ a\le\frac{(1+2\alpha)^s}{1+\alpha^s}.
+\]
+Set $\alpha=2^{1/(s-1)}$, for which $\alpha^s=2\alpha$.
+The right-hand side becomes $(1+2\alpha)^{s-1}=c_s$, contradicting
+$a>c_s$. Therefore
+\[
+ \boxed{\underline D^s(F,x)
+ \le\bigl(1+2^{s/(s-1)}\bigr)^{s-1}
+ \quad\text{for }\mathcal H^s\text{-almost every }x\in F.}
+\]
+Off $F$, the lower density is zero almost everywhere by
+Proposition~5.1(a), giving the statement for almost every $x$ in the
+ambient space as well.
+
+\exercise{5.6}{A totally disconnected regular set}
+Construct a fat Cantor set $K\subset[0,1]$ by deleting at stage $k\ge1$
+a central open interval of length $4^{-k}$ from each of the $2^{k-1}$
+remaining intervals. The total deleted length is
+\[
+ \sum_{k=1}^{\infty}2^{k-1}4^{-k}=\frac12.
+\]
+Thus $K$ is compact with length $1/2$. The lengths of its component
+intervals tend to zero, so any connected subset of $K$ is a singleton.
+Embed it in the plane as $K\times\{0\}$. The segment
+$[0,1]\times\{0\}$ is a regular $1$-set, and formula (5.4) transfers
+its densities to the positive-measure Borel subset $K\times\{0\}$.
+Hence $K\times\{0\}$ is a regular, totally disconnected $1$-set.
+
+\exercise{5.7}{Comparison on every ball}
+Suppose $\mathcal H^s(E\setminus F)>0$. At almost every point
+$x\in E\setminus F$, Proposition~5.1 gives simultaneously
+\[
+ \overline D^s(E,x)\ge2^{-s},
+ \qquad \overline D^s(F,x)=0.
+\]
+The assumed comparison of the measures of all balls, however, gives
+$\overline D^s(E,x)\le\overline D^s(F,x)$ at every point, a
+contradiction. Thus $\boxed{\mathcal H^s(E\setminus F)=0}$.
+Actual inclusion need not hold: take
+\[
+ E=[0,1]\times\{0\},\qquad F=(0,1]\times\{0\},\qquad s=1.
+\]
+The two sets have identical measures in every ball, but $(0,0)\in E\setminus F$.
+
+\exercise{5.8}{Countable unions of regular or irregular sets}
+Since $F_k\subset F$ and both are $1$-sets, (5.4) gives
+\[
+ \underline D^1(F,x)=\underline D^1(F_k,x),\qquad
+ \overline D^1(F,x)=\overline D^1(F_k,x)
+ \quad\text{for almost every }x\in F_k.
+\]
+If each $F_k$ is regular, both densities on the right equal one outside
+a null subset of $F_k$. The union of these exceptional sets is null,
+and $F=\bigcup_kF_k$, so $F$ is regular.
+If every $F_k$ is irregular, then outside a null subset of $F_k$ its
+two densities do not both equal one. The same equalities show this
+for $F$ outside a countable union of null sets, proving that $F$ is
+irregular. The assumption that $F$ itself is a $1$-set ensures that
+(5.4) applies.
+
+\exercise{5.9}{A regular and an irregular set overlap in zero length}
+If $G=E\cap F$ had positive length, it would be a $1$-set.
+Formula (5.4), first with $G\subset E$ and then with $G\subset F$,
+would make $G$ both regular and irregular: the first comparison forces
+both densities to equal one almost everywhere, while the second forces
+this to fail almost everywhere. This is impossible for a set of positive
+measure. Hence $\boxed{\mathcal H^1(E\cap F)=0}$.

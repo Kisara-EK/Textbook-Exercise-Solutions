@@ -1,0 +1,407 @@
+\chapterstart{6}{Projections of fractals}
+\exercise{6.1}{Projections of a product Cantor set}
+Put
+\[
+ d=\frac{\log2}{\log(2/(1-\lambda))},\qquad 0<\lambda<1.
+\]
+The middle-$\lambda$ Cantor set has dimension $d$, and its product
+$E=F\times F$ has dimension $2d$. Since $E$ is compact, the projection
+theorem gives
+\[
+ \boxed{\dim_H\operatorname{proj}_\theta E=\min\{1,2d\}
+ \quad\hbox{for almost every }\theta.}
+\]
+The projections onto the two coordinate axes are copies of $F$ itself,
+so their dimensions both equal $d$. Since $0<d<1$, these two directions
+are exceptional. If $2d>1$, equivalently $\lambda<1/2$, almost every
+projection also has positive length. At $2d=1$, the dimension theorem
+alone does not determine its length.
+
+\exercise{6.2}{Every projection of a circular Cantor set}
+Let $C$ be the middle-third Cantor set and $d=\log2/\log3$.
+Identifying a projected line with $\R$, projection of
+$e^{2\pi it}$ onto the direction $\theta$ is the scalar map
+\[
+ g_\theta(t)=\cos(2\pi t-\theta).
+\]
+This map is Lipschitz on $[0,1]$, so
+$\dim_H g_\theta(C)\le d$.
+Its derivative vanishes at only finitely many points of $[0,1]$.
+Away from these points, cover the parameter interval by countably many
+closed intervals on each of which $g_\theta'$ has constant sign and
+absolute value bounded below by a positive constant. The mean value
+theorem makes $g_\theta$ bi-Lipschitz on each such interval.
+Removing finitely many points from $C$ does not change its positive
+Hausdorff dimension. Countable stability, followed by bi-Lipschitz
+invariance on these pieces, therefore gives the reverse inequality.
+Thus
+\[
+ \boxed{\dim_H\operatorname{proj}_\theta E=\frac{\log2}{\log3}
+ \quad\hbox{for every }\theta.}
+\]
+
+\exercise{6.3}{An s-set with s-set projections in every direction}
+Fix $0<s<1$ and let $C_s\subset[0,1]$ be the two-branch uniform
+Cantor set with contraction ratio $r=2^{-1/s}<1/2$. It satisfies
+$0<\mathcal H^s(C_s)<\infty$: its $2^k$ level-$k$ intervals have
+length $r^k$, and the equal-weight probability satisfies
+$\mu(I)\le C|I|^s$ by counting level intervals at the scale of $I$.
+Define
+\[
+ E_s=\{e^{2\pi it}:t\in C_s\}\subset\R^2.
+\]
+For any fixed $\theta$, use the same countable collection of intervals
+away from the critical points of $g_\theta$ as in
+Exercise~\exlink{6.2}. The omitted finite set has zero
+$\mathcal H^s$-measure. Consequently at least one of these intervals
+has an intersection with $C_s$ of positive $\mathcal H^s$-measure.
+On that intersection, $g_\theta$ is bi-Lipschitz, and hence its image
+has positive $\mathcal H^s$-measure. The global Lipschitz upper bound
+gives
+\[
+ 0<\mathcal H^s(\operatorname{proj}_\theta E_s)
+ \le (2\pi)^s\mathcal H^s(C_s)<\infty.
+\]
+The set $E_s$ is compact and has finite $\mathcal H^s$-measure by its
+Lipschitz parametrization. Its measure is positive because any one
+of its projections has positive measure. Thus $E_s$ and all of its
+line projections are $s$-sets, as required.
+
+\exercise{6.4}{The coordinate directions are exceptional}
+Write $a=\dim_H E$ and $b=\dim_H F$, where $0<a,b<1$.
+The assumed product lower bound gives
+$\dim_H(E\times F)\ge a+b$. The typical projection dimension in
+Theorem~6.1 is therefore at least $\min\{1,a+b\}$, and
+\[
+ \min\{1,a+b\}>\max\{a,b\}.
+\]
+But the two coordinate projections of $E\times F$ are exactly $E$
+and $F$, of dimensions $a$ and $b$. Both coordinate directions have
+strictly smaller dimension than the generic value, hence are exceptional.
+As in the quoted projection theorem, its almost-everywhere assertion
+is applied under the Borel-set convention.
+
+\exercise{6.5}{A dimension bound valid in every direction}
+After a rotation, write $A=\operatorname{proj}_\theta F\subset\R$.
+The set $F$ is then contained in $A\times\R$. We verify directly that
+\[
+ \dim_H(A\times[-M,M])\le\dim_H A+1
+ \qquad(M>0).
+\]
+Fix $t>\dim_H A$ and a cover of $A$ by intervals $I_j$ of positive
+lengths $\ell_j\le\delta<1$ with arbitrarily small
+$\sum_j\ell_j^t$. Each rectangle $I_j\times[-M,M]$ can be covered by
+at most $2M/\ell_j+2$ squares of side $\ell_j$. Their total
+$(t+1)$-cost is at most
+\[
+ C_{M,t}\sum_j\ell_j^t.
+\]
+The squares have diameters at most $\sqrt2\delta$, so this proves the
+claimed upper bound by letting the covering cost and then $\delta$
+tend to zero, and finally $t\downarrow\dim_H A$.
+Taking the countable union over positive integers $M$ now gives
+$\dim_H F\le\dim_H A+1$. Equivalently,
+\[
+ \boxed{\dim_H\operatorname{proj}_\theta F\ge\dim_H F-1.}
+\]
+This covering argument requires no measurability assumption on $F$.
+
+\exercise{6.6}{An irregular 1-set is totally disconnected}
+Suppose a connected subset $G\subset F$ contains distinct points
+$p,q$. Its projection is connected, hence an interval, and contains
+$\operatorname{proj}_\theta p$ and $\operatorname{proj}_\theta q$.
+These are distinct except when the projection line is perpendicular
+to $p-q$. Therefore $\operatorname{proj}_\theta F$ has positive length
+for every direction except possibly that one.
+This contradicts Theorem~6.4, which gives zero-length projections for
+almost every direction when $F$ is an irregular $1$-set. No such
+connected subset $G$ exists, and $F$ is totally disconnected.
+
+\exercise{6.7}{Projections of a connected set}
+Choose distinct $p,q\in F$. A continuous image of a connected set is
+connected, so $\operatorname{proj}_\theta F$ is an interval containing
+the two projected points. Its length is at least
+\[
+ |\operatorname{proj}_\theta p-\operatorname{proj}_\theta q|
+ =|(p-q)\cdot e_\theta|,
+\]
+where $e_\theta$ is the unit vector along the projection line.
+This number is positive unless the line is perpendicular to $p-q$.
+There is only one such unoriented direction. Hence at most one
+projection can have zero length; all the others have positive length.
+No finiteness or measurability hypothesis on $F$ is needed here.
+
+\exercise{6.8}{Almost every linear sumset}
+We make explicit the Borel hypothesis needed to apply Theorem~6.1:
+take $E,F\subset\R$ to be Borel sets, as in the usual convention of
+this chapter. Then $G=E\times F$ is Borel. For
+$\theta=\arctan\lambda\in(-\pi/2,\pi/2)$, identify the orthogonal
+projection with its scalar coordinate. We have
+\[
+ \operatorname{proj}_\theta G
+ =\{u\cos\theta+v\sin\theta:u\in E,\ v\in F\}
+ =\cos\theta\,(E+\lambda F).
+\]
+The positive factor $\cos\theta$ does not change Hausdorff dimension.
+By Theorem~6.1, outside a null set of angles this dimension equals
+$\min\{1,\dim_H G\}$. The map $\tan\theta$ is Lipschitz on each
+compact subinterval of $(-\pi/2,\pi/2)$, and countably many such
+intervals cover its domain. It therefore sends the exceptional angular
+set to a Lebesgue-null subset of $\R$. Thus
+\[
+ \boxed{\dim_H(E+\lambda F)=\min\{1,\dim_H(E\times F)\}
+ \quad\hbox{for almost every }\lambda\in\R.}
+\]
+The same argument applies whenever $G$ contains compact subsets with
+Hausdorff dimensions arbitrarily close to $\dim_H G$, by applying
+Theorem~6.1 to a countable sequence of those subsets. Also, for
+arbitrary $G$ with $\dim_H G=\dim_{\mathrm P}G$, the projection
+theorem cited in Exercise~\exlink{6.12} yields the displayed identity.
+\smallhead{What can go wrong for completely arbitrary factors}
+Assume the continuum hypothesis (CH). We construct $E,F\subset\R$
+such that $E+F=\R$, but $\dim_H(E+\lambda F)=0$ for every
+$\lambda\ne1$. In particular the printed assertion for arbitrary sets
+can fail in a model of ZFC satisfying CH.
+
+First choose a dense $G_\delta$ set $H\subset\R$ of dimension zero.
+For example, if $(q_n)_{n\ge1}$ enumerates the rationals, take
+\[
+ H=\bigcap_{m\ge1}\bigcup_{n\ge m}
+      (q_n-2^{-n^2},q_n+2^{-n^2}).
+\]
+Each open union is dense and the tail covering cost tends to zero
+for every positive exponent. By CH, enumerate the reals as
+$(t_\eta)_{\eta<\omega_1}$ and the slopes other than $0,1$ as
+$(\lambda_\xi)_{\xi<\omega_1}$, where $\omega_1$ is the first
+uncountable ordinal. At stage $\eta$, choose $x_\eta=x$ and set
+$y_\eta=t_\eta-x$. For each $\xi\le\eta$ impose
+\[
+\begin{aligned}
+ x+\lambda_\xi y_\beta&\in H,
+ &x_\beta+\lambda_\xi(t_\eta-x)&\in H
+ &&(\beta<\eta),\\
+ x+\lambda_\xi(t_\eta-x)&\in H.&&&
+\end{aligned}
+\]
+These are countably many dense $G_\delta$ conditions on $x$, since
+each affine map has nonzero slope. Baire's theorem gives a choice
+at every stage. Take $E=\{x_\eta:\eta<\omega_1\}$ and
+$F=\{y_\eta:\eta<\omega_1\}$. The diagonal pairs give $E+F=\R$.
+For a fixed $\xi$, every sum $x_\eta+\lambda_\xi y_\beta$
+with $\max\{\eta,\beta\}\ge\xi$ was put in $H$ at the later stage.
+Only countably many pairs remain, so $\dim_H(E+\lambda_\xi F)=0$.
+At slope $2$ this also implies $\dim_HE=0$, by fixing any element of $F$.
+It gives the conclusion for slope zero as well.
+
+The addition map takes $E\times F$ onto $\R$, so its dimension is at
+least one. Conversely, each $E\times[-n,n]$ has dimension at most one:
+a cover of $E$ by intervals of lengths $r_i<1$ with
+$\sum_i r_i^s$ arbitrarily small lifts to a cover using $O_n(r_i^{-1})$
+squares of side $r_i$ above the $i$th interval. Let $s\downarrow0$ and
+use countable stability. Thus $\dim_H(E\times F)=1$, and the predicted
+projection dimension fails at every slope except $1$. CH is used here
+for the two enumerations with countable initial segments.
+
+\exercise{6.9}{Countable unions of irregular 1-sets}
+Write $F=\bigcup_{j=1}^{\infty}F_j$, where each $F_j$ is an irregular
+$1$-set. For each $j$, Theorem~6.4 supplies a null set $Z_j$ of
+exceptional directions. Outside the null set $\bigcup_j Z_j$,
+\[
+ \mathcal H^1(\operatorname{proj}_\theta F)
+ \le\sum_{j=1}^{\infty}
+       \mathcal H^1(\operatorname{proj}_\theta F_j)=0.
+\]
+Thus the zero-length projection conclusion remains true, even if
+$\mathcal H^1(F)=\infty$.
+
+\exercise{6.10}{A null product meets every rectifiable curve in zero length}
+Let $\Gamma$ be a rectifiable curve of length $L$ and use an arclength
+parametrization $\gamma:[0,L]\to\R^2$. Apart from the trivial
+zero-length case, $\gamma$ is Lipschitz and
+$|\gamma'(t)|=1$ for almost every $t$. Put
+\[
+ A=\{t\in[0,L]:\gamma(t)\in E\times F\}.
+\]
+We show that $A$ has Lebesgue outer measure zero, which then implies
+$\mathcal H^1(\Gamma\cap(E\times F))=0$ by Lipschitz continuity.
+
+Here is the elementary one-dimensional fact needed. If a Lipschitz
+function $h$ is differentiable at $t$ with $h'(t)\ne0$, then for some
+positive integers $m,n$,
+\[
+ |h(u)-h(t)|\ge m^{-1}|u-t|
+ \quad\hbox{whenever }|u-t|<1/n.
+\]
+Group such points by $m,n$, then intersect each group with a countable
+cover by intervals of length less than $1/n$. On each resulting piece,
+$h$ has an inverse with Lipschitz constant $m$. Consequently the part
+of $h^{-1}(Z)$ on these pieces has measure zero whenever $Z\subset\R$
+has outer measure zero. This conclusion needs no measurability of $Z$.
+
+Apply this fact to the two coordinate functions of $\gamma$, using
+$Z=E$ for the first and $Z=F$ for the second. At almost every parameter,
+at least one coordinate derivative is nonzero, since $|\gamma'|=1$.
+The part of $A$ where that derivative is nonzero has measure zero by
+the preceding fact; the remaining parameters form a null set as well.
+Thus $\mathcal L^1(A)=0$ in the outer-measure sense, completing the proof.
+
+\exercise{6.11}{Radial projections from a line: the necessary correction}
+\correction The dimension assertion fails when the dimension of $F$ is
+carried by its part on $L$. For example, take
+$F=[0,1]\times\{0\}$ and $L=\R\times\{0\}$.
+For every centre $x\in L\setminus F$, the radial projection has just
+one direction, hence dimension zero, whereas $\dim_H F=1$.
+
+We use the standard radial projection
+\[
+ R_x(F)=\left\{\frac{y-x}{|y-x|}:y\in F\setminus\{x\}\right\}
+ \subset S^1.
+\]
+Deleting the centre is essential: if closed rays are allowed to meet $F$
+at their initial point $x\in F$, every direction would qualify.
+The unit-circle and angular descriptions have the same Hausdorff
+dimension and arc length, by covering the circle with coordinate arcs.
+
+\smallhead{A corrected statement}
+Let $F\subset\R^2$ be Borel, let $L$ be a line, and put
+$d=\dim_H(F\setminus L)$. Then, for length-almost every $x\in L$,
+\[
+ \boxed{\dim_H R_x(F)=\min\{1,d\}.}
+\]
+If $d>1$, then $R_x(F)$ has positive arc length for almost every
+$x\in L$. If $F\setminus L=\varnothing$, its radial images have at
+most two points; the formula is understood with $\dim_H\varnothing=0$.
+In particular, the dimension conclusion asked for in the book is valid
+under $\dim_H(F\setminus L)=\dim_H F$. Its positive-length conclusion
+for $\dim_H F>1$ is valid without this additional condition, because
+$\dim_H(F\cap L)\le1$.
+
+\smallhead{Reduction to the ordinary projection theorem}
+A rigid motion lets us suppose $L=\R\times\{0\}$.
+On the complement of $L$ use the projective change of coordinates
+\[
+ T(u,v)=(a,b)=\left(\frac{u}{v},\frac1v\right),
+ \qquad T^{-1}(a,b)=\left(\frac a b,\frac1b\right).
+\]
+Both maps are smooth on their domains. On a countable cover by bounded
+charts separated from the line where the denominator vanishes, they
+are bi-Lipschitz. Thus the Borel set
+$A=T(F\setminus L)$ satisfies $\dim_H A=d$.
+For $x=(t,0)$ and $(u,v)\in F\setminus L$, the ratio of the horizontal
+to vertical components of the viewing direction is
+\[
+ \frac{u-t}{v}=a-tb=:p_t(a,b).
+\]
+The linear map $p_t$ is the scalar orthogonal projection onto the
+direction $(1,-t)/\sqrt{1+t^2}$, multiplied by $\sqrt{1+t^2}$.
+The parameter $t\mapsto\arg(1,-t)$, considered modulo $\pi$, is a
+smooth change of variable with nonzero derivative and is bi-Lipschitz
+on each bounded parameter interval. Projection theorem~6.1 therefore
+gives, for almost all $t\in\R$,
+\[
+ \dim_H p_t(A)=\min\{1,d\},
+ \qquad
+ \mathcal L^1(p_t(A))>0\quad\hbox{if }d>1.
+\]
+The null exceptional set in direction space remains null in the
+$t$-parameter, by the countable bounded-interval decomposition.
+
+To recover oriented directions, split $A=A_+\cup A_-$ according to
+the sign of $v$ (equivalently of $b$). Define
+\[
+ h_+(q)=\frac{(q,1)}{\sqrt{1+q^2}},\qquad h_-(q)=-h_+(q).
+\]
+Then
+\[
+ R_{(t,0)}(F\setminus L)
+ =h_+(p_t(A_+))\cup h_-(p_t(A_-)).
+\]
+Each $h_\pm$ is bi-Lipschitz on every bounded interval, with respect
+to the Euclidean metric on the corresponding circular arc. Countable
+stability consequently shows that the dimension of this union equals
+$\dim_H p_t(A)$. If $p_t(A)$ has positive length, one of the two
+sets $p_t(A_\pm)$ has positive length on some bounded interval, and
+its image under $h_\pm$ has positive arc length. The projected sets
+are analytic and therefore Lebesgue measurable, so these measure
+statements are legitimate. Finally, points of $(F\cap L)\setminus\{x\}$
+add at most two directions. This proves all the corrected assertions.
+
+\smallhead{The role of regularity}
+The example from Exercise~\exlink{6.8} also tests whether the
+Borel hypothesis in the corrected dimension assertion can simply be
+dropped. Under CH take the product $E\times F$ constructed there,
+of dimension one, and set
+\[
+ A=(E\times F)\setminus(\R\times\{0\}),\qquad K=T^{-1}(A).
+\]
+The discarded set has dimension zero since $\dim_H E=0$.
+The countable bi-Lipschitz charts of $T$ give $\dim_H K=1$, and
+$K$ is disjoint from the horizontal line of centres. For every
+$t\ne-1$ we have $p_t(A)\subset E-tF$, a set of dimension zero.
+The two maps $h_\pm$ above then give
+$\dim_H R_{(t,0)}(K)=0$. Thus even a set wholly off the line of centres
+can fail the dimension assertion when arbitrary sets are allowed under CH.
+
+\exercise{6.12}{Box and packing dimensions of projections}
+For the box-dimension statements, assume $F$ is nonempty and bounded,
+as in Chapter~3. Orthogonal projection is $1$-Lipschitz, so taking the
+images of a cover by sets of diameter at most $\delta$ gives
+\[
+ N_\delta(\operatorname{proj}_\theta F)\le N_\delta(F).
+\]
+Taking lower and upper limits separately yields
+\[
+ \underline{\dim}_{\mathrm B}(\operatorname{proj}_\theta F)
+ \le\underline{\dim}_{\mathrm B}F,
+ \qquad
+ \overline{\dim}_{\mathrm B}(\operatorname{proj}_\theta F)
+ \le\overline{\dim}_{\mathrm B}F
+ \quad\hbox{for every }\theta.
+\]
+For packing dimension use Proposition~3.8, which identifies it with
+modified upper box dimension. For every countable cover
+$F\subset\bigcup_i F_i$ by bounded sets, the projected sets form a cover
+of $\operatorname{proj}_\theta F$, and hence
+\[
+ \dim_{\mathrm P}(\operatorname{proj}_\theta F)
+ \le\sup_i\overline{\dim}_{\mathrm B}(\operatorname{proj}_\theta F_i)
+ \le\sup_i\overline{\dim}_{\mathrm B}F_i.
+\]
+Taking the infimum over such covers gives
+$\dim_{\mathrm P}(\operatorname{proj}_\theta F)\le\dim_{\mathrm P}F$.
+This packing-dimension statement also holds for unbounded $F$, since
+bounded pieces may be used in the countable covers.
+
+\correction The final equality in the question needs truncation at one.
+For $F=[0,1]^2$, both $\dim_H F$ and $\dim_{\mathrm P}F$ equal two,
+whereas every orthogonal projection is a nondegenerate interval and
+has packing dimension one.
+
+For Borel $F$ with $\dim_{\mathrm P}F=\dim_H F$, the correct
+assertion is
+\[
+ \boxed{\dim_{\mathrm P}(\operatorname{proj}_\theta F)
+ =\min\{1,\dim_{\mathrm P}F\}\quad\hbox{for almost every }\theta.}
+\]
+Indeed, put $d=\dim_H F=\dim_{\mathrm P}F$. For almost every $\theta$,
+Projection theorem~6.1 and the general inequality $\dim_H\le\dim_{\mathrm P}$
+give
+\[
+ \min\{1,d\}=\dim_H(\operatorname{proj}_\theta F)
+ \le\dim_{\mathrm P}(\operatorname{proj}_\theta F)
+ \le\min\{1,d\}.
+\]
+The last bound combines the preceding Lipschitz estimate with the fact
+that a subset of a line has packing dimension at most one.
+Thus equality holds throughout. In particular the printed equality
+is recovered when the common dimension is at most one.
+
+
+The corrected conclusion holds even for arbitrary $F$ having
+$\dim_H F=\dim_{\mathrm P}F=d$. The projection theorem of
+N.~Lutz and D.~M.~Stull asserts precisely that, for any such
+planar set, $\dim_H(\operatorname{proj}_\theta F)=\min\{1,d\}$
+for almost every direction. Inserting this in the same squeeze proves the
+claim with no measurability assumption.
+See N.~Lutz and D.~M.~Stull, \emph{Projection theorems using effective
+dimension}, Information and Computation 297 (2024), 105137.

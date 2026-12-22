@@ -1,0 +1,87 @@
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Contents}{contents}
+{\small\sffamily\bfseries\color{teal}REVISED WORKED SOLUTIONS\hfill CHAPTERS 1--18\par}
+\vspace{5mm}
+{\LARGE\bfseries\color{ink}Fractal Geometry\par}
+{\large Mathematical Foundations and Applications\par}
+{\large\itshape Kenneth Falconer\par}
+Second edition, John Wiley \& Sons, 2003.
+\vspace{5mm}
+\par{\Large\bfseries Contents\par}\smallskip
+{\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}r l r r r@{}}
+\toprule
+Ch. & Subject & Book exercises (pp.) & Questions & Solutions (p.)\\
+\midrule
+1 & \hyperref[ch:1]{Mathematical background} & 25--26 & 28 & \pageref{ch:1}\\
+2 & \hyperref[ch:2]{Hausdorff measure and dimension} & 37--38 & 17 & \pageref{ch:2}\\
+3 & \hyperref[ch:3]{Alternative definitions of dimension} & 57--58 & 17 & \pageref{ch:3}\\
+4 & \hyperref[ch:4]{Techniques for calculating dimensions} & 74--75 & 11 & \pageref{ch:4}\\
+5 & \hyperref[ch:5]{Local structure of fractals} & 89 & 9 & \pageref{ch:5}\\
+6 & \hyperref[ch:6]{Projections of fractals} & 97--98 & 12 & \pageref{ch:6}\\
+7 & \hyperref[ch:7]{Products of fractals} & 107--108 & 11 & \pageref{ch:7}\\
+8 & \hyperref[ch:8]{Intersections of fractals} & 119 & 8 & \pageref{ch:8}\\
+9 & \hyperref[ch:9]{Iterated function systems} & 149--150 & 16 & \pageref{ch:9}\\
+10 & \hyperref[ch:10]{Examples from number theory} & 158--159 & 11 & \pageref{ch:10}\\
+11 & \hyperref[ch:11]{Graphs of functions} & 173--175 & 14 & \pageref{ch:11}\\
+12 & \hyperref[ch:12]{Examples from pure mathematics} & 185 & 11 & \pageref{ch:12}\\
+13 & \hyperref[ch:13]{Dynamical systems} & 212--214 & 13 & \pageref{ch:13}\\
+14 & \hyperref[ch:14]{Iteration of complex functions---Julia sets} & 242--243 & 20 & \pageref{ch:14}\\
+15 & \hyperref[ch:15]{Random fractals} & 256--257 & 8 & \pageref{ch:15}\\
+16 & \hyperref[ch:16]{Brownian motion and Brownian surfaces} & 276 & 10 & \pageref{ch:16}\\
+17 & \hyperref[ch:17]{Multifractal measures} & 296--297 & 14 & \pageref{ch:17}\\
+18 & \hyperref[ch:18]{Physical applications} & 316 & 8 & \pageref{ch:18}\\
+\midrule
+ & Total & & 238 & \\
+\bottomrule
+\end{tabular*}}
+\smallskip
+Select a chapter title to reach its exercise index. The page header returns
+to this contents page. The PDF bookmarks also link to all 238 solutions.
+\par\smallskip\hyperref[notation]{Notation and conventions}\par
+\clearpage
+\phantomsection\label{notation}\pdfbookmark[0]{Notation and conventions}{notation}
+\markright{Notation and conventions}
+{\LARGE\bfseries\color{ink}Notation and conventions\par}
+\smallhead{Measures and dimensions}
+Balls $B(x,r)$ are closed. Hausdorff measure uses the cost
+$(\operatorname{diam}U)^s$ for each covering set, with unit cost for a
+nonempty set when $s=0$. Unrestricted covering diameters give the
+Hausdorff content $\mathcal H^s_\infty$. We use $\dim_H\varnothing=0$
+unless a chapter specifies a separate convention for a spectrum.
+An $s$-set is a measurable set of positive finite $\mathcal H^s$ measure.
+Its lower and upper $s$-densities use the denominator $(2r)^s$.
+Measures of arbitrary sets may be read as outer measures. $P^s_0$
+denotes packing premeasure and $P^s$ denotes packing measure.
+
+For a bounded nonempty set $E$, $N_\delta(E)$ is the least number of
+sets of diameter at most $\delta$ covering $E$, unless the exercise
+specifies a mesh. The lower and upper box dimensions are the lower and
+upper limits of $\log N_\delta(E)/(-\log\delta)$ as $\delta\downarrow0$.
+When the limits agree we write $\dim_{\mathrm B}E$. Use one fixed
+logarithm base in each ratio. The energy of a measure is
+$I_s(\mu)=\iint |x-y|^{-s}\,d\mu(x)\,d\mu(y)$.
+\smallhead{Functions, dynamics and probability}
+$\Gamma_f=\{(t,f(t)):t\in\operatorname{dom} f\}$ denotes a graph.
+Covering estimates for unbounded graphs and groups are taken in the
+bounded windows specified in the solutions. An iterated function
+system has a nonempty compact attractor under the contraction
+hypotheses. OSC abbreviates the open set condition.
+
+For a polynomial $P$ of degree at least two, $P^n$ denotes its
+$n$th iterate, $K(P)$ is the set of points with bounded forward orbit
+and $J(P)=\partial K(P)$. We write $f_c(z)=z^2+c$ and
+$M=\{c:0\in K(f_c)\}$. Brownian trails and graphs are considered on
+bounded time intervals for box dimension. The increments of an
+index-$\alpha$ fractional Brownian motion have variance $|h|^{2\alpha}$.
+\smallhead{Multifractal spectra}
+The Hausdorff spectrum $f_H(\alpha)$ is the dimension of the level set
+of points with local dimension $\alpha$. Falconer's Legendre spectrum
+is $f_L(\alpha)=\inf_{q\in\R}(\beta(q)+q\alpha)$.
+\smallhead{Numbering and accompanying programs}
+Exercise, theorem, formula and figure numbers refer to the second
+edition unless the text explicitly introduces its own numbering.
+Programs and sample outputs for the computer exercises in Chapters
+9, 11, 13 and 14 accompany the modular source. Their guides specify the
+commands, parameters and expected outputs.

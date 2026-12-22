@@ -1,0 +1,350 @@
+\chapterstart{17}{Multifractal measures}
+\exercise{17.1}{Legendre transform of an exponential}
+With the sign convention in (17.10), minimize
+$e^{-q}+\alpha q$ over $q\in\R$. For $\alpha>0$ the second derivative is
+$e^{-q}>0$, and the first derivative vanishes at $q=-\log\alpha$.
+For $\alpha=0$, the infimum is approached as $q\to+\infty$. Thus, on
+the domain $\alpha\ge0$ of (17.10),
+\[
+ f_L(\alpha)=
+ \begin{cases}
+  \alpha(1-\log\alpha),&\alpha>0,\\
+  0,&\alpha=0.
+ \end{cases}
+\]
+
+\exercise{17.2}{Taking a maximum of two Hausdorff spectra}
+Write $F_\alpha(\eta)$ for the set of points of local dimension $\alpha$
+in the support of a measure $\eta$. At any $x\in\spt\mu_1$, some
+neighborhood misses the closed set $\spt\mu_2$. Thus $\nu(B(x,r))=
+\mu_1(B(x,r))$ for every sufficiently small $r$. The same argument
+applies with $1$ and $2$ exchanged, and $\spt\nu=\spt\mu_1\cup\spt\mu_2$.
+Consequently $F_\alpha(\nu)=F_\alpha(\mu_1)\cup F_\alpha(\mu_2)$.
+The dimension of a finite union is the maximum of its dimensions, giving
+\[
+ f_H^\nu(\alpha)=\max\{f_H^1(\alpha),f_H^2(\alpha)\}.
+\]
+
+For a nonconcave example, take $\mu_1$ on the middle-third Cantor set
+with left and right weights $1/4$ and $3/4$, and take $\mu_2$ to be
+length measure on $[2,3]$. For $0<t<1$ the separated Bernoulli
+spectrum (Example 17.1 or Theorem 17.4) gives
+\[
+ \alpha(t)=\frac{-t\log(1/4)-(1-t)\log(3/4)}{\log3},\qquad
+ f_H^1(\alpha(t))=\frac{-t\log t-(1-t)\log(1-t)}{\log3}.
+\]
+Hence $0<f_H^1(\alpha)\le\log2/\log3<1$ throughout the open interval
+$J=(\log(4/3)/\log3,\log4/\log3)$, which contains $1$.
+Every point of $[2,3]$ has local dimension $1$ for $\mu_2$, including
+the endpoints. Thus $f_H^\nu(1)=1$, whereas for every $\alpha\in
+J\setminus\{1\}$ the spectrum equals $f_H^1(\alpha)\le\log2/\log3$.
+This interior discontinuity rules out concavity on $J$, where the
+spectrum is everywhere positive.
+
+\begin{center}
+\begin{tikzpicture}[x=5.15cm,y=2.35cm,font=\footnotesize]
+ \draw[->] (0.17,0) -- (1.41,0) node[right] {$\alpha$};
+ \draw[->] (0.17,0) -- (0.17,1.16) node[above] {$f_H^\nu(\alpha)$};
+ \draw[teal,thick] plot coordinates {(0.26186,-0.00000) (0.27186,0.05097) (0.28186,0.08924) (0.29186,0.12265) (0.30186,0.15287) (0.31186,0.18070) (0.32186,0.20659) (0.33186,0.23087) (0.34186,0.25375) (0.35186,0.27538) (0.36186,0.29590) (0.37186,0.31541) (0.38186,0.33399) (0.39186,0.35170) (0.40186,0.36861) (0.41186,0.38477) (0.42186,0.40020) (0.43186,0.41497) (0.44186,0.42908) (0.45186,0.44258) (0.46186,0.45549) (0.47186,0.46782) (0.48186,0.47961) (0.49186,0.49087) (0.50186,0.50161) (0.51186,0.51186) (0.52186,0.52162) (0.53186,0.53091) (0.54186,0.53973) (0.55186,0.54810) (0.56186,0.55603) (0.57186,0.56353) (0.58186,0.57060) (0.59186,0.57725) (0.60186,0.58350) (0.61186,0.58933) (0.62186,0.59477) (0.63186,0.59981) (0.64186,0.60446) (0.65186,0.60872) (0.66186,0.61260) (0.67186,0.61610) (0.68186,0.61923) (0.69186,0.62198) (0.70186,0.62436) (0.71186,0.62637) (0.72186,0.62801) (0.73186,0.62929) (0.74186,0.63020) (0.75186,0.63075) (0.76186,0.63093) (0.77186,0.63075) (0.78186,0.63020) (0.79186,0.62929) (0.80186,0.62801) (0.81186,0.62637) (0.82186,0.62436) (0.83186,0.62198) (0.84186,0.61923) (0.85186,0.61610) (0.86186,0.61260) (0.87186,0.60872) (0.88186,0.60446) (0.89186,0.59981) (0.90186,0.59477) (0.91186,0.58933) (0.92186,0.58350) (0.93186,0.57725) (0.94186,0.57060) (0.95186,0.56353) (0.96186,0.55603) (0.97186,0.54810) (0.98186,0.53973) (0.99186,0.53091) (1.00186,0.52162) (1.01186,0.51186) (1.02186,0.50161) (1.03186,0.49087) (1.04186,0.47961) (1.05186,0.46782) (1.06186,0.45549) (1.07186,0.44258) (1.08186,0.42908) (1.09186,0.41497) (1.10186,0.40020) (1.11186,0.38477) (1.12186,0.36861) (1.13186,0.35170) (1.14186,0.33399) (1.15186,0.31541) (1.16186,0.29590) (1.17186,0.27538) (1.18186,0.25375) (1.19186,0.23087) (1.20186,0.20659) (1.21186,0.18070) (1.22186,0.15287) (1.23186,0.12265) (1.24186,0.08924) (1.25186,0.05097) (1.26186,-0.00000)};
+ \foreach \x/\lab in {0.26186/{\alpha_{\min}},1/{1},1.26186/{\alpha_{\max}}}
+    \draw (\x,0.022) -- (\x,-0.022) node[below] {$\lab$};
+ \draw (0.16,1) -- (0.18,1);
+ \node[left] at (0.16,1) {$1$};
+ \draw[fill=white,teal,thick] (1,0.52338) circle[radius=2pt];
+ \fill[ink] (1,1) circle[radius=2.2pt];
+ \node[anchor=west] at (1.015,1) {$(1,1)$};
+\end{tikzpicture}\par
+{\footnotesize At $\alpha=1$ the sum of the measures has the filled value;
+the open circle marks the value for the Cantor measure alone.}
+\end{center}
+
+\exercise{17.3}{Local dimensions under a bi-Lipschitz map}
+Choose $0<a\le b$ with $a|x-z|\le |g(x)-g(z)|\le b|x-z|$.
+For $y=g(x)$ the two ball inclusions give
+\[
+ \mu(B(x,r/b))\le\nu(B(y,r))\le\mu(B(x,r/a)).
+\]
+At $x\in\spt\mu$ all these masses are positive. After taking logarithms
+and dividing by $\log r<0$, the order reverses. For each fixed $c>0$,
+the ratio $\log\mu(B(x,cr))/\log r$ has the same lower and upper limits
+as $\log\mu(B(x,r))/\log r$: substitute $s=cr$ and use
+$\log(cr)/\log r\to1$. Thus the lower local dimensions agree, as do the
+upper ones. Equality of the two limits on either side implies equality
+and existence on the other.
+
+The image $g(\spt\mu)$ is closed, since a convergent image sequence has
+a Cauchy preimage sequence in the closed set $\spt\mu$. The ball
+comparison shows that each image point belongs to $\spt\nu$, and the
+complement of this closed image has zero $\nu$-mass. It follows that
+$F_\alpha(\nu)=g(F_\alpha(\mu))$. Bi-Lipschitz invariance of Hausdorff
+dimension gives $f_H^\nu(\alpha)=f_H^\mu(\alpha)$.
+
+\exercise{17.4}{The middle-half Cantor measure}
+Put $S(q)=p_1^q+p_2^q$ and $w_i(q)=p_i^q/S(q)$. The self-similar
+equation (17.26) reads $4^{-\beta(q)}S(q)=1$, so
+\[
+ \beta(q)=\frac{\log S(q)}{\log4},\qquad
+ \alpha(q)=-\beta'(q)=-\frac{\sum_{i=1}^2 w_i(q)\log p_i}{\log4}.
+\]
+The second derivative of $\beta$ is the variance of $\log p_i$ under
+the weights $w_i(q)$, divided by $\log4$, and is positive since
+$p_1<p_2$. Thus $q$ gives the minimum in (17.10) at $\alpha(q)$.
+Since $\log w_i=q\log p_i-\log S(q)$, the spectrum is
+\[
+ f(\alpha(q))=\beta(q)+q\alpha(q)
+        =-\frac{w_1(q)\log w_1(q)+w_2(q)\log w_2(q)}{\log4}.
+\]
+The limits $q\to+\infty$ and $q\to-\infty$ give the respective endpoints
+$-\log p_2/\log4$ and $-\log p_1/\log4$, with spectrum $0$ at both
+(equivalently, take the corresponding infima in (17.10)).
+
+\exercise{17.5}{Moment sums at arbitrary mesh widths}
+Use the positive-mass mesh intervals in (17.6). Every level-$k$ interval
+is a $4^{-k}$-mesh interval with mass $p_{i_1}\cdots p_{i_k}$. The
+measure has no atoms because the mass along any nested sequence of
+basic intervals is at most $p_2^k\to0$. Thus grid endpoints have zero
+mass, and the positive cells at $h=4^{-k}$ are exactly the $2^k$ basic
+intervals. For $q\ge0$,
+\[
+ M_h(q)=\sum_{i_1,\ldots,i_k}(p_{i_1}\cdots p_{i_k})^q
+        =(p_1^q+p_2^q)^k=S(q)^k.
+\]
+For $q=0$ each positive cell contributes $1$.
+
+Given $h\le r<4h$, intersect the $r$-mesh and the $h$-mesh, ignoring
+endpoints. One $r$-cell splits into at most five pieces of positive mass
+and one $h$-cell into at most two. For $q>0$, if $m=\sum_{j=1}^N m_j$
+with $m_j>0$, convexity or concavity gives
+\[
+ \min(1,N^{q-1})\sum_j m_j^q\le m^q
+ \le\max(1,N^{q-1})\sum_j m_j^q.
+\]
+Applying these bounds to each of the two meshes and their common
+refinement shows $M_r(q)\asymp_q M_h(q)$. The same comparison holds at
+$q=0$ by counting positive pieces; splitting a positive cell gives at
+least one and at most five positive pieces. Since $1\le r/h<4$, we obtain
+\[
+ M_r(q)\asymp_q S(q)^k\asymp_q r^{-\log S(q)/\log4},\qquad
+ \lim_{r\downarrow0}\frac{\log M_r(q)}{-\log r}
+       =\frac{\log S(q)}{\log4}.
+\]
+This verifies (17.7) against Exercise~\exlink{17.4} throughout the
+specified range $q\ge0$.
+
+For $q<0$ the grid-based limit (17.7) can fail for this very measure,
+even though the pressure defined by (17.26) exists. To see the
+difference, put $r_k=(1-4^{-k^2})/4^k$ for $k\ge2$. The grid cell
+beginning at $4^k r_k=1-4^{-k^2}$ extends past $1$. Its mass is
+exactly $p_2^{k^2}$, the mass of the rightmost level-$k^2$ interval.
+Consequently $M_{r_k}(q)\ge p_2^{qk^2}$ and
+$\log M_{r_k}(q)/(-\log r_k)\to+\infty$. Along the aligned widths
+$4^{-k}$ the same ratio equals the finite number $\log S(q)/\log4$,
+since the aligned positive-cell sum is $S(q)^k$ for every real $q$.
+
+\exercise{17.6}{Two different contraction ratios}
+Set $y=2^{-\beta(q)}$. For positive weights $p_1+p_2=1$, the defining
+equation $p_1^q(1/2)^{\beta(q)}+p_2^q(1/4)^{\beta(q)}=1$ becomes
+$p_2^q y^2+p_1^q y-1=0$. Its unique positive root is
+$y=2/(p_1^q+\sqrt{p_1^{2q}+4p_2^q})$. Hence
+\[
+ \boxed{\displaystyle
+ \beta(q)=\frac{1}{\log2}\log\!\left(
+       \frac{p_1^q+\sqrt{p_1^{2q}+4p_2^q}}{2}\right).}
+\]
+In particular $\beta(1)=0$ and $\beta(0)=\log((1+\sqrt5)/2)/\log2$,
+which solves $2^{-\beta(0)}+4^{-\beta(0)}=1$.
+
+\exercise{17.7}{Reflection symmetry of the binomial spectrum}
+Put \(L=\log 3\) and \(A=-\log(p_1p_2)/L\). Since the two probabilities
+are positive,
+\[
+ p_1^q+p_2^q=(p_1p_2)^q(p_1^{-q}+p_2^{-q}).
+\]
+Taking logarithms and using (17.13) gives
+\(\beta(q)-\beta(-q)=q\log(p_1p_2)/L=-Aq\).
+The change of variable \(t=-q\) in the Legendre transform now gives
+\[
+ f(\alpha)=\inf_{q\in\R}\{\beta(-q)+(\alpha-A)q\}
+          =\inf_{t\in\R}\{\beta(t)+(A-\alpha)t\}=f(A-\alpha).
+\]
+Thus the symmetry axis is \(\alpha=A/2\).
+
+\exercise{17.8}{The two asymptotes and the endpoint spectrum}
+Let \(L=\log 3\) and \(u=p_1/p_2\in(0,1)\). Factoring the dominant term in
+the logarithm gives the identities
+\[
+ \begin{aligned}
+ \beta(q)&=q\log p_2/L+L^{-1}\log(1+u^q) &&(q\ge0),\\
+ \beta(q)&=q\log p_1/L+L^{-1}\log(1+u^{-q}) &&(q\le0).
+ \end{aligned}
+\]
+Both remainders tend to zero at their respective infinities. Hence both
+asymptotes pass through the origin. Their negative slopes are
+\[
+ \alpha_{\min}=-\log p_2/L,\qquad \alpha_{\max}=-\log p_1/L.
+\]
+Indeed, \(\beta(q)\ge\max\{q\log p_1/L,q\log p_2/L\}\) for every \(q\).
+It follows that \(q\alpha+\beta(q)\ge0\) throughout this interval of
+\(\alpha\). Outside it, one of the two asymptotic formulas gives infimum
+\(-\infty\). At \(\alpha_{\min}\) the nonnegative expression tends to zero
+as \(q\to+\infty\), and at \(\alpha_{\max}\) it tends to zero as
+\(q\to-\infty\). Taking the infima proves that both endpoint values are zero.
+
+\exercise{17.9}{Strict concavity on the interior}
+For the self-similar probabilities and contractions in Section 17.3 write
+\(w_i=p_i^q c_i^{\beta(q)}\). Then \(w_i>0\) and \(\sum_i w_i=1\).
+The partial derivative of \(\sum_i p_i^q c_i^b\) with respect to \(b\)
+is strictly negative. Implicit differentiation of (17.26) twice therefore
+gives
+\[
+ \beta''(q)=
+ \frac{\sum_i w_i(\log p_i+\beta'(q)\log c_i)^2}
+      {\sum_i w_i(-\log c_i)}.
+\]
+The numerator could vanish only if every ratio \(\log p_i/\log c_i\) were
+equal to \(-\beta'(q)\). Section 17.3 excludes this case, so
+\(\beta''(q)>0\). For each interior \(\alpha\), the unique minimizer of
+\(\beta(q)+q\alpha\) satisfies \(\alpha=-\beta'(q)\). Along this inverse
+function \(q=q(\alpha)\), differentiation gives
+\[
+ f'(\alpha)=q+(\beta'(q)+\alpha)q'(\alpha)=q,\qquad
+ f''(\alpha)=q'(\alpha)=-1/\beta''(q)<0.
+\]
+If all the ratios equal \(d\), then \(p_i=c_i^d\),
+\(\beta(q)=d(1-q)\), and the finite spectrum has the single point
+\((d,d)\). There is then no interior interval.
+
+\exercise{17.10}{Comparing the pressure root with the line of slope minus one}
+Write \(P_q(b)=\sum_i p_i^q c_i^b\). It is strictly decreasing in \(b\),
+and \(P_q(\beta(q))=1\). In the notation just before (17.26), the root
+\(\beta(q)\) is real. Its sign is positive for \(q<1\), zero for \(q=1\),
+and negative for \(q>1\), as one sees by evaluating \(P_q(0)\).
+
+The disjoint first-level intervals lie in a unit interval, so
+\(\sum_i c_i\le1\). Let \(d>0\) satisfy \(\sum_i c_i^d=1\).
+Monotonicity gives \(d\le1\). Set \(v_i=c_i^d\). For \(0<q<1\),
+concavity of \(t^q\) and \(\sum_i v_i=\sum_i p_i=1\) give
+\[
+ P_q\bigl(d(1-q)\bigr)=
+ \sum_i v_i (p_i/v_i)^q
+ \le \biggl(\sum_i v_i\,p_i/v_i\biggr)^q=1.
+\]
+For \(q>1\), convexity reverses this inequality. Comparing with the
+root of \(P_q(b)=1\), then using \(d\le1\), gives
+\[
+ \begin{array}{ll}
+ \beta(q)\le d(1-q)\le 1-q, &0<q<1,\\
+ \beta(q)\ge d(1-q)\ge 1-q, &q>1.
+ \end{array}
+\]
+At \(q=1\) all three quantities vanish. For \(q\ne1\) in the stated
+ranges, equality in the comparison with \(d(1-q)\) holds precisely when
+\(p_i=c_i^d\) for all \(i\), by strictness in Jensen's inequality.
+
+\exercise{17.11}{Upper local dimension under a projection}
+Let \(P\) be orthogonal projection onto the line \(L\) and
+\(\nu=P_*\mu\). The inequality \(|Pz-Px|\le |z-x|\) gives
+\[
+ B(x,r)\subseteq P^{-1}\bigl(B_L(Px,r)\bigr),
+ \qquad \mu(B(x,r))\le\nu\bigl(B_L(Px,r)\bigr).
+\]
+For \(0<r<1\), division of the logarithms by \(\log r<0\) reverses the
+inequality. Taking upper limits gives exactly the asserted comparison
+\[
+ \limsup_{r\downarrow0}
+ \frac{\log\nu(B_L(Px,r))}{\log r}
+ \le
+ \limsup_{r\downarrow0}
+ \frac{\log\mu(B(x,r))}{\log r}.
+\]
+At a support point both masses are positive for every \(r>0\).
+At other points the same proof applies with \(\log 0=-\infty\), so a
+zero small-ball mass gives quotient \(+\infty\). The pointwise estimate
+also gives the corresponding inequality between lower limits.
+
+\exercise{17.12}{The upper bound for negative moments}
+Write $c_w=|I_w|$ and $p_w=\mu(I_w)$ for a word $w$ in the
+construction of Section~17.3. By (17.26), for every $k$,
+\[
+ \sum_{|w|=k}p_w^q c_w^{\beta(q)}
+       =\left(\sum_i p_i^q c_i^{\beta(q)}\right)^k=1.
+\]
+Fix $q<0$, $\alpha=-\beta'(q)$ and $\varepsilon>0$. At level $k$,
+keep the words with $p_w\le c_w^{\alpha-\varepsilon}$. Raising this
+inequality to the negative power $q$ gives
+\[
+ c_w^{\beta(q)+q(\alpha-\varepsilon)}
+          \le p_w^q c_w^{\beta(q)} .
+\]
+The sum of the left side over the retained words is therefore at most
+one. Write $w_k(x)$ for the length-$k$ prefix of the address of $x$.
+By Lemma~17.5, for $x\in F_\alpha$ the quotient
+$A_k(x)=\log p_{w_k(x)}/\log c_{w_k(x)}$ converges to $\alpha$.
+As $\log c_{w_k(x)}<0$, the prefix is retained for every sufficiently
+large $k$. Let $E_N$ consist of those $x\in F_\alpha$ whose prefixes
+are retained at every level $k\ge N$. Each such level covers $E_N$ at
+cost at most one in exponent $s=\beta(q)+q(\alpha-\varepsilon)$
+and at mesh at most $c_*^k$, where $c_*=\max_i c_i<1$.
+Thus $\dimH E_N\le s$. Taking the countable union over $N$, then letting
+$\varepsilon\downarrow0$, gives $\dimH F_\alpha\le\beta(q)+q\alpha$.
+
+\exercise{17.13}{A lower limit along cylinders}
+Fix $q>0$ and write $E_\alpha=\{x\in F:\liminf_k A_k(x)\le\alpha\}$,
+with $A_k$ as in Exercise~\exlink{17.12}. For every $\varepsilon>0$,
+each $x\in E_\alpha$ belongs at infinitely many levels to a cylinder
+with $p_w\ge c_w^{\alpha+\varepsilon}$. At each fixed level, the
+moment identity gives
+\[
+ \sum_{\substack{|w|=k\\p_w\ge c_w^{\alpha+\varepsilon}}}
+ c_w^{s}\le 1,\qquad s=\beta(q)+q(\alpha+\varepsilon).
+\]
+Use all qualifying cylinders at levels $k\ge N$ to cover $E_\alpha$.
+For any $\eta>0$ their total cost in exponent $s+\eta$ is at most
+$\sum_{k\ge N}c_*^{k\eta}$, which tends to zero while the mesh tends
+to zero. Sending $\eta$ and $\varepsilon$ down to zero proves
+$\dimH E_\alpha\le\beta(q)+q\alpha$ for $\alpha$ in the spectral
+interval. For the corresponding $\alpha=-\beta'(q)$ the right side
+equals $f(\alpha)$ by (17.31).
+
+\exercise{17.14}{The minimum local dimension}
+Let $a=\min_i\log p_i/\log c_i=\alpha_{\min}$ and let $J$ be the
+set of all indices attaining the minimum. Define $D\ge0$ by
+$\sum_{i\in J}c_i^D=1$. We first evaluate the Legendre transform at $a$.
+Put $r_i=p_i/c_i^a$ and $t(q)=\beta(q)+qa$. Because $c_i<1$,
+$r_i\le1$ with equality precisely on $J$. The pressure equation becomes
+\[
+  \sum_i r_i^q c_i^{t(q)}=1.
+\]
+The contribution from $J$ gives $t(q)\ge D$ for every real $q$.
+For every $h>0$, the sum evaluated at $D+h$ converges as $q\to+\infty$
+to $\sum_{i\in J}c_i^{D+h}<1$. The sum decreases strictly with its
+exponent, so eventually $D\le t(q)<D+h$. It follows that
+$f(a)=\inf_{q\in\mathbb R} t(q)=\lim_{q\to+\infty}t(q)=D$.
+
+If $x\in F_a$, Lemma~17.5 gives $A_k(x)\to a$. The covering estimate
+of Exercise~\exlink{17.13}, applied with $\alpha=a$ and any $q>0$,
+gives $\dimH F_a\le t(q)$. Hence $\dimH F_a\le D$.
+
+For the opposite inequality, restrict the similarities to indices in
+$J$, and call their attractor $K$. It satisfies strong separation, so
+the self-similar dimension formula gives $\dimH K=D$. For any $x\in K$
+every prefix uses only indices in $J$, whence $p_{w_k(x)}=c_{w_k(x)}^a$.
+To see directly that this yields the local dimension for the original
+measure, let $g>0$ be the minimum first-level gap, assuming at least
+two maps. Choose $L\ge1$ with $c_*^{L-1}<g$. Given a small radius
+$r$, choose $k$ so that $c_{w_k}\le r<c_{w_{k-1}}$, suppressing $x$
+in the notation. The closed ball of radius $r$ contains $I_{w_k}$.
+A different cylinder of level $k-L$ first separates from $I_{w_{k-L}}$
+at a common prefix $v$, across a gap at least $g c_v\ge g c_{w_{k-L}}$.
+Since $r<c_{w_{k-1}}\le c_*^{L-1}c_{w_{k-L}}$, the ball meets no such
+other cylinder. Consequently
+\[
+ p_{w_k}\le\mu(B(x,r))\le p_{w_{k-L}},\qquad
+ c_{w_k}\le r<c_{w_k}/\min_i c_i.
+\]
+The two bounding log masses differ by at most $L\max_i|\log p_i|$.
+Thus $\log\mu(B(x,r))/\log r\to a$ and $K\subset F_a$.
+Together the bounds give $\dimH F_a=f(a)=D$. A single minimizing
+index gives $D=0$. If all indices minimize, $K=F$ and $D=a$
+because $\sum_i c_i^a=\sum_i p_i=1$. For a one-map system the
+measure is a point mass and the same formula gives $D=a=0$ directly.

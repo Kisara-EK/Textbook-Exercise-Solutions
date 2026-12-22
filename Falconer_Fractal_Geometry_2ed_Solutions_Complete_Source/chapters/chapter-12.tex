@@ -1,0 +1,275 @@
+\chapterstart{12}{Examples from pure mathematics}
+\exercise{12.1}{A null line set with prescribed distances from the origin}
+For a parameter pair $(a,b)$, write $L(a,b)=\{(x,y):y=a+bx\}$ and
+$L(P)=\bigcup_{(a,b)\in P}L(a,b)$. Take the compact irregular $1$-set
+in the proof of Proposition~12.2 and interchange its coordinates if
+needed. This gives a compact irregular $1$-set $P$ whose first-coordinate
+projection contains $[0,1]$. Define
+\[
+ T(a,b)=(a\sqrt{1+b^2},b),\qquad K=L(T(P)).
+\]
+The map $T$ is a smooth diffeomorphism with inverse
+$(u,v)\mapsto (u/\sqrt{1+v^2},v)$. Both maps are Lipschitz on
+each bounded rectangle, so $T(P)$ has positive finite
+$\mathcal H^1$-measure. For each rectifiable curve $\Gamma$,
+$T^{-1}(\Gamma)$ is rectifiable. The irregularity of $P$ gives
+$\mathcal H^1(P\cap T^{-1}(\Gamma))=0$. Applying $T$ on a
+rectangle containing $P$ yields $\mathcal H^1(T(P)\cap\Gamma)=0$.
+Thus $T(P)$ is curve-free and hence irregular by Theorem~5.9.
+Proposition~12.1(b) gives $\mathcal L^2(K)=0$.
+
+The perpendicular distance from the origin to $L(u,v)$ is
+$|u|/\sqrt{1+v^2}$. For $d\in[0,1]$ choose $(d,b)\in P$.
+Then $L(T(d,b))\subset K$ has distance exactly $d$. In particular,
+the construction also supplies the line required at $d=0$.
+
+\exercise{12.2}{A null set containing a circle of every positive radius}
+Let $K$ be the null set from Exercise~\exlink{12.1} and define
+$J(x)=x/|x|^2$ for $x\ne0$. The identity
+\[
+ |J(x)-J(y)|=\frac{|x-y|}{|x|\,|y|}
+\]
+makes $J$ Lipschitz on each annulus $1/k\le|x|\le k$. Thus
+$K'=J(K\setminus\{0\})\cup\{0\}$ has area zero.
+Write a line at positive distance $d$ as $n\cdot x=d$ with $|n|=1$.
+Since $J$ is its own inverse, its image consists of the nonzero
+points $z$ satisfying $n\cdot z=d|z|^2$, or equivalently
+\[
+ \left|z-\frac{n}{2d}\right|=\frac1{2d}.
+\]
+The added origin completes the circumference. As $0<d\le1$,
+$K'$ therefore contains circles of every radius in $[1/2,\infty)$.
+Finally the plane set
+\[
+ \boxed{\displaystyle \bigcup_{j=0}^{\infty}2^{-j}K'}
+\]
+is null. For any $r>0$ choose $j\ge0$ so that $2^j r\ge1/2$.
+A circle of radius $2^jr$ in $K'$ scales to a circle of radius $r$
+in the displayed set.
+
+\exercise{12.3}{Distinct lines through all points of the horizontal axis}
+Use the compact parameter set $P$ in Exercise~\exlink{12.1} before
+applying $T$. By Proposition~12.1(b), $L(P)$ has zero area. For each
+$a\in[0,1]$ one can take $b$ with $(a,b)\in P$. The corresponding
+line $y=a+bx$ meets the vertical axis exactly at $(0,a)$.
+Rotate $L(P)$ by the isometry $R(x,y)=(y,-x)$ and set
+\[
+ K=\bigcup_{n\in\Z}\bigl((n,0)+R(L(P))\bigr).
+\]
+This is a countable union of null sets. For $t\in\R$ put
+$n=\lfloor t\rfloor$ and $a=t-n$. The rotated and translated line
+just constructed lies in $K$ and meets the horizontal axis exactly
+at $(t,0)$. Distinct $t$ therefore give distinct lines.
+
+\exercise{12.4}{A lower dimension bound prescribed by the direction set}
+Suppose that $A\ne\varnothing$, and write $d=\dim_H A$. If $d=0$,
+one of the lines in $F$ already proves $\dim_H F\ge1$.
+Assume $d>0$. Omitting the vertical direction leaves $d$ unchanged.
+Write $B_0=\{\tan\theta:\theta\in A,\ \theta\ne\pi/2\}$. Then
+$\dim_H B_0=d$, since the tangent and its inverse are locally
+bi-Lipschitz on the two angle intervals, which admit countable
+bounded charts.
+
+The physical set $F$ in the question is arbitrary. If $\dim_H F=2$,
+the claimed bound is immediate. Otherwise choose a $G_\delta$ hull
+$G=\bigcap_{j\ge1}O_j\supset F$ with $\dim_H G=\dim_H F$.
+Such a hull is obtained by taking countably many fine open covers
+of arbitrarily small $u$-cost for exponents $u\downarrow\dim_H F$.
+Let
+\[
+ P_G=\{(a,b): L(a,b)\subset G\}.
+\]
+This parameter set is Borel. Indeed, it is the intersection over all
+$j,k\ge1$ of the sets of $(a,b)$ for which
+$\{(x,a+bx): |x|\le k\}\subset O_j$. Each of these conditions is
+open by compactness of the line segment and uniform dependence of
+its parametrization on $(a,b)$ for $|x|\le k$.
+
+The projection $(a,b)\mapsto b$ of $P_G$ contains $B_0$, so
+$\dim_H P_G\ge d$. Applying Proposition~12.1(a) to $P_G$ and using
+$L(P_G)\subset G$ gives
+\[
+ \boxed{\dim_H F=\dim_H G\ge\dim_H L(P_G)
+       \ge\min\{2,1+\dim_H P_G\}\ge1+d.}
+\]
+The angle set has dimension at most one, which gives the final
+inequality. With the convention $\dim_H\varnothing=0$, the
+nonemptiness assumption is needed. If $A=\varnothing$ and $F$ is
+a singleton, the hypothesis is vacuous and the printed lower bound
+would be one.
+
+\exercise{12.5}{Covering a Borel set by full lines of the same total area}
+Let $E\subset\R^2$ be Borel, with area $a<\infty$, and put
+$E_t=\{y:(t,y)\in E\}$. For $t\in\R$, let $\theta(t)\in[0,\pi)$
+specify the unoriented line spanned by $(1,t)$. On that line prescribe
+\[
+ G_{\theta(t)}
+   =\left\{\frac{y}{1+t^2}(1,t): y\in E_t\right\},
+ \qquad G_{\pi/2}=\varnothing.
+\]
+The union of the prescribed sets is measurable as required by
+Theorem~6.9. Indeed, away from $y=0$ the map
+$(t,y)\mapsto(u,v)=y(1,t)/(1+t^2)$ is a homeomorphism onto $u\ne0$,
+with inverse $(u,v)\mapsto(v/u,u+v^2/u)$. The remaining points
+contribute at most the origin.
+
+By Theorem~6.9 there is a Borel parameter set $P$ whose projection
+contains $G_\theta$ at every angle and has excess of length zero
+for almost every angle. Set $K=L(P)$. The slice $K_t$ of $K$ at
+horizontal coordinate $t$ satisfies
+\[
+ K_t=\{a'+bt:(a',b)\in P\},\qquad
+ \operatorname{proj}_{\theta(t)}P
+   =\left\{\frac{y}{1+t^2}(1,t):y\in K_t\right\}.
+\]
+The change in length in this last identification is the factor
+$(1+t^2)^{-1/2}$. Consequently $E_t\subset K_t$ for \emph{every}
+$t$, and $\mathcal L^1(K_t\setminus E_t)=0$ for almost every $t$.
+For the second assertion, the change of parameter $t=\tan\theta$
+preserves null sets on each of countably many bounded charts.
+
+The union $K$ is Lebesgue measurable. It is an analytic set, being
+the continuous image of the Borel set $P\times\R$ under
+$((a',b),t)\mapsto(t,a'+bt)$, and analytic sets are Lebesgue
+measurable. Thus $E\subset K$ pointwise and Fubini's theorem yields
+\[
+ \mathcal L^2(K\setminus E)
+  =\int_{\R}\mathcal L^1(K_t\setminus E_t)\,dt=0,
+ \qquad \boxed{\mathcal L^2(K)=a}.
+\]
+This is the area of the union of the full lines.
+
+\exercise{12.6}{A bounded Cauchy transform obstructs removability}
+Let $\mu$ be a nonzero finite positive Borel measure supported on the
+compact set $F\subset\C$. For $z\notin F$ its Cauchy transform
+\[
+ f(z)=\int_F\frac{d\mu(w)}{z-w}
+\]
+is analytic. Indeed, on compact subsets of $\C\setminus F$, the kernel
+and its $z$-derivative are uniformly bounded in $w\in F$, so one may
+differentiate under the integral sign.
+
+Suppose that $f$ is bounded on $\C\setminus F$. Choose $R>0$ so that
+$F\subset\{|z|<R/2\}$ and take the open disc $V=\{|z|<2R\}$. If $F$
+were removable, $f|_{V\setminus F}$ would extend to an analytic function
+on $V$. Cauchy's theorem would then give zero for the integral of $f$
+around the positively oriented circle $|z|=R$. On the other hand,
+Fubini's theorem and Cauchy's integral formula give
+\[
+ \int_{|z|=R} f(z)\,dz
+ =\int_F\left(\int_{|z|=R}\frac{dz}{z-w}\right)d\mu(w)
+ =2\pi i\,\mu(F)\ne0.
+\]
+The interchange is justified by $|z-w|\ge R/2$ on the contour. This
+contradiction proves that $F$ is nonremovable.
+
+Now assume $1<\dim_H F\le2$. Choose $1<t<\dim_H F$. Frostman's
+lemma (Corollary~4.12) yields a nonzero finite measure $\mu$ supported
+on $F$ with $\mu(B(z,r))\le C r^t$ for every centre $z$ and $r>0$.
+In particular, $\mu$ has no atoms. Splitting the unit ball about $z$
+into the annuli $2^{-k-1}<|z-w|\le2^{-k}$, we obtain uniformly in $z$
+\[
+ \int_F\frac{d\mu(w)}{|z-w|}
+ \le \mu(F)+\sum_{k=0}^{\infty}2^{k+1}\mu(B(z,2^{-k}))
+ \le \mu(F)+2C\sum_{k=0}^{\infty}2^{-k(t-1)}<\infty.
+\]
+Thus $f$ is bounded, and the contour argument applies.
+
+\exercise{12.7}{Finite sets and the unit circle}
+For a finite set $F$ and a bounded open domain $V\supset F$, choose
+pairwise disjoint open discs about the points of $F$ whose closures
+lie in $V$. A bounded analytic function on $V\setminus F$ has a bounded
+isolated singularity at the centre of each punctured disc. Riemann's
+removable singularity theorem extends it across each centre. The extensions
+agree with the original function on the punctured discs, so they give
+an analytic function on $V$. This proves removability of every finite set.
+
+For the unit circle, take $V=\{z:|z|<2\}$ and define $f=0$ on
+$|z|<1$, $f=1$ on $1<|z|<2$. This is bounded and analytic on
+$V\setminus\{|z|=1\}$. An analytic extension on the connected disc
+$V$ would vanish identically by the identity theorem, contradicting
+$f=1$ on the outer annulus. Hence the unit circle is nonremovable.
+
+\exercise{12.8}{The exceptional points of a convex function on the line}
+For $a<b$ write $m(a,b)=(f(b)-f(a))/(b-a)$. Convexity gives
+\[
+ m(a,b)\le m(a,c)\le m(b,c)\qquad(a<b<c).
+\]
+Consequently at each $x\in\R$ the left and right derivatives exist,
+with
+\[
+ f'_-(x)=\sup_{a<x}m(a,x)\le \inf_{b>x}m(x,b)=f'_+(x).
+\]
+They are finite because nearby slopes are bounded by the fixed secants
+$m(x-1,x)$ and $m(x,x+1)$ in the limit. For $x<y$ we also have
+\[
+ f'_+(x)\le m(x,y)\le f'_-(y).
+\]
+At every point where $f$ is not differentiable, the interval
+$(f'_-(x),f'_+(x))$ is nonempty. These open intervals are pairwise
+disjoint by the last inequality. Selecting the first rational in each
+interval from a fixed enumeration of $\Q$ injects the exceptional set
+into $\Q$. It is therefore at most countable.
+
+\exercise{12.9}{Singular sets of dimensions one and two}
+The convex function $f(x,y)=|x|$ is differentiable on the two open
+half-planes $x\ne0$, and its horizontal derivative fails to exist on
+$x=0$. Its singular set is exactly the vertical axis, of dimension one.
+
+For a continuous nonconvex example, let $\phi(t)=\operatorname{dist}(t,\Z)$
+and define the Takagi function
+\[
+ T(x)=\sum_{n=0}^{\infty}2^{-n}\phi(2^n x),\qquad g(x,y)=T(x).
+\]
+The series converges uniformly since $0\le\phi\le1/2$. We verify that
+$T$ has no finite derivative. For $k\ge1$ let $I_k=[a_k,b_k]$ be the
+dyadic interval of length $2^{-k}$ containing $x$, using the interval
+starting at $x$ at any ambiguous endpoint. At both endpoints all terms
+with $n\ge k$ vanish. Each term with $n<k$ is affine on $I_k$ with
+slope $+1$ or $-1$. The chord slope $d_k=(T(b_k)-T(a_k))/(b_k-a_k)$
+is therefore a sum of $k$ signs. On $I_{k+1}\subset I_k$ the old slopes are unchanged
+and one new sign is added, so $|d_{k+1}-d_k|=1$. If $T$ were
+differentiable at $x$, subtracting its first-order expansions at
+$a_k$ and $b_k$ would give $d_k\to T'(x)$ because
+$|x-a_k|+|b_k-x|=b_k-a_k$. This contradicts the slope increments.
+Hence the horizontal derivative of $g$ fails everywhere, giving
+singular set $\R^2$ of dimension two. Since $T(0)=T(1)=0$ and
+$T(1/2)=1/2$, the midpoint inequality for convexity fails.
+
+\exercise{12.10}{Box dimension of additive subgroups of the line}
+For $R>0$ write $G_R=G\cap[-R,R]$. Section~3.1 uses bounded sets. Every nonzero subgroup contains a nonzero integer lattice and has
+$N_\delta(G)=\infty$ at every scale.
+
+For $G\ne\{0\}$ put $a=\inf(G\cap(0,\infty))$. If $a>0$, a sequence
+of positive group elements converging to $a$ must be eventually constant because distinct elements differ by at least $a$. Hence $a\in G$. For $g\in G$
+the remainder $g-a\lfloor g/a\rfloor$ belongs to $G\cap[0,a)=\{0\}$,
+so $G=a\Z$. Every $G_R$ is finite, as it is for the trivial subgroup.
+
+If $a=0$, given $u<v$ choose $h\in G$ with $0<h<v-u$. The multiple
+$h(\lfloor u/h\rfloor+1)$ lies in $(u,v)$, so $G_R$ is dense in $[-R,R]$.
+Taking closures preserves both box dimensions. Thus for every $R>0$,
+\[
+ \boxed{\dim_{\mathrm B}G_R=
+ \begin{cases}0,&G\text{ is discrete},\\1,&G\text{ is dense in }\R.\end{cases}}
+\]
+
+\exercise{12.11}{Planar additive subgroups of prescribed Hausdorff dimension}
+As printed, the requested dimension is $2$ for every parameter $0<s<2$.
+The same subgroup $\R^2=\R\times\R$ answers the question for all $s$.
+The quantifier on $s$ and the hint suggest that the intended dimension
+is $s$ itself. We give this construction as well.
+
+For $0<u<1$, let $G_u\subset\R$ be the Borel additive subgroup of
+Hausdorff dimension $u$ constructed in Example~12.4. Define
+\[
+ H_s=\begin{cases}
+ G_s\times\{0\},&0<s<1,\\
+ \R\times\{0\},&s=1,\\
+ G_{s-1}\times\R,&1<s<2.
+ \end{cases}
+\]
+These products are additive subgroups. For $s\le1$ the embedding on
+the horizontal axis is isometric. For $1<s<2$ let $I_k=[-k,k]$, $k\ge1$.
+Since $\dim_H I_k=\overline{\dim}_{\mathrm B} I_k=1$, Corollary~7.4 gives
+$\dim_H(G_{s-1}\times I_k)=(s-1)+1=s$. Countable stability then gives
+$\boxed{\dim_H H_s=s}$ for the union $G_{s-1}\times\R$.

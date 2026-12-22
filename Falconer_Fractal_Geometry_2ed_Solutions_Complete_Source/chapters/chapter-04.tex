@@ -1,0 +1,360 @@
+\chapterstart{4}{Techniques for calculating dimensions}
+\exercise{4.1}{The Cantor tartan}
+Let $C$ be the middle-third Cantor set and put $d=\log2/\log3$.
+The set in the question is
+\[
+ T=(C\times\R)\cup(\R\times C).
+\]
+We first verify $\dim_H(C\times[0,1])=d+1$ directly.
+At scale $3^{-k}$, the $2^k$ basic Cantor intervals, each crossed with
+$[0,1]$, are covered by $2^k3^k$ squares of side $3^{-k}$.
+Their $(d+1)$-cost is bounded independently of $k$, giving the upper bound.
+
+For the lower bound, let $\mu$ be the Cantor probability assigning mass
+$2^{-k}$ to each level-$k$ basic interval. If $I$ is an interval of length
+$0<\rho<1$, choose $k\ge0$ with $3^{-(k+1)}\le\rho<3^{-k}$.
+Distinct level-$k$ intervals have gaps of at least $3^{-k}$, so $I$
+meets at most one of them. Consequently
+\[
+ \mu(I)\le2^{-k}\le2\rho^d.
+\]
+The measure has no atoms, so the same bound holds for a singleton.
+The product of $\mu$ and Lebesgue measure on $[0,1]$ is a probability
+on $C\times[0,1]$. A set $U$ of diameter $\rho<1$ has coordinate
+projections contained in intervals of length at most $\rho$, whence
+\[
+ (\mu\times\mathcal L^1|_{[0,1]})^*(U)\le2\rho^{d+1}.
+\]
+The mass distribution principle proves the lower bound.
+
+For every positive integer $M$, the same square covering gives
+$\dim_H(C\times[-M,M])\le d+1$; only a constant depending on $M$
+changes. Countable stability and symmetry now give
+\[
+ \boxed{\dim_H T=1+\frac{\log2}{\log3}.}
+\]
+The lower bound follows already from the contained set $C\times[0,1]$.
+
+\exercise{4.2}{Decimal expansions using only even digits}
+Let
+\[
+ E=\left\{\sum_{j\ge1}a_j10^{-j}:a_j\in\{0,2,4,6,8\}\right\},
+ \qquad s=\frac{\log5}{\log10}.
+\]
+Fixing the first $k$ digits gives $5^k$ covering intervals of length
+$10^{-k}$, so $\mathcal H^s(E)\le1$ and $\dim_H E\le s$.
+Choose all allowed digits independently with equal probabilities $1/5$,
+and let $\nu$ be the distribution of the resulting series.
+Each level-$k$ decimal grid interval has mass at most $5^{-k}$.
+Indeed, fixing a prefix has this probability, and the measure has no
+atoms, so grid endpoints cause no extra mass.
+
+For an interval $I$ of length $0<\rho<1$, take
+$10^{-(k+1)}\le\rho<10^{-k}$. Such an interval meets at most two
+level-$k$ grid intervals in sets of positive mass. Hence
+\[
+ \nu(I)\le2\cdot5^{-k}\le2\cdot10^s\rho^s=10\rho^s.
+\]
+An arbitrary small set is contained in an interval with the same diameter.
+Since $\nu(E)=1$, the mass distribution principle yields
+$\mathcal H^s(E)\ge1/10>0$. Therefore
+\[
+ \boxed{\dim_H E=\frac{\log5}{\log10}.}
+\]
+
+\exercise{4.3}{The separated four-piece Cantor dust}
+Let $F$ be the dust in Figure~0.4. At level $k$ it lies in $4^k$
+squares of side $4^{-k}$, with pairwise distances at least $4^{-k}$.
+The squares have diameter $\sqrt2\,4^{-k}$, so
+\[
+ \mathcal H^1(F)\le
+ \lim_{k\to\infty}4^k\sqrt2\,4^{-k}=\sqrt2.
+\]
+Distribute mass equally among the four children of each square.
+The resulting probability $\mu$ assigns mass $4^{-k}$ to each
+level-$k$ square and has no atoms.
+For a set $U$ with $0<\diam U=\rho<1$, choose
+$4^{-(k+1)}\le\rho<4^{-k}$. Separation implies that $U$ meets at most
+one level-$k$ square, and hence
+\[
+ \mu^*(U)\le4^{-k}\le4\rho.
+\]
+The mass distribution principle gives $\mathcal H^1(F)\ge1/4$.
+In particular $0<\mathcal H^1(F)<\infty$ and
+$\boxed{\dim_H F=1}$.
+
+\exercise{4.4}{A geometric digit series}
+First suppose $0<\lambda<1/2$. Put
+\[
+ L=\frac{\lambda}{1-\lambda},\qquad
+ s=\frac{\log2}{-\log\lambda}.
+\]
+The set $F$ lies in $[0,L]$ and satisfies
+$F=\lambda F\cup(\lambda F+\lambda)$.
+Fixing the first $k$ digits gives $2^k$ disjoint basic intervals of
+length $L\lambda^k$; the remaining tail ranges from $0$ to
+$L\lambda^k$. Thus $\mathcal H^s(F)\le L^s$ and the natural covers
+give $\overline{\dim}_{B}F\le s$. Here the scales $L\lambda^k$ have
+constant ratio, so monotonicity interpolates the covering estimate to
+all sufficiently small scales.
+
+Assign mass $2^{-k}$ to each basic interval, obtaining a probability
+$\mu$ on $F$. For an interval $I$ of length $0<\rho<L$, choose
+$k$ with $L\lambda^k\le\rho<L\lambda^{k-1}$.
+Since the level-$k$ intervals have disjoint interiors and equal length,
+at most $2+\rho/(L\lambda^k)\le2+1/\lambda$ meet $I$.
+Consequently
+\[
+ \mu(I)\le(2+1/\lambda)2^{-k}
+ =(2+1/\lambda)(\lambda^k)^s
+ \le(2+1/\lambda)L^{-s}\rho^s.
+\]
+Singletons have zero mass. The mass distribution principle and
+$\dim_H F\le\underline{\dim}_{B}F\le\overline{\dim}_{B}F$ give
+\[
+ \boxed{\dim_H F=\dim_B F=\frac{\log2}{-\log\lambda}.}
+\]
+At the endpoint $\lambda=1/2$, binary expansion gives $F=[0,1]$,
+so both dimensions are one, again agreeing with the formula.
+
+\exercise{4.5}{The product of two middle-third Cantor sets}
+Write $C$ for the Cantor set and $d=\log2/\log3$.
+The level-$k$ product cover has $4^k$ squares of side $3^{-k}$,
+whose total $2d$-cost is
+\[
+ 4^k(\sqrt2\,3^{-k})^{2d}=2^d.
+\]
+Thus $\dim_H(C\times C)\le2d$.
+Let $\mu$ be the probability used in Exercise~\exlink{4.1}, for which
+$\mu(I)\le2|I|^d$ for intervals of length less than one.
+For any set $U$ of diameter $\rho<1$, the coordinate projections lie
+in intervals of length at most $\rho$. It follows that
+\[
+ (\mu\times\mu)^*(U)\le4\rho^{2d}.
+\]
+The product probability has total mass one on $C\times C$.
+The mass distribution principle therefore proves the reverse inequality,
+and in fact $1/4\le\mathcal H^{2d}(C\times C)\le2^d$. Hence
+\[
+ \boxed{\dim_H(C\times C)=\frac{2\log2}{\log3}.}
+\]
+
+\exercise{4.6}{Cantor fibres beneath a parabola}
+Let
+\[
+ E=\{(x,y):x\in C,\ 0\le y\le x^2\},
+ \qquad d=\frac{\log2}{\log3}.
+\]
+Since $E\subset C\times[0,1]$, the calculation in
+Exercise~\exlink{4.1} gives $\dim_H E\le d+1$.
+Conversely, the right-hand first-level copy
+$C_+=2/3+C/3$ is contained in $C\cap[2/3,1]$, so
+\[
+ C_+\times[0,4/9]\subset E.
+\]
+This product is the bi-Lipschitz image of $C\times[0,1]$ under
+$(x,y)\mapsto(2/3+x/3,4y/9)$ and therefore has dimension $d+1$.
+Thus
+\[
+ \boxed{\dim_H E=1+\frac{\log2}{\log3}.}
+\]
+The vanishing fibre at $x=0$ does not affect this lower bound.
+
+\exercise{4.7}{Uniform Cantor sets by a direct mass estimate}
+In Example~4.5 each basic interval is replaced by $m\ge2$ equally
+spaced subintervals of relative length $r$, where $0<r<1/m$.
+Put $s=\log m/(-\log r)$. Starting with $[0,1]$, the level-$k$
+cover consists of $m^k$ intervals of length $r^k$, so
+\[
+ \mathcal H^s(F)\le1,\qquad
+ \overline{\dim}_{B}F\le s.
+\]
+The second assertion follows at scales $r^k$ from $N_{r^k}(F)\le m^k$
+and then at intermediate scales by monotonicity.
+
+Give every level-$k$ interval mass $m^{-k}$. For an interval $I$ of
+length $0<\rho<1$, choose $k$ with $r^k\le\rho<r^{k-1}$.
+Among the level-$k$ basic intervals meeting $I$, all except possibly
+the leftmost and rightmost are contained in $I$. Their disjoint
+interiors and equal lengths therefore give at most $2+\rho/r^k$
+such intervals. Hence the resulting probability satisfies
+\[
+ \mu(I)\le(2+1/r)m^{-k}
+ =(2+1/r)(r^k)^s\le(2+1/r)\rho^s.
+\]
+The same estimate applies to any small set by taking its interval hull,
+and singleton sets have zero mass. The mass distribution principle gives
+\[
+ \frac1{2+1/r}\le\mathcal H^s(F)\le1.
+\]
+Combining this with the upper box estimate proves directly, without
+Example~4.4,
+\[
+ \boxed{\dim_H F=\dim_B F=\frac{\log m}{-\log r},
+ \qquad 0<\mathcal H^s(F)<\infty.}
+\]
+
+\exercise{4.8}{Factorial expansions and even digits}
+Write $x=m+y$ with $m=\lfloor x\rfloor$ and $0\le y<1$.
+Set $r_1=y$ and, recursively for $k\ge2$, put
+\[
+ a_k=\lfloor kr_{k-1}\rfloor,\qquad r_k=kr_{k-1}-a_k.
+\]
+Then $0\le a_k\le k-1$, $0\le r_k<1$, and induction gives
+\[
+ x=m+\sum_{j=2}^k\frac{a_j}{j!}+\frac{r_k}{k!}.
+\]
+The remainder tends to zero, proving the asserted expansion for every
+$x\ge0$.
+
+For the restricted set let $D_k$ be the even integers in
+$\{0,\ldots,k-1\}$, and write
+\[
+ m_k=\#D_k=\lceil k/2\rceil,\qquad
+ M_k=\prod_{j=2}^k m_j\ge\frac{k!}{2^{k-1}}.
+\]
+The tail identity
+$\sum_{j>k}(j-1)/j!=1/k!$ shows that each allowed prefix of length
+$k-1$ places its continuations in a grid interval of length $1/k!$.
+There are $M_k$ such prefixes. The series converges uniformly on the
+product of the finite digit spaces, so its image $F$ is compact and
+contained in $[0,1]$. In particular $\dim_H F\le1$.
+
+Give each allowed digit equal probability, independently at successive
+positions, and let $\mu$ be the distribution of the resulting series.
+A prefix through position $k$ has probability $M_k^{-1}$. A point
+belongs to at most two grid intervals at this level, so
+$\mu\{x\}\le2/M_k\to0$. Thus endpoint ambiguities have zero mass,
+and each level-$k$ grid interval has mass at most $M_k^{-1}$.
+For an interval $I$ of length $0<\rho<1$, choose $k\ge1$ with
+\[
+ \frac1{(k+1)!}\le\rho<\frac1{k!},
+ \qquad M_1=1.
+\]
+It meets at most two level-$k$ grid intervals in positive mass, whence
+$\mu(I)\le2/M_k$. For each fixed $0<t<1$,
+\[
+ \sup_{k\ge1}\frac{((k+1)!)^t}{M_k}<\infty,
+\]
+since the ratio is at most
+$2^{k-1}(k+1)^t/(k!)^{1-t}$, which tends to zero. Consequently
+$\mu(I)\le C_t\rho^t$ at every sufficiently small scale, including
+scales between successive factorials. The mass distribution principle
+gives $\dim_H F\ge t$ for every $t<1$, and therefore
+\[
+ \boxed{\dim_H F=1.}
+\]
+In fact this example also has zero length: since $m_j/j\le2/3$ for
+$j\ge2$, the level-$k$ cover has total length
+$M_k/k!\le(2/3)^{k-1}\to0$.
+
+\exercise{4.9}{Full dimension with zero length}
+The compact set from Exercise~\exlink{4.8} already provides an example.
+Here is a two-branch Cantor construction following the suggested method.
+Start with $[0,1]$. At stage $k\ge1$, retain the two end subintervals
+of each current interval, each of relative length
+\[
+ r_k=\frac{k}{2(k+1)}.
+\]
+Thus the middle proportion removed is $1/(k+1)$, which decreases to
+zero. The $2^k$ surviving level-$k$ intervals have equal length
+\[
+ \ell_k=\prod_{j=1}^k r_j=\frac1{2^k(k+1)}.
+\]
+Their nested intersection $K$ is compact, and their total length is
+$2^k\ell_k=1/(k+1)\to0$. Hence $\mathcal H^1(K)=0$.
+
+Give each level-$k$ interval mass $2^{-k}$, producing a probability
+measure $\nu$ on $K$. For an interval $I$ of length $0<\rho<1$, choose
+$k$ with $\ell_k\le\rho<\ell_{k-1}$. The basic intervals have disjoint
+interiors, so at most $2+\rho/\ell_k\le6$ of them meet $I$.
+It follows that
+\[
+ \nu(I)\le6\,2^{-k}
+ =6\bigl[2^{-k(1-t)}(k+1)^t\bigr]\ell_k^t
+ \le C_t\rho^t\qquad(0<t<1),
+\]
+because the bracketed sequence is bounded. The mass distribution
+principle gives $\dim_H K\ge t$ for every $t<1$. Since $K\subset\R$,
+we conclude $\boxed{\dim_H K=1}$ despite $\mathcal H^1(K)=0$.
+
+\exercise{4.10}{Borel subsets with a prescribed measure}
+\correction The assertion requires $s>0$. For $s=0$, take
+$F=\N$ and $c=1/2$: counting measure is infinite on $F$, but no
+subset has measure $1/2$. For positive integer $c$, the zero-dimensional
+conclusion does hold, by selecting that many points.
+
+Assume henceforth $s>0$ and write $\mu=\mathcal H^s$ on Borel sets.
+We first show that $F$ has compact subsets of arbitrarily large finite
+$\mu$-measure. Suppose instead that
+\[
+ M=\sup\{\mu(K):K\subset F\text{ compact},\ \mu(K)<\infty\}<\infty.
+\]
+Theorem~4.10 implies $M>0$. Choose such compact sets $K_j$ with
+$\mu(K_j)\to M$ and put $U_j=\bigcup_{i\le j}K_i$,
+$U=\bigcup_jU_j$. Each $U_j$ is compact of finite measure, so
+$\mu(U_j)\le M$ and continuity from below gives $\mu(U)=M$.
+The Borel remainder $F\setminus U$ has infinite measure. Theorem~4.10
+therefore provides a compact $L\subset F\setminus U$ with
+$0<\mu(L)<\infty$. For large $j$ the compact set $U_j\cup L$ has
+finite measure $\mu(U_j)+\mu(L)>M$, a contradiction.
+Thus choose a compact $K\subset F$ with $c<\mu(K)<\infty$.
+
+\smallhead{Selecting exactly the required mass}
+Let $\nu$ be the restriction of $\mu$ to $K$. It has no atoms, since
+$s>0$ implies $\mathcal H^s\{x\}=0$. For every $\varepsilon>0$, there
+is a finite Borel partition of $K$ whose pieces have $\nu$-measure at
+most $\varepsilon$. Indeed, sufficiently fine half-open grid cubes give
+such a partition. Otherwise there would be cubes of diameters tending
+to zero, each meeting the fixed compact set $K$ and each of mass greater
+than $\varepsilon$. A convergent subsequence of points in these cubes
+would force an atom of mass at least $\varepsilon$, a contradiction.
+
+Starting with $A_0=\varnothing$, construct increasing Borel sets
+$A_j\subset K$ with
+\[
+ \nu(A_j)\le c,\qquad 0\le c-\nu(A_j)\le2^{-j}.
+\]
+If $\nu(A_{j-1})=c$, keep this set thereafter. Otherwise partition
+$K\setminus A_{j-1}$ into finitely many Borel pieces of mass at most
+$2^{-j}$, using the preceding partition of $K$. Their total mass is
+larger than $c-\nu(A_{j-1})$. Add the pieces in any order, stopping
+just before their cumulative mass first exceeds this deficit. The
+unfilled deficit is at most $2^{-j}$, as desired. Finally,
+\[
+ E=\bigcup_{j=1}^{\infty}A_j\subset F
+ \quad\hbox{is Borel and satisfies}\quad
+ \mathcal H^s(E)=\lim_{j\to\infty}\nu(A_j)=c.
+\]
+This argument also covers the case in which $\mathcal H^s$ on $F$ is
+not $\sigma$-finite.
+
+\clearpage
+\exercise{4.11}{The energy of the uniform Cantor probability}
+Let $d=\log2/\log3$ and let $X,Y$ be independent random points with
+the natural Cantor distribution $\mu$. Their ternary digits are
+independent choices of $0$ or $2$, each with probability $1/2$.
+The probability that their first $k$ digits agree and their next digits
+differ is $2^{-k-1}$. On this event they lie in the two different
+children of a common level-$k$ interval, so
+\[
+ 3^{-(k+1)}\le |X-Y|\le3^{-k}.
+\]
+The probability of agreement at every digit is zero. Therefore, for
+$0\le s<d$, summing over the first differing digit gives
+\[
+ \sum_{k=0}^{\infty}2^{-k-1}3^{ks}
+ \le I_s(\mu)=\mathbb E|X-Y|^{-s}
+ \le\sum_{k=0}^{\infty}2^{-k-1}3^{(k+1)s}.
+\]
+Equivalently,
+\[
+ \boxed{\frac1{2-3^s}\le I_s(\mu)
+ \le\frac{3^s}{2-3^s}<\infty\qquad(0\le s<d).}
+\]
+At $s=0$ the kernel is interpreted as one and $I_0(\mu)=1$.
+For every $0<s<d$, Theorem~4.13(a) now yields $\dim_H F\ge s$.
+Letting $s\uparrow d$ proves $\dim_H F\ge\log2/\log3$.
+The usual cover by $2^k$ intervals of length $3^{-k}$ gives the matching
+upper bound. The same lower series also shows $I_s(\mu)=\infty$ for
+$s\ge d$, so the stated energy range is sharp.

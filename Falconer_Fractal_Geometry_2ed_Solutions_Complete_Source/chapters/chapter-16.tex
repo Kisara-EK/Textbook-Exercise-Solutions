@@ -1,0 +1,266 @@
+\chapterstart{16}{Brownian motion and Brownian surfaces}
+\exercise{16.1}{Counting boxes by Brownian scaling}
+Consider the trail $X([0,1])$ of three-dimensional Brownian motion.
+For $r=2^{-n}$, divide $[0,1]$ into $r^{-2}$ intervals of length
+$r^2$. On a block beginning at $a$ the random radius
+\[
+ r^{-1}\sup_{0\le u\le r^2}|X(a+u)-X(a)|
+\]
+has the same law as $S=\sup_{0\le v\le1}|X(v)|$, by stationary
+increments and Brownian scaling. A ball of radius $rS$ meets at
+most $C(1+S)^3$ grid cubes of side $r$, regardless of its center.
+Moreover $\mathbb E(1+S)^3<\infty$. Indeed the reflection principle
+applied to each coordinate and its negative gives
+$\mathbb P(S>u)\le12\mathbb P(G>u/\sqrt3)$ for a standard normal $G$.
+Summing over blocks bounds the expected grid count by $Cr^{-2}$.
+
+For every $\varepsilon>0$, Markov's inequality now gives
+$\mathbb P(N_r>r^{-2-\varepsilon})\le Cr^\varepsilon$.
+These probabilities are summable over dyadic $r$. Borel--Cantelli,
+followed by a countable sequence $\varepsilon\downarrow0$ and
+monotonicity of dyadic grid counts under refinement, gives
+$\overline{\dim}_{\rm B}X([0,1])\le2$ almost surely.
+Scaling gives the same bound on each $[0,m]$, $m\in\N$.
+Taking the intersection of those probability-one events covers every
+bounded time interval, as in the chapter's definition of a trail.
+
+\exercise{16.2}{The image of the middle-third Cantor set}
+Let $F$ be the Cantor set and $d=\log2/\log3$. More generally take
+$X$ in $\R^3$ with three independent fractional Brownian coordinates
+of common index $0<\alpha<1$. For every $\beta<\alpha$ with
+$\beta>0$, Proposition~16.6 gives an almost surely
+$\beta$-H\"older path on $[0,1]$. Applying the H\"older image
+bound for a countable sequence $\beta\uparrow\alpha$ yields
+$\dimH X(F)\le\min(3,d/\alpha)$ almost surely.
+
+For the converse let $\mu$ put mass $2^{-k}$ on each level-$k$
+Cantor interval. There is a constant $C$ such that
+$\mu(B(t,r))\le Cr^d$ for all $t,r$. Indeed, for
+$3^{-k-1}<r\le3^{-k}$ a ball meets only a bounded number of
+level-$k$ intervals. Summing over dyadic annuli gives finite
+$u$-energy $I_u(\mu)=\iint|t-v|^{-u}\,d\mu(t)\,d\mu(v)$ for $0<u<d$.
+Let $0<q<\min(3,d/\alpha)$ and push $\mu$ forward under the sample
+path. For $t\ne v$, $X(t)-X(v)$ has the law of $|t-v|^\alpha Z$
+with $Z$ a standard Gaussian vector in $\R^3$. Polar coordinates
+give $\mathbb E|Z|^{-q}<\infty$ since $q<3$. The diagonal has
+$(\mu\times\mu)$-measure zero, so Tonelli's theorem gives
+\[
+ \mathbb E I_q(X_\#\mu)
+   =\mathbb E|Z|^{-q}\,I_{\alpha q}(\mu)<\infty .
+\]
+Almost surely the image measure has finite $q$-energy, so
+$\dimH X(F)\ge q$. Using countably many $q$ approaching the endpoint
+proves $\boxed{\dimH X(F)=\min(3,d/\alpha)}$ almost surely, including
+$d/\alpha=3$. For ordinary Brownian motion $\alpha=1/2$, this is
+$2d=\log4/\log3$.
+
+\exercise{16.3}{Hitting a compact set in three dimensions}
+Let $F\subset\R^3$ be compact with $d=\dimH F>1$. Let $Y$ be a
+standard Brownian motion from the origin, and let $T=Y([0,1])$.
+Theorem~16.2 gives $\dimH T=2$ almost surely. For each such
+realization choose exponents $s<d$ and $v<2$ with $s+v>3$.
+Frostman's lemma gives probabilities on $F$ and $T$ of finite $s$-
+and $v$-energy, respectively, by taking Frostman exponents slightly
+larger than $s$ and $v$. The energy bound in Theorem~8.2(a) then
+gives a positive-measure family of similarities $z\mapsto u+aQz$
+with
+\[
+ \dimH\bigl(F\cap(u+aQT)\bigr)\ge s+v-3>0 .
+\]
+For the hitting assertion it suffices to fix one such pair of exponents. The scaling parameter
+in part (a) matters because part (c) requires one of the dimensions to
+be strictly greater than $2$ in $\R^3$.
+
+Choose mutually independent $U,A,Q$, also independent of $Y$, with
+$U$ a standard Gaussian vector, $\log A$ standard Gaussian, and $Q$
+Haar distributed on the orthogonal group. This law on similarities
+is equivalent to the usual similarity-group measure because its
+translation and scale densities are strictly positive. Conditional on $T$, the probability
+that $F$ meets $U+AQT$ is therefore positive almost surely.
+The intersection event is measurable since the two sets are compact
+and their distance depends continuously on the motion and on the path
+in the uniform norm. Integrating gives a strictly positive
+unconditional probability.
+
+For fixed $a,Q$, the random trail $U+aQY([0,1])$ has the same law
+as $X([1,1+a^2])$. Indeed $X(1)$ has the law of $U$, and the later
+increments are independent of $X(1)$, rotationally invariant and
+Brownian-scaled. Thus the positive probability just obtained is an
+average of probabilities of hitting $F$ on finite intervals
+$[1,1+a^2]$. Each is at most the probability of ever hitting $F$,
+which proves the claim.
+
+\exercise{16.4}{Brownian motion with a constant drift}
+The invertible shear $S_c(t,x)=(t,x+ct)$ sends the Brownian graph
+on $[0,1]$ onto the graph of the drifted process. Its inverse is
+$S_{-c}$, and both linear maps are Lipschitz. Hausdorff dimension and
+both box dimensions are therefore preserved for each sample path.
+Theorem~16.4 for ordinary one-dimensional Brownian motion gives
+\[
+ \boxed{\dimH\operatorname{graph}(X(t)+ct)
+   =\dim_{\rm B}\operatorname{graph}(X(t)+ct)=3/2}
+ \qquad\text{almost surely on }[0,1].
+\]
+Stationary increments and scaling give the same conclusion on every
+fixed bounded interval of positive length. For the graph on
+$[0,\infty)$ the Hausdorff dimension follows by countable stability.
+
+\exercise{16.5}{Monotonicity on no nondegenerate interval}
+Fix rational numbers $0\le a<b$. Split $[a,b]$ into $n$ equal
+intervals. The increments on these intervals are independent, and each
+has either sign with probability $1/2$. If the path is nondecreasing,
+all $n$ increments are nonnegative. Its probability of being
+nondecreasing on $[a,b]$ is therefore at most $2^{-n}$ for every $n$,
+hence zero. Applying the same argument to $-X$ rules out
+nonincreasing paths there. Almost surely these conclusions hold for
+all rational pairs simultaneously. Every nondegenerate interval
+contains such a rational subinterval.
+
+\exercise{16.6}{Positive zeros accumulating at the initial time}
+First find a zero at some time at least one. Conditional on $X(1)=x$,
+the process $W(u)=X(1+u)-x$ is standard Brownian motion. For $x>0$,
+the reflection principle gives
+\[
+ \mathbb P\!\left(\min_{0\le u\le T}W(u)\le-x\right)
+   =2\mathbb P(W(T)\le-x)=2\Phi(-x/\sqrt T),
+\]
+where $\Phi$ is the standard normal distribution function. Indeed,
+reflection after the first visit to $-x$ pairs the paths hitting
+$-x$ and ending above it with those ending below it. The probability
+tends to one as $T\to\infty$. For $x<0$ use $-W$ and for $x=0$ time
+one is already a zero. Continuity gives the claimed return.
+
+Let $A_a=\{X(t)=0\text{ for some }0<t<a\}$. Brownian scaling
+$a^{-1/2}X(at)\overset{\rm law}=X(t)$ gives
+$\mathbb P(A_a)=\mathbb P(A_1)$ for every $a>0$.
+The events $A_n$ increase to the event of a positive zero. Thus
+$\mathbb P(A_1)=\lim_n\mathbb P(A_n)=1$. Almost surely all $A_{1/n}$
+occur simultaneously. Their positive zeros accumulate at zero,
+giving infinitely many distinct zeros in every $(0,a)$.
+
+\exercise{16.7}{Absolute moments of a Brownian increment}
+\correction The printed exponent of $|h|$ is $q$. For $q=2$ the
+increment has second moment $|h|$, which rules out a constant
+multiple of $|h|^2$ valid for every $h$. For $t,t+h\ge0$, the increment
+is distributed as $|h|^{1/2}Z$, where $Z$ is standard normal. Hence
+for every $q>0$,
+\[
+ \boxed{\mathbb E|X(t+h)-X(t)|^q
+   =c_q |h|^{q/2}},\qquad
+ c_q=\frac{2^{q/2}\Gamma((q+1)/2)}{\sqrt\pi}.
+\]
+The constant follows by substituting $u=x^2/2$ in
+$2(2\pi)^{-1/2}\int_0^\infty x^q e^{-x^2/2}\,dx$.
+
+\exercise{16.8}{Failure of a pointwise H\"older bound}
+Let $X$ be fractional Brownian motion of index $\alpha$, and fix
+$\lambda>\alpha$. For fixed $t\in[0,1)$ put $h_n=2^{-n}$, using
+$n$ large enough that $t+h_n\le1$. For $M\ge1$ the Gaussian
+increment law and the bounded standard normal density give
+\[
+ \mathbb P\bigl(|X(t+h_n)-X(t)|\le M h_n^\lambda\bigr)
+  = \mathbb P\bigl(|Z|\le M h_n^{\lambda-\alpha}\bigr)
+  \le \sqrt{2/\pi}\, M 2^{-n(\lambda-\alpha)} .
+\]
+The series in $n$ converges. The first Borel--Cantelli lemma and
+intersection over all positive integers $M$ show that, for this $t$,
+the quotient $|X(t+h_n)-X(t)|/h_n^\lambda$ tends to infinity almost
+surely. The test uses countably many increments of a process with
+continuous paths and hence is jointly measurable in time and outcome.
+Tonelli's theorem applied to its failure indicator gives a single
+event of probability one on which the divergence holds for Lebesgue
+almost every $t$. At each such $t$, even a constant and a radius
+chosen separately for that $t$ cannot make (16.12) hold. Intersecting
+first over rational $\lambda>\alpha$ also gives the assertion for
+all real $\lambda>\alpha$ simultaneously, by exponent comparison.
+
+\exercise{16.9}{A planar path with two different Hurst indices}
+Let $Y=(X_1,X_2)$, $F=Y([0,1])$, and put
+$d=1+(1-\alpha_1)/\alpha_2$. The assumptions give $1<d\le2$.
+
+\smallhead{Upper box bound}
+Choose $0<\varepsilon<\alpha_1$ and put $\beta_i=\alpha_i-\varepsilon$.
+By Proposition~16.6, almost surely the coordinate oscillations on every
+interval of length $\delta$ are bounded by $C\delta^{\beta_i}$ for
+all small $\delta$. Take $\delta=2^{-n}$. Each of the $\delta^{-1}$
+time intervals maps into a rectangle of these side lengths. It meets
+at most $C'(1+\delta^{\beta_1-\beta_2})$ squares of the mesh with side
+$r=\delta^{\beta_2}$. Thus
+\[
+ N_r(F)\le C''\delta^{-(1+\beta_2-\beta_1)},\qquad
+ \overline{\dim}_{\rm B}F\le\frac{1+\beta_2-\beta_1}{\beta_2}.
+\]
+These $r$ form a geometric sequence, sufficient for computing the
+upper box dimension. Taking a countable sequence $\varepsilon\downarrow0$
+gives the upper bound $d$ almost surely.
+
+\smallhead{Hausdorff lower bound}
+Let $\mu$ be the image of Lebesgue measure on $[0,1]$ under $Y$.
+For $0<h=|t-u|\le1$, the increment is distributed as
+$(aU,bV)$ where $a=h^{\alpha_1}$, $b=h^{\alpha_2}$, and $U,V$ are
+independent standard normals. For $1<s<d$, condition on $V=v\ne0$
+and bound the density of $aU$ by $(\sqrt{2\pi}\,a)^{-1}$. This gives
+\[
+ \mathbb E\bigl[(a^2U^2+b^2v^2)^{-s/2}\bigr]
+ \le \frac{1}{\sqrt{2\pi}\,a}
+       \int_{\R}(x^2+b^2v^2)^{-s/2}\,dx
+ = C_s a^{-1}(b|v|)^{1-s}.
+\]
+The integral defining $C_s$ converges since $s>1$.
+Since $s<2$, the other expectation $\mathbb E|V|^{1-s}$ is finite.
+Consequently
+\[
+ \mathbb E I_s(\mu)
+ \le C'_s\int_0^1\int_0^1
+     |t-u|^{-\alpha_1-\alpha_2(s-1)}\,dt\,du <\infty,
+\]
+because $s<d$ makes the exponent less than one.
+The energy criterion and a countable sequence $s\uparrow d$ give
+$\dim_H F\ge d$ almost surely. Together the bounds yield
+\[
+ \boxed{\dim_H F=\dim_{\rm B} F=(1+\alpha_2-\alpha_1)/\alpha_2}.
+\]
+For $\alpha_1=\alpha_2=1/2$ the same argument takes $s\uparrow2$.
+
+\exercise{16.10}{Correlations of consecutive increments}
+Set $A=X(t)-X(0)$ and $B=X(t+h)-X(t)$ for $t,h>0$.
+These are centered Gaussian variables. The variances of $A,B,A+B$
+are respectively $t^{2\alpha}$, $h^{2\alpha}$ and $(t+h)^{2\alpha}$.
+Expanding $(A+B)^2$ gives
+\[
+ \boxed{\mathbb E[AB]=\tfrac12\big[(t+h)^{2\alpha}
+                          -t^{2\alpha}-h^{2\alpha}\big].}
+\]
+For $p>0$, the function $h\mapsto(t+h)^p-t^p-h^p$ starts at zero
+and its derivative has the sign of $p-1$. Thus the covariance is
+positive for $\alpha>1/2$ and negative for $\alpha<1/2$.
+At $\alpha=1/2$ the covariance is zero and the two jointly Gaussian
+increments are independent. A zero-length increment also gives
+covariance zero for any $\alpha$.
+
+Gaussian regression gives
+$\mathbb E[B\mid A]=(\mathbb E[AB]/t^{2\alpha})A$.
+After a positive net displacement over the first interval, the mean
+displacement over the next interval is positive for $\alpha>1/2$
+and negative for $\alpha<1/2$. The signs reverse after a negative
+first displacement. This is the sense in which the sampled increments
+show persistence or antipersistence.
+
+For a quantitative comparison, take two adjacent time intervals of the
+same length $h$. Their increments have equal variance $h^{2\alpha}$,
+so the correlation coefficient is independent of $h$.
+\[
+ \rho_\alpha=2^{2\alpha-1}-1 .
+\]
+Indeed, the pair of standardized increments has the law of
+$(U,\rho_\alpha U+\sqrt{1-\rho_\alpha^2}\,V)$ for independent standard
+normals $U,V$. The angle of $(U,V)$ is uniform. The two linear forms
+have unit normal vectors separated by angle $\arccos\rho_\alpha$.
+Their signs disagree on two sectors of that angle. Thus
+\[
+ \mathbb P(AB>0)=1-\frac{\arccos\rho_\alpha}{\pi}
+                =\frac12+\frac{\arcsin\rho_\alpha}{\pi}.
+\]
+At every time scale equal successive signs are more likely than opposite
+signs for $\alpha>1/2$, and opposite signs are more likely for
+$\alpha<1/2$.

@@ -1,0 +1,477 @@
+\chapterstart{8}{Intersections of fractals}
+\exercise{8.1}{Poincare's integral-geometric formula}
+Write a direct rigid motion as $\sigma_{a,\theta}(z)=a+R_\theta z$,
+where $a\in\R^2$, $0\le\theta<2\pi$, and $R_\theta$ is rotation.
+The measure specified in the book is
+\[
+ d\sigma=da\,d\theta,
+\]
+without normalization of the angular factor.
+
+First suppose that $E$ and $F$ are simple rectifiable arcs, with
+arc-length parametrizations $e:[0,L_E]\to E$ and
+$f:[0,L_F]\to F$. Their derivatives exist and have length one almost
+everywhere. For fixed $\theta$, apply the two-dimensional area formula
+to the Lipschitz map
+\[
+ \Phi_\theta(u,v)=e(u)-R_\theta f(v).
+\]
+The area formula counts inverse images and gives
+\[
+ \int_{\R^2}\#\Phi_\theta^{-1}(a)\,da
+ =\int_0^{L_E}\int_0^{L_F}
+   |\det(e'(u),R_\theta f'(v))|\,dv\,du.
+\]
+By injectivity of the parametrizations, the inverse images correspond
+exactly to points of $E\cap(a+R_\theta F)$. For a simple closed curve,
+the double representation of its endpoint affects only a null set of
+translations: a fixed endpoint belongs to the translated other curve
+on a set of planar Lebesgue measure zero.
+
+For any two unit vectors $p,q$,
+\[
+ \int_0^{2\pi}|\det(p,R_\theta q)|\,d\theta
+ =\int_0^{2\pi}|\sin\theta|\,d\theta=4.
+\]
+Tonelli's theorem consequently yields
+\[
+ \boxed{\int \#(E\cap\sigma(F))\,d\sigma=4L_EL_F.}
+\]
+For curves with self-intersections or repeated arcs, choose the first
+parameter at which each point is visited. Explicitly, let
+$U_e=\{u:e(v)\ne e(u)\text{ for every }v<u\}$ and define $U_f$
+in the same way. These sets are Borel. Indeed, the complement of $U_e$
+is the union over $n\ge1$ of the compact sets obtained by projecting
+$\{(u,v):v\le u-1/n,\ e(v)=e(u)\}$ onto the $u$-axis.
+The restrictions $e|_{U_e}$ and $f|_{U_f}$ are bijections onto
+their respective traces. Apply the area formula to $\Phi_\theta$
+on the Borel set $U_e\times U_f$; its count at $a$ is now exactly
+$\#(E\cap(a+R_\theta F))$. Integration in $\theta$ gives
+\[
+ 4\left(\int_{U_e}|e'(u)|\,du\right)
+  \left(\int_{U_f}|f'(v)|\,dv\right)
+ =4\mathcal H^1(E)\mathcal H^1(F)
+\]
+by the one-dimensional area formula. This proves the assertion for
+general rectifiable curves with set length. For parametrized lengths
+with multiplicity, using the entire parameter domains counts each
+intersection with its corresponding multiplicity.
+
+\exercise{8.2}{The perimeter of a convex body from its projections}
+Let $K$ be the convex body bounded by $C$; thus $K$ has nonempty
+interior and $C=\partial K$. A compact convex boundary is rectifiable.
+For example, the perimeters of its inscribed convex polygons are
+bounded by the perimeter of a fixed enclosing rectangle, which bounds
+the arc length of the boundary.
+
+Fix a unit vector $v$, let $n$ be a perpendicular unit vector, and
+take a segment $F=[0,L]v$, where $L>0$. Write translations as
+$a=uv+tn$. Except at the two supporting values of $t$, the line
+$tn+\R v$ either misses $C$ or meets it in exactly two points. The
+set of $t$ for which it meets $C$ has length
+$w(n)=\operatorname{length}(\operatorname{proj}_n C)$.
+For each boundary point on such a line, the set of $u$ for which
+the segment $uv+tn+F$ contains the point is an interval of length
+$L$. Integrating the number of intersection points, rather than the
+indicator of nonempty intersection, therefore gives
+\[
+ \int_{\R^2}\#(C\cap(a+F))\,da=2Lw(n).
+\]
+Possible boundary segments on supporting lines affect only two
+values of $t$ and hence do not affect the integral.
+Rotate $F$ through all angles and apply Exercise~\exlink{8.1}:
+\[
+ 4L\operatorname{length}(C)
+ =2L\int_0^{2\pi}
+   \operatorname{length}(\operatorname{proj}_{\theta+\pi/2}C)
+   \,d\theta.
+\]
+Periodicity of the integrand proves
+\[
+ \boxed{\operatorname{length}(C)=\frac12\int_0^{2\pi}
+       \operatorname{length}(\operatorname{proj}_\theta C)\,d\theta.}
+\]
+The assumption that $C$ bounds a convex body is relevant: the
+boundary of a degenerate convex set consisting of a segment is not
+a simple closed curve and is not covered by this perimeter formula
+with its ordinary set length.
+
+\exercise{8.3}{Intersections of Cantor dust with three types of set}
+Let $C$ be the middle-third Cantor set and put
+\[
+ d=\dim_H(C\times C)=\frac{\log4}{\log3}.
+\]
+Both the Cantor dust $E=C\times C$ and the von Koch curve have
+Hausdorff and box dimensions equal to $d$. A circle has both
+dimensions equal to one. The product-dimension result of Chapter~7
+therefore gives
+\[
+ \dim_H(E\times R_\theta F)=\dim_HE+\dim_HF
+ \qquad\hbox{for every }\theta
+\]
+in all three cases. Apply Theorem~8.1 for each $\theta$ and then
+Fubini's theorem on the translation and rotation parameters.
+
+\smallhead{(i) A circle}
+For almost every rigid motion,
+\[
+ \dim_H(E\cap\sigma(F))\le d-1.
+\]
+The circle is a rectifiable curve, so Theorem~8.2(b) gives the
+opposite inequality on a set of rigid motions of positive measure.
+Removing the null exceptional set from the upper bound, we obtain
+\[
+ \boxed{\dim_H(E\cap\sigma(F))=\frac{\log4}{\log3}-1
+ \quad\hbox{on a set of rigid motions of positive measure}.}
+\]
+Here the endpoint in this equality can be taken on one positive-measure
+family of motions. In the energy proof of Theorem~8.2(b), fix the
+natural probability on the dust and normalized arclength on the circle.
+These measures have finite energies of every order below $d$ and $1$,
+respectively, by their uniform ball bounds. The resulting intersection
+measure is therefore the same for a countable sequence of exponents
+increasing to $d-1$. It is nonzero on a positive-measure family of
+motions and, outside a common null set, has finite energy at every
+exponent in that sequence. There are also open sets of motions giving
+empty intersection.
+
+\smallhead{(ii) The von Koch curve; (iii) a congruent copy of $E$}
+In both cases the conclusion supplied by Theorem~8.1 is
+\[
+ \boxed{\dim_H(E\cap\sigma(F))\le
+       2d-2=\frac{2\log4}{\log3}-2
+       \quad\hbox{for almost every rigid motion}.}
+\]
+Neither fractal is rectifiable, and $d<3/2$, so neither hypothesis
+8.2(b) nor 8.2(c) supplies a matching lower bound for rigid motions.
+In particular, the frequently occurring equality in part~(i) cannot
+be asserted in these two cases merely by invoking Theorem~8.2.
+If similarities, including dilations, are allowed instead, part~(a)
+of that theorem does give equality $2d-2$ on a set of similarities
+of positive measure, after combining it with the almost-everywhere
+upper bound. The natural measures on the two self-similar sets have
+finite energy at every exponent below $d$, so the same fixed-measure
+argument applies to the endpoint here as well.
+
+These statements concern typical positions, not all positions. In
+case~(iii), a motion aligning $F$ with $E$ gives intersection
+dimension $d$, whereas motions separating the two compact sets give
+empty intersection. Thus even in this concrete case the dimension
+is not independent of the motion.
+
+\exercise{8.4}{Subcritical products give almost surely empty intersections}
+Consider the Lipschitz difference map
+\[
+ D:\R^n\times\R^n\longrightarrow\R^n,
+ \qquad D(e,f)=e-f.
+\]
+The exceptional translations are exactly its image:
+\[
+ \{x:E\cap(F+x)\ne\varnothing\}=E-F=D(E\times F).
+\]
+Hence
+\[
+ \dim_H(E-F)\le\dim_H(E\times F)<n.
+\]
+Any subset of $\R^n$ of Hausdorff dimension less than $n$ has
+Lebesgue outer measure zero. Thus $E\cap(F+x)=\varnothing$ for
+almost every $x$. This strengthens the zero-dimensional upper bound
+of Theorem~8.1 to actual emptiness in the strict subcritical case.
+
+\exercise{8.5}{A counterexample to box-dimension intersection lower bounds}
+Take
+\[
+ E=\mathbb Q^2\cap[0,1]^2,
+ \qquad F=[0,1]\times\{0\}.
+\]
+Since $E$ is dense in the square, its lower and upper box dimensions
+are both two, while those of $F$ are both one. Replacing Hausdorff
+dimension in (8.5) by either box dimension would therefore predict
+intersection dimension at least one on a positive-measure set of
+similarities.
+
+Write a direct similarity as $\sigma(z)=a+\rho R_\theta z$ with
+$\rho>0$. For every fixed $(\rho,\theta)$, the set of translations
+giving a nonempty intersection is
+\[
+ \{a:E\cap(a+\rho R_\theta F)\ne\varnothing\}
+ =\bigcup_{q\in E}(q-\rho R_\theta F).
+\]
+This is a countable union of line segments and has planar measure
+zero. Reflection in the horizontal axis fixes $F$ pointwise, so
+the orientation-reversing component has the same translation estimate.
+Fubini's theorem shows that the intersection is empty for
+almost every similarity. Consequently the set of similarities
+giving intersection box dimension at least one has measure zero,
+contradicting the proposed lower-bound analogue. The same conclusion
+holds for the usual equivalent smooth measures on similarity space.
+
+\exercise{8.6}{An s-set with nontrivial finite sections along every chord}
+Put $\alpha=s-1\in(0,1)$. We construct a Borel set $F$ such that
+\[
+ 0<\mathcal H^{1+\alpha}(F)<\infty,
+ \qquad 0<\mathcal H^\alpha(F\cap E)<\infty
+\]
+for every segment in the question. Countably many thin concentric
+Cantor annuli will ensure positivity in every open radial interval;
+choosing their thicknesses sufficiently small controls even tangent
+sections.
+
+\smallhead{The radial Cantor sets}
+Let $K_\alpha\subset[0,1]$ be the two-branch Cantor set with
+contraction ratio $2^{-1/\alpha}<1/2$. Its standard equal-weight
+measure, or direct level-interval counting, shows that
+\[
+ 0<\mathcal H^\alpha(K_\alpha)<\infty,
+ \qquad
+ \mathcal H^\alpha(K_\alpha\cap I)\le A|I|^\alpha
+\]
+for every interval $I$, with a constant $A$ depending only on
+$\alpha$. Indeed, at the scale $|I|$ an interval meets only a bounded
+number of basic intervals; each is a scaled copy of $K_\alpha$.
+
+Enumerate all open intervals with rational endpoints whose closures
+lie in $(0,1)$ as $J_1,J_2,\ldots$. In each $J_j$ choose an affine
+copy $C_j$ of $K_\alpha$ of diameter $\ell_j>0$, so small that
+\[
+ \ell_j\le 2^{-2j/\alpha}.
+\]
+Uniformly in $j$,
+\[
+ 0<\mathcal H^\alpha(C_j)<\infty,
+ \qquad
+ \mathcal H^\alpha(C_j\cap I)
+ \le A\min\{|I|^\alpha,\ell_j^\alpha\}.
+ \tag{8.6a}
+\]
+Define
+\[
+ F_j=\{r\omega:r\in C_j,\ \omega\in S^1\},
+ \qquad F=\bigcup_{j=1}^\infty F_j.
+\]
+Each $F_j$ is compact and lies in the open unit disc.
+
+\smallhead{The planar measure of $F$}
+For $0<\varepsilon<\ell_j$, $C_j$ can be covered by at most
+$A'(\ell_j/\varepsilon)^\alpha$ intervals of length
+$\varepsilon$. Covering the angular coordinate by
+$O(\varepsilon^{-1})$ intervals and using the Lipschitz polar map
+$(r,t)\mapsto r(\cos t,\sin t)$ gives
+\[
+ \mathcal H^{1+\alpha}(F_j)\le A''\ell_j^\alpha.
+\]
+Thus
+\[
+ \mathcal H^{1+\alpha}(F)
+ \le A''\sum_j\ell_j^\alpha<\infty.
+\]
+It is positive as well. On $C_1$ times a fixed short angular
+interval the polar map is bi-Lipschitz, since $\inf C_1>0$.
+The product of an $\alpha$-Frostman probability on $C_1$ and
+length measure on that angular interval assigns every radius-$r$
+ball mass at most a constant times $r^{1+\alpha}$.
+The mass distribution principle therefore gives positive
+$\mathcal H^{1+\alpha}$-measure to that patch of $F_1$.
+
+\smallhead{Finite measure on every line, including tangent lines}
+Fix a line $L$ at distance $q$ from the origin. Only $0\le q<1$
+needs consideration. In coordinates along $L$, a point of radius
+$r\ge q$ has coordinate
+\[
+ t=\pm\phi_q(r),\qquad \phi_q(r)=\sqrt{r^2-q^2}.
+\]
+For $q<r\le1$,
+\[
+ |\phi_q'(r)|=\frac r{\sqrt{(r-q)(r+q)}}
+ \le(r-q)^{-1/2}.
+\]
+Decompose $q<r\le1$ into dyadic shells
+$u<r-q\le2u$, with $u=2^{-k-1}$, $k\ge0$.
+On each shell $\phi_q$ is $u^{-1/2}$-Lipschitz. From (8.6a),
+the $\mathcal H^\alpha$-measure of the image of its intersection
+with $C_j$ is at most
+\[
+ A u^{-\alpha/2}\min\{u^\alpha,\ell_j^\alpha\}.
+\]
+The sum over $u\le\ell_j$ is bounded by a constant times
+$\ell_j^{\alpha/2}$, since it is a geometric sum of
+$u^{\alpha/2}$. The sum over $u>\ell_j$ has the same bound,
+being a geometric sum of $\ell_j^\alpha u^{-\alpha/2}$.
+The omitted point $r=q$ has zero $\mathcal H^\alpha$-measure.
+Accounting for both signs gives, uniformly in $L$,
+\[
+ \mathcal H^\alpha(F_j\cap L)\le A'''\ell_j^{\alpha/2},
+ \qquad
+ \mathcal H^\alpha(F\cap L)
+ \le A'''\sum_j\ell_j^{\alpha/2}<\infty.
+ \tag{8.6b}
+\]
+
+\smallhead{Positive measure on each prescribed segment}
+Let $E$ have length two and meet the open unit disc. It contains
+a nondegenerate subsegment in that disc on which the radius
+function $x\mapsto|x|$ is strictly monotone and has derivative
+bounded away from zero: choose the subsegment away from the
+closest point of its supporting line to the origin. Its radial
+image contains an open interval $J\subset(0,1)$. Choose $J_j$
+with $\overline{J_j}\subset J$. The inverse radial map on this
+branch is bi-Lipschitz on $\overline{J_j}$, so it maps $C_j$ to
+a subset of $E\cap F$ of positive $\mathcal H^\alpha$-measure.
+Together with (8.6b), this proves the required assertion. In fact
+the construction works for every nondegenerate segment meeting
+the open unit disc, regardless of its length.
+
+\exercise{8.7}{Large box dimension and exceptional horizontal sections}
+\correction The assertion about \emph{all} lines not passing
+through the origin is false as printed. For every $n\ge1$, the
+horizontal line $L_n=\{y=n^{-1/2}\}$ avoids the origin but contains
+the full segment
+\[
+ E\cap L_n=[0,n^{-1/2}]\times\{n^{-1/2}\},
+\]
+whose box dimension is one. The correct statement is that every
+line avoiding the origin and different from these countably many
+supporting horizontal lines has a finite intersection with $E$,
+hence box dimension zero when the intersection is nonempty.
+
+\smallhead{The box dimension of the full set}
+We prove the stronger conclusion
+\[
+ \underline{\dim}_B E=\overline{\dim}_B E=\frac43.
+\]
+For the lower bound, put $\delta_N=(20N^{3/2})^{-1}$ and consider
+the $N+1$ horizontal segments with $N\le n\le2N$. Consecutive
+heights in this range differ by at least
+\[
+ \frac1{2(2N+1)^{3/2}}>\delta_N.
+\]
+Each such segment has length at least $(2N)^{-1/2}$, and contains
+at least $cN$ points spaced $2\delta_N$ apart. Points chosen on
+different rows are also more than $\delta_N$ apart. A set of
+diameter at most $\delta_N$ covers at most one of these points;
+therefore
+\[
+ N_{\delta_N}(E)\ge cN^2\ge c'\delta_N^{-4/3}.
+\]
+Since $\delta_N/\delta_{N+1}\to1$, monotonicity of covering
+numbers extends this lower bound, up to a fixed constant, to every
+sufficiently small scale. It proves the lower box-dimension bound.
+
+For the upper bound take $N=\lceil\delta^{-2/3}\rceil$.
+The first $N$ segments need at most
+\[
+ C\sum_{n=1}^N(1+\delta^{-1}n^{-1/2})
+ \le C'(N+\delta^{-1}\sqrt N)
+ =O(\delta^{-4/3})
+\]
+sets of diameter $\delta$. All remaining segments and the origin
+lie in a square of side $N^{-1/2}$, coverable by
+$O((1+\delta^{-1}N^{-1/2})^2)=O(\delta^{-4/3})$ such sets.
+This proves the matching upper bound.
+
+\smallhead{The corrected section assertion}
+The $n$th segment lies in the ball of radius $\sqrt2\,n^{-1/2}$
+about the origin. If $L$ does not pass through the origin, its
+positive distance from the origin implies that only finitely many
+segments can meet it. Unless $L=L_n$ for one of their supporting
+horizontal lines, each contributes at most one point. This proves
+the corrected claim, and in particular the originally intended
+zero-dimensional conclusion for almost every line. Empty sections
+can either be omitted or assigned box dimension zero by convention.
+
+\exercise{8.8}{Ternary digits and a large-intersection class}
+The limit in the question is the upper set limit
+\[
+ F=\limsup_{k\to\infty}E_k
+   =\bigcap_{m=1}^\infty\bigcup_{k\ge m}E_k,
+\]
+as confirmed by the description ``infinitely many'' in the question.
+At ternary endpoints choose the terminating expansion. Changing to
+the other expansion does not affect $F$, since both expansions
+have infinitely many digits in $\{0,2\}$.
+
+We use exactly the definition of $C_s$ in this chapter: on every
+bounded interval $[a,b]$, the set must contain the upper limit of
+finite unions of closed intervals whose $s$-dimensional contents
+on subintervals converge to the content of the whole subinterval.
+No additional topological condition is part of that definition.
+
+Let $A_k$ be the union of the closed ternary cells for which the
+$k$th digit is zero or two. With
+$h_k=3^{-(k-1)}$, this is a periodic set of period $h_k$, occupying
+the first and last thirds of every period. Passing from $E_k$ to
+$A_k$ adds at most ternary endpoints; all such points already
+belong to $F$. Consequently
+\[
+ \limsup_k A_k=F.
+\]
+For every bounded interval $V$,
+\[
+ \left|\mathcal L^1(V\cap A_k)-\frac23|V|\right|
+ \le2h_k,
+ \tag{8.8a}
+\]
+because only the two incomplete periods at the ends contribute
+an error.
+
+Fix $0<s<1$ and a closed interval $I$ of length $L>0$.
+Normalize Lebesgue measure on $I\cap A_k$ to a probability
+$\mu_k$, for all sufficiently large $k$. For any interval $U$
+of length $u$ with $0<u\le L$, (8.8a) gives
+\[
+ \mu_k(U)\le
+ \frac{\min\{u,\frac23u+2h_k\}}
+      {\frac23L-2h_k}.
+ \tag{8.8b}
+\]
+If $u\le\sqrt{h_k}$, the first numerator yields
+\[
+ \frac{\mu_k(U)}{u^s/L^s}
+ \le\frac{L^s h_k^{(1-s)/2}}{\frac23L-2h_k}
+ \longrightarrow0.
+\]
+If $\sqrt{h_k}<u\le L$, the other numerator yields
+\[
+ \mu_k(U)
+ \le\frac uL\frac{1+3\sqrt{h_k}}{1-3h_k/L}
+ \le\frac{u^s}{L^s}(1+o(1)),
+\]
+uniformly in $U$, since $u/L\le(u/L)^s$. For $u>L$ the same
+bound follows from $\mu_k(U)\le1$; singletons have zero measure.
+Thus there are $\varepsilon_k\downarrow0$ such that
+\[
+ \mu_k(U)\le(1+\varepsilon_k)|U|^s/L^s
+ \qquad\hbox{for every interval }U.
+\]
+Any covering set in $\R$ can be replaced by its interval hull
+without increasing its diameter. Summing this inequality over
+a cover of $I\cap A_k$ proves
+\[
+ \frac{L^s}{1+\varepsilon_k}
+ \le\mathcal H^s_\infty(I\cap A_k)\le L^s.
+\]
+Hence the contents converge to $L^s$.
+
+For a fixed bounded interval $[a,b]$, each
+$G_k=A_k\cap[a,b]$ is a finite union of closed intervals
+(merge components sharing endpoints), and
+$\limsup_kG_k=F\cap[a,b]$. The preceding content convergence
+holds on every subinterval $I\subset[a,b]$, exactly as required.
+It follows that
+\[
+ F\in C_s(\R)\qquad\hbox{for every }0<s<1.
+\]
+Translations preserve this class, and Proposition~8.6 gives
+$\bigcap_i(F+x_i)\in C_s(\R)$ for every countable sequence of
+translations. Proposition~8.5 and then $s\uparrow1$ yield
+\[
+ \boxed{\dim_H F=1,
+ \qquad\dim_H\bigcap_{i=1}^\infty(F+x_i)=1.}
+\]
+As a useful independent check on these dimension conclusions,
+$\R\setminus F$ consists of numbers whose ternary expansions are
+eventually all ones. There are only countably many such numbers.
+The complement of the countable intersection of translates is
+therefore countable as well, so that intersection has full Lebesgue
+measure in every bounded interval. The content argument above
+establishes the stronger requested membership in each $C_s$.

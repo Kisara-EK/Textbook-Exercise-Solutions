@@ -1,0 +1,299 @@
+\chapterstart{7}{Products of fractals}
+\exercise{7.1}{A product with an interval}
+For nonempty $F\subset[0,1]$, Product formulae~7.2 and~7.3 give
+\[
+ \dim_H F+\dim_H[0,1]
+ \le\dim_H(F\times[0,1])
+ \le\dim_H F+\overline{\dim}_{\mathrm B}[0,1].
+\]
+Both dimensions of $[0,1]$ are one, so
+\[
+ \boxed{\dim_H(F\times[0,1])=1+\dim_H F.}
+\]
+The book explicitly extends the product inequality to arbitrary sets,
+so $F$ need not be Borel. With the convention $\dim_H\varnothing=0$,
+the displayed assertion must exclude $F=\varnothing$, for which the
+left side is zero rather than one.
+
+\exercise{7.2}{Products of two uniform Cantor sets}
+Put
+\[
+ d_\lambda=\frac{\log2}{\log(2/(1-\lambda))},\qquad
+ d_\mu=\frac{\log2}{\log(2/(1-\mu))}.
+\]
+The uniform Cantor calculation of Example~4.5 gives equal Hausdorff,
+lower box and upper box dimensions $d_\lambda$ for $F_\lambda$, and
+$d_\mu$ for $F_\mu$. The Hausdorff product lower bound and the upper
+box product bound give
+\begin{align*}
+ d_\lambda+d_\mu
+ &\le\dim_H(F_\lambda\times F_\mu)\\
+ &\le\underline{\dim}_{\mathrm B}(F_\lambda\times F_\mu)
+ \le\overline{\dim}_{\mathrm B}(F_\lambda\times F_\mu)
+ \le d_\lambda+d_\mu.
+\end{align*}
+Consequently all three dimensions equal
+\[
+ \boxed{\frac{\log2}{\log(2/(1-\lambda))}
+       +\frac{\log2}{\log(2/(1-\mu))}.}
+\]
+The needed upper box product inequality is proved in
+Exercise~\exlink{7.5} below.
+
+\exercise{7.3}{Rotating a set of radii}
+\correction The positive-radius part must be nonempty. Indeed,
+$F=\{0\}$ gives $F'=\{(0,0)\}$, whose dimension is zero, whereas
+$1+\dim_H F=1$.
+
+Assume $F\cap(0,\infty)\ne\varnothing$ and write
+$\Phi(r,\theta)=(r\cos\theta,r\sin\theta)$.
+On every bounded rectangle $[0,k]\times[0,2\pi]$ this map is Lipschitz.
+The product formula with an interval and countable stability therefore give
+\[
+ \dim_H F'\le1+\dim_H F.
+\]
+For the reverse bound put $F_k=F\cap[1/k,k]$, omitting empty $F_k$.
+The restriction of $\Phi$ to $[1/k,k]\times[0,\pi]$ is bi-Lipschitz.
+In fact, for $|\theta-\theta'|\le\pi$,
+\[
+ |re^{i\theta}-r'e^{i\theta'}|^2
+ =(r-r')^2+4rr'\sin^2\!\left(\frac{\theta-\theta'}2\right),
+\]
+and $|u|/\pi\le|\sin(u/2)|\le|u|/2$ for $|u|\le\pi$.
+The expression is thus bounded above and below by positive constants
+(depending on $k$) times $(r-r')^2+|\theta-\theta'|^2$.
+It follows that
+\[
+ \dim_H F'\ge\dim_H\Phi(F_k\times[0,\pi])=1+\dim_H F_k.
+\]
+Since $\bigcup_kF_k=F\setminus\{0\}$ and this set is nonempty,
+$\sup_k\dim_H F_k=\dim_H F$. Under the stated correction, therefore,
+\[
+ \boxed{\dim_H F'=1+\dim_H F.}
+\]
+If $F$ is empty, so is $F'$; if $F=\{0\}$, both dimensions are zero.
+
+\exercise{7.4}{A full-dimensional set with null coordinate projections}
+Choose a compact $K\subset[0,1]$ with $\dim_H K=1$ and
+$\mathcal L^1(K)=0$. For an explicit choice, at step $k$ retain the
+left and right subintervals of relative length $k/[2(k+1)]$.
+There are $2^k$ basic intervals of length
+$\ell_k=2^{-k}/(k+1)$, so their total length tends to zero.
+Assigning mass $2^{-k}$ to each basic interval gives, for every $0<t<1$,
+\[
+ \mu(I)\le C_t|I|^t.
+\]
+Indeed, for $\ell_k\le|I|<\ell_{k-1}$ at most six level-$k$ intervals
+meet $I$, and
+$2^{-k}/\ell_k^t=2^{-k(1-t)}(k+1)^t$ is bounded.
+The mass distribution principle verifies $\dim_H K=1$.
+
+Set $F=K\times K$. The product lower bound gives $\dim_H F\ge2$,
+so $\dim_H F=2$. Both coordinate projections are $K$ and have length zero.
+By Exercise~\exlink{6.10}, every rectifiable curve intersects $F$ in
+zero $\mathcal H^1$ measure. The same holds for every subset of $F$.
+Thus any $1$-set contained in $F$ is curve-free, and Theorem~5.9(a)
+implies that it is irregular.
+
+\exercise{7.5}{The upper box dimension of a product}
+For nonempty bounded $E\subset\R^n$ and $F\subset\R^m$, take
+covers by $N_\delta(E)$ and $N_\delta(F)$ sets of diameter at most
+$\delta$. Their Cartesian products cover $E\times F$ and have
+diameter at most $\sqrt2\delta$. Therefore
+\[
+ N_{\sqrt2\delta}(E\times F)\le N_\delta(E)N_\delta(F).
+\]
+Taking logarithms, dividing by $-\log\delta$, and using
+$\limsup(a_\delta+b_\delta)\le\limsup a_\delta+\limsup b_\delta$ gives
+\[
+ \boxed{\overline{\dim}_{\mathrm B}(E\times F)
+ \le\overline{\dim}_{\mathrm B}E+\overline{\dim}_{\mathrm B}F.}
+\]
+Replacing $\delta$ by a fixed multiple does not change the limiting
+exponent. This is Product formula~7.5; it is an upper-box statement,
+not an assertion of finite stability for lower box dimension.
+
+\exercise{7.6}{A linear image of a Cantor product}
+Let $C$ be the middle-third Cantor set and put $d=\log2/\log3$.
+The invertible linear change of variables
+\[
+ T(x,y)=(x+y,x-y),\qquad
+ T^{-1}(u,v)=\left(\frac{u+v}{2},\frac{u-v}{2}\right)
+\]
+maps the required set bijectively onto $C\times C$.
+It is bi-Lipschitz (indeed, it multiplies all distances by $\sqrt2$).
+By Exercise~\exlink{7.2}, the product has Hausdorff and box dimensions
+$2d$. Bi-Lipschitz invariance yields
+\[
+ \boxed{\dim_H\{(x,y):x+y,x-y\in C\}
+ =\dim_{\mathrm B}\{(x,y):x+y,x-y\in C\}
+ =\frac{2\log2}{\log3}.}
+\]
+
+\exercise{7.7}{The dimension of a difference set}
+Let $d=\dim_H F=\overline{\dim}_{\mathrm B}F$, with the boundedness
+understood in the book's box-dimension convention.
+The map $T(x,y)=x-y$ is Lipschitz and sends $F\times F$ onto $D$.
+By Product formula~7.3,
+\[
+ \dim_H D\le\dim_H(F\times F)
+ \le\dim_H F+\overline{\dim}_{\mathrm B}F=2d.
+\]
+Since $D\subset\R$, its dimension is also at most one. Thus
+$\boxed{\dim_H D\le\min\{1,2d\}}$.
+
+\exercise{7.8}{A Cantor family of translated parabolas}
+The set is
+\[
+ E=\bigcup_{c\in C}\{(x,x^2+c):x\in\R\},
+\]
+where $C$ is the middle-third Cantor set. It consists of vertical
+translates of $y=x^2$, with translation parameters in $C$.
+The following bounded-window sketch shows the bands retained after
+two Cantor construction steps; the limit retains the parabolas with
+parameters in $C$.
+\begin{center}
+\begin{tikzpicture}[x=2.1cm,y=1.25cm]
+ \path[fill=teal!16] plot[domain=-1.2:1.2,samples=65] (\x,{\x*\x})
+ -- plot[domain=1.2:-1.2,samples=65] (\x,{\x*\x+1/9}) -- cycle;
+ \path[fill=teal!16] plot[domain=-1.2:1.2,samples=65] (\x,{\x*\x+2/9})
+ -- plot[domain=1.2:-1.2,samples=65] (\x,{\x*\x+1/3}) -- cycle;
+ \path[fill=teal!16] plot[domain=-1.2:1.2,samples=65] (\x,{\x*\x+2/3})
+ -- plot[domain=1.2:-1.2,samples=65] (\x,{\x*\x+7/9}) -- cycle;
+ \path[fill=teal!16] plot[domain=-1.2:1.2,samples=65] (\x,{\x*\x+8/9})
+ -- plot[domain=1.2:-1.2,samples=65] (\x,{\x*\x+1}) -- cycle;
+ \foreach \c in {0,0.111111,0.222222,0.333333,0.666667,0.777778,0.888889,1}
+   {\draw[teal,line width=.3pt] plot[domain=-1.2:1.2,samples=65] (\x,{\x*\x+\c});}
+ \draw[->,ink] (-1.4,0)--(1.45,0) node[right] {$x$};
+ \draw[->,ink] (0,-.1)--(0,2.6) node[above] {$y$};
+ \node[below left,font=\small] at (0,0) {$0$};
+ \draw[ink] (-.03,1)--(.03,1);
+ \node[left,font=\small] at (0,1) {$1$};
+\end{tikzpicture}
+\end{center}
+
+For $M>0$ put $E_M=E\cap\{|x|\le M\}$. The map
+\[
+ \Phi:[-M,M]\times C\longrightarrow E_M,
+ \qquad \Phi(u,v)=(u,u^2+v)
+\]
+is bi-Lipschitz. Both it and its inverse $(x,y)\mapsto(x,y-x^2)$
+are Lipschitz here, using $|u^2-u'^2|\le2M|u-u'|$.
+The product with a nondegenerate interval has Hausdorff and both box
+dimensions $1+d$, where $d=\log2/\log3$. Hence
+\[
+ \boxed{\dim_H E_M=\dim_{\mathrm B}E_M=1+\frac{\log2}{\log3}}
+ \qquad(M>0).
+\]
+Since $E=\bigcup_{M=1}^{\infty}E_M$, countable stability gives the
+same Hausdorff dimension for all of $E$.
+
+\correction The full set $E$ is unbounded, whereas the book defines
+box dimensions for bounded sets. Accordingly, its global box dimension
+is not defined in that convention. If the covering-count definition is
+extended unchanged, $N_\delta(E)=\infty$ for every $\delta>0$.
+The finite value intended by the exercise is the common box dimension
+of the bounded truncations $E_M$ computed above.
+
+\exercise{7.9}{Dimension bounds from parallel sections}
+\correction With $\dim_H\varnothing=0$, the literal statement has
+an empty-section problem: for a singleton $F$, the printed definition
+makes $E_0=\R$, forcing the false bound $\dim_H F\ge1$.
+Moreover, an empty $E_s$ must not contribute $s+0$ to the supremum.
+
+A precise version for nonempty $F$ is obtained by setting
+\[
+ E_s=\{x:F\cap L_x\ne\varnothing,
+              \ \dim_H(F\cap L_x)\ge s\},\qquad 0\le s\le1,
+\]
+and taking the supremum only over $s$ for which $E_s\ne\varnothing$.
+In particular $E_0$ is the horizontal projection of $F$.
+For each such $s>0$, Corollary~7.12, applied with parameter set $E_s$,
+gives $\dim_H F\ge s+\dim_H E_s$.
+For $s=0$ the same inequality follows from the Lipschitz projection
+onto the horizontal axis. Taking the supremum proves
+\[
+ \boxed{\dim_H F\ge
+ \sup_{\substack{0\le s\le1\\E_s\ne\varnothing}}
+       \{s+\dim_H E_s\}.}
+\]
+The book's Corollary~7.12 is stated for arbitrary sets, so no new
+Borel assumption is needed here. Equivalently, one may retain the
+original formal supremum if empty sets are assigned dimension $-\infty$
+throughout the section notation.
+
+\exercise{7.10}{Four rows in each of three columns}
+Write $J_i\subset\{0,1,2,3,4\}$ for the four retained row indices
+in column $i\in\{0,1,2\}$. Coding the construction gives
+\[
+ F=\left\{\left(\sum_{\ell\ge1}i_\ell3^{-\ell},
+                    \sum_{\ell\ge1}j_\ell5^{-\ell}\right):
+       i_\ell\in\{0,1,2\},\ j_\ell\in J_{i_\ell}\right\}.
+\]
+Put $q=\log4/\log5$.
+Except at the countable set of ternary endpoints, every $x\in[0,1]$
+has a unique column sequence $i_1,i_2,\ldots$. Its vertical section
+allows exactly four base-five digits at every position. Giving these
+digits equal probabilities produces a probability $\mu_x$ on the section,
+with mass $4^{-k}$ on each admissible prefix event through level $k$.
+It has no atoms, since the mass of a point is at most $2\cdot4^{-k}$.
+
+If an interval $I$ has length $5^{-(k+1)}\le\rho<5^{-k}$, it meets
+at most two level-$k$ grid intervals in positive mass. Hence
+\[
+ \mu_x(I)\le2\cdot4^{-k}\le8\rho^q.
+\]
+Summing over covers gives $\mathcal H^q(F\cap L_x)\ge1/8$.
+The level-$k$ cover also gives $\mathcal H^q(F\cap L_x)\le1$.
+In particular each of these sections has dimension $q$, with uniform
+positive critical measure. Proposition~7.9, with exponent $1+q$, yields
+\[
+ \mathcal H^{1+q}(F)\ge
+ \int_0^1\mathcal H^q(F\cap L_x)\,dx\ge1/8.
+\]
+
+For an upper bound, at vertical scale $5^{-k}$ set
+$n=\lceil k\log5/\log3\rceil$. Specify the first $n$ column digits
+and the first $k$ row digits. This gives $3^n4^k$ covering rectangles
+of width $3^{-n}\le5^{-k}$ and height $5^{-k}$.
+Their diameters are at most $\sqrt2\,5^{-k}$, and
+\[
+ 3^n4^k\le3\,20^k=3\,5^{k(1+q)}.
+\]
+The covers prove the upper box bound $1+q$, including intermediate
+scales by monotonicity between consecutive powers of $5$.
+Thus
+\[
+ \boxed{\dim_H F=\dim_{\mathrm B}F=1+\frac{\log4}{\log5}.}
+\]
+
+\exercise{7.11}{Deleting the middle column}
+Now the column digits belong to $\{0,2\}$, so the horizontal projection
+is the middle-third Cantor set $C$, of dimension $d=\log2/\log3$.
+For every non-ternary-endpoint $x\in C$, the same section argument
+as in Exercise~\exlink{7.10} gives
+\[
+ \frac18\le\mathcal H^q(F\cap L_x)\le1,
+ \qquad q=\frac{\log4}{\log5}.
+\]
+Removing the countable exceptional parameters does not change the
+positive dimension $d$ of $C$. Corollary~7.12 therefore gives
+$\dim_H F\ge d+q$.
+
+For the upper bound, again choose
+$n=\lceil k\log5/\log3\rceil$.
+There are now $2^n4^k$ approximate-square rectangles of width $3^{-n}$
+and height $5^{-k}$, since the first $n$ column digits have two choices
+and the first $k$ compatible row digits have four choices each. Hence
+\[
+ N_{\sqrt2\,5^{-k}}(F)\le2^n4^k
+ \le2\,5^{k(d+q)}.
+\]
+Geometric-scale interpolation proves the upper box bound $d+q$.
+Combining upper and lower estimates yields
+\[
+ \boxed{\dim_H F=\dim_{\mathrm B}F
+ =\frac{\log2}{\log3}+\frac{\log4}{\log5}.}
+\]
+This counting argument is independent of which four rows are selected
+in either retained column.

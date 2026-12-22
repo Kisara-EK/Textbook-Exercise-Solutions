@@ -1,0 +1,889 @@
+\chapterstart{14}{Iteration of complex functions---Julia sets}
+\exercise{14.1}{Perfect sets and the cardinality of a Julia set}
+Under the stated definition the empty set is perfect. Let $E$ be a
+nonempty perfect set in Euclidean space. More generally the argument
+works in any complete metric space. Start with a closed ball of
+positive radius centered at a point of $E$. Inside its open ball
+choose two distinct points of $E$, possible because the center is
+not isolated. Around these points take disjoint closed balls of
+positive radii, both contained in the parent open ball. Repeat inside
+each child, taking the diameters at level $n$ to be at most $2^{-n}$.
+
+Each infinite binary sequence specifies nested closed balls. Their
+centers form a Cauchy sequence, so completeness gives a limit lying
+in all the balls. Since the centers belong to the closed set $E$,
+their limit belongs to $E$ as well. Two sequences that first differ
+at a given level give limit points in disjoint balls at that level.
+This injects $\{0,1\}^{\N}$ into $E$. In particular $J(f_c)$
+is uncountable for every $c$, since it is nonempty by Proposition~14.2
+and has no isolated points by Proposition~14.9.
+
+\exercise{14.2}{A translated circle}
+Let $h(z)=z+2$. For $f(z)=z^2+4z+2$ we have
+$h(f(z))=(z+2)^2=h(z)^2$. Thus $h(f^n(z))=h(z)^{2^n}$, and the
+orbit is bounded precisely when $|z+2|\le1$. Taking the boundary of this
+closed disk gives
+\[
+  \boxed{J(f)=\{z\in\C:|z+2|=1\}.}
+\]
+
+\exercise{14.3}{Translation to a quadratic parameter}
+For $h(z)=z+i$ and $f(z)=z^2+2iz+b$ one has
+\[
+ h(f(z))=(z+i)^2+b+1+i=f_{b+1+i}(h(z)).
+\]
+The translation $h$ preserves boundedness of orbits, so it maps $K(f)$
+onto $K(f_{b+1+i})$. It maps their boundaries onto each other as well.
+Hence $J(f)$ is connected exactly when $J(f_{b+1+i})$ is connected, or
+equivalently when $b+1+i\in M$.
+
+\exercise{14.4}{Locating the Julia set in an annulus}
+If $|c|\le1/4$ and $|z|\le1/2$, then
+$|f_c(z)|\le |z|^2+|c|\le1/2$. The entire closed disk of radius $1/2$
+therefore lies in $K(f_c)$, giving the requested inclusion for radius $1/4$.
+For $r=|z|\ge2$, division by $r$ gives the estimate
+\[
+ \frac{|f_c(z)|}{r}\ge r-\frac{1}{4r}\ge 2-\frac18>\frac32.
+\]
+Iteration yields $|f_c^n(z)|\ge (3/2)^n|z|$, so $K(f_c)\subset\{|z|<2\}$.
+The open disk of radius $1/2$ is in the interior of $K(f_c)$, while
+$J(f_c)=\partial K(f_c)\subset K(f_c)$. Consequently
+\[
+ \boxed{J(f_c)\subset\{z:1/2\le |z|<2\}.}
+\]
+
+\exercise{14.5}{The interval Julia set at minus two}
+For $f(z)=z^2-2$, the fixed point $2$ has multiplier $4$ and hence
+belongs to $J(f)$ by Theorem~14.10. For any $u\in[-2,2]$, both
+solutions of $f(z)=u$ are real and lie in $[-2,2]$, since
+$z=\pm\sqrt{u+2}$. Thus the whole backward orbit of $2$ lies in this
+closed interval. Its closure is $J(f)$ by Corollary~14.8(b).
+The critical orbit $0,-2,2,2,\ldots$ is bounded, so Theorem~14.14
+gives connectedness of $J(f)$. Since $-2$ is a preimage of $2$,
+both endpoints belong to $J(f)$. A connected subset of a real interval
+containing both endpoints is the entire interval. Hence $J(f)=[-2,2]$.
+
+\exercise{14.6}{Central symmetry}
+Since $f_c(-z)=f_c(z)$, the forward orbits of $z$ and $-z$ agree
+from the first step. In particular $z\in K(f_c)$ exactly when
+$-z\in K(f_c)$. The homeomorphism $z\mapsto-z$ preserves the boundary
+of this invariant set, giving $J(f_c)=-J(f_c)$.
+
+\exercise{14.7}{Real parameters beyond the cusp}
+For $c>1/4$ real and $x\in\R$,
+\[
+ f_c(x)-x=(x-1/2)^2+c-1/4\ge c-1/4>0.
+\]
+All iterates stay real, so $f_c^n(x)\ge x+n(c-1/4)\to+\infty$.
+Hence $J(f_c)\cap\R=\varnothing$. The nonempty set $J(f_c)$ meets both
+open half-planes by Exercise~\exlink{14.6}, since a point and its negative
+have opposite imaginary parts. The two intersections separate $J(f_c)$,
+so it is disconnected and $c\notin M$.
+
+\exercise{14.8}{A nonreal multiplier and the tangent obstruction}
+\correction The exponent printed in the fixed-point formula is $-1/2$.
+Writing $q=1-4c$, the fixed-point equation is $(2w-1)^2=q$. The printed
+value gives $q^{-1}$ on the left, which could equal $q$ only if $q^2=1$.
+This excludes every nonreal $c$ in the question. The repelling fixed point is
+\[
+ w=\frac{1+\sqrt{1-4c}}2,
+ \qquad \Re\sqrt{1-4c}>0.
+\]
+Indeed, $|4c|<1$ implies $\Re(1-4c)>0$. Thus
+$\lambda=f_c'(w)=1+\sqrt{1-4c}$ has real part greater than one and is
+nonreal because $c$ is nonreal. In particular $w\in J(f_c)$.
+
+By Theorem~14.16, $J(f_c)$ is a Jordan curve. If its tangent line
+at $w$ had direction $L$ (an unoriented real line through zero), the
+images of nearby secants would have limiting direction $\lambda L$,
+since $f_c(w+h)-w=\lambda h+O(h^2)$. Those images are again secants
+of the same Julia set at $w$. Thus $\lambda L=L$, impossible for a
+nonreal multiplier.
+
+The backward orbit of $w$ is dense in $J(f_c)$ by Corollary~14.8(b).
+Since $0$ is interior to $K(f_c)$ by Exercise~\exlink{14.4}, complete
+invariance of $J(f_c)$ shows that none of the intermediate points of
+these backward orbits is critical. At every $z$ with $f_c^n(z)=w$,
+the map $f_c^n$ is therefore locally biholomorphic. It maps the germ of
+$J(f_c)$ at $z$ onto the germ at $w$, by complete invariance. A tangent
+at $z$ would give a tangent at $w$. Every relatively open subarc
+contains such a $z$, so the curve contains no differentiable regular
+arc.
+
+\smallhead{Allowing a parametrization to have zero velocity}
+In fact $J=J(f_c)$ has no tangent anywhere. Put
+$R=(1+\sqrt{1-4|c|})/2>1/2$. Since $R^2+|c|=R$, the closed disk of
+radius $R$ is forward invariant and $|z|\ge R$ on $J$. Thus
+$|f_c'|\ge2R>1$ on $J$. By the inverse function theorem and compactness
+there are $\rho>0$ and $\kappa<1$ such that each inverse branch taking
+$f_c(x)$ to $x\in J$ is defined on $B(f_c(x),\rho)$ and has derivative
+of modulus at most $\kappa$ there. It maps this disk into $B(x,\kappa\rho)$.
+
+Suppose $J$ has tangent direction $L$ at $x$. Write $x_n=f_c^n(x)$ and
+let $g_n$ be the inverse branch of $f_c^n$ on $B(x_n,\rho)$ returning
+$x_n$ to $x$. The compositions just constructed contract by $\kappa^n$.
+The normalized univalent functions
+\[
+ H_n(\zeta)=\frac{g_n(x_n+\zeta)-x}{g_n'(x_n)},\qquad |\zeta|<\rho,
+\]
+have uniformly bounded derivatives on a smaller disk. Indeed, take
+$\rho<R/2$ and let $v_j$ be the $j$th inverse iterate of $x_n+\zeta$
+along this branch. Then $|v_j-x_{n-j}|\le\kappa^j\rho$ and
+$|v_j|\ge R/2$. The chain rule gives
+\[
+ |H_n'(\zeta)|=\prod_{j=1}^n\frac{|x_{n-j}|}{|v_j|}
+ \le\prod_{j\ge1}(1+2\kappa^j\rho/R)<\infty .
+\]
+Since $H_n(0)=0$ and $H_n'(0)=1$, this gives a normal family with
+nondegenerate limits. Pass to a subsequence with $x_n\to y\in J$,
+$g_n'(x_n)/|g_n'(x_n)|\to\eta$, and $H_n\to H$ locally uniformly.
+Then $H'(0)=1$. For each $v\in J\cap B(y,\rho/2)$ we have $g_n(v)\in J$
+for large $n$, and $g_n(v)\to x$. The tangent at $x$ therefore forces
+$H(v-y)\in\bar\eta L$. Indeed the normalized differences
+$H_n(v-x_n)$ are bounded and their components perpendicular to the
+rotated tangent tend to zero. Since $H$ is locally biholomorphic at
+zero, a neighborhood of $y$ in $J$ lies on a regular analytic arc.
+A sufficiently short Jordan subarc through $y$ then maps onto an
+interval of the line, giving a regular subarc of $J$. This contradicts
+the dense tangent obstructions above. Any nonconstant differentiable
+parametrization has nonzero velocity at some interior point by the
+real mean value theorem. For an injective arc in a Jordan curve, such
+a point gives a tangent to the curve there. This excludes even
+everywhere differentiable parametrizations allowing zero velocities.
+
+\exercise{14.9}{A disk about zero in parameter space}
+For $|c|\le1/4$ the inequality $|z^2+c|\le1/2$ for $|z|\le1/2$,
+proved in Exercise~\exlink{14.4}, shows that all iterates of $0$
+belong to this disk. The bounded-critical-orbit criterion of Theorem~14.14
+therefore yields $\{c:|c|\le1/4\}\subset M$.
+
+\exercise{14.10}{A two-step trapping disk about minus one}
+Suppose $|c+1|\le1/20$ and $|z|\le1/10$. Then $|c|\le21/20$, and
+\[
+ |f_c^2(z)|
+ =|z^4+2cz^2+c(c+1)|
+ \le \frac{1}{10^4}+\frac{2(21/20)}{10^2}+\frac{21}{20^2}
+ =\frac{736}{10^4}<\frac1{10}.
+\]
+Thus the even iterates of $0$ remain in $|z|\le1/10$. The intervening
+odd iterates have modulus at most $1/100+21/20$. The full critical
+orbit is bounded, and Theorem~14.14 gives
+$\{c:|c+1|\le1/20\}\subset M$.
+
+\exercise{14.11}{An escape radius for the critical orbit}
+Write $f_c(z)=z^2+c$. If $|z|\ge\max(2+\varepsilon,|c|)$, then
+\[
+ |f_c(z)|\ge |z|^2-|c|\ge |z|(|z|-1)\ge(1+\varepsilon)|z|.
+\]
+The new point satisfies the same threshold, so the orbit grows at least
+geometrically. If $|c|>2$, start at $z=f_c(0)=c$ and take
+$\varepsilon=|c|-2$. The critical orbit escapes, whence
+$c\notin M$ by Theorem~14.14.
+
+\exercise{14.12}{The strict radius-two test and the complement of the Mandelbrot set}
+\correction The set printed on the right is $\C\setminus M$.
+Indeed, $c=0$ belongs to $M$ and its critical orbit stays at zero.
+If $|c|>2$, the first iterate already exceeds radius two and
+Exercise~\exlink{14.11} gives escape. If $|c|\le2$ and
+$z=f_c^k(0)$ satisfies $|z|>2$, that exercise applies with
+$\varepsilon=|z|-2$. Conversely, an escaping orbit eventually
+exceeds radius two. Theorem~14.14 therefore gives
+\[
+ \boxed{M=\{c: |f_c^k(0)|\le2\text{ for every }k\ge1\}.}
+\]
+A strict crossing matters. For $c=-2$ the orbit is $0,-2,2,2,\ldots$.
+
+\exercise{14.13}{The printed cubic and a parameter-dependent Jordan curve}
+\correction In the printed polynomial $P(z)=z^3+3z$ the parameter
+$c$ never occurs. Its Julia set is the segment $[-2i,2i]$.
+Put $q(u)=u-u^{-1}$ for $u\ne0$. Then $P(q(u))=q(u^3)$ and
+$q(e^{it})=2i\sin t$. Every $z$ has a representation $z=q(u)$,
+since $u^2-zu-1=0$ has two roots counted with multiplicity.
+Their product is $-1$. For $z$ outside the segment neither root has
+modulus one, so one has $|u|>1$. Its orbit $q(u^{3^n})$ escapes.
+All points on the segment have bounded orbits, so $K(P)=[-2i,2i]$
+and $J(P)=\partial K(P)=[-2i,2i]$.
+
+\smallhead{A corrected family retaining the range $|c|<1$}
+Replacing the coefficient $3$ by $c$ gives a true statement.
+The polynomial $P_c(z)=z^3+cz$ has a Jordan Julia set whenever
+$|c|<1$. Zero is attracting with multiplier $c$.
+Exercise~\exlink{14.17} puts a finite critical value in its basin,
+and hence a critical point there as well. The two critical points
+are $\pm\sqrt{-c/3}$. Oddness sends the basin of zero to itself,
+so both critical orbits converge to zero. At $c=0$ the two critical
+points coincide and the same statement holds.
+
+Choose the branch $w(c)=\sqrt{1-c}$ with $w(0)=1$. It is a fixed
+point with multiplier $3-2c$ of modulus greater than one.
+For every $n$, the equation $P_c^n(z)=w(c)$ has only simple roots.
+A multiple root would put a critical point on a forward orbit ending
+at $w(c)$. The local holomorphic root branches form a covering of
+the parameter disk, since the polynomials are monic of fixed degree.
+The disk is simply connected, so each root at $c=0$ continues to a
+single-valued holomorphic function there. All these functions have
+modulus less than two, since $|z|\ge2$ gives $|P_c(z)|\ge3|z|$,
+while $|w(c)|<2$. As $w(c)$ is fixed, the root sets are nested over
+$n$. Two different starting roots can thus be considered at a common
+depth and remain distinct at every $c$.
+
+At $c=0$ the union of these roots is the dense set of $3^n$th roots
+of unity on the unit circle. Write $u(c),v(c)$ for two distinct
+continued roots. The function $H(c)=\log(5/|u(c)-v(c)|)$ is
+positive and harmonic. For a fixed parameter, set $b=(1+|c|)/(1-|c|)$.
+Harnack's inequality gives $H(0)/b\le H(c)\le bH(0)$, or
+\[
+ 5\left(\frac{|u(0)-v(0)|}{5}\right)^b
+ \le |u(c)-v(c)| \le
+ 5\left(\frac{|u(0)-v(0)|}{5}\right)^{1/b}.
+\]
+The correspondence and its inverse are uniformly continuous. They extend
+to inverse homeomorphisms of the closures. Since $w(c)$ is repelling,
+Corollary~14.8(b) identifies the target closure with $J(P_c)$.
+This proves the Jordan-curve assertion for the displayed corrected family.
+
+\exercise{14.14}{Dimension of the cubic Julia set at large parameter}
+Let $P(z)=z^3+c$, $C=|c|\ge8$, $R=(2C)^{1/3}$ and
+$D=\{|z|\le R\}$. A point with $|z|\ge R$ escapes because
+$|P(z)|\ge |z|^3/2\ge(R^2/2)|z|$ and $R^2/2>1$.
+Since $C>R$, the three inverse branches
+$S_j(w)=\sqrt[3]{w-c}$ (one choice for each root) are holomorphic
+on a neighbourhood of $D$. Their compact images are disjoint and
+lie in the interior of $D$, as $(C+R)^{1/3}<R$.
+
+On this convex disk the derivative bound gives the upper estimate
+below. For the lower one use $w-v=(u-u')(u^2+uu'+u'^2)$ with
+$u=S_j(w)$ and $u'=S_j(v)$. Thus
+\[
+ \frac{|w-v|}{3(C+R)^{2/3}}
+ \le |S_j(w)-S_j(v)|
+ \le \frac{|w-v|}{3(C-R)^{2/3}}.
+\]
+All upper ratios are less than one. The attractor is
+$\bigcap_n P^{-n}(D)=K(P)$, since this intersection consists exactly
+of the bounded orbits. Disjoint first-level pieces and shrinking cylinders
+make it totally disconnected, so $J(P)=\partial K(P)=K(P)$.
+Propositions~9.6 and 9.7 now give
+\[
+ \frac{\log 3}{\log[3(C+R)^{2/3}]}
+ \le\dim_H J(P)\le\overline{\dim}_{\mathrm B}J(P)
+ \le\frac{\log 3}{\log[3(C-R)^{2/3}]}.
+\]
+In particular $R/C\to0$ and
+$\displaystyle\boxed{\dim_H J(P)\sim
+  \frac{\log 3}{\log(3|c|^{2/3})}}$ as $|c|\to\infty$.
+The same asymptotic holds for both box dimensions.
+
+\exercise{14.15}{The multiplier parametrization of the main cardioid}
+At a fixed point $w$ put $m=f_c'(w)=2w$. The fixed-point
+equation gives $c=w-w^2=\Phi(m)$, where
+$\Phi(m)=m/2-m^2/4$. Conversely, $m/2$ is a fixed point of
+$f_{\Phi(m)}$ with multiplier $m$. Thus the parameter region for
+attraction is exactly $\Phi(\{|m|<1\})$.
+
+If $\Phi(m)=\Phi(n)$, then $(m-n)(2-m-n)=0$. For $|m|,|n|\le1$,
+$m+n=2$ forces $m=n=1$, so $\Phi$ is injective on the closed disk.
+Its open image of the disk is the bounded interior of the Jordan
+curve $\Phi(e^{i\theta})=\tfrac12 e^{i\theta}(1-\tfrac12e^{i\theta})$.
+This identifies the entire interior of the main cardioid, including
+the superattracting parameter $c=0$. The boundary multipliers have
+modulus one.
+
+\exercise{14.16}{The multiplier of the period-two orbit}
+Expanding both sides gives
+\[
+ f_c^2(z)-z=(z^2-z+c)(z^2+z+c+1).
+\]
+The first factor lists the fixed points. For a root $z$ of the
+second, $f_c(z)=-z-1$, which is the other root.
+They coincide only at $z=-1/2$, $c=-3/4$.
+Thus at every other parameter the second factor supplies a genuine
+two-cycle $z_1,z_2$, with multiplier
+\[
+ f_c'(z_1)f_c'(z_2)=4z_1z_2=4(c+1).
+\]
+It is attracting precisely for $|c+1|<1/4$.
+The collision parameter lies on the boundary of this disk.
+
+\exercise{14.17}{A finite attracting basin contains a critical value}
+Let $P$ be a polynomial of degree at least two and let $w\in\C$
+be attracting and fixed. Its full basin $A=\{z:P^n(z)\to w\}$ is
+open and completely invariant. If $P'(w)=0$, then $w=P(w)$ itself
+is a critical value. Suppose $0<|P'(w)|<1$ and that $A$ contains
+no critical value of $P$. It then contains no forward iterate of
+a critical value, by backward invariance. The chain rule shows that
+$A$ contains no critical value of any $P^n$.
+
+Take a disk $D=B(w,r)\subset A$. Each $P^n$ has a holomorphic
+inverse branch $g_n$ on $D$ with $g_n(w)=w$, since a polynomial
+is a covering away from its critical values and $D$ is simply connected.
+Choose $R>\sup_{z\in D}|z|$ so large that $|z|\ge R$ implies
+$|P(z)|\ge2|z|$. Then $g_n(D)\subset B(0,R)$ for every $n$.
+Cauchy's estimate bounds $|g_n'(w)|$ uniformly, contradicting
+$|g_n'(w)|=|P'(w)|^{-n}$. This proves the general assertion.
+
+For $P=f_c$ the only finite critical value is $c$, so $c\in A(w)$.
+Distinct attracting fixed points have disjoint basins, which gives
+uniqueness. The degree hypothesis matters in the generalization.
+The affine map $P(z)=z/2$ has an attracting fixed point and no
+critical point.
+
+\exercise{14.18}{Uniqueness of the finite attracting cycle for a quadratic}
+Let $P$ be quadratic and let $w$ belong to an attracting cycle of
+exact period $p$. Apply Exercise~\exlink{14.17} to $Q=P^p$.
+There is a point $v$ with $Q'(v)=0$ and $Q(v)\in A_Q(w)$.
+The chain rule gives $P'(P^j(v))=0$ for some $0\le j<p$.
+Thus the unique finite critical point $a$ of $P$ equals $P^j(v)$,
+and
+\[
+  P^{p-j+np}(a)=Q^{n+1}(v)\longrightarrow w.
+\]
+By continuity the other residue classes of iterates tend to the
+corresponding points of the same cycle. Distinct finite cycles are
+disjoint compact sets, so the orbit of $a$ can be attracted to at
+most one of them. This proves the assertion in $\C$.
+On the Riemann sphere, $\infty$ is in addition a superattracting
+fixed point of every quadratic polynomial.
+
+\exercise{14.19}{Drawing Julia sets by backward iteration}
+Start at a repelling periodic point $w$. Every inverse image of $w$
+belongs to the Julia set by complete invariance. For a polynomial or
+rational map of degree at least two the union of all the inverse levels
+is dense in the Julia set (Corollary~14.8 and its rational analogue).
+Indeed, if the full backward orbit of the periodic seed $w$ were
+finite, it would be a finite set $S$ with $f^{-1}(S)=S$. Its image
+is again $S$, so $f$ permutes $S$. Every $y\in S$ would then have
+one distinct preimage on the sphere. This preimage has local degree
+$\deg f\ge2$, since preimages counted with multiplicity have total
+degree $\deg f$. In particular the derivative of the return map at
+$w$ would vanish, contradicting repulsion.
+The program \texttt{julia\_lab.py} starts with $\{w\}$, replaces each point
+by its preimages, and plots the union of the levels up to the chosen depth.
+For $z^d+c$ the preimages of $v$ are the $d$ complex roots of $v-c$.
+This draws the boundary $J$, including in examples where the filled set
+$K$ has interior.
+
+\begin{center}
+\begin{minipage}{.46\linewidth}\centering
+\begin{tikzpicture}[x=0.0475cm,y=0.0475cm]
+\definecolor{jp0}{RGB}{255,255,255}
+\definecolor{jp1}{RGB}{0,109,117}
+\fill[jp0] (0,0) rectangle (123,123);
+\fill[jp1] (61,34) rectangle (62,35) (60,35) rectangle (63,37) (59,37) rectangle (64,38) (58,38) rectangle (61,39)
+(62,38) rectangle (65,39) (58,39) rectangle (60,42) (63,39) rectangle (65,42) (59,42) rectangle (60,43)
+(63,42) rectangle (64,43) (60,43) rectangle (61,44) (62,43) rectangle (63,44) (54,44) rectangle (55,45)
+(57,44) rectangle (60,45) (63,44) rectangle (66,45) (68,44) rectangle (69,45) (48,45) rectangle (50,46)
+(54,45) rectangle (58,46) (65,45) rectangle (69,46) (73,45) rectangle (75,46) (48,46) rectangle (51,47)
+(52,46) rectangle (55,47) (68,46) rectangle (71,47) (72,46) rectangle (75,47) (47,47) rectangle (49,48)
+(50,47) rectangle (54,48) (69,47) rectangle (73,48) (74,47) rectangle (76,48) (25,48) rectangle (26,49)
+(51,48) rectangle (52,49) (71,48) rectangle (72,49) (97,48) rectangle (98,49) (24,49) rectangle (27,50)
+(48,48) rectangle (50,50) (73,48) rectangle (75,50) (96,49) rectangle (99,50) (24,50) rectangle (28,51)
+(47,50) rectangle (49,51) (74,50) rectangle (76,51) (95,50) rectangle (99,51) (24,51) rectangle (25,52)
+(26,51) rectangle (28,52) (33,51) rectangle (34,52) (44,51) rectangle (48,52) (75,51) rectangle (79,52)
+(89,51) rectangle (90,52) (95,51) rectangle (97,52) (98,51) rectangle (99,52) (24,52) rectangle (30,53)
+(32,52) rectangle (34,53) (44,52) rectangle (47,53) (76,52) rectangle (79,53) (89,52) rectangle (91,53)
+(93,52) rectangle (99,53) (24,53) rectangle (26,54) (27,53) rectangle (34,54) (89,53) rectangle (96,54)
+(97,53) rectangle (99,54) (20,54) rectangle (22,55) (23,54) rectangle (25,55) (33,54) rectangle (35,55)
+(36,54) rectangle (37,55) (44,53) rectangle (46,55) (77,53) rectangle (79,55) (86,54) rectangle (87,55)
+(88,54) rectangle (90,55) (98,54) rectangle (100,55) (101,54) rectangle (103,55) (20,55) rectangle (24,56)
+(34,55) rectangle (37,56) (42,55) rectangle (45,56) (78,55) rectangle (81,56) (86,55) rectangle (89,56)
+(99,55) rectangle (103,56) (20,56) rectangle (22,57) (36,56) rectangle (37,57);
+\fill[jp1] (42,56) rectangle (44,57) (79,56) rectangle (81,57) (86,56) rectangle (87,57) (101,56) rectangle (103,57)
+(11,57) rectangle (14,58) (15,57) rectangle (16,58) (19,57) rectangle (21,58) (37,57) rectangle (39,58)
+(41,57) rectangle (43,58) (80,57) rectangle (82,58) (84,57) rectangle (86,58) (102,57) rectangle (104,58)
+(107,57) rectangle (108,58) (109,57) rectangle (112,58) (11,58) rectangle (17,59) (19,58) rectangle (20,59)
+(38,58) rectangle (39,59) (84,58) rectangle (85,59) (103,58) rectangle (104,59) (106,58) rectangle (112,59)
+(10,59) rectangle (12,60) (15,59) rectangle (20,60) (39,59) rectangle (40,60) (41,58) rectangle (42,60)
+(81,58) rectangle (82,60) (83,59) rectangle (84,60) (103,59) rectangle (108,60) (111,59) rectangle (113,60)
+(7,60) rectangle (11,61) (17,60) rectangle (19,61) (104,60) rectangle (106,61) (112,60) rectangle (116,61)
+(6,61) rectangle (8,62) (9,61) rectangle (10,62) (113,61) rectangle (114,62) (115,61) rectangle (117,62)
+(7,62) rectangle (11,63) (17,62) rectangle (19,63) (104,62) rectangle (106,63) (112,62) rectangle (116,63)
+(10,63) rectangle (12,64) (15,63) rectangle (20,64) (39,63) rectangle (40,64) (83,63) rectangle (84,64)
+(103,63) rectangle (108,64) (111,63) rectangle (113,64) (11,64) rectangle (17,65) (19,64) rectangle (20,65)
+(38,64) rectangle (39,65) (41,63) rectangle (42,65) (81,63) rectangle (82,65) (84,64) rectangle (85,65)
+(103,64) rectangle (104,65) (106,64) rectangle (112,65) (11,65) rectangle (14,66) (15,65) rectangle (16,66)
+(19,65) rectangle (21,66) (37,65) rectangle (39,66) (41,65) rectangle (43,66) (80,65) rectangle (82,66)
+(84,65) rectangle (86,66) (102,65) rectangle (104,66) (107,65) rectangle (108,66) (109,65) rectangle (112,66)
+(20,66) rectangle (22,67) (36,66) rectangle (37,67) (42,66) rectangle (44,67) (79,66) rectangle (81,67)
+(86,66) rectangle (87,67) (101,66) rectangle (103,67) (20,67) rectangle (24,68) (34,67) rectangle (37,68)
+(42,67) rectangle (45,68) (78,67) rectangle (81,68) (86,67) rectangle (89,68);
+\fill[jp1] (99,67) rectangle (103,68) (20,68) rectangle (22,69) (23,68) rectangle (25,69) (33,68) rectangle (35,69)
+(36,68) rectangle (37,69) (86,68) rectangle (87,69) (88,68) rectangle (90,69) (98,68) rectangle (100,69)
+(101,68) rectangle (103,69) (24,69) rectangle (26,70) (27,69) rectangle (34,70) (44,68) rectangle (46,70)
+(77,68) rectangle (79,70) (89,69) rectangle (96,70) (97,69) rectangle (99,70) (24,70) rectangle (30,71)
+(32,70) rectangle (34,71) (44,70) rectangle (47,71) (76,70) rectangle (79,71) (89,70) rectangle (91,71)
+(93,70) rectangle (99,71) (24,71) rectangle (25,72) (26,71) rectangle (28,72) (33,71) rectangle (34,72)
+(44,71) rectangle (48,72) (75,71) rectangle (79,72) (89,71) rectangle (90,72) (95,71) rectangle (97,72)
+(98,71) rectangle (99,72) (24,72) rectangle (28,73) (47,72) rectangle (49,73) (74,72) rectangle (76,73)
+(95,72) rectangle (99,73) (24,73) rectangle (27,74) (96,73) rectangle (99,74) (25,74) rectangle (26,75)
+(48,73) rectangle (50,75) (51,74) rectangle (52,75) (71,74) rectangle (72,75) (73,73) rectangle (75,75)
+(97,74) rectangle (98,75) (47,75) rectangle (49,76) (50,75) rectangle (54,76) (69,75) rectangle (73,76)
+(74,75) rectangle (76,76) (48,76) rectangle (51,77) (52,76) rectangle (55,77) (68,76) rectangle (71,77)
+(72,76) rectangle (75,77) (48,77) rectangle (50,78) (54,77) rectangle (58,78) (65,77) rectangle (69,78)
+(73,77) rectangle (75,78) (54,78) rectangle (55,79) (57,78) rectangle (60,79) (63,78) rectangle (66,79)
+(68,78) rectangle (69,79) (60,79) rectangle (61,80) (62,79) rectangle (63,80) (59,80) rectangle (60,81)
+(63,80) rectangle (64,81) (58,81) rectangle (60,84) (63,81) rectangle (65,84) (58,84) rectangle (61,85)
+(62,84) rectangle (65,85) (59,85) rectangle (64,86) (60,86) rectangle (63,88) (61,88) rectangle (62,89);
+\draw[ink!40,line width=.25pt] (0,0) rectangle (123,123);
+\end{tikzpicture}\par
+\small $z^2-1$, depth $13$
+\end{minipage}
+\hfill
+\begin{minipage}{.46\linewidth}\centering
+\begin{tikzpicture}[x=0.0475cm,y=0.0475cm]
+\definecolor{jp0}{RGB}{255,255,255}
+\definecolor{jp1}{RGB}{0,109,117}
+\fill[jp0] (0,0) rectangle (123,123);
+\fill[jp1] (24,26) rectangle (25,27) (98,26) rectangle (99,27) (24,27) rectangle (26,28) (97,27) rectangle (99,28)
+(20,28) rectangle (26,29) (97,28) rectangle (103,29) (20,29) rectangle (23,30) (25,29) rectangle (26,30)
+(97,29) rectangle (98,30) (100,29) rectangle (103,30) (21,30) rectangle (23,31) (25,30) rectangle (27,31)
+(96,30) rectangle (98,31) (100,30) rectangle (102,31) (22,31) rectangle (23,32) (25,31) rectangle (26,32)
+(97,31) rectangle (98,32) (100,31) rectangle (101,32) (22,32) rectangle (26,33) (27,32) rectangle (28,33)
+(30,32) rectangle (31,33) (92,32) rectangle (93,33) (95,32) rectangle (96,33) (97,32) rectangle (101,33)
+(23,33) rectangle (24,34) (25,33) rectangle (32,34) (54,33) rectangle (56,34) (67,33) rectangle (69,34)
+(91,33) rectangle (98,34) (99,33) rectangle (100,34) (22,34) rectangle (24,35) (28,34) rectangle (32,35)
+(52,34) rectangle (56,35) (67,34) rectangle (71,35) (91,34) rectangle (95,35) (99,34) rectangle (101,35)
+(20,35) rectangle (23,36) (31,35) rectangle (33,36) (34,35) rectangle (36,36) (87,35) rectangle (89,36)
+(90,35) rectangle (92,36) (100,35) rectangle (103,36) (20,36) rectangle (22,37) (32,36) rectangle (37,37)
+(52,35) rectangle (53,37) (70,35) rectangle (71,37) (86,36) rectangle (91,37) (101,36) rectangle (103,37)
+(19,37) rectangle (21,38) (52,37) rectangle (54,38) (55,35) rectangle (56,38) (59,37) rectangle (61,38)
+(62,37) rectangle (64,38) (67,35) rectangle (68,38) (69,37) rectangle (71,38) (102,37) rectangle (104,38)
+(18,38) rectangle (21,39) (34,37) rectangle (36,39) (53,38) rectangle (61,39) (62,38) rectangle (70,39)
+(87,37) rectangle (89,39) (102,38) rectangle (105,39) (35,39) rectangle (37,40) (48,39) rectangle (50,40)
+(52,39) rectangle (54,40) (56,39) rectangle (67,40) (69,39) rectangle (71,40) (73,39) rectangle (75,40)
+(86,39) rectangle (88,40) (35,40) rectangle (36,41) (48,40) rectangle (53,41) (70,40) rectangle (75,41)
+(87,40) rectangle (88,41) (18,39) rectangle (20,42) (35,41) rectangle (38,42);
+\fill[jp1] (43,41) rectangle (46,42) (47,41) rectangle (50,42) (73,41) rectangle (76,42) (77,41) rectangle (80,42)
+(85,41) rectangle (88,42) (103,39) rectangle (105,42) (12,42) rectangle (19,43) (36,42) rectangle (38,43)
+(43,42) rectangle (49,43) (74,42) rectangle (80,43) (85,42) rectangle (87,43) (104,42) rectangle (111,43)
+(12,43) rectangle (15,44) (16,43) rectangle (19,44) (36,43) rectangle (37,44) (42,43) rectangle (43,44)
+(44,43) rectangle (46,44) (77,43) rectangle (79,44) (80,43) rectangle (81,44) (86,43) rectangle (87,44)
+(104,43) rectangle (107,44) (108,43) rectangle (111,44) (13,44) rectangle (14,45) (17,44) rectangle (20,45)
+(37,44) rectangle (38,45) (40,44) rectangle (44,45) (79,44) rectangle (83,45) (85,44) rectangle (86,45)
+(103,44) rectangle (106,45) (109,44) rectangle (110,45) (13,45) rectangle (15,46) (17,45) rectangle (18,46)
+(19,45) rectangle (20,46) (40,45) rectangle (42,46) (81,45) rectangle (83,46) (103,45) rectangle (104,46)
+(105,45) rectangle (106,46) (108,45) rectangle (110,46) (13,46) rectangle (18,47) (19,46) rectangle (22,47)
+(39,46) rectangle (41,47) (82,46) rectangle (84,47) (101,46) rectangle (104,47) (105,46) rectangle (110,47)
+(13,47) rectangle (15,48) (20,47) rectangle (22,48) (37,47) rectangle (38,48) (85,47) rectangle (86,48)
+(101,47) rectangle (103,48) (108,47) rectangle (110,48) (20,48) rectangle (25,49) (34,48) rectangle (35,49)
+(88,48) rectangle (89,49) (98,48) rectangle (103,49) (21,49) rectangle (23,50) (24,49) rectangle (27,50)
+(28,49) rectangle (35,50) (88,49) rectangle (95,50) (96,49) rectangle (99,50) (100,49) rectangle (102,50)
+(26,50) rectangle (30,51) (31,50) rectangle (33,51) (37,49) rectangle (38,51) (85,49) rectangle (86,51)
+(90,50) rectangle (92,51) (93,50) rectangle (97,51) (25,51) rectangle (28,52) (95,51) rectangle (98,52)
+(26,52) rectangle (28,53) (95,52) rectangle (97,53) (36,51) rectangle (38,55) (85,51) rectangle (87,55)
+(35,55) rectangle (38,58) (85,55) rectangle (88,58) (37,58) rectangle (39,60);
+\fill[jp1] (84,58) rectangle (86,60) (36,60) rectangle (39,62) (84,60) rectangle (87,62) (37,62) rectangle (39,65)
+(84,62) rectangle (86,65) (35,65) rectangle (36,66) (87,65) rectangle (88,66) (33,66) rectangle (37,67)
+(86,66) rectangle (90,67) (33,67) rectangle (35,68) (38,65) rectangle (39,68) (84,65) rectangle (85,68)
+(88,67) rectangle (90,68) (34,68) rectangle (35,69) (36,68) rectangle (38,69) (39,68) rectangle (41,69)
+(82,68) rectangle (84,69) (85,68) rectangle (87,69) (88,68) rectangle (89,69) (34,69) rectangle (38,70)
+(85,69) rectangle (89,70) (34,70) rectangle (35,71) (40,69) rectangle (41,71) (82,69) rectangle (83,71)
+(88,70) rectangle (89,71) (39,71) rectangle (42,72) (81,71) rectangle (84,72) (40,72) rectangle (43,73)
+(80,72) rectangle (83,73) (42,73) rectangle (43,74) (80,73) rectangle (81,74) (41,74) rectangle (44,75)
+(79,74) rectangle (82,75) (42,75) rectangle (44,76) (79,75) rectangle (81,76) (44,76) rectangle (45,78)
+(78,76) rectangle (79,78) (42,78) rectangle (45,79) (78,78) rectangle (81,79) (41,79) rectangle (43,80)
+(45,79) rectangle (47,80) (76,79) rectangle (78,80) (80,79) rectangle (82,80) (40,80) rectangle (42,81)
+(44,80) rectangle (49,81) (74,80) rectangle (79,81) (81,80) rectangle (83,81) (41,81) rectangle (43,82)
+(44,81) rectangle (46,82) (48,81) rectangle (50,82) (73,81) rectangle (75,82) (77,81) rectangle (79,82)
+(80,81) rectangle (82,82) (42,82) rectangle (45,83) (48,82) rectangle (52,83) (71,82) rectangle (75,83)
+(78,82) rectangle (81,83) (42,83) rectangle (43,84) (48,83) rectangle (50,84) (51,83) rectangle (54,84)
+(69,83) rectangle (72,84) (73,83) rectangle (75,84) (80,83) rectangle (81,84) (52,84) rectangle (54,85)
+(69,84) rectangle (71,85) (52,85) rectangle (56,86) (67,85) rectangle (71,86) (52,86) rectangle (54,87)
+(55,86) rectangle (58,87) (65,86) rectangle (68,87) (69,86) rectangle (71,87) (57,87) rectangle (59,88)
+(64,87) rectangle (66,88) (57,88) rectangle (58,89) (59,88) rectangle (60,89);
+\fill[jp1] (63,88) rectangle (64,89) (65,88) rectangle (66,89) (61,89) rectangle (62,90) (58,90) rectangle (59,91)
+(64,90) rectangle (65,91) (57,91) rectangle (60,92) (63,91) rectangle (66,92) (56,92) rectangle (59,93)
+(64,92) rectangle (67,93) (56,93) rectangle (57,94) (66,93) rectangle (67,94) (54,94) rectangle (57,95)
+(66,94) rectangle (69,95) (52,95) rectangle (53,96) (55,95) rectangle (56,96) (67,95) rectangle (68,96)
+(70,95) rectangle (71,96) (52,96) rectangle (55,98) (68,96) rectangle (71,98) (53,98) rectangle (55,101)
+(68,98) rectangle (70,101) (52,101) rectangle (54,103) (69,101) rectangle (71,103) (53,103) rectangle (55,106)
+(68,103) rectangle (70,106) (54,106) rectangle (55,107) (68,106) rectangle (69,107) (51,107) rectangle (57,108)
+(66,107) rectangle (72,108) (51,108) rectangle (53,109) (55,108) rectangle (68,109) (70,108) rectangle (72,109)
+(55,109) rectangle (56,110) (59,109) rectangle (64,110) (67,109) rectangle (68,110) (49,109) rectangle (52,111)
+(54,110) rectangle (56,111) (59,110) rectangle (61,111) (62,110) rectangle (64,111) (67,110) rectangle (69,111)
+(71,109) rectangle (74,111) (51,111) rectangle (55,112) (68,111) rectangle (72,112) (52,112) rectangle (54,113)
+(69,112) rectangle (71,113);
+\draw[ink!40,line width=.25pt] (0,0) rectangle (123,123);
+\end{tikzpicture}\par
+\small $z^3+i$, depth $9$
+\end{minipage}
+\end{center}
+
+The left window is $[-1.8,1.8]^2$ and the right window is $[-1.5,1.5]^2$.
+The critical point $0$ has period two in both pictures. The repelling
+seeds are $(1+\sqrt5)/2$ and $it$, respectively, where $t^3+t=1$ and
+$2/3<t<1$. For $z^3+i$ the multiplier at $it$ has modulus $3t^2>1$.
+The twofold and threefold symmetries follow from $f(\zeta z)=f(z)$
+when $\zeta^d=1$. Two additional polynomial runs use $z^2$, whose
+backward orbit of $1$ gives the dyadic angles on the unit circle, and
+$z^3+6$, whose fixed point $-2$ has multiplier $12$. The latter run
+visits $29\,524$ nodes through depth nine but occupies only $39$ pixels
+of the $241\times241$ grid on $[-2.25,2.25]^2$. Multiplicities and
+clustering both affect the plotted density.
+
+For the rational function $R(z)=(z+1/z)/2$, take the period-two seed
+$i/\sqrt3$. The two successive derivatives are both $2$, and the inverse
+branches are $v\pm\sqrt{v^2-1}$. As an exact check,
+$h(z)=(z-1)/(z+1)$ satisfies $h(R(z))=h(z)^2$. Thus $J(R)$ is the
+imaginary axis together with $\infty$ on the sphere. In the finite window
+the program hits all $241$ pixels in the central column.
+
+For $E(z)=e^z$ take its fixed point $w\approx0.31813+1.33724i$ and use
+$\log v+2\pi i k$, $-2\le k\le2$. To verify the seed, on the closed disk
+of radius $.05$ about $a=.32+1.34i$ the principal logarithm has Lipschitz
+constant below $.76$ and $|\log a-a|<.004$. It maps the disk into itself,
+so it fixes a unique $w$ there, with $|E'(w)|=|w|>1$.
+Through depth seven, $596$ pixels are hit in a $241\times241$ grid on
+$[-7,7]^2$. Omitted logarithm branches and a finite depth leave gaps.
+In fact $J(E)=\C$ by M.~Misiurewicz, \emph{On iterates of $e^z$},
+Ergodic Theory and Dynamical Systems \textbf{1} (1981), 103--106.
+
+\clearpage
+\exercise{14.20}{Newton basins for a quartic and a cubic}
+For $N(z)=z-p(z)/p'(z)$ the two maps are
+\[
+ N_4(z)=\frac{3z^4+1}{4z^3},\qquad
+ N_3(z)=\frac{2z^3}{3z^2-1}.
+\]
+The roots of $z^4-1$ are $1,i,-1,-i$ and the only finite pole is $0$.
+For $z^3-z$ the roots are $1,0,-1$ and the finite poles are
+$\pm1/\sqrt3$. Every root is simple and is a superattracting fixed point.
+We color the central point of each grid square by the first root whose
+$10^{-8}$-disk the orbit reaches within $80$ steps. A pole is recorded
+separately. Other starting points are left unresolved. For these two
+polynomials the near-root test can also be justified analytically:
+if $z=a+h$ near a root and $S=\sum_{b\ne a}1/(z-b)$ over the other roots,
+then $N(z)-a=h^2S/(1+hS)$. The roots are at least one apart, so
+$|N(z)-a|\le4|h|^2$ for $|h|\le10^{-3}$.
+
+\begin{center}
+\begin{minipage}{.46\linewidth}\centering
+\begin{tikzpicture}[x=0.068cm,y=0.068cm]
+\definecolor{jp0}{RGB}{13,122,126}
+\definecolor{jp1}{RGB}{231,171,59}
+\definecolor{jp2}{RGB}{123,90,163}
+\definecolor{jp3}{RGB}{92,157,209}
+\definecolor{jp4}{RGB}{217,220,221}
+\definecolor{jp5}{RGB}{32,44,54}
+\fill[jp3] (0,0) rectangle (91,91);
+\fill[jp0] (0,1) rectangle (1,2) (2,0) rectangle (8,2) (3,2) rectangle (9,3) (4,3) rectangle (8,4)
+(5,4) rectangle (8,5) (13,4) rectangle (15,5) (6,5) rectangle (8,6) (74,5) rectangle (75,6)
+(76,5) rectangle (79,6) (7,6) rectangle (9,7) (16,6) rectangle (17,7) (76,6) rectangle (80,7)
+(8,7) rectangle (9,8) (14,7) rectangle (15,8) (74,7) rectangle (76,8) (79,7) rectangle (81,8)
+(1,8) rectangle (2,9) (3,8) rectangle (5,9) (17,8) rectangle (18,9) (74,8) rectangle (75,9)
+(81,8) rectangle (82,9) (85,8) rectangle (86,9) (90,8) rectangle (91,9) (10,9) rectangle (16,10)
+(73,9) rectangle (74,10) (83,9) rectangle (91,10) (6,10) rectangle (7,11) (12,10) rectangle (17,11)
+(85,10) rectangle (91,11) (5,11) rectangle (6,12) (8,10) rectangle (9,12) (13,11) rectangle (17,12)
+(80,11) rectangle (81,12) (13,12) rectangle (19,13) (79,12) rectangle (80,13) (86,11) rectangle (91,13)
+(7,12) rectangle (9,14) (14,13) rectangle (18,14) (8,14) rectangle (9,15) (15,14) rectangle (18,15)
+(87,13) rectangle (91,15) (6,15) rectangle (7,16) (16,15) rectangle (18,16) (20,15) rectangle (21,16)
+(23,15) rectangle (24,16) (68,15) rectangle (70,16) (82,15) rectangle (83,16) (85,15) rectangle (91,16)
+(9,16) rectangle (10,17) (17,16) rectangle (18,17) (24,16) rectangle (25,17) (68,16) rectangle (71,17)
+(86,16) rectangle (91,17) (10,17) rectangle (11,18) (71,17) rectangle (72,18) (79,17) rectangle (80,18)
+(83,17) rectangle (91,18) (19,18) rectangle (21,19) (25,18) rectangle (26,19) (67,18) rectangle (70,19)
+(73,18) rectangle (78,19) (79,18) rectangle (91,19) (16,19) rectangle (17,20) (21,19) rectangle (25,20)
+(65,19) rectangle (66,20) (75,19) rectangle (91,20) (71,20) rectangle (72,21) (22,20) rectangle (25,22)
+(65,21) rectangle (66,22) (70,21) rectangle (71,22) (17,20) rectangle (18,23) (23,22) rectangle (26,23)
+(16,23) rectangle (17,24) (24,23) rectangle (26,24) (61,23) rectangle (63,24);
+\fill[jp0] (76,20) rectangle (91,24) (18,24) rectangle (19,25) (25,24) rectangle (26,25) (61,24) rectangle (64,25)
+(73,23) rectangle (74,25) (75,24) rectangle (91,25) (20,25) rectangle (21,26) (30,25) rectangle (31,26)
+(64,25) rectangle (65,26) (73,25) rectangle (91,26) (27,26) rectangle (31,27) (59,25) rectangle (60,27)
+(66,26) rectangle (91,27) (62,27) rectangle (63,28) (67,27) rectangle (91,28) (29,27) rectangle (32,29)
+(25,27) rectangle (26,30) (30,29) rectangle (33,30) (36,29) rectangle (37,30) (68,28) rectangle (91,30)
+(24,30) rectangle (25,31) (31,30) rectangle (33,31) (38,30) rectangle (39,31) (54,30) rectangle (56,31)
+(67,30) rectangle (91,31) (32,31) rectangle (33,32) (51,31) rectangle (52,32) (54,31) rectangle (57,32)
+(66,31) rectangle (91,32) (28,32) rectangle (29,33) (38,32) rectangle (39,33) (40,32) rectangle (41,33)
+(53,32) rectangle (54,33) (63,32) rectangle (91,33) (34,33) rectangle (40,34) (58,33) rectangle (91,34)
+(36,34) rectangle (41,35) (60,34) rectangle (91,35) (48,35) rectangle (49,36) (56,35) rectangle (57,36)
+(61,35) rectangle (91,36) (32,34) rectangle (33,37) (35,36) rectangle (36,37) (37,35) rectangle (42,37)
+(62,36) rectangle (91,37) (38,37) rectangle (44,38) (59,37) rectangle (91,38) (39,38) rectangle (43,39)
+(59,38) rectangle (60,39) (61,38) rectangle (91,39) (32,39) rectangle (33,40) (40,39) rectangle (44,40)
+(60,39) rectangle (91,40) (33,40) rectangle (34,41) (41,40) rectangle (44,41) (59,40) rectangle (91,41)
+(33,41) rectangle (35,42) (42,41) rectangle (44,42) (58,41) rectangle (91,42) (34,42) rectangle (35,43)
+(36,42) rectangle (37,43) (43,42) rectangle (45,43) (57,42) rectangle (91,43) (38,43) rectangle (39,44)
+(44,43) rectangle (45,44) (54,43) rectangle (91,44) (49,44) rectangle (91,45) (46,45) rectangle (91,46)
+(49,46) rectangle (91,47) (38,47) rectangle (39,48) (44,47) rectangle (45,48) (54,47) rectangle (91,48)
+(34,48) rectangle (35,49) (36,48) rectangle (37,49) (43,48) rectangle (45,49);
+\fill[jp0] (57,48) rectangle (91,49) (33,49) rectangle (35,50) (42,49) rectangle (44,50) (58,49) rectangle (91,50)
+(33,50) rectangle (34,51) (41,50) rectangle (44,51) (59,50) rectangle (91,51) (32,51) rectangle (33,52)
+(40,51) rectangle (44,52) (60,51) rectangle (91,52) (39,52) rectangle (43,53) (59,52) rectangle (60,53)
+(61,52) rectangle (91,53) (38,53) rectangle (44,54) (59,53) rectangle (91,54) (35,54) rectangle (36,55)
+(62,54) rectangle (91,55) (37,54) rectangle (42,56) (48,55) rectangle (49,56) (56,55) rectangle (57,56)
+(61,55) rectangle (91,56) (32,54) rectangle (33,57) (36,56) rectangle (41,57) (60,56) rectangle (91,57)
+(34,57) rectangle (40,58) (58,57) rectangle (91,58) (28,58) rectangle (29,59) (38,58) rectangle (39,59)
+(40,58) rectangle (41,59) (53,58) rectangle (54,59) (63,58) rectangle (91,59) (32,59) rectangle (33,60)
+(51,59) rectangle (52,60) (54,59) rectangle (57,60) (66,59) rectangle (91,60) (24,60) rectangle (25,61)
+(31,60) rectangle (33,61) (38,60) rectangle (39,61) (54,60) rectangle (56,61) (67,60) rectangle (91,61)
+(30,61) rectangle (33,62) (36,61) rectangle (37,62) (68,61) rectangle (91,63) (25,61) rectangle (26,64)
+(29,62) rectangle (32,64) (62,63) rectangle (63,64) (67,63) rectangle (91,64) (27,64) rectangle (31,65)
+(66,64) rectangle (91,65) (20,65) rectangle (21,66) (30,65) rectangle (31,66) (59,64) rectangle (60,66)
+(64,65) rectangle (65,66) (73,65) rectangle (91,66) (18,66) rectangle (19,67) (25,66) rectangle (26,67)
+(61,66) rectangle (64,67) (75,66) rectangle (91,67) (16,67) rectangle (17,68) (24,67) rectangle (26,68)
+(61,67) rectangle (63,68) (73,66) rectangle (74,68) (23,68) rectangle (26,69) (65,69) rectangle (66,70)
+(70,69) rectangle (71,70) (17,68) rectangle (18,71) (22,69) rectangle (25,71) (71,70) rectangle (72,71)
+(76,67) rectangle (91,71) (16,71) rectangle (17,72) (21,71) rectangle (25,72) (65,71) rectangle (66,72)
+(75,71) rectangle (91,72) (19,72) rectangle (21,73) (25,72) rectangle (26,73);
+\fill[jp0] (67,72) rectangle (70,73) (73,72) rectangle (78,73) (79,72) rectangle (91,73) (10,73) rectangle (11,74)
+(71,73) rectangle (72,74) (79,73) rectangle (80,74) (83,73) rectangle (91,74) (9,74) rectangle (10,75)
+(17,74) rectangle (18,75) (24,74) rectangle (25,75) (68,74) rectangle (71,75) (86,74) rectangle (91,75)
+(6,75) rectangle (7,76) (16,75) rectangle (18,76) (20,75) rectangle (21,76) (23,75) rectangle (24,76)
+(68,75) rectangle (70,76) (82,75) rectangle (83,76) (85,75) rectangle (91,76) (8,76) rectangle (9,77)
+(15,76) rectangle (18,77) (14,77) rectangle (18,78) (87,76) rectangle (91,78) (7,77) rectangle (9,79)
+(13,78) rectangle (19,79) (79,78) rectangle (80,79) (5,79) rectangle (6,80) (13,79) rectangle (17,80)
+(80,79) rectangle (81,80) (86,78) rectangle (91,80) (6,80) rectangle (7,81) (8,79) rectangle (9,81)
+(12,80) rectangle (17,81) (85,80) rectangle (91,81) (10,81) rectangle (16,82) (73,81) rectangle (74,82)
+(83,81) rectangle (91,82) (1,82) rectangle (2,83) (3,82) rectangle (5,83) (17,82) rectangle (18,83)
+(74,82) rectangle (75,83) (81,82) rectangle (82,83) (85,82) rectangle (86,83) (90,82) rectangle (91,83)
+(8,83) rectangle (9,84) (14,83) rectangle (15,84) (74,83) rectangle (76,84) (79,83) rectangle (81,84)
+(7,84) rectangle (9,85) (16,84) rectangle (17,85) (76,84) rectangle (80,85) (6,85) rectangle (8,86)
+(74,85) rectangle (75,86) (76,85) rectangle (79,86) (5,86) rectangle (8,87) (13,86) rectangle (15,87)
+(4,87) rectangle (8,88) (3,88) rectangle (9,89) (0,89) rectangle (1,90) (2,89) rectangle (8,91);
+\fill[jp1] (1,0) rectangle (2,1) (89,0) rectangle (90,1) (8,1) rectangle (9,2) (82,1) rectangle (83,2)
+(0,2) rectangle (2,3) (89,2) rectangle (91,3) (0,3) rectangle (3,4) (88,3) rectangle (91,4)
+(0,4) rectangle (4,5) (8,3) rectangle (9,5) (82,3) rectangle (83,5) (87,4) rectangle (91,5)
+(0,5) rectangle (5,6) (11,5) rectangle (12,6) (79,5) rectangle (80,6) (86,5) rectangle (91,6)
+(0,6) rectangle (6,7) (10,6) rectangle (11,7) (15,6) rectangle (16,7) (75,6) rectangle (76,7)
+(80,6) rectangle (81,7) (85,6) rectangle (91,7) (0,7) rectangle (7,8) (12,7) rectangle (14,8)
+(77,7) rectangle (79,8) (84,7) rectangle (91,8) (2,8) rectangle (3,9) (6,8) rectangle (8,9)
+(10,8) rectangle (15,9) (76,8) rectangle (81,9) (83,8) rectangle (85,9) (88,8) rectangle (89,9)
+(16,9) rectangle (17,10) (74,9) rectangle (75,10) (17,10) rectangle (18,11) (73,10) rectangle (74,11)
+(9,10) rectangle (10,12) (81,10) rectangle (82,12) (9,12) rectangle (11,13) (80,12) rectangle (82,13)
+(9,13) rectangle (13,14) (78,13) rectangle (82,14) (4,13) rectangle (5,15) (7,14) rectangle (8,15)
+(9,14) rectangle (14,15) (77,14) rectangle (82,15) (83,14) rectangle (84,15) (86,13) rectangle (87,15)
+(9,15) rectangle (15,16) (76,15) rectangle (82,16) (6,16) rectangle (7,17) (10,16) rectangle (16,17)
+(19,16) rectangle (20,17) (23,16) rectangle (24,17) (67,16) rectangle (68,17) (71,16) rectangle (72,17)
+(75,16) rectangle (81,17) (84,16) rectangle (85,17) (8,17) rectangle (9,18) (12,17) rectangle (17,18)
+(20,17) rectangle (23,18) (68,17) rectangle (71,18) (74,17) rectangle (79,18) (82,17) rectangle (83,18)
+(12,18) rectangle (13,19) (24,18) rectangle (25,19) (66,18) rectangle (67,19) (78,18) rectangle (79,19)
+(15,20) rectangle (16,21) (18,19) rectangle (19,21) (25,20) rectangle (26,21) (65,20) rectangle (66,21)
+(72,19) rectangle (73,21) (75,20) rectangle (76,21) (19,21) rectangle (20,22);
+\fill[jp1] (71,21) rectangle (72,22) (19,22) rectangle (22,23) (69,22) rectangle (72,23) (15,23) rectangle (16,24)
+(19,23) rectangle (23,24) (68,23) rectangle (72,24) (75,23) rectangle (76,24) (16,24) rectangle (17,25)
+(19,24) rectangle (24,25) (30,24) rectangle (31,25) (60,24) rectangle (61,25) (67,24) rectangle (72,25)
+(74,24) rectangle (75,25) (18,25) rectangle (19,26) (22,25) rectangle (25,26) (27,25) rectangle (30,26)
+(61,25) rectangle (64,26) (66,25) rectangle (69,26) (72,25) rectangle (73,26) (26,27) rectangle (27,29)
+(32,28) rectangle (33,29) (58,28) rectangle (59,29) (64,27) rectangle (65,29) (26,29) rectangle (29,30)
+(62,29) rectangle (65,30) (25,30) rectangle (30,31) (61,30) rectangle (66,31) (27,31) rectangle (31,32)
+(60,31) rectangle (64,32) (29,32) rectangle (32,33) (34,32) rectangle (37,33) (39,32) rectangle (40,33)
+(51,32) rectangle (52,33) (54,32) rectangle (57,33) (59,32) rectangle (62,33) (40,33) rectangle (42,34)
+(49,33) rectangle (51,34) (41,34) rectangle (43,35) (48,34) rectangle (50,35) (33,34) rectangle (34,36)
+(36,35) rectangle (37,36) (54,35) rectangle (55,36) (57,34) rectangle (58,36) (29,36) rectangle (30,37)
+(33,36) rectangle (35,37) (42,36) rectangle (43,37) (48,36) rectangle (49,37) (56,36) rectangle (58,37)
+(61,36) rectangle (62,37) (33,37) rectangle (37,38) (54,37) rectangle (58,38) (30,38) rectangle (31,39)
+(32,38) rectangle (38,39) (43,38) rectangle (44,39) (47,38) rectangle (48,39) (53,38) rectangle (59,39)
+(60,38) rectangle (61,39) (33,39) rectangle (39,40) (52,39) rectangle (58,40) (32,40) rectangle (33,41)
+(34,40) rectangle (40,41) (51,40) rectangle (57,41) (58,40) rectangle (59,41) (35,41) rectangle (41,42)
+(50,41) rectangle (56,42) (37,42) rectangle (42,43) (49,42) rectangle (54,43) (37,43) rectangle (38,44)
+(39,43) rectangle (43,44) (48,43) rectangle (52,44) (53,43) rectangle (54,44) (42,44) rectangle (44,45)
+(47,44) rectangle (49,45) (35,48) rectangle (36,49) (45,46) rectangle (46,49);
+\fill[jp1] (55,48) rectangle (56,49) (31,51) rectangle (32,52) (59,51) rectangle (60,52) (32,53) rectangle (33,54)
+(44,49) rectangle (47,54) (58,53) rectangle (59,54) (30,54) rectangle (32,56) (59,54) rectangle (61,56)
+(31,56) rectangle (32,57) (35,56) rectangle (36,57) (43,54) rectangle (48,57) (55,56) rectangle (56,57)
+(59,56) rectangle (60,57) (42,57) rectangle (49,58) (41,58) rectangle (50,59) (25,59) rectangle (27,60)
+(33,58) rectangle (34,60) (37,59) rectangle (39,60) (40,59) rectangle (51,60) (52,59) rectangle (54,60)
+(57,58) rectangle (58,60) (64,59) rectangle (66,60) (33,60) rectangle (35,61) (37,60) rectangle (38,61)
+(39,60) rectangle (52,61) (53,60) rectangle (54,61) (56,60) rectangle (58,61) (33,61) rectangle (36,62)
+(37,61) rectangle (54,62) (55,61) rectangle (58,62) (23,61) rectangle (25,63) (27,62) rectangle (28,63)
+(33,62) rectangle (58,63) (63,62) rectangle (64,63) (66,61) rectangle (68,63) (24,63) rectangle (25,64)
+(66,63) rectangle (67,64) (25,64) rectangle (26,65) (65,64) rectangle (66,65) (19,65) rectangle (20,66)
+(21,65) rectangle (22,66) (32,63) rectangle (59,66) (69,65) rectangle (70,66) (71,65) rectangle (72,66)
+(26,66) rectangle (27,67) (31,66) rectangle (60,67) (64,66) rectangle (65,67) (26,67) rectangle (28,68)
+(30,67) rectangle (61,68) (63,67) rectangle (65,68) (15,68) rectangle (17,70) (18,67) rectangle (19,70)
+(72,67) rectangle (73,70) (74,68) rectangle (76,70) (16,70) rectangle (17,71) (21,70) rectangle (22,71)
+(69,70) rectangle (70,71) (74,70) rectangle (75,71) (17,71) rectangle (18,72) (20,71) rectangle (21,72)
+(70,71) rectangle (71,72) (73,71) rectangle (74,72) (26,68) rectangle (65,73) (9,73) rectangle (10,74)
+(23,73) rectangle (68,74) (81,73) rectangle (82,74) (5,74) rectangle (6,75) (7,74) rectangle (9,75)
+(18,73) rectangle (19,75) (25,74) rectangle (66,75) (72,73) rectangle (73,75) (82,74) rectangle (84,75)
+(85,74) rectangle (86,75) (7,75) rectangle (8,76) (18,75) rectangle (20,76);
+\fill[jp1] (24,75) rectangle (67,76) (71,75) rectangle (73,76) (83,75) rectangle (84,76) (18,76) rectangle (73,78)
+(5,76) rectangle (7,79) (19,78) rectangle (72,79) (84,76) rectangle (86,79) (6,79) rectangle (8,80)
+(12,79) rectangle (13,80) (17,79) rectangle (74,80) (78,79) rectangle (79,80) (83,79) rectangle (85,80)
+(7,80) rectangle (8,81) (11,80) rectangle (12,81) (79,80) rectangle (80,81) (83,80) rectangle (84,81)
+(8,81) rectangle (9,82) (82,81) rectangle (83,82) (15,82) rectangle (16,83) (18,80) rectangle (73,83)
+(75,82) rectangle (76,83) (9,83) rectangle (10,85) (81,83) rectangle (82,85) (8,85) rectangle (11,86)
+(15,85) rectangle (16,86) (17,83) rectangle (74,86) (75,85) rectangle (76,86) (80,85) rectangle (83,86)
+(9,86) rectangle (13,87) (15,86) rectangle (76,87) (78,86) rectangle (82,87) (9,87) rectangle (82,90)
+(8,90) rectangle (83,91);
+\fill[jp2] (83,0) rectangle (89,2) (90,1) rectangle (91,2) (82,2) rectangle (88,3) (83,3) rectangle (87,4)
+(76,4) rectangle (78,5) (83,4) rectangle (86,5) (12,5) rectangle (15,6) (16,5) rectangle (17,6)
+(83,5) rectangle (85,6) (11,6) rectangle (15,7) (74,6) rectangle (75,7) (82,6) rectangle (84,7)
+(10,7) rectangle (12,8) (15,7) rectangle (17,8) (76,7) rectangle (77,8) (82,7) rectangle (83,8)
+(0,8) rectangle (1,9) (5,8) rectangle (6,9) (9,8) rectangle (10,9) (16,8) rectangle (17,9)
+(73,8) rectangle (74,9) (86,8) rectangle (88,9) (89,8) rectangle (90,9) (0,9) rectangle (8,10)
+(17,9) rectangle (18,10) (75,9) rectangle (81,10) (0,10) rectangle (6,11) (74,10) rectangle (79,11)
+(84,10) rectangle (85,11) (10,11) rectangle (11,12) (74,11) rectangle (78,12) (82,10) rectangle (83,12)
+(85,11) rectangle (86,12) (0,11) rectangle (5,13) (11,12) rectangle (12,13) (72,12) rectangle (78,13)
+(73,13) rectangle (77,14) (82,12) rectangle (84,14) (0,13) rectangle (4,15) (73,14) rectangle (76,15)
+(82,14) rectangle (83,15) (0,15) rectangle (6,16) (8,15) rectangle (9,16) (21,15) rectangle (23,16)
+(67,15) rectangle (68,16) (70,15) rectangle (71,16) (73,15) rectangle (75,16) (84,15) rectangle (85,16)
+(0,16) rectangle (5,17) (20,16) rectangle (23,17) (66,16) rectangle (67,17) (73,16) rectangle (74,17)
+(81,16) rectangle (82,17) (0,17) rectangle (8,18) (11,17) rectangle (12,18) (19,17) rectangle (20,18)
+(80,17) rectangle (81,18) (0,18) rectangle (12,19) (13,18) rectangle (18,19) (21,18) rectangle (24,19)
+(65,18) rectangle (66,19) (70,18) rectangle (72,19) (0,19) rectangle (16,20) (25,19) rectangle (26,20)
+(66,19) rectangle (70,20) (74,19) rectangle (75,20) (19,20) rectangle (20,21) (20,21) rectangle (21,22)
+(25,21) rectangle (26,22) (66,20) rectangle (69,22) (65,22) rectangle (68,23) (73,20) rectangle (74,23)
+(0,20) rectangle (15,24) (28,23) rectangle (30,24) (65,23) rectangle (67,24);
+\fill[jp2] (74,23) rectangle (75,24) (0,24) rectangle (16,25) (17,23) rectangle (18,25) (27,24) rectangle (30,25)
+(65,24) rectangle (66,25) (72,24) rectangle (73,25) (0,25) rectangle (18,26) (26,25) rectangle (27,26)
+(60,25) rectangle (61,26) (70,25) rectangle (71,26) (0,26) rectangle (25,27) (31,25) rectangle (32,27)
+(60,26) rectangle (64,27) (0,27) rectangle (24,28) (28,27) rectangle (29,28) (59,27) rectangle (62,29)
+(0,28) rectangle (23,30) (54,29) rectangle (55,30) (58,29) rectangle (61,30) (65,27) rectangle (66,30)
+(0,30) rectangle (24,31) (35,30) rectangle (37,31) (52,30) rectangle (53,31) (58,30) rectangle (60,31)
+(66,30) rectangle (67,31) (0,31) rectangle (25,32) (34,31) rectangle (37,32) (39,31) rectangle (40,32)
+(58,31) rectangle (59,32) (0,32) rectangle (28,33) (37,32) rectangle (38,33) (50,32) rectangle (51,33)
+(52,32) rectangle (53,33) (62,32) rectangle (63,33) (0,33) rectangle (33,34) (51,33) rectangle (57,34)
+(0,34) rectangle (31,35) (50,34) rectangle (55,35) (0,35) rectangle (30,36) (34,35) rectangle (35,36)
+(42,35) rectangle (43,36) (0,36) rectangle (29,37) (49,35) rectangle (54,37) (55,36) rectangle (56,37)
+(58,34) rectangle (59,37) (0,37) rectangle (32,38) (47,37) rectangle (53,38) (0,38) rectangle (30,39)
+(31,38) rectangle (32,39) (48,38) rectangle (52,39) (0,39) rectangle (31,40) (47,39) rectangle (51,40)
+(58,39) rectangle (59,40) (0,40) rectangle (32,41) (47,40) rectangle (50,41) (57,40) rectangle (58,41)
+(0,41) rectangle (33,42) (47,41) rectangle (49,42) (56,41) rectangle (58,42) (0,42) rectangle (34,43)
+(46,42) rectangle (48,43) (54,42) rectangle (55,43) (56,42) rectangle (57,43) (0,43) rectangle (37,44)
+(46,43) rectangle (47,44) (52,43) rectangle (53,44) (0,44) rectangle (42,45) (0,45) rectangle (45,46)
+(0,46) rectangle (42,47) (0,47) rectangle (37,48) (46,47) rectangle (47,48) (52,47) rectangle (53,48)
+(0,48) rectangle (34,49) (46,48) rectangle (48,49) (54,48) rectangle (55,49);
+\fill[jp2] (56,48) rectangle (57,49) (0,49) rectangle (33,50) (47,49) rectangle (49,50) (56,49) rectangle (58,50)
+(0,50) rectangle (32,51) (47,50) rectangle (50,51) (57,50) rectangle (58,51) (0,51) rectangle (31,52)
+(47,51) rectangle (51,52) (58,51) rectangle (59,52) (0,52) rectangle (30,53) (31,52) rectangle (32,53)
+(48,52) rectangle (52,53) (0,53) rectangle (32,54) (47,53) rectangle (53,54) (0,54) rectangle (29,55)
+(55,54) rectangle (56,55) (0,55) rectangle (30,56) (34,55) rectangle (35,56) (42,55) rectangle (43,56)
+(49,54) rectangle (54,56) (0,56) rectangle (31,57) (50,56) rectangle (55,57) (58,54) rectangle (59,57)
+(0,57) rectangle (33,58) (51,57) rectangle (57,58) (0,58) rectangle (28,59) (37,58) rectangle (38,59)
+(50,58) rectangle (51,59) (52,58) rectangle (53,59) (62,58) rectangle (63,59) (0,59) rectangle (25,60)
+(34,59) rectangle (37,60) (39,59) rectangle (40,60) (58,59) rectangle (59,60) (0,60) rectangle (24,61)
+(35,60) rectangle (37,61) (52,60) rectangle (53,61) (58,60) rectangle (60,61) (66,60) rectangle (67,61)
+(54,61) rectangle (55,62) (58,61) rectangle (61,62) (0,61) rectangle (23,63) (0,63) rectangle (24,64)
+(28,63) rectangle (29,64) (59,62) rectangle (62,64) (65,61) rectangle (66,64) (0,64) rectangle (25,65)
+(60,64) rectangle (64,65) (0,65) rectangle (18,66) (26,65) rectangle (27,66) (31,64) rectangle (32,66)
+(60,65) rectangle (61,66) (70,65) rectangle (71,66) (0,66) rectangle (16,67) (27,66) rectangle (30,67)
+(65,66) rectangle (66,67) (72,66) rectangle (73,67) (17,66) rectangle (18,68) (28,67) rectangle (30,68)
+(65,67) rectangle (67,68) (74,67) rectangle (75,68) (65,68) rectangle (68,69) (20,69) rectangle (21,70)
+(25,69) rectangle (26,70) (0,67) rectangle (15,71) (19,70) rectangle (20,71) (66,69) rectangle (69,71)
+(73,68) rectangle (74,71) (0,71) rectangle (16,72) (25,71) rectangle (26,72) (66,71) rectangle (70,72)
+(74,71) rectangle (75,72) (0,72) rectangle (12,73) (13,72) rectangle (18,73);
+\fill[jp2] (21,72) rectangle (24,73) (65,72) rectangle (66,73) (70,72) rectangle (72,73) (0,73) rectangle (8,74)
+(11,73) rectangle (12,74) (19,73) rectangle (20,74) (80,73) rectangle (81,74) (0,74) rectangle (5,75)
+(20,74) rectangle (23,75) (66,74) rectangle (67,75) (73,74) rectangle (74,75) (81,74) rectangle (82,75)
+(0,75) rectangle (6,76) (8,75) rectangle (9,76) (21,75) rectangle (23,76) (67,75) rectangle (68,76)
+(70,75) rectangle (71,76) (73,75) rectangle (75,76) (84,75) rectangle (85,76) (73,76) rectangle (76,77)
+(82,76) rectangle (83,77) (0,76) rectangle (4,78) (73,77) rectangle (77,78) (11,78) rectangle (12,79)
+(72,78) rectangle (78,79) (82,77) rectangle (84,79) (0,78) rectangle (5,80) (10,79) rectangle (11,80)
+(74,79) rectangle (78,80) (85,79) rectangle (86,80) (0,80) rectangle (6,81) (74,80) rectangle (79,81)
+(82,79) rectangle (83,81) (84,80) rectangle (85,81) (0,81) rectangle (8,82) (17,81) rectangle (18,82)
+(75,81) rectangle (81,82) (0,82) rectangle (1,83) (5,82) rectangle (6,83) (9,82) rectangle (10,83)
+(16,82) rectangle (17,83) (73,82) rectangle (74,83) (86,82) rectangle (88,83) (89,82) rectangle (90,83)
+(10,83) rectangle (12,84) (15,83) rectangle (17,84) (76,83) rectangle (77,84) (82,83) rectangle (83,84)
+(11,84) rectangle (15,85) (74,84) rectangle (75,85) (82,84) rectangle (84,85) (12,85) rectangle (15,86)
+(16,85) rectangle (17,86) (83,85) rectangle (85,86) (76,86) rectangle (78,87) (83,86) rectangle (86,87)
+(83,87) rectangle (87,88) (82,88) rectangle (88,89) (90,89) rectangle (91,90) (83,89) rectangle (89,91);
+\fill[jp4] (0,0) rectangle (1,1) (90,0) rectangle (91,1) (1,1) rectangle (2,2) (89,1) rectangle (90,2)
+(2,2) rectangle (3,3) (88,2) rectangle (89,3) (3,3) rectangle (4,4) (87,3) rectangle (88,4)
+(4,4) rectangle (5,5) (86,4) rectangle (87,5) (5,5) rectangle (6,6) (85,5) rectangle (86,6)
+(6,6) rectangle (7,7) (84,6) rectangle (85,7) (7,7) rectangle (8,8) (83,7) rectangle (84,8)
+(8,8) rectangle (9,9) (82,8) rectangle (83,9) (9,9) rectangle (10,10) (81,9) rectangle (82,10)
+(10,10) rectangle (11,11) (80,10) rectangle (81,11) (11,11) rectangle (12,12) (79,11) rectangle (80,12)
+(12,12) rectangle (13,13) (78,12) rectangle (79,13) (13,13) rectangle (14,14) (77,13) rectangle (78,14)
+(14,14) rectangle (15,15) (76,14) rectangle (77,15) (15,15) rectangle (16,16) (75,15) rectangle (76,16)
+(16,16) rectangle (17,17) (74,16) rectangle (75,17) (17,17) rectangle (18,18) (73,17) rectangle (74,18)
+(18,18) rectangle (19,19) (72,18) rectangle (73,19) (19,19) rectangle (20,20) (71,19) rectangle (72,20)
+(20,20) rectangle (21,21) (70,20) rectangle (71,21) (21,21) rectangle (22,22) (69,21) rectangle (70,22)
+(22,22) rectangle (23,23) (68,22) rectangle (69,23) (23,23) rectangle (24,24) (67,23) rectangle (68,24)
+(24,24) rectangle (25,25) (66,24) rectangle (67,25) (25,25) rectangle (26,26) (65,25) rectangle (66,26)
+(26,26) rectangle (27,27) (64,26) rectangle (65,27) (27,27) rectangle (28,28) (63,27) rectangle (64,28)
+(28,28) rectangle (29,29) (62,28) rectangle (63,29) (29,29) rectangle (30,30) (61,29) rectangle (62,30)
+(30,30) rectangle (31,31) (60,30) rectangle (61,31) (31,31) rectangle (32,32) (59,31) rectangle (60,32)
+(32,32) rectangle (33,33) (58,32) rectangle (59,33) (33,33) rectangle (34,34) (57,33) rectangle (58,34)
+(34,34) rectangle (35,35) (56,34) rectangle (57,35) (35,35) rectangle (36,36) (55,35) rectangle (56,36)
+(36,36) rectangle (37,37) (54,36) rectangle (55,37) (37,37) rectangle (38,38);
+\fill[jp4] (53,37) rectangle (54,38) (38,38) rectangle (39,39) (52,38) rectangle (53,39) (39,39) rectangle (40,40)
+(51,39) rectangle (52,40) (40,40) rectangle (41,41) (50,40) rectangle (51,41) (41,41) rectangle (42,42)
+(49,41) rectangle (50,42) (42,42) rectangle (43,43) (48,42) rectangle (49,43) (43,43) rectangle (44,44)
+(47,43) rectangle (48,44) (44,44) rectangle (45,45) (46,44) rectangle (47,45) (44,46) rectangle (45,47)
+(46,46) rectangle (47,47) (43,47) rectangle (44,48) (47,47) rectangle (48,48) (42,48) rectangle (43,49)
+(48,48) rectangle (49,49) (41,49) rectangle (42,50) (49,49) rectangle (50,50) (40,50) rectangle (41,51)
+(50,50) rectangle (51,51) (39,51) rectangle (40,52) (51,51) rectangle (52,52) (38,52) rectangle (39,53)
+(52,52) rectangle (53,53) (37,53) rectangle (38,54) (53,53) rectangle (54,54) (36,54) rectangle (37,55)
+(54,54) rectangle (55,55) (35,55) rectangle (36,56) (55,55) rectangle (56,56) (34,56) rectangle (35,57)
+(56,56) rectangle (57,57) (33,57) rectangle (34,58) (57,57) rectangle (58,58) (32,58) rectangle (33,59)
+(58,58) rectangle (59,59) (31,59) rectangle (32,60) (59,59) rectangle (60,60) (30,60) rectangle (31,61)
+(60,60) rectangle (61,61) (29,61) rectangle (30,62) (61,61) rectangle (62,62) (28,62) rectangle (29,63)
+(62,62) rectangle (63,63) (27,63) rectangle (28,64) (63,63) rectangle (64,64) (26,64) rectangle (27,65)
+(64,64) rectangle (65,65) (25,65) rectangle (26,66) (65,65) rectangle (66,66) (24,66) rectangle (25,67)
+(66,66) rectangle (67,67) (23,67) rectangle (24,68) (67,67) rectangle (68,68) (22,68) rectangle (23,69)
+(68,68) rectangle (69,69) (21,69) rectangle (22,70) (69,69) rectangle (70,70) (20,70) rectangle (21,71)
+(70,70) rectangle (71,71) (19,71) rectangle (20,72) (71,71) rectangle (72,72) (18,72) rectangle (19,73)
+(72,72) rectangle (73,73) (17,73) rectangle (18,74) (73,73) rectangle (74,74) (16,74) rectangle (17,75)
+(74,74) rectangle (75,75) (15,75) rectangle (16,76) (75,75) rectangle (76,76);
+\fill[jp4] (14,76) rectangle (15,77) (76,76) rectangle (77,77) (13,77) rectangle (14,78) (77,77) rectangle (78,78)
+(12,78) rectangle (13,79) (78,78) rectangle (79,79) (11,79) rectangle (12,80) (79,79) rectangle (80,80)
+(10,80) rectangle (11,81) (80,80) rectangle (81,81) (9,81) rectangle (10,82) (81,81) rectangle (82,82)
+(8,82) rectangle (9,83) (82,82) rectangle (83,83) (7,83) rectangle (8,84) (83,83) rectangle (84,84)
+(6,84) rectangle (7,85) (84,84) rectangle (85,85) (5,85) rectangle (6,86) (85,85) rectangle (86,86)
+(4,86) rectangle (5,87) (86,86) rectangle (87,87) (3,87) rectangle (4,88) (87,87) rectangle (88,88)
+(2,88) rectangle (3,89) (88,88) rectangle (89,89) (1,89) rectangle (2,90) (89,89) rectangle (90,90)
+(0,90) rectangle (1,91) (90,90) rectangle (91,91);
+\fill[jp5] (45,45) rectangle (46,46);
+\draw[ink!40,line width=.25pt] (0,0) rectangle (91,91);
+\end{tikzpicture}\par
+\small $p(z)=z^4-1$
+\end{minipage}
+\hfill
+\begin{minipage}{.46\linewidth}\centering
+\begin{tikzpicture}[x=0.068cm,y=0.068cm]
+\definecolor{jp0}{RGB}{13,122,126}
+\definecolor{jp1}{RGB}{231,171,59}
+\definecolor{jp2}{RGB}{123,90,163}
+\definecolor{jp3}{RGB}{92,157,209}
+\definecolor{jp4}{RGB}{217,220,221}
+\definecolor{jp5}{RGB}{32,44,54}
+\fill[jp1] (0,0) rectangle (91,91);
+\fill[jp0] (83,0) rectangle (91,2) (82,2) rectangle (91,3) (81,3) rectangle (91,5) (11,5) rectangle (12,6)
+(13,5) rectangle (14,6) (80,5) rectangle (91,6) (78,6) rectangle (91,8) (15,9) rectangle (16,10)
+(77,8) rectangle (91,10) (76,10) rectangle (91,11) (68,11) rectangle (69,12) (74,11) rectangle (91,12)
+(19,11) rectangle (22,13) (73,12) rectangle (91,14) (72,14) rectangle (91,17) (71,17) rectangle (91,19)
+(70,19) rectangle (91,21) (69,21) rectangle (91,22) (68,22) rectangle (91,24) (63,24) rectangle (64,25)
+(67,24) rectangle (91,25) (26,25) rectangle (29,26) (66,25) rectangle (91,26) (65,26) rectangle (91,29)
+(64,29) rectangle (91,31) (63,31) rectangle (91,33) (62,33) rectangle (91,35) (31,35) rectangle (32,36)
+(61,35) rectangle (91,40) (60,40) rectangle (91,44) (32,45) rectangle (35,46) (59,44) rectangle (91,47)
+(60,47) rectangle (91,51) (31,55) rectangle (32,56) (61,51) rectangle (91,56) (62,56) rectangle (91,58)
+(63,58) rectangle (91,60) (64,60) rectangle (91,62) (65,62) rectangle (91,65) (26,65) rectangle (29,66)
+(66,65) rectangle (91,66) (63,66) rectangle (64,67) (67,66) rectangle (91,67) (68,67) rectangle (91,69)
+(69,69) rectangle (91,70) (70,70) rectangle (91,72) (71,72) rectangle (91,74) (72,74) rectangle (91,77)
+(73,77) rectangle (91,79) (19,78) rectangle (22,80) (68,79) rectangle (69,80) (74,79) rectangle (91,80)
+(76,80) rectangle (91,81) (15,81) rectangle (16,82) (77,81) rectangle (91,83) (78,83) rectangle (91,85)
+(11,85) rectangle (12,86) (13,85) rectangle (14,86) (80,85) rectangle (91,86) (81,86) rectangle (91,88)
+(82,88) rectangle (91,89) (83,89) rectangle (91,91);
+\fill[jp2] (0,0) rectangle (8,2) (0,2) rectangle (9,3) (0,3) rectangle (10,5) (0,5) rectangle (11,6)
+(77,5) rectangle (78,6) (79,5) rectangle (80,6) (0,6) rectangle (13,8) (0,8) rectangle (14,10)
+(75,9) rectangle (76,10) (0,10) rectangle (15,11) (0,11) rectangle (17,12) (22,11) rectangle (23,12)
+(69,11) rectangle (72,13) (0,12) rectangle (18,14) (0,14) rectangle (19,17) (0,17) rectangle (20,19)
+(0,19) rectangle (21,21) (0,21) rectangle (22,22) (0,22) rectangle (23,24) (0,24) rectangle (24,25)
+(27,24) rectangle (28,25) (0,25) rectangle (25,26) (62,25) rectangle (65,26) (0,26) rectangle (26,29)
+(0,29) rectangle (27,31) (0,31) rectangle (28,33) (0,33) rectangle (29,35) (59,35) rectangle (60,36)
+(0,35) rectangle (30,40) (0,40) rectangle (31,44) (56,45) rectangle (59,46) (0,44) rectangle (32,47)
+(0,47) rectangle (31,51) (0,51) rectangle (30,56) (59,55) rectangle (60,56) (0,56) rectangle (29,58)
+(0,58) rectangle (28,60) (0,60) rectangle (27,62) (0,62) rectangle (26,65) (0,65) rectangle (25,66)
+(62,65) rectangle (65,66) (0,66) rectangle (24,67) (27,66) rectangle (28,67) (0,67) rectangle (23,69)
+(0,69) rectangle (22,70) (0,70) rectangle (21,72) (0,72) rectangle (20,74) (0,74) rectangle (19,77)
+(0,77) rectangle (18,79) (0,79) rectangle (17,80) (22,79) rectangle (23,80) (69,78) rectangle (72,80)
+(0,80) rectangle (15,81) (75,81) rectangle (76,82) (0,81) rectangle (14,83) (0,83) rectangle (13,85)
+(0,85) rectangle (11,86) (77,85) rectangle (78,86) (79,85) rectangle (80,86) (0,86) rectangle (10,88)
+(0,88) rectangle (9,89) (0,89) rectangle (8,91);
+\draw[ink!40,line width=.25pt] (0,0) rectangle (91,91);
+\end{tikzpicture}\par
+\small $p(z)=z^3-z$
+\end{minipage}
+\end{center}
+
+Both windows are $[-2,2]^2$. Teal, gold, violet and blue denote the
+roots in the order given above. Grey marks unresolved pixels and
+charcoal marks poles. The print panels use $91\times91$ grids.
+On the full $241\times241$ grid the quartic assigns $14\,400$ points
+to each root. The $480$ unresolved points lie on the two diagonals and
+the central point is a pole. Indeed $N_4(iz)=iN_4(z)$, and on
+$z=e^{i\pi/4}t$ with real $t\ne0$ one has
+$N_4(z)=e^{i\pi/4}(3t/4-1/(4t^3))$. This line and its quarter turn
+are invariant on the sphere and contain no root. The cubic assigns
+$14\,340$, $29\,401$ and $14\,340$ points to $1,0,-1$, respectively,
+and resolves every sampled point. Its outer basins exchange under
+$z\mapsto-z$ because $N_3$ is odd. These counts describe this grid.

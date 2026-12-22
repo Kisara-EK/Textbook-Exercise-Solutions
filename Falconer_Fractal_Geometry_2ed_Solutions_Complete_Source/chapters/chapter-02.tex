@@ -1,0 +1,430 @@
+\chapterstart{2}{Hausdorff measure and dimension}
+\exercise{2.1}{Closed covering sets suffice}
+Let $\mathcal H^s_{\delta,\mathrm{cl}}$ denote the infimum restricted to
+closed covering sets. Since this restricts the admissible covers,
+$\mathcal H^s_\delta(F)\le\mathcal H^s_{\delta,\mathrm{cl}}(F)$.
+Conversely, replace each nonempty member $U_i$ of a $\delta$-cover by
+its closure. The sets $\overline U_i$ still cover $F$, and
+$\diam\overline U_i=\diam U_i\le\delta$, so the covering cost does not
+change. Thus the two infima agree for every $\delta>0$, and hence so
+do their limits as $\delta\downarrow0$.
+
+\exercise{2.2}{Zero-dimensional measure counts points}
+At exponent zero, each nonempty covering set has cost one, including
+a singleton: the convention is $0^0=1$ in this definition.
+If $F$ has $m$ points, its singleton cover gives
+$\mathcal H^0_\delta(F)\le m$. For $m\ge2$, take $\delta$ smaller than
+the least distance between distinct points of $F$. Every covering set
+then contains at most one of these points, so
+$\mathcal H^0_\delta(F)\ge m$. The empty and singleton cases are immediate.
+If $F$ is infinite, it contains $m$ distinct points for every positive
+integer $m$, and the same separation argument gives
+$\mathcal H^0(F)\ge m$ for every $m$. Therefore
+\[
+ \mathcal H^0(F)=
+ \begin{cases}\#F,&F\text{ finite},\\
+ \infty,&F\text{ infinite}.
+ \end{cases}
+\]
+Here ``number of points'' takes values in $[0,\infty]$; it does not
+distinguish different infinite cardinalities.
+
+\exercise{2.3}{The outer-measure properties}
+\correction The printed symbol
+$\mathcal H^s(E)\subset\mathcal H^s(F)$ should be
+$\mathcal H^s(E)\le\mathcal H^s(F)$.
+
+The empty cover has cost zero, giving $\mathcal H^s(\varnothing)=0$.
+If $E\subset F$, every cover of $F$ covers $E$, and hence
+$\mathcal H^s_\delta(E)\le\mathcal H^s_\delta(F)$ for every $\delta$.
+Taking limits proves monotonicity.
+
+For countable subadditivity, the assertion is immediate if
+$\sum_i\mathcal H^s(F_i)=\infty$. Otherwise, fix $\delta,\varepsilon>0$.
+For each $i\ge1$, choose a $\delta$-cover of $F_i$ with cost at most
+$\mathcal H^s_\delta(F_i)+\varepsilon2^{-i}$.
+Combining these covers yields
+\[
+ \mathcal H^s_\delta\Bigl(\bigcup_{i=1}^\infty F_i\Bigr)
+ \le\sum_{i=1}^\infty\mathcal H^s_\delta(F_i)+\varepsilon
+ \le\sum_{i=1}^\infty\mathcal H^s(F_i)+\varepsilon.
+\]
+First let $\varepsilon\downarrow0$, then $\delta\downarrow0$.
+This proves all three properties directly from the covering definition,
+without any measurability assumption on the sets.
+
+\exercise{2.4}{The measure and dimension of an interval}
+Cover $[0,1]$ by $n$ closed intervals of length $1/n$. Their total
+$s$-cost is $n^{1-s}$, so $\mathcal H^s([0,1])=0$ when $s>1$ and
+$\mathcal H^1([0,1])\le1$.
+
+For the lower estimate, let $\{U_i\}$ be any $\delta$-cover of $[0,1]$.
+Replacing each nonempty $U_i\subset\R$ by its closed interval hull
+preserves its diameter $d_i$. Countable subadditivity of length gives
+$1\le\sum_i d_i$. Consequently $\mathcal H^1([0,1])\ge1$.
+For $0<s<1$, the inequality $d_i\le\delta^{1-s}d_i^s$ gives
+\[
+ \sum_i d_i^s\ge\delta^{s-1},
+ \qquad \mathcal H^s_\delta([0,1])\ge\delta^{s-1}\longrightarrow\infty.
+\]
+For $s=0$, Exercise~\exlink{2.2} applies. Thus, with the book's
+normalization,
+\[
+ \mathcal H^s([0,1])=
+ \begin{cases}\infty,&0\le s<1,\\1,&s=1,\\0,&s>1.\end{cases}
+\]
+
+\exercise{2.5}{A continuously differentiable map cannot raise dimension}
+Let $F_k=F\cap[-k,k]$. Since $f'$ is continuous,
+$M_k=\max_{[-k,k]}|f'|<\infty$, and the mean value theorem gives
+$|f(x)-f(y)|\le M_k|x-y|$ on $[-k,k]$.
+The Lipschitz dimension inequality therefore gives
+$\dim_H f(F_k)\le\dim_H F_k$. Since
+$F=\bigcup_{k\ge1}F_k$, countable stability yields
+\[
+ \dim_H f(F)=\sup_{k\ge1}\dim_H f(F_k)
+ \le\sup_{k\ge1}\dim_H F_k=\dim_H F.
+\]
+If $M_k=0$, the map on this interval is constant and the same conclusion
+holds directly. The argument does not require $F$ to be measurable.
+
+\exercise{2.6}{Squaring preserves Hausdorff dimension}
+The upper bound $\dim_H f(F)\le\dim_H F$ follows from
+Exercise~\exlink{2.5}, with $f(x)=x^2$.
+For the reverse inequality, set
+\[
+ F_k^+=F\cap[k^{-1},k],\qquad
+ F_k^-=F\cap[-k,-k^{-1}]\qquad(k\ge1).
+\]
+For $x,y$ in either one of these intervals,
+\[
+ \frac2k|x-y|\le|x^2-y^2|=|x+y|\,|x-y|\le2k|x-y|.
+\]
+Thus squaring is bi-Lipschitz on each $F_k^+$ and each $F_k^-$, and
+$\dim_H F_k^\pm=\dim_H f(F_k^\pm)\le\dim_H f(F)$.
+These sets cover $F\setminus\{0\}$; adding the possible single point
+$0$ does not increase a Hausdorff dimension. Countable stability proves
+$\dim_H F\le\dim_H f(F)$, as required.
+
+\exercise{2.7}{The graph of a Lipschitz function}
+If $L$ is a Lipschitz constant of $f$, the parametrization
+$G(x)=(x,f(x))$ satisfies
+\[
+ |x-y|\le|G(x)-G(y)|\le\sqrt{1+L^2}\,|x-y|.
+\]
+It is therefore bi-Lipschitz from $[0,1]$ onto the graph of $f$.
+By Exercise~\exlink{2.4} and bi-Lipschitz invariance,
+$\dim_H\operatorname{graph}f=1$.
+If $f$ is continuously differentiable on $[0,1]$, its derivative is
+bounded there and the mean value theorem supplies the required
+Lipschitz constant.
+
+\exercise{2.8}{Two countably infinite examples}
+Both $\{0,1,2,\ldots\}$ and $\{0,1,\frac12,\frac13,\ldots\}$ have
+Hausdorff dimension zero. Indeed, for any $s>0$ the singleton cover of
+either set has total $s$-cost zero, for every $\delta>0$.
+Their $\mathcal H^0$ measures are nevertheless infinite by
+Exercise~\exlink{2.2}. Boundedness does not affect this conclusion.
+
+\exercise{2.9}{Restricted digits: heuristic and rigorous calculation}
+Take $D=\{0,1,2,3,4,6,7,8,9\}$ and define the compact digit set
+\[
+ C_D=\left\{\sum_{j=1}^{\infty}a_j10^{-j}:a_j\in D\right\}.
+\]
+It consists of nine copies of itself, each scaled by $1/10$.
+Heuristically, if its critical measure is finite and positive, scaling
+and additivity give $1=9\cdot10^{-s}$, hence
+$s=\log9/\log10$. The following argument justifies this value and
+also supplies the requested generalization.
+
+\smallhead{A general digit-set calculation}
+Let $b\ge2$ be an integer, let $D\subset\{0,\ldots,b-1\}$ have
+$m\ge2$ elements, and put
+\[
+ C_{b,D}=\left\{\sum_{j\ge1}a_jb^{-j}:a_j\in D\right\},
+ \qquad s=\frac{\log m}{\log b}.
+\]
+Fixing the first $k$ digits places a point in a closed grid interval of
+length $b^{-k}$. There are $m^k$ admissible prefixes, so these intervals
+give
+\[
+ \mathcal H^s_{b^{-k}}(C_{b,D})\le m^k b^{-ks}=1,
+ \qquad \mathcal H^s(C_{b,D})\le1.
+\]
+
+For a lower bound, choose the digits independently and uniformly from
+$D$, and let $\mu$ be the distribution of their convergent base-$b$
+series. Thus each prefix event of length $k$ has probability $m^{-k}$,
+and $\mu(C_{b,D})=1$. A point belongs to at most two level-$k$ grid
+intervals, giving $\mu(\{x\})\le2m^{-k}$ for every $k$; hence $\mu$
+has no atoms. In particular, ambiguity of expansions at grid endpoints
+has measure zero, and every level-$k$ grid interval has mass at most
+$m^{-k}$.
+
+For an interval $I$ of length $0<r<1$, choose $k\ge0$ with
+$b^{-(k+1)}\le r<b^{-k}$. The interval meets at most two level-$k$
+grid intervals in sets of positive mass. Therefore
+\[
+ \mu(I)\le2m^{-k}=2b^{-ks}\le2b^s r^s.
+\]
+The same bound is zero for a singleton. Replacing each member of
+a $\delta$-cover of $C_{b,D}$, with $\delta<1$, by its interval hull and summing gives
+\[
+ 1\le\sum_i\mu(I_i)\le2b^s\sum_i(\diam I_i)^s.
+\]
+It follows directly from the definition that
+\[
+ \frac{1}{2b^s}\le\mathcal H^s(C_{b,D})\le1,
+ \qquad \boxed{\dim_H C_{b,D}=\frac{\log m}{\log b}}.
+\]
+For $m=1$, the set is a singleton and the same dimension formula gives
+zero; for $m=b$, it is $[0,1]$ and the formula gives one.
+Specializing to $b=10$ and $m=9$ answers the original question.
+
+If ``decimal expansion'' means the canonical expansion rather than
+existence of an allowed expansion, only a countable set of terminating
+decimals can change. Adding or deleting these points does not change
+the positive dimension $\log9/\log10$. The same observation applies
+to the general formula whenever $m\ge2$.
+
+\exercise{2.10}{Two independent restrictions on decimal digits}
+Let $D\subset[0,1]$ be the digit-restricted set in Exercise~\exlink{2.9}, and
+put $d=\log9/\log10$. In the unit square the required set is $D\times D$.
+Its stage-$k$ cover consists of $81^k$ squares of side $10^{-k}$, so the
+similarity heuristic is $81\,10^{-s}=1$, giving
+\[
+ \boxed{\dim_H(D\times D)=2d=\frac{2\log9}{\log10}.}
+\]
+Here is also a rigorous justification. These squares give the upper bound.
+Let $\mu$ be the probability measure constructed in Exercise~\exlink{2.9};
+it satisfies $\mu(I)\le C|I|^d$ for intervals of length at most one.
+If $U\subset\R^2$ has diameter $\rho\le1$, its coordinate projections lie
+in intervals of length at most $\rho$. Consequently
+\[
+ (\mu\times\mu)^*(U)\le C^2\rho^{2d}.
+\]
+Summing over any cover of $D\times D$ proves
+$\mathcal H^{2d}(D\times D)\ge C^{-2}>0$, hence the lower bound.
+If arbitrary integer parts are allowed in the question, the full set is a
+countable union of translates and reflections of such products and contains
+$D\times D$, so its dimension is unchanged. Choices of convention at
+terminating decimal expansions also leave this dimension unchanged: the
+possible differences lie on countably many vertical and horizontal lines,
+whose union has dimension at most $1<2d$.
+
+\exercise{2.11}{A construction with two contraction ratios}
+\begin{center}
+\begin{tikzpicture}[x=3.4cm,y=3.4cm]
+\tikzset{sq/.style={draw=teal,line width=.3pt,fill=teal!13}}
+\draw[sq] (0.00000000,0.00000000) rectangle (1.00000000,1.00000000);
+\draw[ink,line width=.5pt] (0.00000000,0) rectangle (1.00000000,1);
+\node[below,font=\small] at (0.50000000,-.04) {$E_0$};
+\draw[sq] (1.42000000,0.00000000) rectangle (1.67000000,0.25000000);
+\draw[sq] (2.17000000,0.00000000) rectangle (2.42000000,0.25000000);
+\draw[sq] (1.42000000,0.75000000) rectangle (1.67000000,1.00000000);
+\draw[sq] (2.17000000,0.75000000) rectangle (2.42000000,1.00000000);
+\draw[sq] (1.67000000,0.25000000) rectangle (2.17000000,0.75000000);
+\draw[ink,line width=.5pt] (1.42000000,0) rectangle (2.42000000,1);
+\node[below,font=\small] at (1.92000000,-.04) {$E_1$};
+\draw[sq] (2.84000000,0.00000000) rectangle (2.90250000,0.06250000);
+\draw[sq] (3.02750000,0.00000000) rectangle (3.09000000,0.06250000);
+\draw[sq] (2.84000000,0.18750000) rectangle (2.90250000,0.25000000);
+\draw[sq] (3.02750000,0.18750000) rectangle (3.09000000,0.25000000);
+\draw[sq] (2.90250000,0.06250000) rectangle (3.02750000,0.18750000);
+\draw[sq] (3.59000000,0.00000000) rectangle (3.65250000,0.06250000);
+\draw[sq] (3.77750000,0.00000000) rectangle (3.84000000,0.06250000);
+\draw[sq] (3.59000000,0.18750000) rectangle (3.65250000,0.25000000);
+\draw[sq] (3.77750000,0.18750000) rectangle (3.84000000,0.25000000);
+\draw[sq] (3.65250000,0.06250000) rectangle (3.77750000,0.18750000);
+\draw[sq] (2.84000000,0.75000000) rectangle (2.90250000,0.81250000);
+\draw[sq] (3.02750000,0.75000000) rectangle (3.09000000,0.81250000);
+\draw[sq] (2.84000000,0.93750000) rectangle (2.90250000,1.00000000);
+\draw[sq] (3.02750000,0.93750000) rectangle (3.09000000,1.00000000);
+\draw[sq] (2.90250000,0.81250000) rectangle (3.02750000,0.93750000);
+\draw[sq] (3.59000000,0.75000000) rectangle (3.65250000,0.81250000);
+\draw[sq] (3.77750000,0.75000000) rectangle (3.84000000,0.81250000);
+\draw[sq] (3.59000000,0.93750000) rectangle (3.65250000,1.00000000);
+\draw[sq] (3.77750000,0.93750000) rectangle (3.84000000,1.00000000);
+\draw[sq] (3.65250000,0.81250000) rectangle (3.77750000,0.93750000);
+\draw[sq] (3.09000000,0.25000000) rectangle (3.21500000,0.37500000);
+\draw[sq] (3.46500000,0.25000000) rectangle (3.59000000,0.37500000);
+\draw[sq] (3.09000000,0.62500000) rectangle (3.21500000,0.75000000);
+\draw[sq] (3.46500000,0.62500000) rectangle (3.59000000,0.75000000);
+\draw[sq] (3.21500000,0.37500000) rectangle (3.46500000,0.62500000);
+\draw[ink,line width=.5pt] (2.84000000,0) rectangle (3.84000000,1);
+\node[below,font=\small] at (3.34000000,-.04) {$E_2$};
+\end{tikzpicture}
+\par\small Three stages of the five-square construction in Exercise~\exlink{2.11}.
+\end{center}
+
+The five pieces in Figure~0.5 have contraction ratios
+$1/4,1/4,1/4,1/4,1/2$. The self-similarity heuristic therefore gives
+\[
+ 4(1/4)^s+(1/2)^s=1.
+\]
+Putting $u=2^{-s}$ gives $4u^2+u-1=0$. The positive root and the dimension are
+\[
+ u=\frac{\sqrt{17}-1}{8},
+ \qquad
+ \boxed{s=\frac{\log((1+\sqrt{17})/2)}{\log2}.}
+\]
+For completeness the heuristic can be justified without invoking the
+self-similar-set theorem from Chapter~9. Normalize the initial square to
+$Q=[0,1]^2$. The four corner squares of side $1/4$ and the central square
+of side $1/2$ have disjoint interiors. Write $S_1,\ldots,S_5$ for the
+corresponding similarities, $r_i$ for their ratios, and
+$Q_w=S_{w_1}\cdots S_{w_k}(Q)$, $r_w=\prod_{j=1}^k r_{w_j}$.
+At level $k$ these squares cover the limit set $F$, and
+\[
+ \sum_{|w|=k}(\diam Q_w)^s
+ =2^{s/2}\Big(\sum_{i=1}^5r_i^s\Big)^k=2^{s/2}.
+\]
+Since their diameters tend uniformly to zero, this proves
+$\mathcal H^s(F)\le2^{s/2}$.
+
+For the lower bound, put probabilities $p_i=r_i^s$ on the five symbols,
+and project the product probability measure to $F$ by the coding map.
+For $0<\rho<1$ stop a word $w$ at the first stage for which
+$r_w\le\rho$. Then
+\[
+ \rho/4<r_w\le\rho,
+ \qquad \mathbb P([w])=r_w^s\le\rho^s.
+\]
+The stopping squares have disjoint interiors. Those meeting a ball
+$B(x,\rho)$ are contained in $B(x,(1+\sqrt2)\rho)$ and each has area
+larger than $\rho^2/16$. Thus at most
+$16\pi(1+\sqrt2)^2$ of them meet the ball. Every code for a point of
+$F\cap B(x,\rho)$ has one of these stopping prefixes. The projected
+measure consequently satisfies $\mu(B(x,\rho))\le C\rho^s$.
+A cover of $F$ therefore has total $s$-cost bounded below by a positive
+constant. Hence $0<\mathcal H^s(F)<\infty$, proving the claimed dimension.
+
+\exercise{2.12}{A Cantor construction extending to infinity}
+Let
+\[
+ C=\left\{\sum_{j=1}^{\infty}a_j3^{-j}:a_j\in\{0,2\}\right\},
+ \qquad
+ B=\left\{\sum_{j=0}^{m}b_j3^j:m\ge0,\ b_j\in\{0,2\}\right\}.
+\]
+Then the set in the question is exactly
+$F=\bigcup_{b\in B}(b+C)$. The set $B$ is countable and contains zero.
+By translation invariance and countable stability of Hausdorff dimension,
+\[
+ \boxed{\dim_H F=\dim_H C=\frac{\log2}{\log3}.}
+\]
+If negative numbers are admitted by prefixing a minus sign, their addition
+only adds a reflection of the same set and leaves the answer unchanged.
+
+\exercise{2.13}{Eventually restricted ternary digits}
+An arbitrary initial string of $m$ ternary digits followed by digits in
+$\{0,2\}$ gives a set of the form $j3^{-m}+3^{-m}C$, where $C$ is the
+middle-third Cantor set. Thus the set in this exercise is
+\[
+ F=\bigcup_{m=0}^{\infty}\ \bigcup_{j=0}^{3^m-1}
+ \left(\frac{j}{3^m}+3^{-m}C\right).
+\]
+Each member of this countable union is a similarity copy of $C$, and the
+$m=0$ member is $C$ itself. Therefore
+\[
+ \boxed{\dim_H F=\frac{\log2}{\log3}.}
+\]
+Ambiguities of ternary expansion concern only a countable set of endpoints
+and do not change the dimension.
+
+\exercise{2.14}{Middle-proportion Cantor sets and their products}
+Put $r=(1-\lambda)/2\in(0,1/2)$. The Cantor set $F$ consists of two
+copies of itself, each with contraction ratio $r$. Its similarity equation
+$2r^d=1$ gives
+\[
+ \boxed{d=\dim_H F=\frac{\log2}{\log(2/(1-\lambda))}.}
+\]
+Its square consists of four copies with the same ratio, giving
+\[
+ \boxed{\dim_H(F\times F)=2d.}
+\]
+To justify both assertions, the level-$k$ covers use $2^k$ intervals of
+length $r^k$, respectively $4^k$ squares of side $r^k$, and give the
+stated upper bounds. Give each interval mass $2^{-k}$ under the equal-weight
+coding probability measure $\mu$. Given an interval $I$ of length
+$0<\rho<1$, choose $k$ so that $r^k\le\rho<r^{k-1}$. The level-$k$
+intervals have disjoint interiors, and at most $2+\rho/r^k\le2+1/r$
+of them meet $I$. Hence
+\[
+ \mu(I)\le(2+1/r)2^{-k}=(2+1/r)(r^k)^d
+ \le(2+1/r)\rho^d.
+\]
+This implies $\mathcal H^d(F)>0$. Applying the corresponding product
+measure to coordinate projections, as in Exercise~\exlink{2.10}, proves
+$\mathcal H^{2d}(F\times F)>0$. These establish the lower bounds as well.
+
+\exercise{2.15}{Totally disconnected plane sets of every dimension}
+For $0<s<2$, take the Cantor set $C_r$ with two contraction ratios
+$r=2^{-2/s}<1/2$, and set $E=C_r\times C_r$.
+Exercise~\exlink{2.14} gives
+\[
+ \dim_H E=\frac{2\log2}{-\log r}=s.
+\]
+Every connected subset of $E$ has connected coordinate projections.
+Since each projection lies in the totally disconnected set $C_r$, both
+are singletons, so the original subset is a singleton. Thus $E$ is totally
+disconnected. For $s=0$, a single point suffices.
+
+The endpoint $s=2$ requires a different choice: simply taking $r=1/2$
+would give a square, which is connected. Construct a fat Cantor set
+$K\subset[0,1]$ by removing, at stage $k\ge1$, a central open interval of
+length $4^{-k}$ from each of the $2^{k-1}$ intervals remaining from the
+preceding stage. The total length removed is
+\[
+ \sum_{k=1}^{\infty}2^{k-1}4^{-k}=\frac12.
+\]
+The remaining component intervals have lengths tending to zero, so $K$
+is compact and totally disconnected, with $\mathcal L^1(K)=1/2$.
+The product $K\times K$ is totally disconnected by the preceding
+projection argument, while Fubini's theorem gives
+$\mathcal L^2(K\times K)=1/4>0$. Positive plane measure forces
+$\dim_H(K\times K)=2$, completing all cases.
+
+\exercise{2.16}{An invariant digit restriction on the circle}
+Normalize angles by $x=\theta/(2\pi)\in\R/\mathbb Z$, and let
+$T(x)=3x\pmod1$. First include the time-zero condition and put
+\[
+ K=\{x\in[0,1/2]:T^j(x)\in[0,1/2]\text{ for every }j\ge0\}.
+\]
+The two inverse branches of $T$ that stay inside $[0,1/2]$ are
+$y\mapsto y/3$ and $y\mapsto(y+1)/3$. Repeatedly applying these branches,
+or reading the ternary expansion, gives
+\[
+ K=\left\{\sum_{j=1}^{\infty}a_j3^{-j}:a_j\in\{0,1\}\right\}
+ =\tfrac12 C,
+\]
+where $C$ is the usual middle-third Cantor set. In particular
+$\dim_H K=\log2/\log3$.
+
+The exercise imposes the condition only for $k\ge1$, so its set of
+normalized angles is
+\[
+ T^{-1}K=\frac{K}{3}\ \cup\ \frac{K+1}{3}\ \cup\ \frac{K+2}{3}.
+\]
+Each of these three copies lies in an interval of length $1/6$.
+The map $x\mapsto(\cos2\pi x,\sin2\pi x)$ is bi-Lipschitz on each
+such interval: the chord length is $2|\sin\pi(x-y)|$, comparable to
+$|x-y|$ there. Similarity invariance and finite stability therefore give
+\[
+ \boxed{\dim_H F=\frac{\log2}{\log3}.}
+\]
+
+\exercise{2.17}{Comparison of gauge Hausdorff measures}
+For every $\varepsilon>0$, the assumption $h(t)/g(t)\to0$ supplies
+$\delta_\varepsilon>0$ such that
+$h(t)\le\varepsilon g(t)$ for $0<t\le\delta_\varepsilon$.
+Extend both increasing gauge functions to zero by their finite right
+limits. Taking $t\downarrow0$ gives the same inequality at zero;
+in fact $h(0)=0$, while $g(0)$ need not be zero.
+Thus, for $0<\delta\le\delta_\varepsilon$, comparison of the costs
+of every $\delta$-cover gives
+\[
+ \mathcal H^h_\delta(F)\le\varepsilon\mathcal H^g_\delta(F)
+ \le\varepsilon\mathcal H^g(F).
+\]
+Letting $\delta\downarrow0$ and then $\varepsilon\downarrow0$ proves
+$\boxed{\mathcal H^h(F)=0}$, because $\mathcal H^g(F)<\infty$.

@@ -1,0 +1,529 @@
+\chapterstart{3}{Alternative definitions of dimension}
+\exercise{3.1}{Lipschitz and H\"older maps}
+\correction In the last inequality on p.~57, the book repeats $f(F)$
+on the right. This gives only the numerical bound $d\le d/\alpha$
+for $d=\underline{\dim}_{\mathrm B} f(F)$. The intended estimate uses
+the dimension of the domain $F$ on the right.
+
+As in the chapter's general convention, $F$ is nonempty and bounded.
+Write $N_\delta(F)$ for the least number of sets of diameter at most
+$\delta$ covering $F$. If
+$|f(x)-f(y)|\le c|x-y|^\alpha$, intersect a $\delta$-cover with $F$
+and then take its images. This gives
+\[
+ N_{c\delta^\alpha}(f(F))\le N_\delta(F).
+\]
+Since $-\log(c\delta^\alpha)=\alpha(-\log\delta)-\log c$, taking
+lower and upper limits proves, respectively,
+\[
+ \underline{\dim}_{\mathrm B}f(F)
+ \le\alpha^{-1}\underline{\dim}_{\mathrm B}F,
+ \qquad
+ \overline{\dim}_{\mathrm B}f(F)
+ \le\alpha^{-1}\overline{\dim}_{\mathrm B}F.
+\]
+In particular $\alpha=1$ gives both Lipschitz inequalities requested.
+If a Lipschitz constant is zero, the image is a singleton and both
+inequalities hold directly.
+
+\exercise{3.2}{Ball covers and mesh cubes}
+Let $A_\delta$ be the least number of closed balls of radius $\delta$
+covering $F$, and let $M_\delta$ count the closed $\delta$-mesh cubes
+meeting $F$. A ball of radius $\delta$ meets at most $4^n$ mesh cubes:
+its projection on each axis is an interval of length $2\delta$, meeting
+at most four closed mesh intervals. Hence
+\[
+ M_\delta\le4^n A_\delta.
+\]
+Conversely, each mesh cube lies in a ball of radius $\sqrt n\,\delta$
+about its centre, so
+\[
+ A_{\sqrt n\,\delta}\le M_\delta.
+\]
+After division of logarithms by $-\log\delta$, multiplicative constants
+in the counts contribute terms tending to zero. Multiplying $\delta$
+by a fixed positive constant also does not change either limiting
+exponent. The two inequalities therefore identify both the lower and
+upper dimensions in definitions (i) and (iii).
+
+\exercise{3.3}{Decimal expansions without the digit five}
+There are $9^k$ admissible initial strings of length $k$. Their closed
+decimal intervals, each of length $10^{-k}$, cover the set, giving
+$N_{10^{-k}}(F)\le9^k$ when $N_\delta$ uses diameter-$\delta$ sets.
+For each admissible prefix choose the point with that prefix followed
+by the infinite tail $111\ldots$. These $9^k$ points belong to $F$ and
+are separated by at least $10^{-k}$: their fractional tails are identical,
+while different prefixes differ by an integer multiple of $10^{-k}$.
+A set of diameter at most $10^{-k}$ contains at most two such points.
+Consequently
+\[
+ \frac{9^k}{2}\le N_{10^{-k}}(F)\le9^k.
+\]
+Monotonicity of $N_\delta$ interpolates between consecutive scales
+$10^{-k}$, whose ratio is fixed. Thus the box dimension exists and
+\[
+ \boxed{\dim_{\mathrm B}F=\frac{\log9}{\log10}.}
+\]
+This argument works directly with canonical decimal expansions as well:
+the chosen infinite tails are unambiguous, and the same prefix intervals
+still cover all the required points.
+
+\exercise{3.4}{The box dimension of the four-square dust}
+In Figure~0.4, each square is replaced by four separated squares of
+one quarter its side. At level $k$ there are $4^k$ squares of side
+$4^{-k}$, and distinct squares have distance at least $4^{-k}$.
+Their diameters are $\sqrt2\,4^{-k}$, so they give a cover with
+$4^k$ sets at that scale. For a lower bound, select one point of the
+limit set from each square. The closed balls of radius $4^{-k}/3$
+centred at these points are pairwise disjoint, and hence definition
+3.1(v) gives a packing count of at least $4^k$.
+Taking logarithms along these geometric scales gives upper and lower
+bounds equal to one. Therefore
+\[
+ \boxed{\dim_{\mathrm B}F=1.}
+\]
+Only the separated-square construction is used here; the four retained
+squares in the figure need not be placed at the corners.
+
+\exercise{3.5}{The box dimension of the von Koch curve}
+Let $K$ be the unit von Koch arc and put $D=\diam K$.
+Its $4^k$ level-$k$ subarcs are similarity copies of $K$ with ratio
+$3^{-k}$, and therefore have diameter $D3^{-k}$. Definition 3.1(iv)
+gives
+\[
+ N_{D3^{-k}}(K)\le4^k,
+ \qquad \overline{\dim}_{\mathrm B}K\le\frac{\log4}{\log3}.
+\]
+
+For the requested packing argument, take the $4^k+1$ distinct vertices
+of the level-$k$ polygonal approximation. All remain in $K$. They lie
+in the triangular lattice
+\[
+ 3^{-k}\{a(1,0)+b(1/2,\sqrt3/2):a,b\in\mathbb Z\}.
+\]
+Distinct lattice points have distance at least $3^{-k}$, since the
+square of the distance, after rescaling, is the positive integer
+$a^2+ab+b^2$. Thus the closed balls of radius $3^{-k}/3$ about these
+vertices are disjoint. By definition 3.1(v), the corresponding packing
+count is at least $4^k+1$. Interpolating between consecutive geometric
+scales proves
+\[
+ \underline{\dim}_{\mathrm B}K\ge\frac{\log4}{\log3},
+ \qquad \boxed{\dim_{\mathrm B}K=\frac{\log4}{\log3}.}
+\]
+
+\exercise{3.6}{The box dimension of the Sierpi\'nski triangle}
+At level $k$, the gasket $S$ lies in $3^k$ equilateral triangles of side
+and diameter $2^{-k}$. Hence
+$N_{2^{-k}}(S)\le3^k$, proving the upper bound $\log3/\log2$.
+For a lower bound, consider all vertices $V_k$ of these triangles.
+The three half-sized copies overlap only at their three pairwise
+junctions, so
+\[
+ \#V_0=3,\qquad \#V_{k+1}=3\#V_k-3,
+ \qquad \#V_k=\frac{3^{k+1}+3}{2}.
+\]
+All these vertices belong to $S$ and lie in a triangular lattice of
+mesh $2^{-k}$; distinct ones are therefore at distance at least
+$2^{-k}$. They centre pairwise disjoint balls of radius $2^{-k}/3$.
+Definition 3.1(v) and geometric-scale interpolation give the matching
+lower bound. Thus
+\[
+ \boxed{\dim_{\mathrm B}S=\frac{\log3}{\log2}.}
+\]
+
+\exercise{3.7}{The exact length of a Cantor neighbourhood}
+Let $C$ be the middle-third Cantor set in $[0,1]$. Its complementary
+bounded gaps have length $3^{-j}$ with multiplicity $2^{j-1}$,
+$j\ge1$. Thickening by $\delta$ fills a length $\delta$ from each
+end of every gap and adds the two exterior intervals of length
+$\delta$. Therefore, writing $a_+=\max(a,0)$,
+\[
+ \mathcal L^1(C_\delta)
+ =1+2\delta-\sum_{j=1}^{\infty}2^{j-1}(3^{-j}-2\delta)_+.
+\]
+Only finitely many terms are nonzero. If $1/6\le\delta<1$, even the
+largest gap is filled, and the exact answer is $1+2\delta$.
+Otherwise there is a unique integer $m\ge1$ such that
+\[
+ \frac{3^{-(m+1)}}2\le\delta<\frac{3^{-m}}2.
+\]
+Precisely the gaps of levels $1,\ldots,m$ have a positive unfilled
+length. Summing the two geometric series gives
+\[
+ \boxed{\mathcal L^1(C_\delta)
+ =\left(\frac23\right)^m+2^{m+1}\delta.}
+\]
+At the transition values $2\delta=3^{-m}$, the expressions obtained
+from the two adjacent indices coincide, so the formula has no endpoint
+ambiguity.
+
+Put $d=\log2/\log3$. As $\delta\downarrow0$, the relation
+$2\delta<3^{-m}\le6\delta$ implies
+\[
+ \mathcal L^1(C_\delta)\asymp\delta^{1-d}.
+\]
+Here $\asymp$ means upper and lower bounds with fixed positive
+multiplicative constants. It follows that
+$\log\mathcal L^1(C_\delta)/\log\delta\to1-d$.
+Proposition~3.2 now yields
+$\boxed{\dim_{\mathrm B}C=d=\log2/\log3}$.
+
+\exercise{3.8}{Different lower and upper box dimensions}
+We use a two-branch Cantor construction with rapidly alternating
+contraction ratios. Start with $[0,1]$. At step $k$, replace each
+remaining interval by its leftmost and rightmost subintervals of
+relative length $r_k$, where $r_k\in\{1/3,1/5\}$. Write
+\[
+ \ell_k=\prod_{i=1}^k r_i,\qquad
+ S_k=-\log\ell_k=\sum_{i=1}^k\log(1/r_i).
+\]
+Let $F$ be the intersection of the resulting nested finite unions of
+closed intervals. There are $2^k$ level-$k$ intervals, each of length
+$\ell_k$, and different such intervals are separated by at least
+$\ell_k$. Their left endpoints belong to $F$ and are mutually at
+distance at least $2\ell_k$. Thus, using covers by sets of diameter
+at most $\delta$,
+\[
+ N_{\ell_k}(F)=2^k,
+ \qquad 2^{k-1}\le N_\delta(F)\le2^k
+ \quad\hbox{if }\ell_k\le\delta<\ell_{k-1}.
+\]
+Since $\log3\le S_k-S_{k-1}\le\log5$, these estimates imply
+\[
+ \underline{\dim}_{\mathrm B}F
+ =\liminf_{k\to\infty}\frac{k\log2}{S_k},\qquad
+ \overline{\dim}_{\mathrm B}F
+ =\limsup_{k\to\infty}\frac{k\log2}{S_k}.
+\]
+
+Choose $n_0=0$ and $n_j=2^{2^j}$ for $j\ge1$, and prescribe
+\[
+ r_k=\begin{cases}
+ 1/3,&n_{j-1}<k\le n_j,\quad j\text{ odd},\\
+ 1/5,&n_{j-1}<k\le n_j,\quad j\text{ even}.
+ \end{cases}
+\]
+Because $n_{j-1}/n_j\to0$, the average $S_{n_j}/n_j$ tends to
+$\log3$ along odd $j$ and to $\log5$ along even $j$.
+For every $k$, that average lies between $\log3$ and $\log5$.
+Consequently
+\[
+ \boxed{\underline{\dim}_{\mathrm B}F=\frac{\log2}{\log5}
+ <\frac{\log2}{\log3}=\overline{\dim}_{\mathrm B}F.}
+\]
+The unusually long blocks ensure that their endpoints give these
+particularly simple limiting values.
+
+\exercise{3.9}{Finite stability of upper box dimension}
+For every sufficiently small $\delta>0$,
+\[
+ \max\{N_\delta(E),N_\delta(F)\}
+ \le N_\delta(E\cup F)
+ \le N_\delta(E)+N_\delta(F)
+ \le2\max\{N_\delta(E),N_\delta(F)\}.
+\]
+Take logarithms, divide by $-\log\delta$, and take upper limits.
+The extra term $\log2/(-\log\delta)$ tends to zero, while the upper
+limit of the maximum of two real-valued functions is the maximum of
+their upper limits. Therefore
+\[
+ \boxed{\overline{\dim}_{\mathrm B}(E\cup F)
+ =\max\{\overline{\dim}_{\mathrm B}E,
+         \overline{\dim}_{\mathrm B}F\}.}
+\]
+Empty sets may be omitted; the argument applies to all nonempty bounded
+$E,F$, as in the book's convention for box dimension.
+
+\exercise{3.10}{Failure of finite stability for lower box dimension}
+Let $E$ be the set of Exercise~\exlink{3.8}, and construct $F$ in the
+same way with every ratio $1/3$ replaced by $1/5$ and conversely.
+Both sets have lower box dimension $\log2/\log5$. If
+$\ell_k^E,\ell_k^F$ denote their level-$k$ interval lengths, then
+\[
+ \ell_k^E\ell_k^F=15^{-k},\qquad
+ N_{\ell_k^E}(E)=N_{\ell_k^F}(F)=2^k.
+\]
+Given small $\delta>0$, take
+$k=\lfloor2\log(1/\delta)/\log15\rfloor$. The product of the two
+lengths is at least $\delta^2$, so at least one length is at least
+$\delta$. The corresponding set therefore needs at least $2^k$
+sets of diameter $\delta$ to cover it. Hence
+\[
+ \underline{\dim}_{\mathrm B}(E\cup F)
+ \ge\frac{2\log2}{\log15}
+ >\frac{\log2}{\log5}
+ =\max\{\underline{\dim}_{\mathrm B}E,
+         \underline{\dim}_{\mathrm B}F\}.
+\]
+This is already the required strict inequality.
+
+In fact equality holds in the first bound. At the ends of successive
+long blocks, the difference between the number of $1/3$ and $1/5$
+ratios used for $E$ has alternating signs. Since this difference changes
+by one at each step, there are infinitely many levels $k$ at which
+the two numbers are equal. At these levels
+$\ell_k^E=\ell_k^F=15^{-k/2}$. The $2^{k+1}$ level-$k$ intervals
+from the two constructions cover $E\cup F$, proving the matching
+upper estimate along this sequence of scales. Thus
+\[
+ \boxed{\underline{\dim}_{\mathrm B}(E\cup F)
+ =\frac{2\log2}{\log15}.}
+\]
+
+\exercise{3.11}{The sequence of reciprocal squares}
+Let $F=\{0\}\cup\{k^{-2}:k\ge1\}$. Countability gives
+$\dim_H F=0$. To find the box dimension, note that
+\[
+ \frac1{j^2}-\frac1{(j+1)^2}
+ =\int_j^{j+1}\frac{2}{x^3}\,dx
+ \ge\frac{2}{(j+1)^3}.
+\]
+For $k=\lfloor\delta^{-1/3}\rfloor$ and $\delta$ sufficiently small,
+the first $k$ positive points of $F$ are separated by more than
+$\delta$. Consequently $N_\delta(F)\ge k$.
+For the reverse bound take $k=\lceil\delta^{-1/3}\rceil$.
+Cover the first $k$ positive points separately and cover the remaining
+points together with $0$ by intervals covering $[0,k^{-2}]$.
+This gives
+\[
+ N_\delta(F)\le k+\left\lceil\frac{k^{-2}}{\delta}\right\rceil
+ \le C\delta^{-1/3}
+\]
+for an absolute constant $C$. The lower and upper estimates show that
+$N_\delta(F)$ is comparable to $\delta^{-1/3}$, and hence
+\[
+ \boxed{\dim_H F=0,\qquad\dim_{\mathrm B}F=\frac13.}
+\]
+
+\exercise{3.12}{Packing premeasure is not additive on disjoint Borel sets}
+Take
+\[
+ E=\mathbb Q\cap[0,1],\qquad
+ F=[0,1]\setminus\mathbb Q,\qquad s=1.
+\]
+These sets are disjoint and Borel, and both are dense in $[0,1]$.
+We claim that every dense subset $D$ of $[0,1]$ satisfies
+$P^1_0(D)=1$ under the book's diameter normalization.
+
+Indeed, a disjoint collection of balls in $\R$, of radii at most
+$\delta$ and with centres in $D$, consists of intervals contained
+in $[-\delta,1+\delta]$. Their total length is at most $1+2\delta$,
+so $P^1_\delta(D)\le1+2\delta$.
+For the lower bound, fix $0<\varepsilon<1$ and choose an integer
+$N$ with $1/(2N)<\delta$. By density, choose $x_j\in D$ within
+$\varepsilon/(4N)$ of $(j-1/2)/N$, for $1\le j\le N$.
+The closed intervals with these centres and common radius
+$(1-\varepsilon)/(2N)$ are pairwise disjoint, since consecutive
+centres are more than $(1-\varepsilon/2)/N$ apart. Their total
+length is $1-\varepsilon$. Letting $\varepsilon\downarrow0$ and
+then $\delta\downarrow0$ proves the claim.
+
+Applying it to $E$, $F$ and their union gives
+\[
+ \boxed{P^1_0(E\cup F)=1
+ \ne2=P^1_0(E)+P^1_0(F).}
+\]
+This concerns the packing \emph{premeasure} $P^1_0$, not the packing
+measure $P^1$ obtained by the additional covering construction (3.24).
+For example, the latter gives $P^1(E)=0$ because $E$ is countable.
+
+\exercise{3.13}{Packing dimension of the von Koch curve}
+Write $K$ for the von Koch curve and put $d=\log4/\log3$.
+Exercise~\exlink{3.5} gives $\overline{\dim}_{\mathrm B}K=d$.
+If an open set $V$ meets $K$, choose $x\in V\cap K$ and a nested
+sequence of construction pieces containing $x$. Their diameters tend
+to zero, so one of these pieces lies inside $V$. It is a similarity
+copy of the entire curve. Monotonicity and similarity invariance
+therefore imply
+\[
+ \overline{\dim}_{\mathrm B}(K\cap V)=d.
+\]
+The curve is compact, so Corollary~3.9 applies and yields
+\[
+ \boxed{\dim_{\mathrm P}K=\dim_{\mathrm B}K
+ =\frac{\log4}{\log3}.}
+\]
+
+\exercise{3.14}{The divider dimension of the von Koch curve}
+Put $d=\log4/\log3$, and let $f:[0,1]\to C$ be the usual parametrization
+of the Koch arc: each of its four first-generation subarcs is assigned
+one quarter of the parameter interval, and the same rule is repeated.
+A level-$k$ parameter interval has length $4^{-k}$ and its image has
+diameter $D3^{-k}$, where $D=\diam C$.
+
+If $4^{-(k+1)}<|u-v|\le4^{-k}$, the interval between $u$ and $v$ meets
+at most two level-$k$ parameter intervals, apart from endpoints.
+Their image subarcs meet at their common endpoint. Consequently
+\[
+ |f(u)-f(v)|\le2D3^{-k}\le6D|u-v|^{1/d}.
+\]
+For a maximizing ordered divider chain $f(t_0),\ldots,f(t_m)$ with successive
+distances $\delta$, this gives
+$t_i-t_{i-1}\ge(\delta/(6D))^d$.
+Summing these inequalities yields
+\[
+ M_\delta(C)=m+1\le1+(6D/\delta)^d.
+\]
+Thus the upper divider dimension is at most $d$.
+Exercise~\exlink{3.15} gives the opposite bound from the box dimension,
+which is $d$ by Exercise~\exlink{3.5}. Hence the divider dimension exists
+and equals $\boxed{\log4/\log3}$.
+
+\exercise{3.15}{Divider dimension bounds box dimension}
+Let $C=f([a,b])$ be a Jordan arc, with $f$ a continuous bijection as in
+Section~3.5. For fixed $\delta>0$, uniform continuity gives $\eta>0$
+such that $|t-u|<\eta$ implies $|f(t)-f(u)|<\delta$. Every ordered
+$\delta$-chain therefore has successive parameter gaps at least $\eta$;
+in particular its number of points is bounded, so $M_\delta(C)$ is finite.
+
+Start at $t_0=a$. Having chosen $t_j$, choose the first later parameter
+$t_{j+1}$ at which $|f(t_{j+1})-f(t_j)|=\delta$, if such a parameter
+exists. Continuity and compactness give this first hitting time.
+Stop when no such parameter remains. The process terminates by the
+preceding bound on parameter gaps. Between $t_j$ and $t_{j+1}$ the
+curve stays in $B(f(t_j),\delta)$; the final tail stays in the last
+such ball. Thus these balls cover $C$. If $N_\rho(C)$ denotes the least
+number of sets of diameter at most $\rho$ needed to cover $C$, then
+\[
+ N_{2\delta}(C)\le M_\delta(C).
+\]
+Taking logarithms, dividing by $-\log\delta$, and passing to limits
+shows that the box dimension is at most the divider dimension whenever
+both exist. The same inequality holds separately for the corresponding
+lower dimensions and for the corresponding upper dimensions.
+
+\exercise{3.16}{The exponent of the removed intervals}
+\correction The convergence and divergence inequalities in the printed
+formula (3.33) are reversed: for interval lengths less than one the
+series converges \emph{above} its critical exponent and diverges
+\emph{below} it.
+
+Put $r=(1-\lambda)/2\in(0,1/2)$. At stage $k\ge1$, exactly $2^{k-1}$
+gaps of length $\lambda r^{k-1}$ are removed. Therefore, for $s\ge0$,
+\[
+ \sum_j |I_j|^s
+ =\lambda^s\sum_{k=1}^{\infty}(2r^s)^{k-1}
+ =\frac{\lambda^s}{1-2r^s}\quad\hbox{if }2r^s<1,
+\]
+and the series diverges if $2r^s\ge1$. Its critical exponent is
+\[
+ \boxed{s_0=\frac{\log2}{-\log r}
+ =\frac{\log2}{\log(2/(1-\lambda))}.}
+\]
+In this example it also diverges at $s=s_0$.
+
+For comparison with the geometric dimensions, the $2^k$ remaining
+intervals of length $r^k$ give upper bounds $s_0$ for Hausdorff and
+box dimension. Give every level-$k$ interval mass $2^{-k}$.
+If $r^k\le\rho<r^{k-1}$, an interval of length $\rho$ meets at most
+$2+\rho/r^k\le2+1/r$ of these mutually disjoint level-$k$ intervals.
+Its mass is at most $(2+1/r)2^{-k}\le(2+1/r)\rho^{s_0}$.
+Summing this estimate over covers proves
+$\mathcal H^{s_0}(F)>0$, so $\dim_H F\ge s_0$. Since Hausdorff dimension
+is at most lower box dimension, both box dimensions also equal $s_0$.
+Thus the corrected removed-interval exponent agrees with all three.
+
+\exercise{3.17}{Dimension prints and a non-convex example}
+Write $a(U)\ge b(U)$ for the long and short side lengths of a covering
+rectangle, and use the book's cost $a(U)^s b(U)^t$.
+
+\smallhead{Monotonicity and countable stability}
+If $F_1\subset F_2$, every rectangle cover of $F_2$ covers $F_1$, so
+$\mathcal H^{s,t}(F_1)\le\mathcal H^{s,t}(F_2)$. This proves (3.34).
+For (3.35), monotonicity gives
+$\bigcup_i\operatorname{print}F_i\subset
+\operatorname{print}(\bigcup_iF_i)$.
+Conversely, if $(s,t)$ is in none of the individual prints, each
+$\mathcal H^{s,t}(F_i)$ is zero. For every $\delta,\varepsilon>0$,
+choose a rectangle $\delta$-cover of $F_i$ with cost less than
+$\varepsilon2^{-i}$. Their union covers $\bigcup_iF_i$ with cost less
+than $\varepsilon$. It follows that
+$\mathcal H^{s,t}(\bigcup_iF_i)=0$, proving the reverse inclusion.
+
+\smallhead{The implication in (3.36)}
+Assume $s'+t'\le s+t$ and $t'\le t$, with all four exponents nonnegative.
+For $0<b\le a\le\delta\le1$,
+\[
+ \frac{a^{s'}b^{t'}}{a^s b^t}
+ =a^{s'+t'-s-t}(b/a)^{t'-t}\ge1.
+\]
+Thus every rectangle cover has at least as large a cost for $(s',t')$
+as for $(s,t)$. Degenerate rectangles obey the same inequality by
+limits, with $0^0=1$. Taking infima and then limits gives
+$\mathcal H^{s',t'}(F)\ge\mathcal H^{s,t}(F)$, which proves (3.36).
+
+\smallhead{An explicit non-convex print}
+Let $K\subset[0,1]$ be the two-branch Cantor set with contraction ratio
+$1/16$, let $E=(3+K)\times[0,1]$, and let $S$ be the unit circle.
+Put $F=E\cup S$. We will show that
+\[
+ A=(0,\tfrac12),\quad B=(\tfrac54,0)
+ \quad\hbox{belong to }\operatorname{print}F,
+ \qquad
+ P=(\tfrac12,\tfrac3{10})=\tfrac35A+\tfrac25B
+ \quad\hbox{does not}.
+\]
+This proves non-convexity without requiring the entire print to be computed.
+\begin{center}
+\begin{tikzpicture}[x=4.2cm,y=5.4cm]
+ \draw[->,ink] (-.05,0)--(1.43,0) node[right] {$s$};
+ \draw[->,ink] (0,-.04)--(0,.61) node[above] {$t$};
+ \draw[gray,dashed] (0,.5)--(1.25,0);
+ \fill[teal] (0,.5) circle (1.5pt);
+ \node[above right,align=left,font=\small] at (0,.5) {$A=(0,1/2)$\\$A\in\operatorname{print}F$};
+ \fill[teal] (1.25,0) circle (1.5pt);
+ \node[below,align=center,font=\small] at (1.25,0) {$B=(5/4,0)$\\$B\in\operatorname{print}F$};
+ \draw[gold,thick,fill=white] (.5,.3) circle (2pt);
+ \node[right,align=left,font=\small,text=gold] at (.53,.3) {$P=(1/2,3/10)$\\$P\notin\operatorname{print}F$};
+ \node[below left,font=\small] at (0,0) {$0$};
+\end{tikzpicture}
+\par\small Three certified points; no claim about the entire print is depicted.
+\end{center}
+
+
+First, normalized arc length $\sigma$ on $S$ satisfies
+\[
+ \sigma(S\cap U)\le C\sqrt{b(U)}
+\]
+for every sufficiently small rectangle $U$. Indeed, $U$ lies in a strip
+of width $b(U)$; rotating this strip reduces the estimate to the length
+of the part of the circle in $c\le x\le c+b$. This length is bounded by
+$2\int_{[c,c+b]\cap[-1,1]}(1-x^2)^{-1/2}\,dx\le C\sqrt b$,
+using the integrable square-root singularities at $\pm1$.
+Summing over any cover proves $\mathcal H^{0,1/2}(S)>0$, so $A$ belongs
+to the print.
+
+Next, the equal-weight Cantor probability $\mu$ on $K$ satisfies
+$\mu(I)\le C|I|^{1/4}$ for intervals of length at most one, by the
+level-interval argument in Exercise~\exlink{3.16} with $r=1/16$.
+Its translated product with length measure on $[0,1]$ is a probability
+$\nu$ on $E$. The coordinate projections of a rectangle with long side
+$a$ have length at most $\sqrt2a$, so
+$\nu(U)\le C a^{5/4}$. Summing over covers proves
+$\mathcal H^{5/4,0}(E)>0$, and hence $B$ also belongs to the print.
+
+To exclude $P$ from the circle's print, cover $S$ by $O(h^{-1})$ short
+arcs, each contained in a tangent rectangle with side lengths at most
+$C h$ and $C h^2$. The total cost at $P$ is at most
+\[
+ C h^{-1}h^{1/2}(h^2)^{3/10}=C h^{1/10}\longrightarrow0.
+\]
+The rectangles have diameters tending to zero, so
+$\mathcal H^{1/2,3/10}(S)=0$.
+
+For $E$, fix a small $\delta>0$ and cover the vertical interval $[0,1]$
+by $O(\delta^{-1})$ intervals of length $\delta/2$. Cover $K$ by its
+$2^k$ basic intervals of length $\epsilon=16^{-k}$, choosing $k$ large
+enough that $\epsilon<\delta/2$. The product rectangles have diameter
+less than $\delta$, long side $\delta/2$ and short side $\epsilon$.
+Their total cost at $P$ is at most
+\[
+ C\delta^{-1}2^k\delta^{1/2}\epsilon^{3/10}
+ =C\delta^{-1/2}\epsilon^{3/10-1/4}
+ =C\delta^{-1/2}\epsilon^{1/20}\longrightarrow0.
+\]
+Consequently $\mathcal H^{1/2,3/10}_\delta(E)=0$ for every $\delta>0$,
+and $P$ is not in $\operatorname{print}E$.
+Countable stability now excludes $P$ from $\operatorname{print}F$,
+completing the example.

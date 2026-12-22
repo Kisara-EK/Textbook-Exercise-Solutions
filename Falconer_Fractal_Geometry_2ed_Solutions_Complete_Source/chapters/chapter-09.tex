@@ -1,0 +1,687 @@
+\chapterstart{9}{Iterated function systems}
+\exercise{9.1}{The Hausdorff distance is a metric}
+For nonempty compact sets $A,B\subset D$, write
+\[
+ h(A,B)=\max_{a\in A}\operatorname{dist}(a,B),\qquad
+ d(A,B)=\max\{h(A,B),h(B,A)\}.
+\]
+The maximum exists because the distance to a fixed nonempty set is a
+continuous function. Compactness also makes these numbers finite.
+The second expression is exactly the definition in the book: the two
+neighbourhood inclusions hold precisely when both directed distances
+are at most the neighbourhood radius.
+
+Clearly $d(A,B)\ge0$ and $d(A,B)=d(B,A)$. If $d(A,B)=0$, every
+point of $A$ has distance zero from the closed set $B$, so $A\subset B$;
+similarly $B\subset A$. Conversely, $d(A,A)=0$.
+For $a\in A$, choose $c\in C$ nearest to $a$, and then $b\in B$
+nearest to $c$. The triangle inequality in the ambient space gives
+\[
+ \operatorname{dist}(a,B)\le |a-c|+|c-b|
+ \le d(A,C)+d(C,B).
+\]
+Taking the maximum over $a$, and then repeating with $A$ and $B$
+interchanged, proves
+\[
+ d(A,B)\le d(A,C)+d(C,B).
+\]
+Thus $d$ satisfies all the metric axioms on the nonempty compact subsets.
+
+\exercise{9.2}{Infinitely many two-map systems for an interval}
+The familiar choice is $S_1(x)=x/2$ and $S_2(x)=x/2+1/2$.
+More generally, for every $t\in(0,1)$ take
+\[
+ S_{1,t}(x)=tx,\qquad S_{2,t}(x)=(1-t)x+t.
+\]
+These are contracting similarities, with images of $[0,1]$ equal to
+$[0,t]$ and $[t,1]$. Therefore
+\[
+ [0,1]=S_{1,t}([0,1])\cup S_{2,t}([0,1]).
+\]
+The uniqueness theorem for compact attractors identifies $[0,1]$
+as the attractor. Distinct values of $t$ give infinitely many such pairs.
+
+\exercise{9.3}{Three-map and four-map descriptions of the Cantor set}
+Let $C$ be the middle-third Cantor set, and put
+$L(x)=x/3$ and $R(x)=x/3+2/3$. Then $C=L(C)\cup R(C)$.
+Applying this identity inside both pieces shows that the four maps
+\[
+ x\longmapsto\frac{x}{9},\qquad
+ x\longmapsto\frac{x}{9}+\frac29,\qquad
+ x\longmapsto\frac{x}{9}+\frac23,\qquad
+ x\longmapsto\frac{x}{9}+\frac89
+\]
+have attractor $C$. They are $L\circ L,L\circ R,R\circ L,R\circ R$.
+Their dimension equation is $4\cdot9^{-s}=1$, with solution
+$s=\log2/\log3$.
+
+Alternatively, refine only the right-hand piece. The three maps
+\[
+ L(x)=\frac x3,\qquad (R\circ L)(x)=\frac x9+\frac23,
+ \qquad (R\circ R)(x)=\frac x9+\frac89
+\]
+also leave $C$ invariant, so their unique compact attractor is $C$.
+Now the equation is
+\[
+ 3^{-s}+2\cdot9^{-s}=1.
+\]
+At $s=\log2/\log3$ its left side is $1/2+2(1/4)=1$.
+In both systems the left side is strictly decreasing from a value
+larger than one to zero, so the displayed solution is unique.
+The open set $(0,1)$ also verifies the open set condition in either case.
+
+\exercise{9.4}{The Koch curve: matrices and an open set}
+Write $z=\binom{x}{y}$ and let $I_2$ be the identity matrix.
+With initial segment from $(0,0)$ to $(1,0)$ and the first triangular
+bump pointing upwards, the four maps are
+\[
+\begin{aligned}
+ S_1(z)&=\frac13 I_2z,\\
+ S_2(z)&=\frac16\begin{pmatrix}1&-\sqrt3\\ \sqrt3&1\end{pmatrix}z
+          +\binom{1/3}{0},\\
+ S_3(z)&=\frac16\begin{pmatrix}1&\sqrt3\\ -\sqrt3&1\end{pmatrix}z
+          +\binom{1/2}{\sqrt3/6},\\
+ S_4(z)&=\frac13 I_2z+\binom{2/3}{0}.
+\end{aligned}
+\]
+Every contraction ratio is $1/3$. Iterating these maps on the initial
+segment gives exactly the successive Koch polygonal curves.
+Their Hausdorff limit is the unique compact attractor.
+
+For a concrete open set, take the interior $U$ of the triangle with
+vertices
+\[
+ (0,0),\qquad (1,0),\qquad (1/2,\sqrt3/6).
+\]
+Each image of this closed triangle lies in the triangle, as is seen by
+checking its three vertices. For example, the vertices of the second
+image are $(1/3,0)$, $(1/2,\sqrt3/6)$ and $(1/3,\sqrt3/9)$;
+the third image is its reflection about $x=1/2$.
+The interiors of the four image triangles lie respectively in
+\[
+ 0<x<\frac13,\quad \frac13<x<\frac12,\quad
+ \frac12<x<\frac23,\quad \frac23<x<1.
+\]
+They are pairwise disjoint and are contained in $U$, proving the
+open set condition. Theorem~9.3 therefore gives
+\[
+ \boxed{\dim_H F=\dim_{\mathrm B}F=\frac{\log4}{\log3},}
+\]
+since $4(1/3)^s=1$.
+
+\exercise{9.5}{Four corner pieces and one central piece}
+Normalize the starting square in Figure~0.5 to $[0,1]^2$.
+The five maps, in vector notation, are
+\[
+ S_0(z)=\frac12z+\binom{1/4}{1/4},\qquad
+ S_{ij}(z)=\frac14z+\binom{3i/4}{3j/4}
+ \quad(i,j\in\{0,1\}).
+\]
+They give the central square of side $1/2$ and the four corner squares
+of side $1/4$. Their iterates reproduce the displayed construction.
+The open square $U=(0,1)^2$ verifies the open set condition: the five
+open image squares are pairwise disjoint and contained in $U$.
+(The corresponding closed squares touch only at corner points.)
+Consequently both Hausdorff and box dimensions equal the unique $s$
+with
+\[
+ 4\left(\frac14\right)^s+\left(\frac12\right)^s=1.
+\]
+Writing $a=2^{-s}$ gives $4a^2+a=1$, so an explicit value is
+\[
+ \boxed{\dim_H F=\dim_{\mathrm B}F
+ =\frac{\log((1+\sqrt{17})/2)}{\log2}.}
+\]
+
+\exercise{9.6}{The T-shaped generator}
+Place the top of the T along $[0,1]\times\{0\}$ and its stem from
+$(1/2,0)$ to $(1/2,-1/4)$. One consistent choice of the three
+similarities implementing this generator is
+\[
+ S_1(x,y)=\left(\frac x2,\frac y2\right),\qquad
+ S_2(x,y)=\left(\frac x2+\frac12,\frac y2\right),\qquad
+ S_3(x,y)=\left(\frac12+\frac y4,-\frac x4\right).
+\]
+Thus $S_3$ rotates clockwise through a right angle and scales by $1/4$.
+Starting with the horizontal segment $E_0$, let
+$E_{k+1}=S_1(E_k)\cup S_2(E_k)\cup S_3(E_k)$.
+The first stages are shown below; at subsequent stages each segment
+is replaced by the appropriately scaled and rotated T.
+
+\begin{center}
+\begin{tikzpicture}[x=3cm,y=3cm,line width=.45pt,draw=teal]
+\begin{scope}[xshift=0.0cm]
+\draw (0,0) -- (1,0);
+\node[ink] at (.5,-.4) {$E_0$};
+\end{scope}
+\begin{scope}[xshift=3.8cm]
+\draw (0,0) -- ({1/2},0);
+\draw ({1/2},0) -- (1,0);
+\draw ({1/2},0) -- ({1/2},{-1/4});
+\node[ink] at (.5,-.4) {$E_1$};
+\end{scope}
+\begin{scope}[xshift=7.6cm]
+\draw (0,0) -- ({1/4},0);
+\draw ({1/4},0) -- ({1/2},0);
+\draw ({1/4},0) -- ({1/4},{-1/8});
+\draw ({1/2},0) -- ({3/4},0);
+\draw ({3/4},0) -- (1,0);
+\draw ({3/4},0) -- ({3/4},{-1/8});
+\draw ({1/2},0) -- ({1/2},{-1/8});
+\draw ({1/2},{-1/8}) -- ({1/2},{-1/4});
+\draw ({1/2},{-1/8}) -- ({7/16},{-1/8});
+\node[ink] at (.5,-.4) {$E_2$};
+\end{scope}
+\begin{scope}[xshift=11.4cm]
+\draw (0,0) -- ({1/8},0);
+\draw ({1/8},0) -- ({1/4},0);
+\draw ({1/8},0) -- ({1/8},{-1/16});
+\draw ({1/4},0) -- ({3/8},0);
+\draw ({3/8},0) -- ({1/2},0);
+\draw ({3/8},0) -- ({3/8},{-1/16});
+\draw ({1/4},0) -- ({1/4},{-1/16});
+\draw ({1/4},{-1/16}) -- ({1/4},{-1/8});
+\draw ({1/4},{-1/16}) -- ({7/32},{-1/16});
+\draw ({1/2},0) -- ({5/8},0);
+\draw ({5/8},0) -- ({3/4},0);
+\draw ({5/8},0) -- ({5/8},{-1/16});
+\draw ({3/4},0) -- ({7/8},0);
+\draw ({7/8},0) -- (1,0);
+\draw ({7/8},0) -- ({7/8},{-1/16});
+\draw ({3/4},0) -- ({3/4},{-1/16});
+\draw ({3/4},{-1/16}) -- ({3/4},{-1/8});
+\draw ({3/4},{-1/16}) -- ({23/32},{-1/16});
+\draw ({1/2},0) -- ({1/2},{-1/16});
+\draw ({1/2},{-1/16}) -- ({1/2},{-1/8});
+\draw ({1/2},{-1/16}) -- ({15/32},{-1/16});
+\draw ({1/2},{-1/8}) -- ({1/2},{-3/16});
+\draw ({1/2},{-3/16}) -- ({1/2},{-1/4});
+\draw ({1/2},{-3/16}) -- ({15/32},{-3/16});
+\draw ({1/2},{-1/8}) -- ({15/32},{-1/8});
+\draw ({15/32},{-1/8}) -- ({7/16},{-1/8});
+\draw ({15/32},{-1/8}) -- ({15/32},{-7/64});
+\node[ink] at (.5,-.4) {$E_3$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+To check separation, let $U$ be the interior of the triangle with
+vertices $(0,0),(1,0),(1/2,-1/2)$. The three closed image triangles
+are contained in the original one. The first two open images lie in
+$x<1/2$ and $x>1/2$, respectively. The third has vertices
+\[
+ (1/2,0),\qquad (1/2,-1/4),\qquad (3/8,-1/8),
+\]
+so its interior lies in $x<1/2$ and below the line $y=x-1/2$.
+The first open image lies above that line. This proves that the
+three open images are pairwise disjoint, and establishes the open
+set condition.
+
+Theorem~9.3 now gives a common Hausdorff and box dimension $s$ with
+\[
+ 2\left(\frac12\right)^s+\left(\frac14\right)^s=1.
+\]
+Putting $a=2^{-s}$, the positive root of $a^2+2a=1$ is
+$a=\sqrt2-1$. Therefore
+\[
+ \boxed{\dim_H F=\dim_{\mathrm B}F
+ =\frac{\log(1+\sqrt2)}{\log2}.}
+\]
+
+\exercise{9.7}{A Cantor set with two different contraction ratios}
+Take
+\[
+ S_1(x)=\frac{x}{4},\qquad S_2(x)=\frac{x}{2}+\frac12.
+\]
+Their images of $[0,1]$ are precisely the two intervals retained at
+the first stage. Iteration therefore gives the required compact set
+$F$, and uniqueness of the compact invariant set identifies it as the
+attractor. The open interval $(0,1)$ satisfies the open set condition,
+since its two images are $(0,1/4)$ and $(1/2,1)$.
+By Theorem~9.3, both dimensions equal the unique $s>0$ satisfying
+\[
+ 4^{-s}+2^{-s}=1.
+\]
+Writing $u=2^{-s}$ gives $u^2+u=1$, so
+\[
+ \boxed{\dim_H F=\dim_{\mathrm B}F
+ =\frac{\log((1+\sqrt5)/2)}{\log2}.}
+\]
+
+\exercise{9.8}{Three two-map attractors on the line}
+\smallhead{(i) Ratios one quarter}
+The attractor is the middle-half Cantor set
+\[
+ F=\left\{\sum_{k=1}^{\infty}\frac{a_k}{4^k}:
+                    a_k\in\{0,3\}\right\}.
+\]
+The first digit selects the left or right quarter, so this set is
+invariant under the two maps. It is nonempty and compact, and hence
+is their unique attractor. Its Hausdorff and box dimensions are
+$\log2/\log4=1/2$.
+
+\smallhead{(ii) Ratios one half}
+Here $S_1([0,1])=[0,1/2]$ and $S_2([0,1])=[1/2,1]$.
+Their union is $[0,1]$, so uniqueness gives $F=[0,1]$.
+
+\smallhead{(iii) Ratios two thirds}
+Now the images are $[0,2/3]$ and $[1/3,1]$. They overlap but still
+cover $[0,1]$, which is again the unique attractor. Its Hausdorff and
+box dimensions are one, as in part~(ii). In particular, the formal
+similarity dimension $\log2/\log(3/2)>1$ in part~(iii) is not the
+dimension of the attractor; the open set condition fails there.
+
+\exercise{9.9}{Selecting squares from a square grid}
+Take $p\ge2$ and $1\le m\le p^2$, so the square maps have genuine
+contraction ratio $1/p$ and at least one square is selected.
+For $V=(0,1)^2$, each $S_i(V)$ is the interior of its selected grid
+square. These interiors are pairwise disjoint and contained in $V$.
+This remains true if a map includes a symmetry of the square.
+The open set condition holds, and Theorem~9.3 gives
+\[
+ m p^{-s}=1,\qquad
+ \boxed{\dim_H F=\dim_{\mathrm B}F=\frac{\log m}{\log p}.}
+\]
+For the single-map extension $m=1$, the attractor is its fixed point
+and the same formula gives zero. The choice $p=1$ would not define
+contracting similarities and is excluded by the IFS hypothesis.
+
+\exercise{9.10}{Sharper estimates from second iterates}
+On $[0,1]$ the two maps have derivative magnitudes
+$2/(2+x)^2$, so they are contractions. Their first images are
+$[0,1/3]$ and $[2/3,1]$, which are disjoint. Using only the common
+first-level lower Lipschitz constant $2/9$ gives too weak an estimate;
+instead, use the four second iterates. They have the same attractor:
+\[
+\begin{array}{c|c|c}
+ \text{map}&\text{formula}&\text{absolute derivative}\\ \hline
+ S_1\circ S_1&x/(4+3x)&4/(4+3x)^2\\
+ S_2\circ S_1&2(2+x)/(4+3x)&4/(4+3x)^2\\
+ S_1\circ S_2&1/(3+x)&1/(3+x)^2\\
+ S_2\circ S_2&(2+x)/(3+x)&1/(3+x)^2
+\end{array}
+\]
+The mean value theorem supplies lower constants $4/49,4/49,1/16,1/16$
+and upper constants $1/4,1/4,1/9,1/9$. The four second-level images
+are pairwise disjoint: different first maps give disjoint images,
+and within a first-map image injectivity preserves the separation of
+the two first-level intervals.
+
+Let $s_-$ and $s_+$ be the unique positive roots of
+\[
+ 2(4/49)^{s_-}+2(1/16)^{s_-}=1,
+ \qquad
+ 2(1/4)^{s_+}+2(1/9)^{s_+}=1.
+\]
+Propositions~9.7 and~9.6, respectively, give
+\[
+ s_-\le\dim_H F\le\overline{\dim}_{\mathrm B}F\le s_+.
+\]
+Both defining sums decrease strictly with the exponent. At exponent
+$0.52$, the first sum is greater than $1.0165$; at exponent $0.81$,
+the second sum is less than $0.9881$. Thus $s_->0.52$ and $s_+<0.81$,
+and the requested strict bounds follow:
+\[
+ \boxed{0.52<\dim_H F<0.81.}
+\]
+For reference, $s_-\approx0.526234$ and $s_+\approx0.802762$.
+
+\exercise{9.11}{Uniform density bounds for self-similar sets}
+Let $s$ be the similarity dimension, let
+$h=\mathcal H^s(F)\in(0,\infty)$, and put
+\[
+ a=\min_i c_i>0,\qquad D=\diam F.
+\]
+We treat the nondegenerate case $s>0$, so $D>0$.
+For a word $w=(i_1,\ldots,i_k)$ write
+$S_w=S_{i_1}\circ\cdots\circ S_{i_k}$ and
+$c_w=c_{i_1}\cdots c_{i_k}$. Similarity invariance gives
+$\mathcal H^s(S_w(F))=h c_w^s$.
+
+\smallhead{A uniform lower bound}
+Fix $x\in F$ and choose an address for $x$. For $0<r<D$, stop this
+address at the first word $w$ for which $c_wD\le r$. Then
+\[
+ \frac{ar}{D}<c_w\le\frac rD.
+\]
+The set $S_w(F)$ contains $x$ and has diameter at most $r$, so lies
+in $B(x,r)$. Consequently
+\[
+ \mathcal H^s(F\cap B(x,r))\ge h c_w^s
+ \ge h\left(\frac{ar}{D}\right)^s.
+\]
+
+\smallhead{A uniform upper bound}
+Let $V$ be a bounded open set satisfying the open set condition.
+Choose $b>0$ and $B>0$ so that $V$ contains a ball of radius $b$
+and is contained in one of radius $B$.
+For $0<r<1$, let $\mathcal W_r$ consist of the words stopped the
+first time $c_w\le r$, so $ar<c_w\le r$.
+The sets $S_w(V)$, $w\in\mathcal W_r$, are pairwise disjoint.
+Each contains a ball of radius $abr$ and is contained in a ball of
+radius $Br$. Moreover,
+\[
+ F\subset\overline V,\qquad S_w(F)\subset\overline{S_w(V)}.
+\]
+For example, the first inclusion follows by taking the limit of
+$S_{i_1}\circ\cdots\circ S_{i_k}(v)$ for an address of a point of
+$F$ and a fixed $v\in V$.
+Lemma~9.2 shows that any ball of radius $r$ meets at most
+\[
+ M=(1+2B)^n(ab)^{-n}
+\]
+of the closures $\overline{S_w(V)}$. The corresponding cylinder
+sets cover $F\cap B(x,r)$, and hence
+\[
+ \mathcal H^s(F\cap B(x,r))
+ \le\sum_{\substack{w\in\mathcal W_r\\S_w(F)\cap B(x,r)\ne\varnothing}}
+         h c_w^s
+ \le Mh r^s.
+\]
+For every $x\in F$ and all sufficiently small $r$, therefore,
+\[
+ h\left(\frac aD\right)^s r^s
+ \le\mathcal H^s(F\cap B(x,r))\le Mh r^s.
+\]
+Dividing by $(2r)^s$ and taking lower and upper limits proves
+\[
+ \boxed{0<\frac{ha^s}{(2D)^s}
+ \le\underline D^s(F,x)\le\overline D^s(F,x)
+ \le\frac{Mh}{2^s}<\infty\qquad(x\in F).}
+\]
+If single-map systems are allowed, their attractor is a singleton
+and $s=0$; both densities are then exactly one, so the conclusion
+also holds in that extension.
+
+\exercise{9.12}{Local dimensions and packing dimension of an attractor}
+Let $V$ be open and meet $F$, and choose $x\in F\cap V$.
+Write $c=\max_i\operatorname{Lip}(S_i)<1$.
+For any address of $x$, the cylinder sets $S_{i_1}\circ\cdots\circ
+S_{i_k}(F)$ contain $x$ and have diameters at most $c^k\diam F$.
+Since $V$ is open, some such cylinder $S_w(F)$ lies in $V$.
+Every finite composition $S_w$ is bi-Lipschitz. Thus, for each of
+$\dim_H$, $\underline{\dim}_{\mathrm B}$ and
+$\overline{\dim}_{\mathrm B}$, denoted temporarily by $\mathfrak d$,
+\[
+ \mathfrak d(F)=\mathfrak d(S_w(F))
+ \le\mathfrak d(F\cap V)\le\mathfrak d(F).
+\]
+This proves all three local dimension identities, without requiring
+the three different dimensions to agree with one another.
+
+The compact set $F$ consequently has the same upper box dimension
+in every nonempty relatively open subset. Corollary~3.9 applies and gives
+\[
+ \boxed{\dim_{\mathrm P}F=\overline{\dim}_{\mathrm B}F.}
+\]
+Here the upper bar is essential; this conclusion alone does not assert
+existence of a common box dimension.
+For completeness, the Baire-category step behind the corollary is
+short. If $F\subset\bigcup_j A_j$, replace $A_j$ by $A_j\cap F$.
+The closed subsets $\overline{A_j}$ cover the compact space $F$,
+so some $\overline{A_j}$ contains a nonempty relatively open subset
+$F\cap V$. Closure preserves upper box dimension. The local identity
+therefore gives
+$\overline{\dim}_{\mathrm B}A_j\ge\overline{\dim}_{\mathrm B}F$.
+Taking the infimum over countable covers in the modified-box
+characterization of packing dimension proves the displayed equality.
+
+\exercise{9.13}{Carpets with equal numbers of rectangles per active column}
+Assume $2\le p<q$, and let $k\ge1$ be the number of active columns.
+In each active column exactly $N$ row indices are retained, with
+$1<N<q$. Put
+\[
+ d_x=\frac{\log k}{\log p},\qquad d_y=\frac{\log N}{\log q}.
+\]
+We prove directly that both Hausdorff and box dimensions are $d_x+d_y$.
+
+The horizontal projection is the base-$p$ Cantor set with the $k$
+allowed column digits; it has dimension $d_x$.
+If $k\ge2$, remove its countable set of base-$p$ endpoints. Each
+remaining $x$ has a unique column sequence, and its vertical section
+has exactly $N$ possible base-$q$ digits at each position (the allowed
+digits may depend on the column at that position).
+Give each allowed digit conditional probability $1/N$.
+The resulting probability has mass $N^{-j}$ on each length-$j$
+prefix event and has no atoms. If
+$q^{-(j+1)}\le|I|<q^{-j}$, an interval $I$ meets at most two
+level-$j$ grid intervals in positive mass, so
+\[
+ \mu_x(I)\le2N^{-j}\le2N|I|^{d_y}.
+\]
+The mass distribution principle gives section dimension at least
+$d_y$, and the $N^j$ level-$j$ intervals give the reverse inequality.
+Corollary~7.12 now implies $\dim_H F\ge d_x+d_y$, since removing
+the countable exceptional parameters does not change $d_x>0$.
+If $k=1$, the set is a vertical translate and scale of the base-$q$
+Cantor set with $N$ digits, giving the same lower bound $d_y$ directly.
+
+For an upper bound, fix $j$ and put
+$\ell=\lceil j\log q/\log p\rceil$.
+Specify the first $\ell$ column digits and the first $j$ row digits.
+There are $k^\ell N^j$ such compatible choices, and they cover $F$
+by rectangles of width $p^{-\ell}\le q^{-j}$ and height $q^{-j}$.
+Thus
+\[
+ N_{\sqrt2\,q^{-j}}(F)\le k^\ell N^j
+ \le k q^{j(d_x+d_y)}.
+\]
+Monotonicity between consecutive powers of $q$ gives
+$\overline{\dim}_{\mathrm B}F\le d_x+d_y$.
+Combining the bounds proves
+\[
+ \boxed{\dim_H F=\dim_{\mathrm B}F
+       =\frac{\log k}{\log p}+\frac{\log N}{\log q}.}
+\]
+In case~(a), $k=p$, giving $1+\log N/\log q$.
+In case~(b), $k$ is the number of nonzero $N_j$.
+In both cases this agrees with the displayed Hausdorff formula in
+Example~9.11, because
+\[
+ \frac{\log\bigl(\sum_{j=1}^{p}N_j^{\log p/\log q}\bigr)}{\log p}
+ =\frac{\log(kN^{\log p/\log q})}{\log p}
+ =\frac{\log k}{\log p}+\frac{\log N}{\log q}.
+\]
+The nonempty-construction condition excludes $k=0$.
+The formula involving $\log p$ presupposes $p>1$: if the geometric
+construction is extended to $p=1$, its nonempty uniform-column case
+is $[0,1]$ times a base-$q$ Cantor set and has dimension
+$1+\log N/\log q$ instead. In that case the horizontal map is not
+a strict contraction, and the printed quotient with $\log p$ is undefined.
+
+\exercise{9.14}{The nonuniform carpet in Figure 9.11}
+Reading the first-stage diagram as a $3\times6$ grid, the retained
+cells, listed from the top row to the bottom row, are
+\[
+ \begin{pmatrix}
+ 1&0&1\\
+ 1&0&0\\
+ 0&1&1\\
+ 1&0&0\\
+ 0&0&0\\
+ 1&0&1
+ \end{pmatrix}.
+\]
+Thus $p=3$, $q=6$, all three columns are active, and their counts
+are $(N_1,N_2,N_3)=(4,1,3)$, with eight rectangles in total.
+Let $\beta=\log3/\log6$. Example~9.11 gives
+\[
+ \boxed{\dim_H F=\frac{\log(4^\beta+1+3^\beta)}{\log3}
+                  \approx1.518177,}
+\]
+whereas
+\[
+ \boxed{\dim_{\mathrm B}F
+ =1+\frac{\log(8/3)}{\log6}\approx1.547411.}
+\]
+These dimensions differ strictly. Indeed, $0<\beta<1$ and the three
+column counts are unequal, so strict concavity gives
+\[
+ \frac{4^\beta+1+3^\beta}{3}<\left(\frac83\right)^\beta.
+\]
+Taking logarithms and dividing by $\log3$ proves
+$\dim_H F<\dim_{\mathrm B}F$ and explains why the nonuniform
+column populations matter.
+
+\exercise{9.15}{A program for a prescribed self-similar generator}
+Use the \texttt{generator} command of the accompanying
+\texttt{programs4/ifs\_draw.py}. The source package includes instructions,
+input files and SVG examples; only Python's standard library is required.
+
+Represent the initial segment by $[0,1]\subset\C$. A generator is a finite
+list of oriented segments $[a_i,b_i]$, with
+$0<|b_i-a_i|<1$. It defines the similarities
+\[
+ S_i(z)=a_i+(b_i-a_i)z.
+\]
+To replace an oriented segment $[p,q]$ by the generator, send every
+generator endpoint $z$ to $p+(q-p)z$. The essential loop is:
+\begin{verbatim}
+segments = [(0j, 1+0j)]
+for level in range(depth):
+    segments = [(p+(q-p)*a, p+(q-p)*b)
+                for p, q in segments
+                for a, b in generator]
+\end{verbatim}
+The implementation validates the segment lengths and count, uses real
+coordinate pairs, and writes SVG. Its default is the Koch generator;
+the JSON example gives the T in Exercise~\exlink{9.6}.
+
+\smallhead{Why these finite pictures converge}
+Let $E_k$ be the union of the stage-$k$ segments. The construction lists
+all compositions of $k$ of the similarities applied to $[0,1]$, so
+$E_k=\mathcal S^k([0,1])$, where
+$\mathcal S(A)=\bigcup_iS_i(A)$.
+If $c=\max_i|b_i-a_i|<1$, the Hausdorff contraction estimate gives
+\[
+ d_H(E_k,F)\le c^k d_H([0,1],F)\longrightarrow0.
+\]
+No open set condition is needed for this convergence. With $m$ generator
+segments the program draws $m^k$ segments, so increasing the depth has an
+exponential cost.
+
+For example, the command below draws stage five of the Koch construction:
+\begin{verbatim}
+python ifs_draw.py generator --depth 5 --out koch.svg
+\end{verbatim}
+The following are stages zero through three from the same algorithm.
+
+\begin{center}
+\begin{tikzpicture}[x=2.9cm,y=2.9cm]
+\begin{scope}[shift={(0.0,0)}]
+\draw[teal,line width=.45pt] (0.000000,0.000000)--(1.000000,0.000000);
+\node[below,font=\small] at (.5,-.06) {$k=0$};
+\end{scope}
+\begin{scope}[shift={(1.25,0)}]
+\draw[teal,line width=.45pt] (0.000000,0.000000)--(0.333333,0.000000) (0.333333,0.000000)--(0.500000,0.288675) (0.500000,0.288675)--(0.666667,0.000000) (0.666667,0.000000)--(1.000000,0.000000);
+\node[below,font=\small] at (.5,-.06) {$k=1$};
+\end{scope}
+\begin{scope}[shift={(2.5,0)}]
+\draw[teal,line width=.45pt] (0.000000,0.000000)--(0.111111,0.000000) (0.111111,0.000000)--(0.166667,0.096225) (0.166667,0.096225)--(0.222222,0.000000) (0.222222,0.000000)--(0.333333,0.000000) (0.333333,0.000000)--(0.388889,0.096225) (0.388889,0.096225)--(0.333333,0.192450) (0.333333,0.192450)--(0.444444,0.192450) (0.444444,0.192450)--(0.500000,0.288675) (0.500000,0.288675)--(0.555556,0.192450) (0.555556,0.192450)--(0.666667,0.192450) (0.666667,0.192450)--(0.611111,0.096225) (0.611111,0.096225)--(0.666667,0.000000) (0.666667,0.000000)--(0.777778,0.000000) (0.777778,0.000000)--(0.833333,0.096225) (0.833333,0.096225)--(0.888889,0.000000) (0.888889,0.000000)--(1.000000,0.000000);
+\node[below,font=\small] at (.5,-.06) {$k=2$};
+\end{scope}
+\begin{scope}[shift={(3.75,0)}]
+\draw[teal,line width=.45pt] (0.000000,0.000000)--(0.037037,0.000000) (0.037037,0.000000)--(0.055556,0.032075) (0.055556,0.032075)--(0.074074,0.000000) (0.074074,0.000000)--(0.111111,0.000000) (0.111111,0.000000)--(0.129630,0.032075) (0.129630,0.032075)--(0.111111,0.064150) (0.111111,0.064150)--(0.148148,0.064150) (0.148148,0.064150)--(0.166667,0.096225) (0.166667,0.096225)--(0.185185,0.064150) (0.185185,0.064150)--(0.222222,0.064150) (0.222222,0.064150)--(0.203704,0.032075) (0.203704,0.032075)--(0.222222,0.000000) (0.222222,0.000000)--(0.259259,0.000000) (0.259259,0.000000)--(0.277778,0.032075) (0.277778,0.032075)--(0.296296,0.000000) (0.296296,0.000000)--(0.333333,0.000000) (0.333333,0.000000)--(0.351852,0.032075) (0.351852,0.032075)--(0.333333,0.064150) (0.333333,0.064150)--(0.370370,0.064150) (0.370370,0.064150)--(0.388889,0.096225) (0.388889,0.096225)--(0.370370,0.128300) (0.370370,0.128300)--(0.333333,0.128300) (0.333333,0.128300)--(0.351852,0.160375) (0.351852,0.160375)--(0.333333,0.192450) (0.333333,0.192450)--(0.370370,0.192450) (0.370370,0.192450)--(0.388889,0.224525) (0.388889,0.224525)--(0.407407,0.192450) (0.407407,0.192450)--(0.444444,0.192450) (0.444444,0.192450)--(0.462963,0.224525) (0.462963,0.224525)--(0.444444,0.256600) (0.444444,0.256600)--(0.481481,0.256600) (0.481481,0.256600)--(0.500000,0.288675) (0.500000,0.288675)--(0.518519,0.256600) (0.518519,0.256600)--(0.555556,0.256600) (0.555556,0.256600)--(0.537037,0.224525) (0.537037,0.224525)--(0.555556,0.192450) (0.555556,0.192450)--(0.592593,0.192450) (0.592593,0.192450)--(0.611111,0.224525) (0.611111,0.224525)--(0.629630,0.192450) (0.629630,0.192450)--(0.666667,0.192450) (0.666667,0.192450)--(0.648148,0.160375) (0.648148,0.160375)--(0.666667,0.128300) (0.666667,0.128300)--(0.629630,0.128300) (0.629630,0.128300)--(0.611111,0.096225) (0.611111,0.096225)--(0.629630,0.064150) (0.629630,0.064150)--(0.666667,0.064150) (0.666667,0.064150)--(0.648148,0.032075) (0.648148,0.032075)--(0.666667,0.000000) (0.666667,0.000000)--(0.703704,0.000000) (0.703704,0.000000)--(0.722222,0.032075) (0.722222,0.032075)--(0.740741,0.000000) (0.740741,0.000000)--(0.777778,0.000000) (0.777778,0.000000)--(0.796296,0.032075) (0.796296,0.032075)--(0.777778,0.064150) (0.777778,0.064150)--(0.814815,0.064150) (0.814815,0.064150)--(0.833333,0.096225) (0.833333,0.096225)--(0.851852,0.064150) (0.851852,0.064150)--(0.888889,0.064150) (0.888889,0.064150)--(0.870370,0.032075) (0.870370,0.032075)--(0.888889,0.000000) (0.888889,0.000000)--(0.925926,0.000000) (0.925926,0.000000)--(0.944444,0.032075) (0.944444,0.032075)--(0.962963,0.000000) (0.962963,0.000000)--(1.000000,0.000000);
+\node[below,font=\small] at (.5,-.06) {$k=3$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\exercise{9.16}{Drawing general contractive iterated function systems}
+The \texttt{attractor} command of the same program accepts arbitrary
+strictly contractive affine maps specified by matrices and translations
+in JSON, or callable nonlinear maps through its Python interface.
+There are two implemented algorithms.
+
+\smallhead{Complete-word iteration}
+Starting from one point $z_0$ in a compact invariant region $D$, compute
+\[
+ P_0=\{z_0\},\qquad P_{k+1}=\bigcup_{i=1}^m S_i(P_k).
+\]
+The corresponding loop is simply
+\begin{verbatim}
+points = [start]
+for level in range(depth):
+    points = [S(p) for S in maps for p in points]
+\end{verbatim}
+If $\diam D=M$ and every contraction ratio is at most $c<1$, then
+\[
+ d_H(P_k,F)\le c^k d_H(\{z_0\},F)\le Mc^k.
+\]
+Thus this method gives a quantitative Hausdorff approximation with at
+most $m^k$ sample points. The program reports this bound when an invariant
+rectangle is specified. For custom affine input it checks the four
+corner inclusions and positive definiteness of $I-A^{\mathsf T}A$
+in rational arithmetic on the decimal JSON data. This certifies
+rectangle invariance and strict contraction for the specified maps.
+The numerical upper bound for the norm is rounded upwards internally.
+Displayed estimates are rounded and exclude orbit roundoff and display
+resolution.
+
+\smallhead{Random iteration}
+To avoid exponential growth, start at $z_0$ and repeatedly choose a map
+independently and uniformly, setting $z_{n+1}=S_{I_n}(z_n)$. Discard a
+specified burn-in and draw the following $N$ points. The random seed is
+an explicit option, with default $1729$.
+
+This method is justified as follows. First,
+\[
+ \operatorname{dist}(z_n,F)\le c^n\operatorname{dist}(z_0,F).
+\]
+For every finite word $w=(i_1,\ldots,i_k)$, disjoint blocks of independent
+choices have positive probability $m^{-k}$ of equalling its reversed
+word. Hence that block occurs infinitely often almost surely. At each
+such occurrence the endpoint lies in $S_{i_1}\circ\cdots\circ S_{i_k}(D)$,
+a set of diameter at most $Mc^k$ containing the corresponding piece of
+$F$. Intersecting the probability-one events for countably many words
+shows that every point of $F$ is an accumulation point of the orbit;
+the distance estimate excludes any other accumulation point. This is an
+almost-sure assertion about the infinite orbit, not a certificate of
+coverage for a finite sample. For an initial point outside $F$, enlarging
+a sample with a fixed burn-in retains its earliest outliers; their
+distance is bounded by $Mc^B$ after burn-in $B$.
+
+\smallhead{Examples included in the program}
+The similarity examples are the Koch curve, the Sierpi\'nski gasket and
+the eight-square carpet. A genuinely affine example uses
+\[
+ S_{ij}(x,y)=\left(\frac{x+i}{3},\frac{y+j}{4}\right),
+ \quad (i,j)\in\{(0,0),(0,3),(1,1),(2,0),(2,1),(2,2)\}.
+\]
+These maps preserve $[0,1]^2$ and have Euclidean contraction ratio $1/3$.
+For a nonlinear example take the coordinate products of the maps from
+Exercise~\exlink{9.10}:
+\[
+ f_1(t)=\frac{t}{2+t},\qquad f_2(t)=\frac2{2+t},\qquad
+ T_{ij}(x,y)=(f_i(x),f_j(y)),\quad i,j\in\{1,2\}.
+\]
+They preserve $[0,1]^2$ and are $1/2$-Lipschitz there. If $K$ is the
+one-dimensional attractor, their attractor is exactly $K\times K$, by
+the invariant-set equation and uniqueness. This gives an explicit
+nonlinear experiment with checked analytic hypotheses.
+
+For an affine random sample, run
+\begin{verbatim}
+python ifs_draw.py attractor --example affine --points 40000
+\end{verbatim}
+Select \texttt{--example nonlinear --method tree --depth 7} for the
+nonlinear complete-word sample. The README gives full commands and
+custom-input formats. For new nonlinear callables, invariance and
+contraction must be proved analytically, not inferred from a sampled grid.
+
+\smallhead{Optional box-counting experiment and its limits}
+With \texttt{--counts}, the program records the number $M_k$ of occupied
+half-open grid squares of side $2^{-k}$, in the original coordinates,
+and the successive slopes
+\[
+ \frac{\log M_k-\log M_{k-1}}{\log2}.
+\]
+For the attractor itself, grid counts and ordinary covering counts are
+comparable up to fixed constants and scale changes. For a finite cloud,
+counts eventually saturate and the actual box dimension is zero.
+Use the exported CSV slopes only as intermediate-scale estimates;
+compare sample sizes, seeds and complete-word iterations to detect
+sampling effects. The program flags heavy saturation.
+
+The self-test checks generator geometry, an exact binary grid,
+invariant regions, repeatability, known counts and SVG validity.

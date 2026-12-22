@@ -1,0 +1,225 @@
+\chapterstart{18}{Physical applications}
+\exercise{18.1}{Counting occupied squares in a growing aggregate}
+Let $a$ be the lattice spacing and let $N_a(r)$ count occupied squares
+whose centres lie within radius $r$ of the seed. Interpret the physical
+dimension $s$ as a mass--radius scaling exponent. Increasing $r$ by a
+factor $\lambda$ should then multiply the typical count by $\lambda^s$.
+Thus the expected scaling law, in dimensionless units, is
+\[
+ N_a(r)\asymp (r/a)^s,\qquad a\ll r\lesssim R,
+\]
+where $R$ is the characteristic radius of the aggregate. The count
+saturates once the ball contains the whole deposit. If growth at the
+outer parts preserves this mass profile up to its characteristic
+radius $R_k$, the initial square and the $k$ added squares give
+$k+1\asymp (R_k/a)^s$. Consequently $R_k\asymp a(k+1)^{1/s}$.
+The mass profile and its persistence are modelling assumptions. A
+dimension computed from a limiting set alone does not determine the
+distribution of occupied squares about its seed.
+
+\exercise{18.2}{The radius of the copper deposit}
+Write $m'(t)=\kappa r(t)$ with $\kappa>0$. Assume $s>1$ and take the
+large-growth regime in which $m(t)\sim c r(t)^s$, with $c>0$. Then
+$r(t)m(t)^{-1/s}\longrightarrow c^{-1/s}$, so
+\[
+ \frac{d}{dt}m(t)^{(s-1)/s}
+ =\frac{s-1}{s}\kappa\,r(t)m(t)^{-1/s}
+ \longrightarrow \frac{(s-1)\kappa}{s c^{1/s}} .
+\]
+Integrating gives $m(t)^{(s-1)/s}\sim
+(s-1)\kappa t/(s c^{1/s})$. Substituting the mass law again yields
+\[
+ r(t)\sim
+ \left(\frac{(s-1)\kappa}{s c}\right)^{1/(s-1)}t^{1/(s-1)} .
+\]
+This argument uses the asymptotic relation only to substitute for
+$r$. At the endpoint $s=1$ it gives $(\log m)' \to \kappa/c$ and
+$\log r(t)\sim (\kappa/c)t$. For $0<s<1$, the derivative of the
+positive quantity $m(t)^{(s-1)/s}$ would tend to a strictly negative
+constant. This rules out the assumed large-growth law over
+an unbounded time interval in that range.
+
+\exercise{18.3}{Diffusion of ions in the fluid interior}
+Over a time $h$, each Cartesian coordinate of a mobile ion in the
+continuum model has an independent normal displacement of variance
+$h$. Its free transition density is
+\[
+ p_h(z)=\frac1{2\pi h}\exp\!\left(-\frac{|z|^2}{2h}\right),
+ \qquad z\in\R^2 .
+\]
+Direct differentiation gives
+\[
+ \partial_h p_h(z)=\left(-\frac1h+\frac{|z|^2}{2h^2}\right)p_h(z),
+ \qquad
+ \Delta_z p_h(z)=\left(-\frac2h+\frac{|z|^2}{h^2}\right)p_h(z).
+\]
+Hence convolution with the free kernel evolves by
+$\partial_h(p_h*u)=\tfrac12\Delta(p_h*u)$.
+To see why the same local equation holds in the vessel, take a smooth
+test function $\psi$ supported a positive distance inside the fluid
+through the time interval considered. For Brownian motion stopped at
+the boundary, It\^o's formula gives the drift
+$\tfrac12\Delta\psi$ up to the stopping time. Absorption and supply
+give no term on this test function since $\psi$ vanishes near the
+boundaries. Thus
+\[
+ \frac{d}{dt}\int u(x,t)\psi(x)\,dx
+      =\frac12\int u(x,t)\Delta\psi(x)\,dx .
+\]
+This proves (18.1) in the interior in the weak sense, and pointwise
+where the density is smooth. The boundary data are $u=0$ at the deposit
+and $u=u_0$ at the outer electrode. The factor $1/2$ comes from the
+variance per coordinate per unit time.
+
+\exercise{18.4}{The normalization in Poisson's equation}
+Take $f\in C_c^2(\R^3)$ and set
+$\phi(x)=\int_{\R^3}|z|^{-1}f(x-z)\,dz$ as in (18.9).
+The kernel $|z|^{-1}$ is locally integrable. For $x$ in a compact set,
+all translates of the support occurring in this integral lie in a
+single bounded set. We may therefore differentiate twice on $f$ under
+the integral. At a fixed $x$, put $G(y)=|x-y|^{-1}$, so
+$\Delta\phi(x)=\int G(y)\Delta f(y)\,dy$.
+Choose a ball centred at $x$ containing $\operatorname{supp} f$ in
+its interior and remove the closed ball of radius $\varepsilon$ about
+$x$. Since $\Delta G=0$ in the annulus, Green's identity gives
+\[
+ \int_{\mathrm{annulus}}G\Delta f\,dy
+ =\int_{|y-x|=\varepsilon}
+       \bigl(G\,\partial_n f-f\,\partial_n G\bigr)\,dS(y).
+\]
+The outer boundary contributes zero. On the inner boundary the
+outward normal of the annulus points toward $x$, so that
+$\partial_n G=\varepsilon^{-2}$. The first term is $O(\varepsilon)$.
+The spherical average of $f$ tends to $f(x)$, so the second term
+tends to $-4\pi f(x)$. Local integrability
+allows passage to the limit on the left. This proves
+$\Delta\phi=-4\pi f$. If $\operatorname{supp}f\subset B(0,R)$ and
+$|x|>R$, then $|\phi(x)|\le\|f\|_1/(|x|-R)$, giving also the
+decay condition stated in the chapter.
+
+\exercise{18.5}{An everywhere finite Newtonian potential}
+A compactly supported $f\in L^2(\R^3)$ belongs to $L^1$ by
+Cauchy--Schwarz. For every $x$, another application of that inequality
+near $x$ gives
+\[
+ \int_{|y-x|<1}\frac{|f(y)|}{|x-y|}\,dy
+ \le \|f\|_2
+     \left(4\pi\int_0^1 r^{-2}r^2\,dr\right)^{1/2}
+ =\sqrt{4\pi}\,\|f\|_2 .
+\]
+On $|y-x|\ge1$ the integral is bounded by $\|f\|_1$. Hence (18.9)
+converges absolutely at every $x$, including points of the support.
+The chapter defines a singularity by divergence of the potential
+itself, so the singularity set is empty.
+
+\exercise{18.6}{Dissipation on a Cantor dust times a line segment}
+In Figure~0.4 each retained planar square has four children of side
+one quarter of its own. Subdivide $L=[0,1]$ into four equal parts at
+the same time. A product cube then has $4\cdot4=16$ children of
+relative side $1/4$, with disjoint interiors. The open set condition
+holds (take the open unit cube), so the similarity dimension of the
+limiting product is also its Hausdorff dimension:
+\[
+   16(1/4)^s=1,\qquad s=2.
+\]
+
+At finite stage $k$ let $\delta=4^{-k}$. Take the total dissipation
+to be $\varepsilon$ and spread it uniformly over $E_k\times L$,
+as in the equal-mass cascade. Write $d\mu_k=e_k(x)\,dx$ for this
+distribution and extend $e_k$ by zero outside the unit cube. Each
+retained product cube of side $a=4^{-j}$, $0\le j\le k$, has mass
+$\varepsilon 16^{-j}=\varepsilon a^2$. We claim uniformly for
+$x\in E_k\times L$ and $\delta\le r\le1$ that
+\[
+              \mu_k(B(x,r))\asymp\varepsilon r^2.
+\]
+Choose $j$ with $a\le r<4a$. The ball meets a bounded number of
+grid cubes of side $a$, proving the upper bound. If $j<k$, a retained
+child containing $x$ has diameter $\sqrt3\,a/4<r$, so the ball has
+mass at least $\varepsilon a^2/16$. If $j=k$, choose a last-stage
+cube containing $x$. Inside it, starting at $x$ and pointing towards
+the farther face in each coordinate, one can fit a cube of side
+$a/2$ inside the ball since $\sqrt3\,a/2<r$. Uniform density on
+that last-stage cube gives mass at least $\varepsilon a^2/8$.
+Since $a>r/4$, both estimates give the claimed lower bound.
+
+The averaging domain has volume one. Thus the correlation integral
+in (18.12) is, by Fubini and translation,
+\[
+ \int_{|h|\le r}\int_{\R^3} e_k(x)e_k(x+h)\,dx\,dh
+    =\int_{\R^3}\mu_k(B(x,r))\,d\mu_k(x)
+    \asymp \boxed{\varepsilon^2r^2},
+       \qquad 4^{-k}\le r\le1 .
+\]
+All comparison constants are independent of $r$ and $k$. If one
+also fits an isotropic power law $|h|^{-d}$ to the correlation, its
+ball integral scales as $r^{3-d}$, which gives $d=1$. The integral
+estimate itself allows directional dependence.
+
+\exercise{18.7}{Resonant scales of a von Koch wire}
+Each generation of a von Koch curve consists locally of copies
+one third the linear size of the preceding generation. Section~18.4
+scales Maxwell's equations by changing lengths by $a$ and angular
+frequency by $1/a$. Thus, if the whole wire responds at $\omega$,
+a geometrically similar copy at level $j$ has the corresponding
+frequency scale $\omega/(3^{-j})$. The predicted higher bands are
+therefore centred near
+\[
+                \boxed{3\omega,\;9\omega,\;27\omega,\ldots}\, .
+\]
+For a wire truncated at level $k$, the construction provides the
+scales $1\le j\le k$. Scaling is exact for a rescaled copy of the
+entire electromagnetic boundary-value problem. Whether a subarc in
+the connected, fed wire supports an observable peak at its predicted
+frequency also depends on the feed and on coupling to the rest of
+the wire.
+
+\exercise{18.8}{Absolute moments under a multifractal clock}
+\correction Equation (18.14) uses $X(t)=B_\alpha(T(t))$, where
+$0<\alpha<1$ is the fractional Brownian index and $\gamma$ is
+the local dimension of the clock measure. Already for the clock
+$T(t)=t$ and ordinary Brownian motion ($\alpha=1/2$), every time
+has $\gamma=1$ and the second increment moment is $h$, whereas the
+printed exponent $q\gamma$ gives $h^2$.
+
+Take $h>0$ and fix the clock (or condition on an independent
+random clock). Put $m_t(h)=T(t+h)-T(t)=\mu((t,t+h])$. For
+a clock with $\mu(\{t\})=0$ this agrees with the book's
+$\mu([t,t+h])$. At an atom the endpoint convention matters. For example,
+take $\mu=\mathcal L^1|_{[0,1]}+\delta_{t_0}$ with $0<t_0<1$.
+For $0<h<1-t_0$, the closed interval has mass $1+h$, of logarithmic
+exponent zero, while the actual clock increment is $h$, of exponent
+one.
+Fractional Brownian increments over a time span $u$ are distributed
+as $u^\alpha Z$ for $Z\sim N(0,1)$. Hence for every $q>0$ the
+\emph{exact} formula is
+\[
+ M_q(t,h):=\mathbb E\bigl(|X(t+h)-X(t)|^q\mid T\bigr)
+     =c_q\,m_t(h)^{\alpha q},
+ \qquad c_q=\mathbb E|Z|^q
+     =\frac{2^{q/2}\Gamma((q+1)/2)}{\sqrt\pi}.
+\]
+Suppose that $m_t(h)>0$ for small $h$ and that
+$\log m_t(h)/\log h\to\gamma$, as in the definition of $F_\gamma$
+at a time with $\mu(\{t\})=0$. Taking logarithms gives
+\[
+  \boxed{\lim_{h\downarrow0}\frac{\log M_q(t,h)}{\log h}
+              =q\alpha\gamma}.
+\]
+In particular the exponent when $q=2$ is $2\alpha\gamma$, as in
+(18.14).
+
+A finite positive asymptotic coefficient requires extra information.
+For instance, on $[0,1]$ use $T(0)=0$ and $T(h)=h\log(e/h)$.
+This increasing clock has local dimension $1$ at zero, but
+$M_q(0,h)/h^{q\alpha}=c_q(\log(e/h))^{q\alpha}\to\infty$.
+Thus even a two-sided comparison with the pure power may fail.
+If $m_t(h)\sim A_t h^\gamma$ for $0<A_t<\infty$, the exact
+formula instead gives
+\[
+      M_q(t,h)\sim c_q A_t^{q\alpha}h^{q\alpha\gamma}.
+\]
+If $m_t(h)\asymp h^\gamma$, the same calculation gives the
+corresponding two-sided comparison. For a random independent clock,
+unconditional moments are obtained by averaging $c_q m_t(h)^{q\alpha}$
+over the clock.

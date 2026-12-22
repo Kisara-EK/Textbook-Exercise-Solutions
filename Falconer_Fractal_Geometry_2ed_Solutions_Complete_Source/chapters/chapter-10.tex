@@ -1,0 +1,441 @@
+\chapterstart{10}{Examples from number theory}
+\exercise{10.1}{Decimal expansions using only even digits}
+For $d\in\{0,2,4,6,8\}$ define
+\[
+ S_d(x)=\frac{x+d}{10}.
+\]
+The compact set of admissible digit expansions is
+\[
+ F=\left\{\sum_{j=1}^{\infty}a_j10^{-j}:
+                    a_j\in\{0,2,4,6,8\}\right\}.
+\]
+Prepending or removing the first digit shows that
+$F=\bigcup_dS_d(F)$, so $F$ is the attractor of these five
+similarities. Take the open set $V=(0,1)$. Its images are the
+pairwise disjoint intervals $(d/10,(d+1)/10)$, all contained in
+$V$. The open set condition therefore holds. Theorem~9.3 gives
+\[
+ \boxed{\dim_H F=\dim_{\mathrm B}F=\frac{\log5}{\log10},}
+\]
+since $5\cdot10^{-s}=1$. The expansion convention means that an
+admissible expansion exists; the usual ambiguity at terminating
+decimals makes no difference, since the alternative expansion has
+an infinite tail of nines and hence is not admissible.
+
+\exercise{10.2}{An invariant set prescribed by digit frequencies}
+As in (10.1), assume $0<p_j<1$ and $\sum_{j=0}^{m-1}p_j=1$,
+and write $F=F(p_0,\ldots,p_{m-1})$. Set
+\[
+ S_j(x)=\frac{x+j}{m},\qquad 0\le j\le m-1.
+\]
+These are similarities with ratio $m^{-1}$. If $x\in F$, then
+$S_j(x)$ is obtained by prepending the digit $j$ to its base-$m$
+expansion. This changes each digit count by at most one and shifts
+the number of counted places by one, so all limiting frequencies
+remain $p_0,\ldots,p_{m-1}$. Thus $S_j(F)\subset F$.
+
+Conversely, if $y\in F$ has first digit $j$, then
+$x=my-j\in[0,1)$ is obtained by deleting that digit. Its limiting
+frequencies are unchanged, so $x\in F$ and $y=S_j(x)$. Hence
+\[
+ \boxed{F=\bigcup_{j=0}^{m-1}S_j(F).}
+\]
+The strict positivity assumptions exclude terminating expansions
+and expansions eventually equal to $m-1$, so there is no ambiguity
+at base-$m$ endpoints in this argument.
+
+Here ``attractor in the sense of (9.2)'' means the displayed
+invariance equation. It is not the compact attractor of the IFS:
+that attractor is $[0,1]$. Indeed, a sequence with the prescribed
+frequencies exists, for example by the strong law used in
+Proposition~10.1. Prepending any finite word to it produces a point
+of $F$ in the corresponding basic interval. Thus $F$ is dense in
+$[0,1]$, but $0\notin F$; it is not closed and is not compact.
+
+\exercise{10.3}{Twice as many twos as ones}
+We first work in $[0,1)$; allowing other integer parts gives a
+countable union of translates and does not change the dimension.
+Write $A$ for the set in question and put
+\[
+ r=2^{1/3},\qquad
+ Z=1+r^{-2}+r=1+\frac{3}{2^{2/3}}.
+\]
+We prove
+\[
+ \boxed{\dim_H A=
+ \frac{\log(1+3/2^{2/3})}{\log3}=0.9659599975\ldots.}
+\]
+
+\smallhead{Upper bound by counting all admissible prefixes}
+For a ternary word $w$ of length $k$, let $n_j(w)$ count its
+digits equal to $j$ and assign the positive weight
+$r^{n_2(w)-2n_1(w)}$. Summing over all $3^k$ words gives the exact
+identity
+\[
+ \sum_{|w|=k}r^{n_2(w)-2n_1(w)}=(1+r^{-2}+r)^k=Z^k.
+\]
+If $|n_2(w)-2n_1(w)|\le\varepsilon k$, then this weight is at least
+$r^{-\varepsilon k}$. Consequently the number of such words is
+at most $Z^kr^{\varepsilon k}$.
+
+For fixed $\varepsilon>0$ and $N\ge1$, let $A_{\varepsilon,N}$
+consist of points for which this count inequality holds for every
+$k\ge N$. The limiting frequency condition implies
+$A\subset\bigcup_N A_{\varepsilon,N}$. For every $k\ge N$,
+the eligible level-$k$ ternary intervals cover
+$A_{\varepsilon,N}$, have diameter $3^{-k}$, and have total
+$u$-dimensional covering cost at most
+\[
+ Z^k r^{\varepsilon k}3^{-ku}
+       =(Zr^{\varepsilon}3^{-u})^k.
+\]
+Given $u>\log Z/\log3$, choose $\varepsilon>0$ so small that the
+base on the right is less than one. Letting $k\to\infty$ gives
+$\mathcal H^u(A_{\varepsilon,N})=0$ for every $N$, and hence
+$\mathcal H^u(A)=0$. This proves the upper bound for all allowable
+limiting frequencies simultaneously.
+
+\smallhead{Lower bound from one frequency class}
+Choose the strictly positive proportions
+\[
+ p_0=\frac1Z,\qquad p_1=\frac{r^{-2}}Z,
+ \qquad p_2=\frac rZ.
+\]
+Since $r^3=2$, we have $p_2=2p_1$, so the frequency set
+$F(p_0,p_1,p_2)$ is contained in $A$. Moreover,
+\[
+ -\sum_{j=0}^2p_j\log p_j
+ =\log Z+(2p_1-p_2)\log r=\log Z.
+\]
+Proposition~10.1 therefore gives
+$\dim_H A\ge\dim_HF(p_0,p_1,p_2)=\log Z/\log3$,
+completing the proof. Ambiguous ternary endpoints form a countable
+set and do not affect this positive dimension.
+
+\exercise{10.4}{Two explicit continued fractions}
+We use $[a_0;a_1,a_2,\ldots]$ for a continued fraction, with an
+overbar indicating a repeating block.
+
+\smallhead{(i) The rational number $41/9$}
+The successive Euclidean divisions are
+\[
+ 41=4\cdot9+5,\qquad
+ 9=1\cdot5+4,\qquad
+ 5=1\cdot4+1,\qquad
+ 4=4\cdot1.
+\]
+Thus
+\[
+ \boxed{\frac{41}{9}=[4;1,1,4]
+       =4+\frac1{1+\dfrac1{1+\dfrac14}}.}
+\]
+The equivalent terminal-one expansion is $[4;1,1,3,1]$.
+
+\smallhead{(ii) The quadratic irrational $\sqrt5$}
+Its integer part is two, and
+\[
+ \frac1{\sqrt5-2}=\sqrt5+2=4+(\sqrt5-2).
+\]
+Thus the same remainder reappears after every subsequent partial
+quotient, giving
+\[
+ \boxed{\sqrt5=[2;\overline4].}
+\]
+
+\exercise{10.5}{The continued fraction with all partial quotients one}
+Let $x=[1;1,1,\ldots]$. Removing the first partial quotient leaves
+the same infinite continued fraction, so
+\[
+ x=1+\frac1x,
+ \qquad x^2-x-1=0.
+\]
+Since $x>1$, the value is
+\[
+ \boxed{x=\frac{1+\sqrt5}{2}.}
+\]
+For an explicit convergence check, the finite truncations are
+$F_{k+2}/F_{k+1}$, where $F_0=0$, $F_1=1$ and
+$F_{k+2}=F_{k+1}+F_k$. The elementary formula
+$F_k=(\phi^k-\psi^k)/\sqrt5$, with
+$\phi=(1+\sqrt5)/2$ and $\psi=(1-\sqrt5)/2$, shows that these
+ratios tend to $\phi$, since $|\psi|<1<\phi$.
+
+\exercise{10.6}{Rational approximations to \texorpdfstring{$\sqrt2$}{sqrt(2)}}
+Truncate $\sqrt2=[1;\overline2]$ after its $k$th partial quotient,
+starting with $k=0$. The convergents $p_k/q_k$ satisfy
+\[
+ p_k=2p_{k-1}+p_{k-2},\qquad
+ q_k=2q_{k-1}+q_{k-2},
+\]
+with $(p_0,q_0)=(1,1)$ and $(p_1,q_1)=(3,2)$. The first few are
+\[
+ 1,\quad \frac32,\quad \frac75,\quad \frac{17}{12},\quad
+ \frac{41}{29},\quad \frac{99}{70},\quad \frac{239}{169}.
+\]
+For example, $239/169=1.4142011834\ldots$, compared with
+$\sqrt2=1.4142135623\ldots$.
+
+The identity
+\[
+ p_k+q_k\sqrt2=(1+\sqrt2)^{k+1}
+\]
+follows from the same recurrence and initial values. Taking its
+algebraic conjugate and multiplying gives the Pell identity
+$p_k^2-2q_k^2=(-1)^{k+1}$. Therefore the approximation error is
+exactly
+\[
+ \boxed{\left|\sqrt2-\frac{p_k}{q_k}\right|
+ =\frac1{q_k^2(\sqrt2+p_k/q_k)}
+ <\frac1{2q_k^2}.}
+\]
+The approximations alternate below and above $\sqrt2$, because
+the sign of $p_k^2-2q_k^2$ alternates. In particular, their errors
+tend to zero quadratically in the reciprocal denominator.
+
+For these particular convergents we can also verify the parenthetical
+best-approximation assertion directly. If $a/b\ne p_k/q_k$ with
+$1\le b\le q_k$, then
+\[
+ \left|\frac ab-\frac{p_k}{q_k}\right|
+ \ge\frac1{bq_k}\ge\frac1{q_k^2}.
+\]
+If $a/b$ were at least as close to $\sqrt2$ as $p_k/q_k$, the
+triangle inequality and the strict error bound above would make
+the same distance less than $1/q_k^2$, a contradiction. Thus
+$p_k/q_k$ is strictly closer than every distinct rational of
+equal or smaller positive denominator.
+
+\exercise{10.7}{Continued fractions with partial quotients two and three}
+The partial quotients here include the integer part $a_0$, in the
+convention of Section~10.2. Thus the appropriate maps are
+\[
+ S_2(x)=2+\frac1x,\qquad S_3(x)=3+\frac1x,
+\]
+rather than maps whose attractor lies in $(0,1)$. Put
+\[
+ a=1+\frac{\sqrt{15}}3,\qquad
+ b=\frac{3+\sqrt{15}}2,\qquad D=[a,b].
+\]
+These endpoints satisfy $a=2+1/b$ and $b=3+1/a$. Hence
+\[
+ S_2(D)=[a,b-1],\qquad S_3(D)=[a+1,b].
+\]
+Both images lie in $D$, and they are separated by a positive gap,
+since $b-a<2$. Moreover,
+\[
+ b^{-2}|x-y|\le |S_i(x)-S_i(y)|\le a^{-2}|x-y|
+ \qquad(x,y\in D,\ i=2,3),
+\]
+where $a^{-2}<1$. The compact attractor is consequently well defined.
+Its coding by infinite words in $\{2,3\}$ gives exactly the continued
+fractions $[a_0;a_1,a_2,\ldots]$ with every $a_j\in\{2,3\}$:
+composing the maps prefixes the corresponding partial quotients, and
+the diameter of a cylinder tends to zero. To check the converse
+directly, the larger interval $[2,7/2]$ is also invariant and both
+maps are $1/4$-Lipschitz there. Finite continued-fraction truncations
+therefore converge to the same limit as the cylinders starting in
+$D$, independently of the terminal value in $[2,7/2]$.
+
+The single-step estimates already give
+\[
+ \frac{\log2}{2\log b}\le\dim_H F
+ \le\underline{\dim}_{\mathrm B}F
+ \le\overline{\dim}_{\mathrm B}F
+ \le\frac{\log2}{2\log a}.
+\]
+For better estimates use the four second iterates, as in Example~9.8:
+\[
+ T_{ij}(x)=S_i(S_j(x))=i+\frac{x}{jx+1},
+ \qquad T_{ij}'(x)=(jx+1)^{-2}\qquad(i,j\in\{2,3\}).
+\]
+Their images of $D$ are pairwise disjoint: distinct first symbols
+give disjoint $S_i(D)$, and injectivity of $S_i$ preserves the
+separation for distinct second symbols. The lower and upper
+Lipschitz constants for $T_{ij}$ are respectively
+$(jb+1)^{-2}$ and $(ja+1)^{-2}$.
+
+Let $t_-$ and $t_+$ be the unique positive roots of
+\begin{align*}
+ 2(2b+1)^{-2t_-}+2(3b+1)^{-2t_-}&=1,\\
+ 2(2a+1)^{-2t_+}+2(3a+1)^{-2t_+}&=1.
+\end{align*}
+Propositions~9.7 and~9.6 give the exact bounds
+\[
+ \boxed{t_-\le\dim_H F
+ \le\underline{\dim}_{\mathrm B}F
+ \le\overline{\dim}_{\mathrm B}F\le t_+.}
+\]
+Numerically, $t_-=0.310218\ldots$ and $t_+=0.368573\ldots$.
+For instance, the left-hand sum in the first root equation at
+$t=0.31$ is $1.000971\ldots>1$, while the second sum at $t=0.37$
+is $0.994678\ldots<1$. Since both sums strictly decrease, a convenient
+rounded statement is
+\[
+ \boxed{0.31<\dim_H F
+ \le\underline{\dim}_{\mathrm B}F
+ \le\overline{\dim}_{\mathrm B}F<0.37.}
+\]
+
+
+The ordinary box dimension exists here. To see this, consider all words
+$w$ of length $k$. The matrix of $S_i(x)=i+1/x$ is
+$\left(\begin{smallmatrix}i&1\\1&0\end{smallmatrix}\right)$.
+Its products have nonnegative entries and determinant of modulus one.
+Thus $|S_w'(x)|=(C_w x+D_w)^{-2}$ on $[a,b]$, with $C_w,D_w\ge0$.
+For $l_w=\min_{[a,b]}|S_w'|$ and $L_w=\max_{[a,b]}|S_w'|$ this gives
+\[
+ L_w/l_w\le (b/a)^2=:K,\qquad L_w\le (a^{-2})^k=:u^k .
+\]
+Let $s_k^-$ and $s_k^+$ solve $\sum_{|w|=k}l_w^{s_k^-}=1$
+and $\sum_{|w|=k}L_w^{s_k^+}=1$. The level-$k$ images are disjoint,
+so the same two propositions give
+$s_k^-\le\dim_H F\le\overline{\dim}_{\mathrm B} F\le s_k^+$.
+In particular $s_k^-\le1$. For $h_k=\log K/(k\log(1/u))$,
+\[
+ \sum_{|w|=k}L_w^{s_k^-+h_k}
+ \le K^{s_k^-} u^{k h_k}\sum_{|w|=k}l_w^{s_k^-}\le1 .
+\]
+Hence $s_k^+-s_k^-\le h_k\to0$. Both box dimensions equal
+$\dim_H F$, and the estimates above bound their common value.
+
+\exercise{10.8}{Dirichlet approximation with a positive denominator}
+The intended finite-denominator conclusion is $1\le q\le Q$;
+allowing $q=0$, as printed, makes that conclusion vacuous.
+Partition $[0,1)$ into the $Q$ half-open intervals
+\[
+ [j/Q,(j+1)/Q),\qquad j=0,\ldots,Q-1.
+\]
+Among the $Q+1$ fractional parts $\{rx\}$, $0\le r\le Q$,
+two lie in the same interval. Choose their indices $r>s$ and put
+$q=r-s$. Their difference differs from $qx$ by an integer, so
+\[
+ 1\le q\le Q,\qquad
+ \|qx\|\le|\{rx\}-\{sx\}|<Q^{-1}\le q^{-1}.
+\]
+This proves the desired estimate, with a strict bound at $Q^{-1}$.
+
+If $x$ is irrational, every $\|qx\|$ with $q\ge1$ is positive.
+The denominators selected as $Q\to\infty$ cannot lie in a fixed
+finite set, since the minimum of the corresponding finitely many
+positive distances would contradict $\|qx\|<Q^{-1}$.
+Thus infinitely many distinct positive $q$ satisfy $\|qx\|\le q^{-1}$.
+If $x=u/v$ is rational, all positive multiples of $v$ give
+$\|qx\|=0$, so the same conclusion holds.
+
+\exercise{10.9}{A Diophantine equation produces good approximations}
+Put $\beta=d^{1/n}\ge1$. For any positive integer solution $(x,y)$,
+\[
+ \left(\frac xy\right)^n-\beta^n=\frac1{y^n}>0,
+\]
+so $x/y>\beta$. Factoring the difference of powers gives
+\[
+ \frac1{y^n}
+ =\left(\frac xy-\beta\right)
+   \sum_{j=0}^{n-1}\left(\frac xy\right)^{n-1-j}\beta^j
+ \ge\frac xy-\beta,
+\]
+because every term in the sum is at least one. Consequently
+\[
+ \|y\beta\|\le |y\beta-x|\le y^{1-n}.
+\]
+For each fixed positive integer $y$ the equation determines at most
+one positive $x$. Infinitely many solutions therefore give infinitely
+many distinct denominators $q=y$, proving that $d^{1/n}$ is
+$n$-well-approximable. The argument also covers $n=1$; in that case
+$\beta=d$ is an integer and its distance to the nearest integer
+after multiplication by any positive denominator is zero.
+
+\exercise{10.10}{Simultaneous rational approximation in the plane}
+Fix $M\ge1$ and restrict first to $F_M=F\cap[-M,M]^2$.
+The two inequalities at denominator $q$ put $(x,y)$ in a square
+\[
+ \left|x-\frac pq\right|\le q^{-\alpha},\qquad
+ \left|y-\frac rq\right|\le q^{-\alpha}
+\]
+for integers $p,r$. If this square meets $[-M,M]^2$, then
+$|p|,|r|\le(M+1)q$. There are at most $C_Mq^2$ such squares,
+each of diameter $2\sqrt2\,q^{-\alpha}$.
+
+Since points of $F_M$ satisfy the approximation condition for
+infinitely many $q$, the squares with $q\ge N$ cover $F_M$ for
+every $N$. For any $t>3/\alpha$ this cover has total $t$-cost
+at most
+\[
+ C_M(2\sqrt2)^t\sum_{q=N}^\infty q^{2-\alpha t}.
+\]
+The series converges because $2-\alpha t<-1$, and its tail tends
+to zero as $N\to\infty$, while the maximum covering diameter also
+tends to zero. Therefore $\mathcal H^t(F_M)=0$ and
+$\dim_H F_M\le3/\alpha$.
+Finally $F=\bigcup_{M=1}^\infty F_M$, so countable stability gives
+\[
+ \boxed{\dim_H F\le\frac3\alpha.}
+\]
+Only this upper bound is requested; no lower-bound assertion is
+needed for the covering argument.
+
+\exercise{10.11}{All integer translates have well-approximable squares}
+Work first in the standing range $\alpha>2$ of Section~10.3.
+Write $W_\alpha$ for the set of all $\alpha$-well-approximable
+real numbers, and set
+\[
+ G=\{x\in\R:(x+m)^2\in W_\alpha\text{ for every }m\in\Z\}.
+\]
+Jarn\'{i}k's theorem, together with invariance of $W_\alpha$
+under integer translation, gives $\dim_H W_\alpha=2/\alpha$.
+
+\smallhead{Upper bound}
+The condition with $m=0$ gives $G\subset\{x:x^2\in W_\alpha\}$.
+On each of the intervals $[1/k,k]$ and $[-k,-1/k]$, $k\ge2$,
+the square map is bi-Lipschitz. Its inverse image of $W_\alpha$
+therefore has dimension at most $2/\alpha$ on each such interval.
+These intervals cover $\R\setminus\{0\}$; adding the single
+critical point does not increase the dimension. Thus
+$\dim_H G\le2/\alpha$.
+
+\smallhead{Lower bound by the large-intersection class}
+Fix $0<t<2/\alpha$ and $I=[1/4,3/4]$.
+For every integer $m$ the map
+\[
+ \phi_m:I\longrightarrow J_m=\phi_m(I),\qquad
+ \phi_m(x)=(x+m)^2
+\]
+is a continuously differentiable bijection onto a compact interval
+in $(0,\infty)$, since
+\[
+ |\phi_m'(x)|=2|x+m|\ge\frac12\qquad(x\in I).
+\]
+Its inverse $\psi_m:J_m\to I$ is also continuously differentiable
+with derivative bounded away from zero on $J_m$. The constants
+may depend on $m$; uniformity in $m$ is not required.
+
+Proposition~10.4 gives $W_\alpha\cap J_m\in C_t(J_m)$.
+Applying the smooth change-of-variables result, Proposition~8.8,
+to $\psi_m$ yields
+\[
+ A_m:=\{x\in I:(x+m)^2\in W_\alpha\}
+ =\psi_m(W_\alpha\cap J_m)\in C_t(I).
+\]
+Here image intervals are understood with their endpoints in increasing
+order, including when $\psi_m$ reverses orientation.
+Since $\Z$ is countable, Proposition~8.6 shows that
+\[
+ G\cap I=\bigcap_{m\in\Z}A_m\in C_t(I).
+\]
+Proposition~8.5 now gives $\dim_H(G\cap I)\ge t$.
+Letting $t\uparrow2/\alpha$ and combining the two bounds proves
+\[
+ \boxed{\dim_H G=\frac2\alpha\qquad(\alpha>2).}
+\]
+The fixed interval $I$ avoids every critical point $-m$, so no
+global inverse of a square map has been used.
+
+\smallhead{The range of the parameter}
+If $0<\alpha\le2$, Dirichlet's theorem gives
+$\|qy\|\le q^{-1}\le q^{1-\alpha}$ for infinitely many $q$,
+for every real $y$. Then $W_\alpha=\R$, hence $G=\R$ and
+$\dim_H G=1$. Thus, if the exercise is read without the chapter's
+standing restriction, its all-positive-$\alpha$ version is
+\[
+ \dim_H G=\min\left\{1,\frac2\alpha\right\}.
+\]

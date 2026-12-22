@@ -1,0 +1,283 @@
+\chapterstart{15}{Random fractals}
+\exercise{15.1}{Two possible middle gaps}
+Use an independent toss for each parent interval, as in Section~15.1.
+Removing its middle third leaves two children of relative length $1/3$.
+Removing its middle two-thirds leaves two children of relative length $1/6$.
+The two children of any one parent always have the same length, a
+dependence permitted by Theorem~15.1. Its expectation equation gives
+\[
+ \mathbb E(C_1^s+C_2^s)
+ =\tfrac12\,2(1/3)^s+\tfrac12\,2(1/6)^s
+ =3^{-s}+6^{-s}=1 .
+\]
+The left side is strictly decreasing, exceeds one at $s=0$, and is below
+one at $s=1$. Thus almost surely $\dim_H F$ equals its unique root,
+$\boxed{s\simeq0.48953632}$.
+
+\exercise{15.2}{Replacing or deleting the middle third}
+Each parent produces four segments with probability $1/2$ and two
+with probability $1/2$. Every retained segment has length one third
+of its parent. The choices are independent from parent to parent.
+For the open set condition use the open rhombus about a segment
+described in Exercise~\exlink{15.3}. A four-segment replacement
+puts four disjoint open child rhombi inside it. In the deletion
+case only the outer two rhombi remain. Each parent has at least two
+children, so every realization contains an infinite nested branch
+and the limit is nonempty. Theorem~15.2 now gives its almost sure
+Hausdorff dimension as the solution of
+\[
+ 1=\mathbb E\!\left[\sum_{j\ {\rm retained}}(1/3)^s\right]
+   =\frac{4+2}{2}\,3^{-s}.
+ \qquad\boxed{\dim_H F=1\quad\hbox{almost surely}.}
+\]
+
+\exercise{15.3}{Positive and finite Hausdorff measure for either bend}
+For a segment $I$ let $D(I)$ be the closed rhombus with $I$ as one
+diagonal and with the perpendicular diagonal of length $|I|/\sqrt3$
+at its midpoint. Its diameter is $|I|$ and its area is
+$|I|^2/(2\sqrt3)$. For the unit segment identify the plane with $\C$.
+The two possible tips of the replacement are
+$1/2\pm i/(2\sqrt3)$, the other two vertices of the parent rhombus.
+
+For the upper replacement, the rhombi of the four successive segments
+project onto $[0,1/3]$, $[1/3,1/2]$, $[1/2,2/3]$, $[2/3,1]$ on the
+real axis. Their interiors are therefore disjoint. They all lie in the
+parent, as one sees by checking their vertices. For example the second
+child joins $1/3$ to the tip, and its two other vertices are
+$1/3+i/(3\sqrt3)$ and $1/2+i/(6\sqrt3)$. Reflection in the real
+axis proves the same conclusions for the lower replacement.
+\begin{center}
+\begin{tikzpicture}[x=5cm,y=2.88675cm,line join=round]
+\foreach \xx/\sgn in {0/1,1.32/-1}{
+ \begin{scope}[shift={(\xx,0)},yscale=\sgn]
+ \draw[ink!55,line width=.45pt] (0,0)--(.5,.5)--(1,0)--(.5,-.5)--cycle;
+ \foreach \shiftx in {0,0.666667}{
+  \begin{scope}[shift={(\shiftx,0)}]
+  \filldraw[fill=teal!8,draw=teal!75!black,line width=.45pt]
+    (0,0)--(.166667,.166667)--(.333333,0)--(.166667,-.166667)--cycle;
+  \end{scope}}
+ \filldraw[fill=teal!8,draw=teal!75!black,line width=.45pt]
+   (.333333,0)--(.333333,.333333)--(.5,.5)--(.5,.166667)--cycle;
+ \filldraw[fill=teal!8,draw=teal!75!black,line width=.45pt]
+   (.5,.5)--(.666667,.333333)--(.666667,0)--(.5,.166667)--cycle;
+ \draw[ink,line width=.85pt]
+   (0,0)--(.333333,0)--(.5,.5)--(.666667,0)--(1,0);
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+
+Iterating the containment shows that every continuation of a level-$k$
+segment lies in its rhombus. The $4^k$ rhombi at this level have
+disjoint interiors and common diameter $\ell=3^{-k}$. For
+$s=\log4/\log3$ their total $s$-cost is $4^k\ell^s=1$.
+Consequently $\mathcal H^s(F)\le1$ in the diameter convention.
+
+Give each of the four branches at every step weight $1/4$, and push
+this probability on infinite addresses forward to $F$ by nested
+intersection. Each length-$k$ address cylinder has mass $4^{-k}$.
+For $0<r\le1$ choose $k$ with $\ell/3<r\le\ell$. All level-$k$
+rhombi that meet $B(x,r)$ lie in $B(x,r+\ell)$. By area comparison
+there are at most $8\pi\sqrt3$ of them. Thus the image measure satisfies
+\[
+ \mu(B(x,r))\le 8\pi\sqrt3\,4^{-k}
+     \le 8\pi\sqrt3\,3^s r^s .
+\]
+The mass distribution principle gives $\mathcal H^s(F)>0$. Hence
+$\boxed{0<\mathcal H^s(F)\le1,\quad \dim_H F=s}$ for every sequence
+of bends, as required.
+
+\exercise{15.4}{Survival and dimension of a random gasket}
+\correction The selection rule in the question gives the critical retention
+probability $1/3$. To see this, let $Z_n$ count the retained triangles
+of level $n$, starting with $Z_0=1$. Each retained triangle independently
+has $N\sim\mathrm{Binomial}(3,p)$ children. The level sets are nested
+and compact, so $F\ne\varnothing$ exactly when $Z_n>0$ for every $n$.
+
+The offspring generating function is $g(t)=(1-p+pt)^3$. The probability
+of extinction by level $n$ is $g^{\circ n}(0)$, and its increasing limit
+$q$ is the smallest fixed point of $g$ in $[0,1]$. Set $r=q^{1/3}$.
+Then $r=1-p+pr^3$, so
+\[
+ (r-1)(pr^2+pr+p-1)=0 .
+\]
+The nonnegative root of the quadratic is
+$r_p=(\sqrt{4/p-3}-1)/2$. It is smaller than one exactly when $p>1/3$.
+Consequently
+\[
+ \boxed{\mathbb P(F\ne\varnothing)=
+ \begin{cases}
+ 0,&0<p\le 1/3,\\[2pt]
+ 1-\bigl((\sqrt{4/p-3}-1)/2\bigr)^3,&1/3<p<1.
+ \end{cases}}
+\]
+For example, $p=1/2$ gives positive survival probability, contradicting
+the printed threshold $2/3$. On survival, apply Theorem~15.2 with the
+interior of the equilateral triangle as open set. The three potential
+children have disjoint interiors and each has ratio $1/2$ when retained.
+The dimension equation $\mathbb E[N]2^{-s}=3p\,2^{-s}=1$ gives
+\[
+ \boxed{\dim_H F=\frac{\log(3p)}{\log 2}}
+ \qquad\text{almost surely conditional on survival.}
+\]
+
+\exercise{15.5}{Why the surviving gasket is totally disconnected}
+Let $V$ be the countable set of vertices of all finite cells of the
+deterministic gasket. At any fixed $v\in V$ and any level $n$, at most
+six closed level-$n$ triangles contain $v$, by the triangular lattice.
+Each specified cell is retained down to level $n$ with probability $p^n$.
+Thus $\mathbb P(v\in F)\le 6p^n$ for all $n$. When $p<1$, a countable
+union gives $F\cap V=\varnothing$ almost surely.
+
+On this one event, distinct level-$n$ cells meet only at vertices or
+are disjoint, so their intersections with $F$ form a finite partition
+of $F$ after empty pieces are discarded. Each piece is closed and its
+complement is a finite union of closed pieces. Any connected subset
+of $F$ must lie in one piece at every level. Its diameter is therefore
+at most $2^{-n}$ times the initial diameter for every $n$, hence is
+zero. This accounts even for the vertex contacts allowed in the question.
+
+\exercise{15.6}{Critical Hausdorff content of the random Cantor set}
+
+Write $Y=\mathcal H^s_\infty(F)$ and let $F_i$ be the copy of
+$F\cap I_i$ rescaled to $[0,1]$. In the statistically self-similar model,
+$Y_i=\mathcal H^s_\infty(F_i)$ are independent copies of $Y$,
+independent of $(C_1,C_2)$. These contents are measurable. On a compact
+set their infima can be taken over finite covers by open intervals with
+rational endpoints, by enlargement and compactness. For each such cover,
+containment of the decreasing compact limit $F$ in its union is equivalent
+to containment of some finite construction stage.
+
+Covering by $[0,1]$ or combining covers of the two children gives
+\[
+ 0\le Y\le\min\{1,S\},\qquad S=C_1^sY_1+C_2^sY_2 .
+\]
+At the critical exponent, $\mathbb E S=\mathbb E(C_1^s+C_2^s)\,
+\mathbb E Y=\mathbb E Y$. Thus $S-Y\ge0$ has mean zero, so
+$Y=S\le1$ almost surely. This proves the requested minimum formula
+almost surely for ordinary Hausdorff content.
+
+Suppose $W=C_1^s+C_2^s$ is not almost surely one. Since $\mathbb EW=1$,
+there is $\eta>0$ with $\mathbb P(W>1+\eta)>0$. If
+$M=\operatorname{ess\,sup}Y>0$, choose $0<\varepsilon<M$ with
+$(1+\eta)(M-\varepsilon)>M$. With positive probability
+$W>1+\eta$ and both $Y_i>M-\varepsilon$, by independence.
+Then $S>M$, contradicting $S=Y$ almost surely. Consequently $Y=0$
+almost surely. For each $\delta>0$, any cover of total $s$-cost below
+$\delta^s$ already consists of sets of diameter below $\delta$.
+Thus zero content implies $\boxed{\mathcal H^s(F)=0}$ almost surely.
+
+\smallhead{Why the identity needs the probabilistic qualification}
+For a pathwise counterexample, give both children of each vertex the
+same ratio $C$, independently at different vertices. Take $C$
+uniform on $\{a,r,b\}$, where $a=1/9$, $r=1/4$, and $b=4/9$. Then $2\mathbb E\sqrt C=1$, so $s=1/2$.
+Consider the exceptional realization with ratio $b$ at the first two
+stages. Below the two outermost grandchildren use $a$ forever, and
+below the two inner grandchildren use $r$ forever. The outer pieces
+have zero $1/2$-content, as their level costs decrease by $2\sqrt a<1$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.15cm,y=1cm,font=\small]
+% Horizontal units are 1/81 of the initial segment.
+\draw[ink!45,line width=.45pt] (0,.79)--(36,.79) (45,.79)--(81,.79);
+\foreach \x in {0,36,45,81}{\draw[ink!60] (\x,.73)--(\x,.85);}
+\node[above] at (18,.79) {$I_1$}; \node[above] at (63,.79) {$I_2$};
+\foreach \x/\y in {0/16,65/81}{
+  \filldraw[fill=black!8,draw=black!55] (\x,.2) rectangle (\y,.48);
+  \node at ({(\x+\y)/2},.34) {$a$};}
+\foreach \x/\y in {20/36,45/61}{
+  \filldraw[fill=teal!15,draw=teal] (\x,.2) rectangle (\y,.48);
+  \node at ({(\x+\y)/2},.34) {$r$};}
+\draw[teal,line width=.7pt] (20,.08)--(20,-.03)--(61,-.03)--(61,.08);
+\node[below] at (40.5,-.03) {one covering interval of length $41/81$};
+\end{tikzpicture}
+\end{center}
+
+The unit endpoint Cantor set with constant ratio $1/4$ has $1/2$-content
+one. Indeed, its fair binary measure satisfies $\mu(J)\le\sqrt{|J|}$ for
+every interval $J$. To see this, start with uniform probability on the
+unit interval and iterate the two similarities with masses $1/2$.
+The inequality is preserved inside one child by scaling. If $J$ meets
+both children in lengths $u,v\le1/4$, its mass is at most
+$\sqrt u+\sqrt v\le\sqrt{u+1/2+v}\le\sqrt{|J|}$, since
+$2\sqrt{uv}\le1/2$. The inequality passes to the limiting measure by
+weak convergence on open intervals and enlargement. It gives content
+at least one, and the unit interval gives the opposite bound.
+
+Each inner grandchild has length $b^2$, hence content $b$. The
+sum of the two first-level contents is $2b=8/9$. The two inner pieces
+together fit in an interval of length $1-2b+2b^2=41/81$, so
+$Y\le\sqrt{41}/9<8/9$. This exceptional outcome illustrates why
+splitting an arbitrary cover into separate covers of the two children
+cannot prove a pathwise recursion.
+
+\exercise{15.7}{The second moment of the natural martingale}
+
+For a level-$k$ interval $I$ write $W_I=C_{I,1}^s+C_{I,2}^s$ and
+$\sigma^2=\operatorname{Var}(W_I)$. Given $\mathcal F_k$, the
+$W_I$ are independent, each with mean one. Since
+$X_{k+1}=\sum_{I\in E_k}|I|^s W_I$, the conditional variance formula
+gives the exact identity
+\[
+ \mathbb E(X_{k+1}^2\mid\mathcal F_k)=X_k^2+\sigma^2 T_k,
+ \qquad T_k=\sum_{I\in E_k}|I|^{2s}.
+\]
+Put $\gamma=\mathbb E(C_1^{2s}+C_2^{2s})$. As $C_i\le b<1$,
+$\gamma\le b^s\mathbb E(C_1^s+C_2^s)=b^s<1$.
+Conditioning once more gives
+$\mathbb E(T_{k+1}\mid\mathcal F_k)=\gamma T_k$, and hence
+$\mathbb E T_k=\gamma^k$ since $T_0=1$. Summing the resulting
+second-moment increments yields
+\[
+ \boxed{\mathbb E X_k^2=1+\sigma^2\frac{1-\gamma^k}{1-\gamma}
+       \le 1+\frac{\sigma^2}{1-\gamma}.}
+\]
+
+The deterministic bound $A\gamma^k$ suggested in the hint holds for
+the \emph{mean} remainder. It can fail conditionally. In the three-ratio
+model of Exercise~\exlink{15.6}, $\sigma^2>0$ and
+$\gamma=2\mathbb E C<2b$. For each $k$, all ratios through level $k$
+equal $b$ with positive probability. On that event $T_k=(2b)^k$,
+so no fixed $A$ bounds $\sigma^2 T_k/\gamma^k$ almost surely for
+every $k$.
+
+\exercise{15.8}{Infinitely many nontrivial components above the percolation threshold}
+Let $p_c<p<1$. By Theorem~15.6 the probability $\theta$ that the
+limiting set connects the two vertical sides of the initial square
+is positive. Inside a retained square $Q$, ask that only its centre
+child be selected and that the independent construction in that child
+connect its two vertical sides. The conditional probability is
+\[
+ a=p(1-p)^8\theta>0 .
+\]
+On this event all descendants of $Q$ lie inside the centre child,
+a positive distance from $\partial Q$. That child's limit contains
+a connected set of positive diameter. Every descendant of any other
+square at the level of $Q$ lies outside $\operatorname{int}Q$. Thus
+the component of the full limit containing the crossing is confined
+to the centre child. Successes in distinct squares of one level yield
+distinct nontrivial components.
+
+Let $Z_n$ be the number of retained level-$n$ squares and let
+$\mathcal F_n$ be the history through that level. The extinction
+probability $q$ lies in $(0,1)$ by Proposition~15.4. Conditional
+independence of the descendant processes gives
+\[
+ q^{Z_n}=\mathbb P(F=\varnothing\mid\mathcal F_n).
+\]
+Extinction is determined by the full history, so the conditional
+expectations converge almost surely to $\mathbf 1_{\{F=\varnothing\}}$.
+In particular $Z_n\to\infty$ on survival. On extinction, $Z_n=0$
+eventually, since nested nonempty compact level sets have nonempty
+intersection.
+
+Given $\mathcal F_n$, the number $Y_n$ of successful centre children
+at level $n+1$ has law $\mathrm{Binomial}(Z_n,a)$. For an integer
+$m\ge1$ write $b_m(k)=\mathbb P(\mathrm{Binomial}(k,a)<m)$, which
+tends to zero as $k\to\infty$. If $F$ survives and has fewer than
+$m$ nontrivial components, then $Z_n>0$ and $Y_n<m$ for every $n$.
+The probability of this event is at most
+\[
+ \mathbb P(Z_n>0,\ Y_n<m)
+   =\mathbb E\big[\mathbf 1_{\{Z_n>0\}} b_m(Z_n)\big]\longrightarrow0
+\]
+by dominated convergence. Taking all $m\ge1$ proves the assertion.

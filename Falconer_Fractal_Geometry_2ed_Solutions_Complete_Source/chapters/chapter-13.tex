@@ -1,0 +1,534 @@
+\chapterstart{13}{Dynamical systems}
+\exercise{13.1}{An expanding tent with a Cantor repeller}
+On $I=[0,1]$ the two inverse branches are $S_0(u)=u/4$ and
+$S_1(u)=1-u/4$. Their images are $[0,1/4]$ and $[3/4,1]$.
+Let $S(A)=S_0(A)\cup S_1(A)$. The compact set
+$F=\bigcap_{n\ge0}S^n(I)$ is the self-similar attractor, and $f(F)=F$.
+The identity $f^{-1}(A)=S(A)$ for $A\subset I$ shows that $F$ consists
+exactly of the points whose entire forward orbit stays in $I$.
+A negative point iterates to $-\infty$ by multiplication by four,
+and a point greater than one goes negative in one step. Every point
+outside $F$ therefore escapes. Strong separation gives
+$2(1/4)^d=1$, whence $\boxed{\dim_H F=1/2}$.
+
+Each infinite binary word codes a unique point of $F$, with a prefix
+of length $n$ specifying a cylinder of diameter $4^{-n}$. The map
+$f$ deletes the first letter. Concatenating all finite binary words
+produces an orbit visiting every cylinder. Repeating any finite prefix
+gives a periodic point in that cylinder. Finally, change the
+$(n+1)$st letter of a code while preserving its first $n$ letters.
+The two points start at distance at most $4^{-n}$, but their $n$th
+images lie in opposite first-level intervals, at distance at least
+$1/2$. This verifies all three chaos conditions of Section~13.1.
+
+\exercise{13.2}{Three affine inverse branches}
+For $I=[0,5]$ the inverses are
+\[
+ S_1(u)=u/5,\qquad S_2(u)=2-u/5,\qquad S_3(u)=2+u/5.
+\]
+They agree with the specified endpoint values of $f$ wherever their
+images meet, and $f\circ S_i$ is the identity on $I$. For each
+$A\subset I$ we have $f^{-1}(A)=\bigcup_i S_i(A)$, including preimages
+in the entire real line. Thus the IFS attractor
+$F=\bigcap_{n\ge0}f^{-n}(I)$ consists of the points that never escape
+and satisfies $f(F)=F$. Outside $I$ a negative orbit is multiplied by
+five at every step, while for $x>5$ the quantity $x-5/2$ is
+multiplied by five. In both cases the orbit tends to infinity in
+absolute value, proving that $F$ is a repeller. The images of
+$(0,5)$ are the disjoint intervals $(0,1),(1,2),(2,3)$ inside
+$(0,5)$. The open set condition hence gives
+$\boxed{\dim_H F=\dim_{\rm B}F=\log 3/\log 5}$.
+
+\exercise{13.3}{The sine-map repeller at large amplitude}
+For $\lambda>1$ the inverse branches on $I=[0,1]$ are
+\[
+ S_0(u)=\pi^{-1}\arcsin(u/\lambda),\qquad S_1(u)=1-S_0(u).
+\]
+Their images are separated by $1-2S_0(1)>0$. On $I$ their absolute
+derivatives lie between $m=1/(\pi\lambda)$ and
+$M=1/(\pi\sqrt{\lambda^2-1})$. Take $\lambda>\sqrt{1+\pi^{-2}}$, so
+$M<1$. The IFS attractor $F$ is the intersection of its finite stages
+starting from $I$. Stage $n$ consists exactly of points which stay in
+$I$ through time $n$. Thus every point in $I\setminus F$ has a first
+positive exit time, and $f_\lambda(F)=F$.
+
+The contraction estimates give
+\[
+ \boxed{\frac{\log 2}{\log(\pi\lambda)}\le\dim_H F
+        \le\frac{\log 2}{\log(\pi\sqrt{\lambda^2-1})}.}
+\]
+Indeed, $2^n$ cylinders of diameter at most $M^n$ give the upper bound.
+For the lower bound give each $n$-cylinder mass $2^{-n}$. Two distinct
+$n$-cylinders are separated by at least
+$g m^{n-1}$, where $g=1-2S_0(1)$. Any interval of length
+$g m^n\le r<g m^{n-1}$ then meets at most one such cylinder, so its mass
+is at most $2^{-n}=(m^n)^{\log 2/\log(1/m)}$. The mass distribution
+principle gives the lower bound. As $\lambda\to\infty$, the endpoints
+of the bracket differ by $O(\lambda^{-2}(\log\lambda)^{-2})$.
+
+\exercise{13.4}{Limits and sample orbits of population maps}
+Write $L_\lambda(x)=\lambda x(1-x)$, with $\lambda>0$. A finite limit
+$\ell$ satisfies $\ell=L_\lambda(\ell)$ by continuity, so
+$\ell=0$ or $1-1/\lambda$. For $\lambda=1/2$ and $0<x<1$ the
+successive positive iterates satisfy $x_{n+1}\le x_n/2$.
+For $\lambda=2$ the identity $1-2x_{n+1}=(1-2x_n)^2$ gives
+$1-2x_n=(1-2x)^{2^n}\to0$. The limits are respectively $0$ and $1/2$.
+
+For $\lambda=4$ set $P(a)=\sin^2(\pi a)$. The double-angle identity gives
+$L_4(P(a))=P(2a)$. Three infinite families of distinct initial points
+in $(0,1)$ are obtained as follows, taking $n\ge2$.
+\[
+\begin{array}{c|l}
+\text{initial point}&\text{orbit from time }n\text{ onward}\\ \hline
+P(2^{-n})& 0\text{ forever}\\
+P(1/(3\cdot2^n))&3/4\text{ forever}\\
+P(1/(5\cdot2^n))&P(1/5),\ P(2/5),\ P(1/5),\ P(2/5),\ldots
+\end{array}
+\]
+The two alternating values differ, so the third family does not
+converge. The points within each family are distinct by the strict
+increase of $P$ on $[0,1/2]$.
+
+\smallhead{Comparison with the four maps at the end of Section 13.2}
+Starting at $x_0=0.27$, discard the first 700 iterates and retain
+$x_{701},\ldots,x_{828}$. The table records the smallest $1\le p\le32$
+for which $|x_{j+p}-x_j|<10^{-9}$ for every pair in the retained sample.
+A dash means that no such $p$ was detected.
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Map & Parameters $\lambda$ in order & Observed $p$\\
+\midrule
+$\lambda x(1-x)$ & $2.8,\ 3.2,\ 3.5,\ 3.83,\ 3.95$ & $1,\ 2,\ 4,\ 3,\ {-}$\\
+$\lambda\sin(\pi x)$ & $0.65,\ 0.81,\ 0.86$ & $1,\ 2,\ 8$\\
+$x\exp(\lambda(1-x))$ & $1.1,\ 2.25,\ 2.55$ & $1,\ 2,\ 4$\\
+$x(1+\lambda(1-x))$ & $1.8,\ 2.2,\ 2.5$ & $1,\ 2,\ 4$\\
+$\lambda x/(1+x)^5$ & $7,\ 16,\ 26$ & $1,\ 2,\ 2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last map the book's parameter $a$ is fixed at one. The
+logistic sample at $\lambda=3.95$ ranged from $0.0505$ to $0.9871$.
+These finite-time tests illustrate how the periods change. They do not
+establish aperiodicity. The companion program \texttt{orbits.py}
+reproduces the comparison with its \texttt{demo} command.
+
+\exercise{13.5}{Closed logistic iterates and prescribed least periods}
+\emph{(i)} From Exercise~\exlink{13.4},
+$x_k=(1-(1-2x)^{2^k})/2$ for every $0\le x\le1$. If
+$1-2x=e^a$, this is $(1-\exp(2^k a))/2$. A finite real $a$ exists
+for $0\le x<1/2$. The power formula includes $x=1/2$ and $x>1/2$
+directly.
+
+\emph{(ii)} Writing $x=P(a)$ gives $x_k=P(2^k a)$, and doubling
+modulo one shifts the binary expansion one place to the left. Care is
+needed with least periods, because $P(a)=P(b)$ precisely when
+$a\equiv\pm b\pmod1$. For $p\ge1$ choose
+\[
+ a=\frac{1}{2^p+1}
+   =0.\overline{\underbrace{0\cdots0}_{p}\underbrace{1\cdots1}_{p}}{}_2 .
+\]
+Then $2^p a\equiv-a\pmod1$ and $2^j\not\equiv\pm1\pmod{2^p+1}$
+for $0<j<p$. Hence $P(a)$ has least period $p$. Differentiating
+$L_4^p(P(a))=P(2^p a)$ gives
+$(L_4^p)'(P(a))=2^p P'(2^p a)/P'(a)=-2^p$, since $P'(a)\ne0$.
+This orbit is repelling. To get a dense orbit, choose a binary
+expansion containing every finite binary word, for instance by
+concatenation in order of increasing length. Its shifts meet every
+dyadic interval, and their images under the continuous surjection
+$P:[0,1]\to[0,1]$ are dense in $[0,1]$.
+
+\exercise{13.6}{A baker map with unequal contractions}
+Let $C$ be the attractor of the two similarities
+$T_0(y)=\lambda y$ and $T_1(y)=1/2+\mu y$, and put
+$F=[0,1]\times C$. For any orbit the vertical coordinate at time $n$
+is the image of the initial height under a composition of $n$ of the
+$T_i$. Applying the same composition to $0\in C$ gives a point of
+$C$ within $\max(\lambda,\mu)^n$ of this height. Thus every point
+of the square tends to $F$ in distance, uniformly. The intervals
+$T_0([0,1])$ and $T_1([0,1])$ are separated. The similarity dimension
+formula and the product formula with an interval give
+\[
+ \boxed{\dim_H F=1+d,\qquad \lambda^d+\mu^d=1.}
+\]
+
+\smallhead{The seam of the closed square}
+With the endpoints assigned as in the question, $f(F)\subset F$ and
+$\overline{f(F)}=F$. For $x>0$, both inverse horizontal branches
+$x/2$ and $(1+x)/2$ are available. At $x=0$ only the first is
+available. The set $((0,1]\times C)\cup\{(0,0)\}$ is exactly
+invariant and has the same closure, dimension and attraction in
+distance. Identifying the horizontal endpoints and using the two
+half-open branches also gives an exactly invariant compact product
+on the cylinder.
+
+On the printed square there cannot be a closed, exactly invariant set
+attracting every orbit. Such a set would contain all periodic points.
+For $n\ge2$, the periodic horizontal coordinate $x_n=1/(2^n-1)$ has
+repeating binary block $0^{n-1}1$. Its returning vertical map is
+$y\mapsto 1/2+\mu\lambda^{n-1}y$, so the corresponding periodic points
+converge to $(0,1/2)$. Exact invariance would give this limit point
+a preimage of every order in the square. But at $x=0$ every backward
+step must use the lower branch, so a point with $n$ backward steps
+has height at most $\lambda^n$. This excludes $(0,1/2)$.
+
+\exercise{13.7}{A trapping quadrilateral for the H\'enon map}
+Write $P_1=(1.32,.133)$, $P_2=(-1.33,.42)$, $P_3=(-1.06,-.5)$,
+$P_4=(1.245,-.14)$ and $P_5=P_1$. These vertices run counterclockwise
+around a convex quadrilateral. Put $e_i=P_{i+1}-P_i$ and
+$H_i(X)=\det(e_i,X-P_i)$. Then $D=\{X:H_i(X)\ge0, 1\le i\le4\}$.
+We check the four inequalities for $f(x,y)=(1+y-1.4x^2,.3x)$.
+
+For each $i$, $H_i\circ f$ is affine in $y$, so its minimum over $D$
+is attained on an edge. To check the whole $j$th edge write
+$P_j=(u,v)$, $e_j=(p,q)$, $e_i=(l,m)$ and
+$Q(t)=H_i(f(u+pt,v+qt))=At^2+Bt+C$, $0\le t\le1$. Then
+\[
+ A=1.4mp^2,\quad B=.3lp-mq+2.8mup,\quad C=H_i(f(P_j)).
+\]
+The matrix below gives $\lfloor 10^6\min_{[0,1]}Q\rfloor$, with rows
+indexed by $i$ and columns by $j$. Its entries use the two endpoint
+values $C,A+B+C$, together with $C-B^2/(4A)$ when $A>0$ and
+$0<-B/(2A)<1$. All input decimals are exact rationals.
+\[
+ \begin{pmatrix}
+ 1992 &1881952&101435&56815\\
+ 15268&30526&5812&5812\\
+ 46865&231530&331115&2103430\\
+ 275&606200&168423&735787
+ \end{pmatrix}.
+\]
+All entries are positive, so $f(D)\subset\operatorname{int}D$.
+For the orbit plot in Exercise~\exlink{13.12}, start at $(0,0)\in D$,
+discard the first $300$ iterates and plot the next $4000$.
+The plotted points form narrow, folded bands.
+
+\exercise{13.8}{The three-fold solenoid}
+Use the coordinates $(\phi,w)\in (\R/2\pi\Z)\times\overline{B(0,1)}$,
+with $w\in\C$ and $\widehat\phi=e^{i\phi}$. In a fixed target fibre the
+three image discs have radius $a$ and their centres are the vertices of
+an equilateral triangle of side $\sqrt3/2$. They are disjoint and lie
+in the unit disc since $a<1/10$. Thus $f$ is a continuous embedding
+of the compact solid torus $D$ into itself. The compact sets $f^n(D)$
+decrease to $F=\bigcap_{n\ge0}f^n(D)$, and $f(F)=F$ by compactness.
+Every neighbourhood of $F$ contains $f^n(D)$ for all sufficiently large
+$n$, again by compactness. This proves attraction throughout $D$.
+
+\smallhead{A chart for the past angles}
+Fix a lifted angle $\phi\in[0,2\pi]$ and an infinite string
+$u=(u_1,u_2,\ldots)\in\{0,1,2\}^{\N}$. Take $\phi_0=\phi$ and
+$\phi_{-j}=(\phi_{-j+1}+2\pi u_j)/3$. The fibre point determined by
+these successive past angles is
+\[
+ w(\phi,u)=\tfrac12\sum_{j=1}^{\infty} a^{j-1}e^{i\phi_{-j}} .
+\]
+Indeed, after $n$ prescribed inverse choices the fibre is a disc
+of radius $a^n$ with centre given by the first $n$ terms.
+Their nested intersection gives precisely this point. Conversely,
+each point of $F$ belongs to such a nested sequence.
+
+Give the strings the distance $a^k$ when the first $k$ digits agree and
+the next differ. At fixed $\phi$, the first unequal summands in the two
+fibre series have difference of modulus $(\sqrt3/2)a^k$. The total
+remaining difference is at most $a^{k+1}/(1-a)$. Consequently
+\[
+ \big(\sqrt3/2-a/(1-a)\big)a^k
+ \le |w(\phi,u)-w(\phi,v)|\le a^k/(1-a).
+\]
+The lower coefficient is positive. At fixed $u$, changing $\phi$ by
+$h$ changes $\phi_{-j}$ by $3^{-j}h$ and $w$ by at most
+$|h|/[2(3-a)]$. On any closed angular interval of length at most $\pi$,
+these bounds and the first coordinate show that
+$(\phi,u)\mapsto(\phi,w(\phi,u))$ is bi-Lipschitz for the product maximum
+metric. For the inverse estimate first bound the angle difference by
+the image distance, then use the triangle inequality to compare both
+fibre values at the same angle. The solid torus coordinates are
+bi-Lipschitz on each such chart because its central circle has radius
+strictly larger than one.
+
+Write $d=\log 3/(-\log a)$. At scale $a^k$ the $3^k$ cylinders of
+length $k$, paired with $O(a^{-k})$ angular intervals, cover $F$ by
+sets of diameter $O(a^k)$. This gives $\overline{\dim}_{\rm B} F\le1+d$,
+as consecutive scales have fixed ratio. In one nondegenerate chart take
+the product of normalized interval length and uniform independent
+digits. If $a^{k+1}<r\le a^k$, a symbolic ball of radius $r$ is
+contained in one length-$k$ cylinder, of mass $3^{-k}\le a^{-d}r^d$.
+A product ball thus has mass $O(r^{1+d})$. The bi-Lipschitz estimate
+and the mass distribution principle give the reverse Hausdorff bound.
+Hence $\boxed{\dimH F=\dim_{\rm B} F=1+\log 3/(-\log a)}$.
+
+\smallhead{Chaos on the attractor}
+For a two-sided ternary string $(b_j)_{j\in\Z}$ put
+$\theta_n=2\pi\sum_{j\ge1}b_{n+j}3^{-j}\pmod{2\pi}$.
+Then $\theta_{n+1}=3\theta_n\pmod{2\pi}$. Map the string to the point
+with angle $\theta_0$ and transverse coordinate
+$\tfrac12\sum_{j\ge1}a^{j-1}e^{i\theta_{-j}}$.
+The two convergent series give a continuous map intertwining the
+left shift and $f$. To see surjectivity, use the full angular history of a
+point in $F$, with representatives $0\le\theta_n<2\pi$ and corresponding digits
+$b_{n+1}=\lfloor3\theta_n/(2\pi)\rfloor$. Repeating finite blocks gives
+dense periodic sequences. A sequence whose positive tail contains
+every finite block arbitrarily far along has dense forward orbit.
+Their images give dense periodic points and a dense forward orbit on $F$.
+
+Finally, change an initial angle by $\pi/3^m$, retaining its past
+branch digits on a local chart. The new point tends to the original
+one as $m\to\infty$, while their angles after $m$ iterates are
+antipodal. Their spatial separation has a fixed positive lower bound
+because the solid torus stays a positive distance from its axis.
+This verifies sensitive dependence as well.
+
+\exercise{13.9}{A repelling graph of Weierstrass type}
+Set $q=\lambda^{s-2}\in(0,1)$. The bound
+$\|f\|_\infty\le\|g\|_\infty/(1-q)$ and continuity of $f$ follow
+from uniform convergence. Shifting the series gives
+$f(t)=g(t)+qf(\lambda t)$. In the coordinates $(t,e)=(t,x-f(t))$,
+a homeomorphism of the plane, $h$ therefore acts by
+$(t,e)\mapsto(\lambda t,q^{-1}e)$. It maps the graph $e=0$ onto
+itself. If $e\ne0$, the vertical coordinate of the $n$th iterate is
+$f(\lambda^nt)+q^{-n}e$. Since every graph height has absolute value
+at most $\|f\|_\infty$, the Euclidean distance of the iterate from
+the graph is at least $q^{-n}|e|-2\|f\|_\infty\to\infty$.
+Thus every point off the closed invariant graph eventually leaves
+each fixed-radius neighbourhood of it. This is repulsion in the
+escape sense of Section~13.1.
+
+\exercise{13.10}{A full-support measure of dimension zero}
+Enumerate the rationals in $[0,1]$ as $r_1,r_2,\ldots$ and put
+$\mu=\sum_{n\ge1}2^{-n}\delta_{r_n}$. Every nonempty relatively
+open interval contains an atom, so $F=\spt\mu=[0,1]$.
+Yet the singleton $\{r_1\}$ has positive mass. By (13.16), the
+infimum of the dimensions of positive-mass Borel sets is zero.
+Thus $\dimH\mu=0<1=\dimH F$. In fact the countable set of all
+atoms has full measure as well.
+
+\exercise{13.11}{Invariant area and exponents for the cat map}
+Identify opposite sides of the unit square. The map on the torus is
+induced by $A=\left(\begin{smallmatrix}1&1\\1&2\end{smallmatrix}\right)$,
+with determinant $1$ and integer inverse. Consequently
+$A[0,1)^2$ is another fundamental parallelogram of $\Z^2$. For any
+bounded measurable $\Z^2$-periodic $g$, changing variables and
+partitioning that parallelogram into pieces translated back to the
+unit square gives
+\[
+ \int_{[0,1)^2}g(Ax)\,dx
+ =\int_{A[0,1)^2}g(y)\,dy=\int_{[0,1)^2}g(y)\,dy .
+\]
+This proves invariance of area, including for the square
+representatives modulo their null boundary. The derivative of the
+$n$th torus iterate is $A^n$. The matrix $A$ is real symmetric
+positive definite, with eigenvalues $(3\pm\sqrt5)/2$. Its orthogonal
+eigenvectors give the principal axes, so the two Liapounov exponents are
+\[
+ \boxed{\log\big((3+\sqrt5)/2\big)\quad\text{and}\quad
+        \log\big((3-\sqrt5)/2\big)}.
+\]
+They are opposite and have the same values at every point on the torus.
+
+\exercise{13.12}{Numerical orbits of maps of the plane}
+The program \texttt{orbits.py} takes a map $T$ and an initial state $z_0$,
+updates $z\gets T(z)$, discards $B$ iterates, and plots the next $N$
+points. The command \texttt{python orbits.py demo} reproduces the
+examples below. A separate \texttt{plane} command accepts individual
+initial states and parameters.
+
+For the baker map (13.4) take $\lambda=.3$,
+$x_0=1/1000003$, $y_0=.267$. Store $x=m/q$ with fixed integer $q$
+and update the numerator to $2m$ for $2m\le q$ or to $2m-q$ otherwise.
+This keeps the prescribed branch sequence exact. Ordinary binary
+floating-point initial values are dyadic and their doubling orbits
+eventually reach an endpoint. With $e_n\in\{0,1\}$ denoting the branch,
+\[
+ y_{n+1}=.3y_n+e_n/2.
+\]
+The two ranges and their further subdivisions account for the horizontal
+strips in the plot. The limiting set of available heights is the
+self-similar set generated by $u\mapsto .3u$ and $u\mapsto .3u+1/2$.
+Its maximum is $1/[2(1-.3)]=5/7$.
+
+For the H\'enon map take $(a,b)=(1.4,.3)$ and start at $(0,0)$ in
+the quadrilateral of Exercise~\exlink{13.7}. The 4000 points after
+300 discarded iterates had coordinate ranges $[-1.285,1.273]$ and
+$[-.386,.382]$ (rounded outwards). The curved folded bands are visibly
+different from the horizontal baker strips. The constant determinant
+$-b$ gives area shrinkage by $.3$ at each step. Each panel shows the
+first 650 of the 4000 retained points.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+\begin{scope}[xshift=0.0cm]
+\draw[black!30,line width=.25pt] (0,0) rectangle (5.1,2.45);
+\node[above] at (2.55,2.45) {Baker};
+\node[below] at (0,0) {$0$};
+\node[below] at (5.1,0) {$1$};
+\node[below] at (2.55,0) {$x$};
+\node[left] at (0,0) {$0$};
+\node[left] at (0,2.45) {$0.72$};
+\node[left] at (0,1.225) {$y$};
+\path[fill=teal] (4.785,0.571) circle[radius=.4pt] (4.469,1.873) circle[radius=.4pt] (3.838,2.263) circle[radius=.4pt] (2.577,2.380) circle[radius=.4pt] (0.054,2.415) circle[radius=.4pt] (0.108,0.725) circle[radius=.4pt] (0.215,0.217) circle[radius=.4pt] (0.430,0.065) circle[radius=.4pt] (0.861,0.020) circle[radius=.4pt] (1.721,0.006) circle[radius=.4pt] (3.443,0.002) circle[radius=.4pt] (1.785,1.702) circle[radius=.4pt] (3.570,0.511) circle[radius=.4pt] (2.040,1.855) circle[radius=.4pt] (4.080,0.556) circle[radius=.4pt] (3.061,1.868) circle[radius=.4pt] (1.022,2.262) circle[radius=.4pt] (2.044,0.679) circle[radius=.4pt] (4.088,0.204) circle[radius=.4pt] (3.076,1.762) circle[radius=.4pt] (1.051,2.230) circle[radius=.4pt] (2.102,0.669) circle[radius=.4pt] (4.205,0.201) circle[radius=.4pt] (3.310,1.762) circle[radius=.4pt] (1.519,2.230) circle[radius=.4pt] (3.039,0.669) circle[radius=.4pt] (0.977,1.902) circle[radius=.4pt] (1.954,0.571) circle[radius=.4pt] (3.908,0.171) circle[radius=.4pt] (2.716,1.753) circle[radius=.4pt] (0.333,2.227) circle[radius=.4pt] (0.665,0.668) circle[radius=.4pt];
+\path[fill=teal] (1.331,0.200) circle[radius=.4pt] (2.661,0.060) circle[radius=.4pt] (0.222,1.719) circle[radius=.4pt] (0.444,0.516) circle[radius=.4pt] (0.889,0.155) circle[radius=.4pt] (1.777,0.046) circle[radius=.4pt] (3.555,0.014) circle[radius=.4pt] (2.010,1.706) circle[radius=.4pt] (4.020,0.512) circle[radius=.4pt] (2.939,1.855) circle[radius=.4pt] (0.778,2.258) circle[radius=.4pt] (1.557,0.677) circle[radius=.4pt] (3.113,0.203) circle[radius=.4pt] (1.126,1.762) circle[radius=.4pt] (2.253,0.529) circle[radius=.4pt] (4.505,0.159) circle[radius=.4pt] (3.911,1.749) circle[radius=.4pt] (2.722,2.226) circle[radius=.4pt] (0.343,2.369) circle[radius=.4pt] (0.686,0.711) circle[radius=.4pt] (1.372,0.213) circle[radius=.4pt] (2.745,0.064) circle[radius=.4pt] (0.390,1.721) circle[radius=.4pt] (0.779,0.516) circle[radius=.4pt] (1.558,0.155) circle[radius=.4pt] (3.117,0.046) circle[radius=.4pt] (1.134,1.715) circle[radius=.4pt] (2.268,0.515) circle[radius=.4pt] (4.536,0.154) circle[radius=.4pt] (3.972,1.748) circle[radius=.4pt] (2.844,2.226) circle[radius=.4pt] (0.587,2.369) circle[radius=.4pt];
+\path[fill=teal] (1.174,0.711) circle[radius=.4pt] (2.349,0.213) circle[radius=.4pt] (4.698,0.064) circle[radius=.4pt] (4.296,1.721) circle[radius=.4pt] (3.492,2.218) circle[radius=.4pt] (1.884,2.367) circle[radius=.4pt] (3.768,0.710) circle[radius=.4pt] (2.435,1.914) circle[radius=.4pt] (4.871,0.574) circle[radius=.4pt] (4.642,1.874) circle[radius=.4pt] (4.184,2.263) circle[radius=.4pt] (3.268,2.380) circle[radius=.4pt] (1.435,2.416) circle[radius=.4pt] (2.870,0.725) circle[radius=.4pt] (0.640,1.919) circle[radius=.4pt] (1.281,0.576) circle[radius=.4pt] (2.562,0.173) circle[radius=.4pt] (0.024,1.753) circle[radius=.4pt] (0.047,0.526) circle[radius=.4pt] (0.094,0.158) circle[radius=.4pt] (0.188,0.047) circle[radius=.4pt] (0.376,0.014) circle[radius=.4pt] (0.753,0.004) circle[radius=.4pt] (1.506,0.001) circle[radius=.4pt] (3.011,0.000) circle[radius=.4pt] (0.923,1.702) circle[radius=.4pt] (1.845,0.510) circle[radius=.4pt] (3.691,0.153) circle[radius=.4pt] (2.282,1.747) circle[radius=.4pt] (4.563,0.524) circle[radius=.4pt] (4.027,1.859) circle[radius=.4pt] (2.954,2.259) circle[radius=.4pt];
+\path[fill=teal] (0.807,2.379) circle[radius=.4pt] (1.615,0.714) circle[radius=.4pt] (3.230,0.214) circle[radius=.4pt] (1.360,1.766) circle[radius=.4pt] (2.720,0.530) circle[radius=.4pt] (0.340,1.860) circle[radius=.4pt] (0.679,0.558) circle[radius=.4pt] (1.358,0.167) circle[radius=.4pt] (2.716,0.050) circle[radius=.4pt] (0.333,1.716) circle[radius=.4pt] (0.665,0.515) circle[radius=.4pt] (1.331,0.154) circle[radius=.4pt] (2.661,0.046) circle[radius=.4pt] (0.223,1.715) circle[radius=.4pt] (0.445,0.515) circle[radius=.4pt] (0.891,0.154) circle[radius=.4pt] (1.781,0.046) circle[radius=.4pt] (3.563,0.014) circle[radius=.4pt] (2.025,1.706) circle[radius=.4pt] (4.051,0.512) circle[radius=.4pt] (3.002,1.855) circle[radius=.4pt] (0.904,2.258) circle[radius=.4pt] (1.807,0.677) circle[radius=.4pt] (3.615,0.203) circle[radius=.4pt] (2.129,1.762) circle[radius=.4pt] (4.258,0.529) circle[radius=.4pt] (3.416,1.860) circle[radius=.4pt] (1.732,2.259) circle[radius=.4pt] (3.465,0.678) circle[radius=.4pt] (1.829,1.905) circle[radius=.4pt] (3.659,0.571) circle[radius=.4pt] (2.218,1.873) circle[radius=.4pt];
+\path[fill=teal] (4.435,0.562) circle[radius=.4pt] (3.771,1.870) circle[radius=.4pt] (2.442,2.262) circle[radius=.4pt] (4.884,0.679) circle[radius=.4pt] (4.667,1.905) circle[radius=.4pt] (4.234,2.273) circle[radius=.4pt] (3.369,2.383) circle[radius=.4pt] (1.637,2.416) circle[radius=.4pt] (3.274,0.725) circle[radius=.4pt] (1.449,1.919) circle[radius=.4pt] (2.897,0.576) circle[radius=.4pt] (0.694,1.874) circle[radius=.4pt] (1.389,0.562) circle[radius=.4pt] (2.778,0.169) circle[radius=.4pt] (0.455,1.752) circle[radius=.4pt] (0.911,0.526) circle[radius=.4pt] (1.821,0.158) circle[radius=.4pt] (3.643,0.047) circle[radius=.4pt] (2.186,1.716) circle[radius=.4pt] (4.371,0.515) circle[radius=.4pt] (3.643,1.856) circle[radius=.4pt] (2.185,2.258) circle[radius=.4pt] (4.370,0.677) circle[radius=.4pt] (3.640,1.905) circle[radius=.4pt] (2.181,2.273) circle[radius=.4pt] (4.361,0.682) circle[radius=.4pt] (3.622,1.906) circle[radius=.4pt] (2.145,2.273) circle[radius=.4pt] (4.289,0.682) circle[radius=.4pt] (3.479,1.906) circle[radius=.4pt] (1.857,2.273) circle[radius=.4pt] (3.715,0.682) circle[radius=.4pt];
+\path[fill=teal] (2.330,1.906) circle[radius=.4pt] (4.660,0.572) circle[radius=.4pt] (4.219,1.873) circle[radius=.4pt] (3.338,2.263) circle[radius=.4pt] (1.577,2.380) circle[radius=.4pt] (3.154,0.714) circle[radius=.4pt] (1.207,1.916) circle[radius=.4pt] (2.414,0.575) circle[radius=.4pt] (4.829,0.172) circle[radius=.4pt] (4.558,1.753) circle[radius=.4pt] (4.016,2.227) circle[radius=.4pt] (2.931,2.370) circle[radius=.4pt] (0.763,2.412) circle[radius=.4pt] (1.526,0.724) circle[radius=.4pt] (3.052,0.217) circle[radius=.4pt] (1.003,1.767) circle[radius=.4pt] (2.006,0.530) circle[radius=.4pt] (4.013,0.159) circle[radius=.4pt] (2.925,1.749) circle[radius=.4pt] (0.750,2.226) circle[radius=.4pt] (1.500,0.668) circle[radius=.4pt] (3.000,0.200) circle[radius=.4pt] (0.901,1.761) circle[radius=.4pt] (1.802,0.528) circle[radius=.4pt] (3.603,0.159) circle[radius=.4pt] (2.106,1.749) circle[radius=.4pt] (4.213,0.525) circle[radius=.4pt] (3.326,1.859) circle[radius=.4pt] (1.552,2.259) circle[radius=.4pt] (3.103,0.678) circle[radius=.4pt] (1.106,1.905) circle[radius=.4pt] (2.212,0.571) circle[radius=.4pt];
+\path[fill=teal] (4.425,0.171) circle[radius=.4pt] (3.749,1.753) circle[radius=.4pt] (2.398,2.227) circle[radius=.4pt] (4.796,0.668) circle[radius=.4pt] (4.492,1.902) circle[radius=.4pt] (3.885,2.272) circle[radius=.4pt] (2.669,2.383) circle[radius=.4pt] (0.239,2.416) circle[radius=.4pt] (0.478,0.725) circle[radius=.4pt] (0.955,0.217) circle[radius=.4pt] (1.911,0.065) circle[radius=.4pt] (3.822,0.020) circle[radius=.4pt] (2.543,1.707) circle[radius=.4pt] (5.087,0.512) circle[radius=.4pt] (5.074,1.855) circle[radius=.4pt] (5.048,2.258) circle[radius=.4pt] (4.995,2.379) circle[radius=.4pt] (4.890,2.415) circle[radius=.4pt] (4.681,2.426) circle[radius=.4pt] (4.261,2.429) circle[radius=.4pt] (3.423,2.430) circle[radius=.4pt] (1.746,2.430) circle[radius=.4pt] (3.492,0.729) circle[radius=.4pt] (1.884,1.920) circle[radius=.4pt] (3.767,0.576) circle[radius=.4pt] (2.435,1.874) circle[radius=.4pt] (4.870,0.562) circle[radius=.4pt] (4.639,1.870) circle[radius=.4pt] (4.178,2.262) circle[radius=.4pt] (3.256,2.380) circle[radius=.4pt] (1.413,2.415) circle[radius=.4pt] (2.826,0.725) circle[radius=.4pt];
+\path[fill=teal] (0.552,1.919) circle[radius=.4pt] (1.103,0.576) circle[radius=.4pt] (2.207,0.173) circle[radius=.4pt] (4.413,0.052) circle[radius=.4pt] (3.727,1.717) circle[radius=.4pt] (2.353,2.216) circle[radius=.4pt] (4.706,0.665) circle[radius=.4pt] (4.313,1.901) circle[radius=.4pt] (3.525,2.272) circle[radius=.4pt] (1.950,2.383) circle[radius=.4pt] (3.900,0.715) circle[radius=.4pt] (2.700,1.916) circle[radius=.4pt] (0.300,2.276) circle[radius=.4pt] (0.601,0.683) circle[radius=.4pt] (1.201,0.205) circle[radius=.4pt] (2.403,0.061) circle[radius=.4pt] (4.806,0.018) circle[radius=.4pt] (4.512,1.707) circle[radius=.4pt] (3.923,2.213) circle[radius=.4pt] (2.747,2.365) circle[radius=.4pt] (0.393,2.411) circle[radius=.4pt] (0.786,0.723) circle[radius=.4pt] (1.572,0.217) circle[radius=.4pt] (3.145,0.065) circle[radius=.4pt] (1.189,1.721) circle[radius=.4pt] (2.379,0.516) circle[radius=.4pt] (4.757,0.155) circle[radius=.4pt] (4.414,1.748) circle[radius=.4pt] (3.729,2.226) circle[radius=.4pt] (2.358,2.369) circle[radius=.4pt] (4.715,0.711) circle[radius=.4pt] (4.331,1.915) circle[radius=.4pt];
+\path[fill=teal] (3.561,2.276) circle[radius=.4pt] (2.022,2.384) circle[radius=.4pt] (4.044,0.715) circle[radius=.4pt] (2.989,1.916) circle[radius=.4pt] (0.877,2.276) circle[radius=.4pt] (1.755,0.683) circle[radius=.4pt] (3.510,0.205) circle[radius=.4pt] (1.919,1.763) circle[radius=.4pt] (3.839,0.529) circle[radius=.4pt] (2.578,1.860) circle[radius=.4pt] (0.056,2.259) circle[radius=.4pt] (0.112,0.678) circle[radius=.4pt] (0.224,0.203) circle[radius=.4pt] (0.448,0.061) circle[radius=.4pt] (0.896,0.018) circle[radius=.4pt] (1.791,0.005) circle[radius=.4pt] (3.582,0.002) circle[radius=.4pt] (2.064,1.702) circle[radius=.4pt] (4.129,0.511) circle[radius=.4pt] (3.158,1.855) circle[radius=.4pt] (1.216,2.258) circle[radius=.4pt] (2.431,0.677) circle[radius=.4pt] (4.863,0.203) circle[radius=.4pt] (4.625,1.762) circle[radius=.4pt] (4.151,2.230) circle[radius=.4pt] (3.201,2.370) circle[radius=.4pt] (1.303,2.413) circle[radius=.4pt] (2.606,0.724) circle[radius=.4pt] (0.111,1.919) circle[radius=.4pt] (0.222,0.576) circle[radius=.4pt] (0.444,0.173) circle[radius=.4pt] (0.888,0.052) circle[radius=.4pt];
+\path[fill=teal] (1.776,0.016) circle[radius=.4pt] (3.553,0.005) circle[radius=.4pt] (2.005,1.703) circle[radius=.4pt] (4.011,0.511) circle[radius=.4pt] (2.922,1.855) circle[radius=.4pt] (0.743,2.258) circle[radius=.4pt] (1.486,0.677) circle[radius=.4pt] (2.972,0.203) circle[radius=.4pt] (0.844,1.762) circle[radius=.4pt] (1.689,0.529) circle[radius=.4pt] (3.377,0.159) circle[radius=.4pt] (1.655,1.749) circle[radius=.4pt] (3.309,0.525) circle[radius=.4pt] (1.519,1.859) circle[radius=.4pt] (3.038,0.558) circle[radius=.4pt] (0.975,1.869) circle[radius=.4pt] (1.951,0.561) circle[radius=.4pt] (3.901,0.168) circle[radius=.4pt] (2.702,1.752) circle[radius=.4pt] (0.305,2.227) circle[radius=.4pt] (0.609,0.668) circle[radius=.4pt] (1.218,0.200) circle[radius=.4pt] (2.437,0.060) circle[radius=.4pt] (4.873,0.018) circle[radius=.4pt] (4.646,1.707) circle[radius=.4pt] (4.192,2.213) circle[radius=.4pt] (3.284,2.365) circle[radius=.4pt] (1.469,2.411) circle[radius=.4pt] (2.938,0.723) circle[radius=.4pt] (0.776,1.918) circle[radius=.4pt] (1.551,0.576) circle[radius=.4pt] (3.102,0.173) circle[radius=.4pt];
+\path[fill=teal] (1.105,1.753) circle[radius=.4pt] (2.209,0.526) circle[radius=.4pt] (4.418,0.158) circle[radius=.4pt] (3.736,1.749) circle[radius=.4pt] (2.373,2.226) circle[radius=.4pt] (4.746,0.668) circle[radius=.4pt] (4.392,1.902) circle[radius=.4pt] (3.684,2.272) circle[radius=.4pt] (2.267,2.383) circle[radius=.4pt] (4.535,0.715) circle[radius=.4pt] (3.969,1.916) circle[radius=.4pt] (2.838,2.276) circle[radius=.4pt] (0.577,2.384) circle[radius=.4pt] (1.154,0.715) circle[radius=.4pt] (2.308,0.215) circle[radius=.4pt] (4.615,0.064) circle[radius=.4pt] (4.130,1.721) circle[radius=.4pt] (3.160,2.218) circle[radius=.4pt] (1.221,2.367) circle[radius=.4pt] (2.441,0.710) circle[radius=.4pt] (4.883,0.213) circle[radius=.4pt] (4.665,1.765) circle[radius=.4pt] (4.230,2.231) circle[radius=.4pt] (3.360,2.371) circle[radius=.4pt] (1.620,2.413) circle[radius=.4pt] (3.240,0.724) circle[radius=.4pt] (1.380,1.919) circle[radius=.4pt] (2.760,0.576) circle[radius=.4pt] (0.420,1.874) circle[radius=.4pt] (0.840,0.562) circle[radius=.4pt] (1.681,0.169) circle[radius=.4pt] (3.362,0.051) circle[radius=.4pt];
+\path[fill=teal] (1.624,1.717) circle[radius=.4pt] (3.248,0.515) circle[radius=.4pt] (1.396,1.856) circle[radius=.4pt] (2.791,0.557) circle[radius=.4pt] (0.482,1.868) circle[radius=.4pt] (0.965,0.561) circle[radius=.4pt] (1.930,0.168) circle[radius=.4pt] (3.859,0.050) circle[radius=.4pt] (2.619,1.717) circle[radius=.4pt] (0.138,2.216) circle[radius=.4pt] (0.275,0.665) circle[radius=.4pt] (0.550,0.199) circle[radius=.4pt] (1.100,0.060) circle[radius=.4pt] (2.201,0.018) circle[radius=.4pt] (4.401,0.005) circle[radius=.4pt] (3.702,1.703) circle[radius=.4pt] (2.304,2.212) circle[radius=.4pt] (4.608,0.664) circle[radius=.4pt] (4.116,1.900) circle[radius=.4pt] (3.132,2.272) circle[radius=.4pt] (1.164,2.383) circle[radius=.4pt] (2.328,0.715) circle[radius=.4pt] (4.656,0.214) circle[radius=.4pt] (4.213,1.766) circle[radius=.4pt] (3.325,2.231) circle[radius=.4pt] (1.550,2.371) circle[radius=.4pt] (3.101,0.711) circle[radius=.4pt] (1.102,1.915) circle[radius=.4pt] (2.204,0.574) circle[radius=.4pt] (4.407,0.172) circle[radius=.4pt] (3.714,1.753) circle[radius=.4pt] (2.329,2.227) circle[radius=.4pt];
+\path[fill=teal] (4.658,0.668) circle[radius=.4pt] (4.216,1.902) circle[radius=.4pt] (3.331,2.272) circle[radius=.4pt] (1.562,2.383) circle[radius=.4pt] (3.125,0.715) circle[radius=.4pt] (1.149,1.916) circle[radius=.4pt] (2.298,0.575) circle[radius=.4pt] (4.597,0.172) circle[radius=.4pt] (4.093,1.753) circle[radius=.4pt] (3.086,2.227) circle[radius=.4pt] (1.072,2.370) circle[radius=.4pt] (2.145,0.711) circle[radius=.4pt] (4.289,0.213) circle[radius=.4pt] (3.478,1.765) circle[radius=.4pt] (1.856,2.231) circle[radius=.4pt] (3.713,0.669) circle[radius=.4pt] (2.326,1.902) circle[radius=.4pt] (4.651,0.571) circle[radius=.4pt] (4.203,1.873) circle[radius=.4pt] (3.306,2.263) circle[radius=.4pt] (1.512,2.380) circle[radius=.4pt] (3.023,0.714) circle[radius=.4pt] (0.946,1.916) circle[radius=.4pt] (1.892,0.575) circle[radius=.4pt] (3.784,0.172) circle[radius=.4pt] (2.469,1.753) circle[radius=.4pt] (4.938,0.526) circle[radius=.4pt] (4.776,1.859) circle[radius=.4pt] (4.451,2.259) circle[radius=.4pt] (3.803,2.379) circle[radius=.4pt] (2.505,2.415) circle[radius=.4pt] (5.010,0.725) circle[radius=.4pt];
+\path[fill=teal] (4.920,1.919) circle[radius=.4pt] (4.740,2.277) circle[radius=.4pt] (4.381,2.384) circle[radius=.4pt] (3.661,2.417) circle[radius=.4pt] (2.223,2.426) circle[radius=.4pt] (4.446,0.728) circle[radius=.4pt] (3.792,1.920) circle[radius=.4pt] (2.484,2.277) circle[radius=.4pt] (4.967,0.683) circle[radius=.4pt] (4.835,1.906) circle[radius=.4pt] (4.569,2.273) circle[radius=.4pt] (4.038,2.383) circle[radius=.4pt] (2.977,2.416) circle[radius=.4pt] (0.853,2.426) circle[radius=.4pt] (1.707,0.728) circle[radius=.4pt] (3.414,0.218) circle[radius=.4pt] (1.727,1.767) circle[radius=.4pt] (3.454,0.530) circle[radius=.4pt] (1.808,1.860) circle[radius=.4pt] (3.617,0.558) circle[radius=.4pt] (2.133,1.869) circle[radius=.4pt] (4.267,0.561) circle[radius=.4pt] (3.433,1.870) circle[radius=.4pt] (1.767,2.262) circle[radius=.4pt] (3.534,0.679) circle[radius=.4pt] (1.967,1.905) circle[radius=.4pt] (3.934,0.571) circle[radius=.4pt] (2.769,1.873) circle[radius=.4pt] (0.437,2.263) circle[radius=.4pt] (0.875,0.679) circle[radius=.4pt] (1.749,0.204) circle[radius=.4pt] (3.499,0.061) circle[radius=.4pt];
+\path[fill=teal] (1.898,1.720) circle[radius=.4pt] (3.796,0.516) circle[radius=.4pt] (2.492,1.856) circle[radius=.4pt] (4.983,0.557) circle[radius=.4pt] (4.867,1.868) circle[radius=.4pt] (4.633,2.262) circle[radius=.4pt] (4.166,2.380) circle[radius=.4pt] (3.233,2.415) circle[radius=.4pt] (1.366,2.426) circle[radius=.4pt] (2.732,0.728) circle[radius=.4pt] (0.363,1.920) circle[radius=.4pt] (0.727,0.576) circle[radius=.4pt] (1.453,0.173) circle[radius=.4pt] (2.907,0.052) circle[radius=.4pt] (0.713,1.717) circle[radius=.4pt] (1.426,0.515) circle[radius=.4pt] (2.853,0.155) circle[radius=.4pt] (0.606,1.748) circle[radius=.4pt] (1.212,0.524) circle[radius=.4pt] (2.424,0.157) circle[radius=.4pt] (4.848,0.047) circle[radius=.4pt] (4.596,1.716) circle[radius=.4pt] (4.092,2.216) circle[radius=.4pt] (3.083,2.366) circle[radius=.4pt] (1.066,2.411) circle[radius=.4pt] (2.132,0.723) circle[radius=.4pt] (4.264,0.217) circle[radius=.4pt] (3.429,1.766) circle[radius=.4pt] (1.758,2.231) circle[radius=.4pt] (3.516,0.669) circle[radius=.4pt] (1.931,1.902) circle[radius=.4pt] (3.863,0.571) circle[radius=.4pt];
+\path[fill=teal] (2.626,1.873) circle[radius=.4pt] (0.151,2.263) circle[radius=.4pt] (0.303,0.679) circle[radius=.4pt] (0.606,0.204) circle[radius=.4pt] (1.212,0.061) circle[radius=.4pt] (2.423,0.018) circle[radius=.4pt] (4.846,0.005) circle[radius=.4pt] (4.592,1.703) circle[radius=.4pt] (4.085,2.212) circle[radius=.4pt] (3.070,2.365) circle[radius=.4pt] (1.039,2.411) circle[radius=.4pt] (2.079,0.723) circle[radius=.4pt] (4.157,0.217) circle[radius=.4pt] (3.215,1.766) circle[radius=.4pt] (1.330,2.231) circle[radius=.4pt] (2.659,0.669) circle[radius=.4pt] (0.218,1.902) circle[radius=.4pt] (0.437,0.571) circle[radius=.4pt] (0.874,0.171) circle[radius=.4pt] (1.748,0.051) circle[radius=.4pt] (3.496,0.015) circle[radius=.4pt] (1.892,1.706) circle[radius=.4pt] (3.783,0.512) circle[radius=.4pt] (2.467,1.855) circle[radius=.4pt] (4.933,0.556) circle[radius=.4pt] (4.766,1.868) circle[radius=.4pt] (4.432,2.262) circle[radius=.4pt] (3.764,2.380) circle[radius=.4pt] (2.429,2.415) circle[radius=.4pt] (4.857,0.725) circle[radius=.4pt] (4.615,1.919) circle[radius=.4pt] (4.129,2.277) circle[radius=.4pt];
+\path[fill=teal] (3.159,2.384) circle[radius=.4pt] (1.217,2.417) circle[radius=.4pt] (2.435,0.725) circle[radius=.4pt] (4.870,0.218) circle[radius=.4pt] (4.639,1.767) circle[radius=.4pt] (4.178,2.231) circle[radius=.4pt] (3.257,2.371) circle[radius=.4pt] (1.414,2.413) circle[radius=.4pt] (2.827,0.724) circle[radius=.4pt] (0.555,1.919) circle[radius=.4pt] (1.110,0.576) circle[radius=.4pt] (2.220,0.173) circle[radius=.4pt] (4.439,0.052) circle[radius=.4pt] (3.779,1.717) circle[radius=.4pt] (2.458,2.216) circle[radius=.4pt] (4.915,0.665) circle[radius=.4pt] (4.730,1.901) circle[radius=.4pt] (4.361,2.272) circle[radius=.4pt] (3.621,2.383) circle[radius=.4pt] (2.142,2.416) circle[radius=.4pt] (4.285,0.725) circle[radius=.4pt] (3.470,1.919) circle[radius=.4pt] (1.839,2.277) circle[radius=.4pt] (3.679,0.683) circle[radius=.4pt] (2.257,1.906) circle[radius=.4pt] (4.515,0.572) circle[radius=.4pt] (3.929,1.873) circle[radius=.4pt] (2.759,2.263) circle[radius=.4pt] (0.417,2.380) circle[radius=.4pt] (0.835,0.714) circle[radius=.4pt] (1.670,0.214) circle[radius=.4pt] (3.340,0.064) circle[radius=.4pt];
+\path[fill=teal] (1.579,1.721) circle[radius=.4pt] (3.158,0.516) circle[radius=.4pt] (1.216,1.856) circle[radius=.4pt] (2.432,0.557) circle[radius=.4pt] (4.864,0.167) circle[radius=.4pt] (4.629,1.752) circle[radius=.4pt] (4.157,2.227) circle[radius=.4pt] (3.215,2.369) circle[radius=.4pt] (1.330,2.412) circle[radius=.4pt] (2.659,0.724) circle[radius=.4pt] (0.218,1.918) circle[radius=.4pt] (0.436,0.576) circle[radius=.4pt] (0.872,0.173) circle[radius=.4pt] (1.745,0.052) circle[radius=.4pt] (3.489,0.016) circle[radius=.4pt] (1.879,1.706) circle[radius=.4pt] (3.757,0.512) circle[radius=.4pt] (2.414,1.855) circle[radius=.4pt] (4.829,0.556) circle[radius=.4pt] (4.557,1.868) circle[radius=.4pt] (4.014,2.262) circle[radius=.4pt] (2.929,2.380) circle[radius=.4pt] (0.758,2.415) circle[radius=.4pt] (1.515,0.725) circle[radius=.4pt] (3.030,0.217) circle[radius=.4pt] (0.960,1.767) circle[radius=.4pt] (1.920,0.530) circle[radius=.4pt] (3.840,0.159) circle[radius=.4pt] (2.580,1.749) circle[radius=.4pt] (0.061,2.226) circle[radius=.4pt] (0.121,0.668) circle[radius=.4pt] (0.243,0.200) circle[radius=.4pt];
+\path[fill=teal] (0.486,0.060) circle[radius=.4pt] (0.972,0.018) circle[radius=.4pt] (1.944,0.005) circle[radius=.4pt] (3.888,0.002) circle[radius=.4pt] (2.675,1.702) circle[radius=.4pt] (0.251,2.212) circle[radius=.4pt] (0.502,0.664) circle[radius=.4pt] (1.004,0.199) circle[radius=.4pt] (2.008,0.060) circle[radius=.4pt] (4.015,0.018) circle[radius=.4pt] (2.931,1.707) circle[radius=.4pt] (0.761,2.213) circle[radius=.4pt] (1.522,0.664) circle[radius=.4pt] (3.044,0.199) circle[radius=.4pt] (0.989,1.761) circle[radius=.4pt] (1.978,0.528) circle[radius=.4pt] (3.956,0.159) circle[radius=.4pt] (2.811,1.749) circle[radius=.4pt] (0.523,2.226) circle[radius=.4pt] (1.046,0.668) circle[radius=.4pt] (2.092,0.200) circle[radius=.4pt] (4.183,0.060) circle[radius=.4pt] (3.267,1.719) circle[radius=.4pt] (1.434,2.217) circle[radius=.4pt] (2.867,0.665) circle[radius=.4pt] (0.635,1.901) circle[radius=.4pt] (1.269,0.570) circle[radius=.4pt] (2.539,0.171) circle[radius=.4pt] (5.077,0.051) circle[radius=.4pt] (5.054,1.717) circle[radius=.4pt] (5.009,2.216) circle[radius=.4pt] (4.917,2.366) circle[radius=.4pt];
+\path[fill=teal] (4.735,2.411) circle[radius=.4pt] (4.370,2.425) circle[radius=.4pt] (3.639,2.429) circle[radius=.4pt] (2.179,2.430) circle[radius=.4pt] (4.357,0.729) circle[radius=.4pt] (3.615,1.920) circle[radius=.4pt] (2.130,2.277) circle[radius=.4pt] (4.260,0.683) circle[radius=.4pt] (3.419,1.906) circle[radius=.4pt] (1.739,2.273) circle[radius=.4pt] (3.477,0.682) circle[radius=.4pt] (1.855,1.906) circle[radius=.4pt] (3.709,0.572) circle[radius=.4pt] (2.318,1.873) circle[radius=.4pt] (4.637,0.562) circle[radius=.4pt] (4.173,1.870) circle[radius=.4pt] (3.246,2.262) circle[radius=.4pt] (1.392,2.380) circle[radius=.4pt] (2.784,0.714) circle[radius=.4pt] (0.468,1.916) circle[radius=.4pt] (0.937,0.575) circle[radius=.4pt] (1.873,0.172) circle[radius=.4pt] (3.746,0.052) circle[radius=.4pt] (2.392,1.717) circle[radius=.4pt] (4.784,0.515) circle[radius=.4pt] (4.469,1.856) circle[radius=.4pt] (3.838,2.258) circle[radius=.4pt] (2.576,2.379) circle[radius=.4pt] (0.052,2.415) circle[radius=.4pt] (0.104,0.725) circle[radius=.4pt] (0.207,0.217) circle[radius=.4pt] (0.415,0.065) circle[radius=.4pt];
+\path[fill=teal] (0.829,0.020) circle[radius=.4pt] (1.659,0.006) circle[radius=.4pt] (3.317,0.002) circle[radius=.4pt] (1.534,1.702) circle[radius=.4pt] (3.069,0.511) circle[radius=.4pt] (1.038,1.855) circle[radius=.4pt] (2.075,0.556) circle[radius=.4pt] (4.150,0.167) circle[radius=.4pt] (3.200,1.751) circle[radius=.4pt] (1.301,2.227) circle[radius=.4pt];
+\end{scope}
+\begin{scope}[xshift=6.8cm]
+\draw[black!30,line width=.25pt] (0,0) rectangle (5.1,2.45);
+\node[above] at (2.55,2.45) {H\'enon};
+\node[below] at (0,0) {$-1.3$};
+\node[below] at (5.1,0) {$1.3$};
+\node[below] at (2.55,0) {$x$};
+\node[left] at (0,0) {$-0.4$};
+\node[left] at (0,2.45) {$0.4$};
+\node[left] at (0,1.225) {$y$};
+\path[fill=teal] (4.440,0.761) circle[radius=.4pt] (1.665,2.110) circle[radius=.4pt] (4.519,0.810) circle[radius=.4pt] (1.478,2.147) circle[radius=.4pt] (4.282,0.723) circle[radius=.4pt] (2.048,2.036) circle[radius=.4pt] (4.851,0.990) circle[radius=.4pt] (0.581,2.303) circle[radius=.4pt] (2.435,0.303) circle[radius=.4pt] (3.911,1.171) circle[radius=.4pt] (3.154,1.863) circle[radius=.4pt] (4.659,1.508) circle[radius=.4pt] (1.517,2.213) circle[radius=.4pt] (4.383,0.741) circle[radius=.4pt] (1.803,2.084) circle[radius=.4pt] (4.664,0.875) circle[radius=.4pt] (1.099,2.215) circle[radius=.4pt] (3.643,0.545) circle[radius=.4pt] (3.223,1.737) circle[radius=.4pt] (4.516,1.540) circle[radius=.4pt] (1.954,2.146) circle[radius=.4pt] (4.848,0.946) circle[radius=.4pt] (0.564,2.301) circle[radius=.4pt] (2.385,0.295) circle[radius=.4pt] (3.896,1.148) circle[radius=.4pt] (3.169,1.856) circle[radius=.4pt] (4.642,1.515) circle[radius=.4pt] (1.573,2.205) circle[radius=.4pt] (4.458,0.767) circle[radius=.4pt] (1.621,2.118) circle[radius=.4pt] (4.468,0.790) circle[radius=.4pt] (1.607,2.123) circle[radius=.4pt];
+\path[fill=teal] (4.453,0.783) circle[radius=.4pt] (1.645,2.116) circle[radius=.4pt] (4.498,0.801) circle[radius=.4pt] (1.532,2.137) circle[radius=.4pt] (4.356,0.748) circle[radius=.4pt] (1.878,2.071) circle[radius=.4pt] (4.731,0.910) circle[radius=.4pt] (0.915,2.247) circle[radius=.4pt] (3.258,0.459) circle[radius=.4pt] (3.663,1.557) circle[radius=.4pt] (3.839,1.747) circle[radius=.4pt] (3.660,1.829) circle[radius=.4pt] (4.019,1.745) circle[radius=.4pt] (3.304,1.913) circle[radius=.4pt] (4.547,1.578) circle[radius=.4pt] (1.892,2.160) circle[radius=.4pt] (4.802,0.917) circle[radius=.4pt] (0.696,2.280) circle[radius=.4pt] (2.734,0.357) circle[radius=.4pt] (3.931,1.311) circle[radius=.4pt] (3.205,1.872) circle[radius=.4pt] (4.620,1.532) circle[radius=.4pt] (1.650,2.194) circle[radius=.4pt] (4.555,0.804) circle[radius=.4pt] (1.373,2.164) circle[radius=.4pt] (4.124,0.674) circle[radius=.4pt] (2.390,1.962) circle[radius=.4pt] (4.965,1.150) circle[radius=.4pt] (0.299,2.356) circle[radius=.4pt] (1.621,0.171) circle[radius=.4pt] (3.220,0.790) circle[radius=.4pt] (3.913,1.539) circle[radius=.4pt];
+\path[fill=teal] (3.387,1.863) circle[radius=.4pt] (4.420,1.617) circle[radius=.4pt] (2.267,2.101) circle[radius=.4pt] (5.015,1.093) circle[radius=.4pt] (0.089,2.380) circle[radius=.4pt] (0.927,0.072) circle[radius=.4pt] (1.892,0.465) circle[radius=.4pt] (3.716,0.917) circle[radius=.4pt] (3.344,1.771) circle[radius=.4pt] (4.411,1.597) circle[radius=.4pt] (2.277,2.097) circle[radius=.4pt] (5.017,1.097) circle[radius=.4pt] (0.087,2.380) circle[radius=.4pt] (0.921,0.071) circle[radius=.4pt] (1.878,0.462) circle[radius=.4pt] (3.700,0.910) circle[radius=.4pt] (3.366,1.764) circle[radius=.4pt] (4.382,1.607) circle[radius=.4pt] (2.361,2.083) circle[radius=.4pt] (5.036,1.137) circle[radius=.4pt] (0.045,2.389) circle[radius=.4pt] (0.779,0.052) circle[radius=.4pt] (1.522,0.396) circle[radius=.4pt] (3.226,0.744) circle[radius=.4pt] (3.877,1.542) circle[radius=.4pt] (3.458,1.846) circle[radius=.4pt] (4.320,1.650) circle[radius=.4pt] (2.547,2.054) circle[radius=.4pt] (5.043,1.223) circle[radius=.4pt] (0.076,2.393) circle[radius=.4pt] (0.890,0.066) circle[radius=.4pt] (1.804,0.448) circle[radius=.4pt];
+\path[fill=teal] (3.616,0.875) circle[radius=.4pt] (3.477,1.724) circle[radius=.4pt] (4.219,1.659) circle[radius=.4pt] (2.803,2.007) circle[radius=.4pt] (4.967,1.343) circle[radius=.4pt] (0.419,2.357) circle[radius=.4pt] (1.996,0.227) circle[radius=.4pt] (3.653,0.966) circle[radius=.4pt] (3.476,1.742) circle[radius=.4pt] (4.230,1.659) circle[radius=.4pt] (2.775,2.012) circle[radius=.4pt] (4.979,1.330) circle[radius=.4pt] (0.366,2.363) circle[radius=.4pt] (1.837,0.202) circle[radius=.4pt] (3.494,0.891) circle[radius=.4pt] (3.662,1.667) circle[radius=.4pt] (3.913,1.746) circle[radius=.4pt] (3.520,1.863) circle[radius=.4pt] (4.249,1.679) circle[radius=.4pt] (2.742,2.021) circle[radius=.4pt] (4.995,1.315) circle[radius=.4pt] (0.302,2.370) circle[radius=.4pt] (1.638,0.172) circle[radius=.4pt] (3.244,0.798) circle[radius=.4pt] (3.894,1.550) circle[radius=.4pt] (3.430,1.855) circle[radius=.4pt] (4.362,1.637) circle[radius=.4pt] (2.431,2.074) circle[radius=.4pt] (5.045,1.169) circle[radius=.4pt] (0.032,2.394) circle[radius=.4pt] (0.736,0.046) circle[radius=.4pt] (1.408,0.375) circle[radius=.4pt];
+\path[fill=teal] (3.036,0.690) circle[radius=.4pt] (4.000,1.453) circle[radius=.4pt] (3.157,1.904) circle[radius=.4pt] (4.684,1.509) circle[radius=.4pt] (1.444,2.224) circle[radius=.4pt] (4.278,0.707) circle[radius=.4pt] (2.047,2.035) circle[radius=.4pt] (4.850,0.990) circle[radius=.4pt] (0.586,2.302) circle[radius=.4pt] (2.448,0.305) circle[radius=.4pt] (3.915,1.177) circle[radius=.4pt] (3.151,1.864) circle[radius=.4pt] (4.663,1.507) circle[radius=.4pt] (1.506,2.215) circle[radius=.4pt] (4.367,0.736) circle[radius=.4pt] (1.842,2.076) circle[radius=.4pt] (4.699,0.894) circle[radius=.4pt] (1.003,2.232) circle[radius=.4pt] (3.447,0.500) circle[radius=.4pt] (3.473,1.645) circle[radius=.4pt] (4.173,1.657) circle[radius=.4pt] (2.908,1.985) circle[radius=.4pt] (4.907,1.393) circle[radius=.4pt] (0.654,2.329) circle[radius=.4pt] (2.654,0.337) circle[radius=.4pt] (3.935,1.274) circle[radius=.4pt] (3.173,1.874) circle[radius=.4pt] (4.650,1.517) circle[radius=.4pt] (1.552,2.208) circle[radius=.4pt] (4.431,0.758) circle[radius=.4pt] (1.688,2.106) circle[radius=.4pt] (4.545,0.821) circle[radius=.4pt];
+\path[fill=teal] (1.411,2.160) circle[radius=.4pt] (4.185,0.692) circle[radius=.4pt] (2.263,1.991) circle[radius=.4pt] (4.943,1.090) circle[radius=.4pt] (0.338,2.346) circle[radius=.4pt] (1.738,0.189) circle[radius=.4pt] (3.377,0.845) circle[radius=.4pt] (3.779,1.613) circle[radius=.4pt] (3.681,1.801) circle[radius=.4pt] (3.967,1.755) circle[radius=.4pt] (3.417,1.889) circle[radius=.4pt] (4.400,1.631) circle[radius=.4pt] (2.330,2.091) circle[radius=.4pt] (5.032,1.122) circle[radius=.4pt] (0.049,2.387) circle[radius=.4pt] (0.792,0.054) circle[radius=.4pt] (1.556,0.402) circle[radius=.4pt] (3.279,0.760) circle[radius=.4pt] (3.834,1.567) circle[radius=.4pt] (3.554,1.826) circle[radius=.4pt] (4.177,1.695) circle[radius=.4pt] (2.923,1.987) circle[radius=.4pt] (4.900,1.400) circle[radius=.4pt] (0.681,2.326) circle[radius=.4pt] (2.724,0.350) circle[radius=.4pt] (3.929,1.307) circle[radius=.4pt] (3.206,1.871) circle[radius=.4pt] (4.618,1.532) circle[radius=.4pt] (1.656,2.194) circle[radius=.4pt] (4.561,0.806) circle[radius=.4pt] (1.357,2.167) circle[radius=.4pt] (4.098,0.666) circle[radius=.4pt];
+\path[fill=teal] (2.442,1.950) circle[radius=.4pt] (4.968,1.175) circle[radius=.4pt] (0.307,2.357) circle[radius=.4pt] (1.646,0.174) circle[radius=.4pt] (3.255,0.802) circle[radius=.4pt] (3.885,1.555) circle[radius=.4pt] (3.451,1.850) circle[radius=.4pt] (4.333,1.647) circle[radius=.4pt] (2.513,2.060) circle[radius=.4pt] (5.045,1.208) circle[radius=.4pt] (0.056,2.394) circle[radius=.4pt] (0.821,0.057) circle[radius=.4pt] (1.629,0.415) circle[radius=.4pt] (3.388,0.794) circle[radius=.4pt] (3.734,1.617) circle[radius=.4pt] (3.762,1.780) circle[radius=.4pt] (3.819,1.793) circle[radius=.4pt] (3.726,1.819) circle[radius=.4pt] (3.906,1.776) circle[radius=.4pt] (3.553,1.860) circle[radius=.4pt] (4.201,1.695) circle[radius=.4pt] (2.867,1.998) circle[radius=.4pt] (4.935,1.374) circle[radius=.4pt] (0.548,2.342) circle[radius=.4pt] (2.365,0.287) circle[radius=.4pt] (3.886,1.138) circle[radius=.4pt] (3.181,1.851) circle[radius=.4pt] (4.628,1.521) circle[radius=.4pt] (1.619,2.198) circle[radius=.4pt] (4.517,0.789) circle[radius=.4pt] (1.472,2.146) circle[radius=.4pt] (4.272,0.720) circle[radius=.4pt];
+\path[fill=teal] (2.071,2.032) circle[radius=.4pt] (4.865,1.001) circle[radius=.4pt] (0.544,2.309) circle[radius=.4pt] (2.334,0.285) circle[radius=.4pt] (3.877,1.124) circle[radius=.4pt] (3.191,1.846) circle[radius=.4pt] (4.616,1.525) circle[radius=.4pt] (1.656,2.193) circle[radius=.4pt] (4.561,0.806) circle[radius=.4pt] (1.356,2.167) circle[radius=.4pt] (4.097,0.666) circle[radius=.4pt] (2.445,1.950) circle[radius=.4pt] (4.968,1.176) circle[radius=.4pt] (0.308,2.357) circle[radius=.4pt] (1.648,0.175) circle[radius=.4pt] (3.259,0.803) circle[radius=.4pt] (3.883,1.557) circle[radius=.4pt] (3.457,1.849) circle[radius=.4pt] (4.324,1.650) circle[radius=.4pt] (2.536,2.056) circle[radius=.4pt] (5.044,1.219) circle[radius=.4pt] (0.069,2.393) circle[radius=.4pt] (0.866,0.063) circle[radius=.4pt] (1.743,0.436) circle[radius=.4pt] (3.542,0.847) circle[radius=.4pt] (3.567,1.690) circle[radius=.4pt] (4.071,1.701) circle[radius=.4pt] (3.166,1.937) circle[radius=.4pt] (4.697,1.514) circle[radius=.4pt] (1.406,2.231) circle[radius=.4pt] (4.222,0.689) circle[radius=.4pt] (2.172,2.008) circle[radius=.4pt];
+\path[fill=teal] (4.911,1.048) circle[radius=.4pt] (0.418,2.331) circle[radius=.4pt] (1.976,0.226) circle[radius=.4pt] (3.637,0.956) circle[radius=.4pt] (3.496,1.734) circle[radius=.4pt] (4.199,1.668) circle[radius=.4pt] (2.855,1.997) circle[radius=.4pt] (4.940,1.368) circle[radius=.4pt] (0.527,2.344) circle[radius=.4pt] (2.307,0.277) circle[radius=.4pt] (3.862,1.111) circle[radius=.4pt] (3.209,1.840) circle[radius=.4pt] (4.595,1.534) circle[radius=.4pt] (1.725,2.183) circle[radius=.4pt] (4.639,0.838) circle[radius=.4pt] (1.150,2.203) circle[radius=.4pt] (3.739,0.569) circle[radius=.4pt] (3.082,1.782) circle[radius=.4pt] (4.667,1.474) circle[radius=.4pt] (1.474,2.216) circle[radius=.4pt] (4.320,0.721) circle[radius=.4pt] (1.953,2.054) circle[radius=.4pt] (4.788,0.945) circle[radius=.4pt] (0.757,2.273) circle[radius=.4pt] (2.888,0.385) circle[radius=.4pt] (3.892,1.383) circle[radius=.4pt] (3.327,1.854) circle[radius=.4pt] (4.483,1.589) circle[radius=.4pt] (2.079,2.130) circle[radius=.4pt] (4.933,1.004) circle[radius=.4pt] (0.318,2.341) circle[radius=.4pt] (1.670,0.179) circle[radius=.4pt];
+\path[fill=teal] (3.289,0.813) circle[radius=.4pt] (3.858,1.571) circle[radius=.4pt] (3.513,1.837) circle[radius=.4pt] (4.242,1.676) circle[radius=.4pt] (2.757,2.018) circle[radius=.4pt] (4.989,1.322) circle[radius=.4pt] (0.329,2.367) circle[radius=.4pt] (1.724,0.185) circle[radius=.4pt] (3.358,0.838) circle[radius=.4pt] (3.797,1.604) circle[radius=.4pt] (3.644,1.809) circle[radius=.4pt] (4.032,1.737) circle[radius=.4pt] (3.272,1.919) circle[radius=.4pt] (4.584,1.563) circle[radius=.4pt] (1.775,2.178) circle[radius=.4pt] (4.693,0.862) circle[radius=.4pt] (1.001,2.229) circle[radius=.4pt] (3.441,0.499) circle[radius=.4pt] (3.480,1.642) circle[radius=.4pt] (4.162,1.660) circle[radius=.4pt] (2.936,1.980) circle[radius=.4pt] (4.889,1.406) circle[radius=.4pt] (0.723,2.321) circle[radius=.4pt] (2.830,0.369) circle[radius=.4pt] (3.907,1.356) circle[radius=.4pt] (3.280,1.861) circle[radius=.4pt] (4.538,1.567) circle[radius=.4pt] (1.910,2.156) circle[radius=.4pt] (4.816,0.925) circle[radius=.4pt] (0.656,2.286) circle[radius=.4pt] (2.631,0.338) circle[radius=.4pt] (3.939,1.263) circle[radius=.4pt];
+\path[fill=teal] (3.160,1.875) circle[radius=.4pt] (4.663,1.511) circle[radius=.4pt] (1.508,2.215) circle[radius=.4pt] (4.371,0.737) circle[radius=.4pt] (1.833,2.078) circle[radius=.4pt] (4.691,0.889) circle[radius=.4pt] (1.024,2.228) circle[radius=.4pt] (3.493,0.510) circle[radius=.4pt] (3.420,1.667) circle[radius=.4pt] (4.255,1.632) circle[radius=.4pt] (2.699,2.023) circle[radius=.4pt] (5.007,1.295) circle[radius=.4pt] (0.247,2.376) circle[radius=.4pt] (1.464,0.146) circle[radius=.4pt] (2.979,0.716) circle[radius=.4pt] (4.054,1.426) circle[radius=.4pt] (3.025,1.930) circle[radius=.4pt] (4.802,1.447) circle[radius=.4pt] (1.035,2.280) circle[radius=.4pt] (3.548,0.515) circle[radius=.4pt] (3.345,1.693) circle[radius=.4pt] (4.359,1.598) circle[radius=.4pt] (2.413,2.073) circle[radius=.4pt] (5.041,1.161) circle[radius=.4pt] (0.042,2.392) circle[radius=.4pt] (0.768,0.050) circle[radius=.4pt] (1.493,0.390) circle[radius=.4pt] (3.180,0.730) circle[radius=.4pt] (3.911,1.520) circle[radius=.4pt] (3.378,1.863) circle[radius=.4pt] (4.431,1.613) circle[radius=.4pt] (2.235,2.106) circle[radius=.4pt];
+\path[fill=teal] (5.005,1.077) circle[radius=.4pt] (0.116,2.375) circle[radius=.4pt] (1.019,0.085) circle[radius=.4pt] (2.108,0.508) circle[radius=.4pt] (3.913,1.018) circle[radius=.4pt] (3.054,1.863) circle[radius=.4pt] (4.739,1.461) circle[radius=.4pt] (1.241,2.250) circle[radius=.4pt] (3.946,0.612) circle[radius=.4pt] (2.728,1.879) circle[radius=.4pt] (4.908,1.308) circle[radius=.4pt] (0.597,2.329) circle[radius=.4pt] (2.498,0.310) circle[radius=.4pt] (3.924,1.201) circle[radius=.4pt] (3.149,1.868) circle[radius=.4pt] (4.668,1.505) circle[radius=.4pt] (1.490,2.217) circle[radius=.4pt] (4.345,0.729) circle[radius=.4pt] (1.894,2.066) circle[radius=.4pt] (4.743,0.918) circle[radius=.4pt] (0.884,2.252) circle[radius=.4pt] (3.188,0.445) circle[radius=.4pt] (3.722,1.524) circle[radius=.4pt] (3.723,1.774) circle[radius=.4pt] (3.881,1.774) circle[radius=.4pt] (3.600,1.848) circle[radius=.4pt] (4.125,1.717) circle[radius=.4pt] (3.057,1.962) circle[radius=.4pt] (4.800,1.462) circle[radius=.4pt] (1.049,2.279) circle[radius=.4pt] (3.579,0.522) circle[radius=.4pt] (3.306,1.707) circle[radius=.4pt];
+\path[fill=teal] (4.412,1.579) circle[radius=.4pt] (2.263,2.097) circle[radius=.4pt] (5.011,1.090) circle[radius=.4pt] (0.101,2.378) circle[radius=.4pt] (0.970,0.078) circle[radius=.4pt] (1.996,0.485) circle[radius=.4pt] (3.819,0.966) circle[radius=.4pt] (3.196,1.819) circle[radius=.4pt] (4.594,1.528) circle[radius=.4pt] (1.723,2.182) circle[radius=.4pt] (4.637,0.838) circle[radius=.4pt] (1.155,2.202) circle[radius=.4pt] (3.749,0.572) circle[radius=.4pt] (3.067,1.787) circle[radius=.4pt] (4.680,1.467) circle[radius=.4pt] (1.428,2.223) circle[radius=.4pt] (4.252,0.700) circle[radius=.4pt] (2.107,2.022) circle[radius=.4pt] (4.882,1.017) circle[radius=.4pt] (0.497,2.317) circle[radius=.4pt] (2.203,0.263) circle[radius=.4pt] (3.810,1.063) circle[radius=.4pt] (3.275,1.815) circle[radius=.4pt] (4.515,1.564) circle[radius=.4pt] (1.974,2.145) circle[radius=.4pt] (4.864,0.955) circle[radius=.4pt] (0.517,2.309) circle[radius=.4pt] (2.257,0.273) circle[radius=.4pt] (3.840,1.088) circle[radius=.4pt] (3.235,1.829) circle[radius=.4pt] (4.564,1.546) circle[radius=.4pt] (1.823,2.168) circle[radius=.4pt];
+\path[fill=teal] (4.738,0.884) circle[radius=.4pt] (0.876,2.250) circle[radius=.4pt] (3.168,0.441) circle[radius=.4pt] (3.737,1.515) circle[radius=.4pt] (3.692,1.781) circle[radius=.4pt] (3.937,1.760) circle[radius=.4pt] (3.482,1.874) circle[radius=.4pt] (4.308,1.661) circle[radius=.4pt] (2.585,2.048) circle[radius=.4pt] (5.038,1.242) circle[radius=.4pt] (0.104,2.390) circle[radius=.4pt] (0.988,0.079) circle[radius=.4pt] (2.037,0.493) circle[radius=.4pt] (3.855,0.985) circle[radius=.4pt] (3.142,1.836) circle[radius=.4pt] (4.653,1.502) circle[radius=.4pt] (1.534,2.210) circle[radius=.4pt] (4.405,0.749) circle[radius=.4pt] (1.749,2.094) circle[radius=.4pt] (4.611,0.850) circle[radius=.4pt] (1.240,2.190) circle[radius=.4pt] (3.905,0.612) circle[radius=.4pt] (2.807,1.860) circle[radius=.4pt] (4.871,1.346) circle[radius=.4pt] (0.744,2.312) circle[radius=.4pt] (2.880,0.379) circle[radius=.4pt] (3.892,1.380) circle[radius=.4pt] (3.326,1.854) circle[radius=.4pt] (4.485,1.588) circle[radius=.4pt] (2.072,2.131) circle[radius=.4pt] (4.929,1.001) circle[radius=.4pt] (0.328,2.339) circle[radius=.4pt];
+\path[fill=teal] (1.703,0.184) circle[radius=.4pt] (3.333,0.828) circle[radius=.4pt] (3.820,1.592) circle[radius=.4pt] (3.595,1.820) circle[radius=.4pt] (4.113,1.715) circle[radius=.4pt] (3.083,1.957) circle[radius=.4pt] (4.778,1.474) circle[radius=.4pt] (1.129,2.268) circle[radius=.4pt] (3.739,0.559) circle[radius=.4pt] (3.077,1.782) circle[radius=.4pt] (4.670,1.472) circle[radius=.4pt] (1.462,2.218) circle[radius=.4pt] (4.302,0.715) circle[radius=.4pt] (1.993,2.046) circle[radius=.4pt] (4.816,0.964) circle[radius=.4pt] (0.680,2.286) circle[radius=.4pt] (2.695,0.349) circle[radius=.4pt] (3.935,1.293) circle[radius=.4pt] (3.185,1.874) circle[radius=.4pt] (4.639,1.522) circle[radius=.4pt] (1.586,2.204) circle[radius=.4pt] (4.475,0.773) circle[radius=.4pt] (1.577,2.127) circle[radius=.4pt] (4.414,0.769) circle[radius=.4pt] (1.740,2.098) circle[radius=.4pt] (4.603,0.846) circle[radius=.4pt] (1.261,2.187) circle[radius=.4pt] (3.941,0.621) circle[radius=.4pt] (2.744,1.877) circle[radius=.4pt] (4.902,1.316) circle[radius=.4pt] (0.621,2.327) circle[radius=.4pt] (2.561,0.321) circle[radius=.4pt];
+\path[fill=teal] (3.933,1.230) circle[radius=.4pt] (3.150,1.873) circle[radius=.4pt] (4.669,1.506) circle[radius=.4pt] (1.486,2.218) circle[radius=.4pt] (4.340,0.727) circle[radius=.4pt] (1.906,2.063) circle[radius=.4pt] (4.753,0.923) circle[radius=.4pt] (0.856,2.257) circle[radius=.4pt] (3.123,0.431) circle[radius=.4pt] (3.769,1.494) circle[radius=.4pt] (3.624,1.796) circle[radius=.4pt] (4.055,1.728) circle[radius=.4pt] (3.218,1.930) circle[radius=.4pt] (4.644,1.538) circle[radius=.4pt] (1.581,2.206) circle[radius=.4pt] (4.470,0.771) circle[radius=.4pt] (1.590,2.124) circle[radius=.4pt] (4.430,0.775) circle[radius=.4pt] (1.702,2.105) circle[radius=.4pt] (4.562,0.828) circle[radius=.4pt] (1.367,2.168) circle[radius=.4pt] (4.117,0.671) circle[radius=.4pt] (2.405,1.959) circle[radius=.4pt] (4.967,1.157) circle[radius=.4pt] (0.300,2.357) circle[radius=.4pt] (1.624,0.171) circle[radius=.4pt] (3.224,0.791) circle[radius=.4pt] (3.909,1.541) circle[radius=.4pt] (3.396,1.862) circle[radius=.4pt] (4.409,1.621) circle[radius=.4pt] (2.299,2.096) circle[radius=.4pt] (5.024,1.107) circle[radius=.4pt];
+\path[fill=teal] (0.067,2.384) circle[radius=.4pt] (0.853,0.062) circle[radius=.4pt] (1.712,0.430) circle[radius=.4pt] (3.502,0.833) circle[radius=.4pt] (3.614,1.671) circle[radius=.4pt] (3.989,1.723) circle[radius=.4pt] (3.353,1.899) circle[radius=.4pt] (4.483,1.601) circle[radius=.4pt] (2.085,2.131) circle[radius=.4pt] (4.937,1.007) circle[radius=.4pt] (0.306,2.343) circle[radius=.4pt] (1.632,0.174) circle[radius=.4pt] (3.237,0.795) circle[radius=.4pt] (3.899,1.547) circle[radius=.4pt] (3.418,1.857) circle[radius=.4pt] (4.379,1.631) circle[radius=.4pt] (2.385,2.082) circle[radius=.4pt] (5.041,1.148) circle[radius=.4pt] (0.034,2.392) circle[radius=.4pt] (0.742,0.047) circle[radius=.4pt] (1.423,0.378) circle[radius=.4pt] (3.063,0.697) circle[radius=.4pt] (3.986,1.465) circle[radius=.4pt] (3.194,1.897) circle[radius=.4pt] (4.646,1.527) circle[radius=.4pt] (1.569,2.207) circle[radius=.4pt] (4.454,0.766) circle[radius=.4pt] (1.631,2.117) circle[radius=.4pt] (4.479,0.794) circle[radius=.4pt] (1.579,2.129) circle[radius=.4pt] (4.418,0.770) circle[radius=.4pt] (1.731,2.100) circle[radius=.4pt];
+\path[fill=teal] (4.593,0.841) circle[radius=.4pt] (1.287,2.182) circle[radius=.4pt] (3.987,0.634) circle[radius=.4pt] (2.660,1.898) circle[radius=.4pt] (4.934,1.276) circle[radius=.4pt] (0.488,2.342) circle[radius=.4pt] (2.192,0.259) circle[radius=.4pt] (3.802,1.057) circle[radius=.4pt] (3.286,1.811) circle[radius=.4pt] (4.500,1.570) circle[radius=.4pt] (2.018,2.138) circle[radius=.4pt] (4.895,0.976) circle[radius=.4pt] (0.429,2.323) circle[radius=.4pt] (2.003,0.231) circle[radius=.4pt] (3.661,0.969) circle[radius=.4pt] (3.466,1.746) circle[radius=.4pt] (4.246,1.654) circle[radius=.4pt] (2.732,2.020) circle[radius=.4pt] (4.997,1.310) circle[radius=.4pt] (0.294,2.371) circle[radius=.4pt] (1.612,0.168) circle[radius=.4pt] (3.206,0.786) circle[radius=.4pt] (3.923,1.532) circle[radius=.4pt] (3.364,1.868) circle[radius=.4pt] (4.451,1.606) circle[radius=.4pt] (2.177,2.115) circle[radius=.4pt] (4.982,1.050) circle[radius=.4pt] (0.177,2.364) circle[radius=.4pt] (1.222,0.113) circle[radius=.4pt] (2.541,0.603) circle[radius=.4pt] (4.113,1.221) circle[radius=.4pt] (2.765,1.957) circle[radius=.4pt];
+\path[fill=teal] (4.947,1.326) circle[radius=.4pt] (0.474,2.348) circle[radius=.4pt] (2.154,0.253) circle[radius=.4pt] (3.777,1.040) circle[radius=.4pt] (3.319,1.800) circle[radius=.4pt] (4.458,1.585) circle[radius=.4pt] (2.144,2.119) circle[radius=.4pt] (4.966,1.035) circle[radius=.4pt] (0.223,2.357) circle[radius=.4pt] (1.370,0.135) circle[radius=.4pt] (2.820,0.672) circle[radius=.4pt] (4.106,1.351) circle[radius=.4pt] (2.865,1.954) circle[radius=.4pt] (4.907,1.373) circle[radius=.4pt] (0.640,2.329) circle[radius=.4pt] (2.615,0.330) circle[radius=.4pt] (3.936,1.256) circle[radius=.4pt] (3.161,1.874) circle[radius=.4pt] (4.661,1.511) circle[radius=.4pt] (1.515,2.214) circle[radius=.4pt] (4.380,0.740) circle[radius=.4pt] (1.810,2.082) circle[radius=.4pt] (4.670,0.879) circle[radius=.4pt] (1.082,2.218) circle[radius=.4pt] (3.609,0.537) circle[radius=.4pt] (3.271,1.721) circle[radius=.4pt] (4.458,1.563) circle[radius=.4pt] (2.129,2.119) circle[radius=.4pt] (4.957,1.028) circle[radius=.4pt] (0.249,2.353) circle[radius=.4pt] (1.455,0.147) circle[radius=.4pt] (2.965,0.712) circle[radius=.4pt];
+\path[fill=teal] (4.060,1.420) circle[radius=.4pt] (3.009,1.932) circle[radius=.4pt] (4.814,1.440) circle[radius=.4pt] (0.990,2.286) circle[radius=.4pt] (3.455,0.494) circle[radius=.4pt] (3.460,1.649) circle[radius=.4pt] (4.192,1.651) circle[radius=.4pt] (2.859,1.994) circle[radius=.4pt] (4.936,1.370) circle[radius=.4pt] (0.542,2.342) circle[radius=.4pt] (2.348,0.284) circle[radius=.4pt] (3.880,1.131) circle[radius=.4pt] (3.189,1.848) circle[radius=.4pt] (4.620,1.524) circle[radius=.4pt] (1.646,2.194) circle[radius=.4pt] (4.549,0.802) circle[radius=.4pt] (1.387,2.161) circle[radius=.4pt] (4.147,0.680) circle[radius=.4pt] (2.344,1.973) circle[radius=.4pt] (4.960,1.128) circle[radius=.4pt] (0.304,2.354) circle[radius=.4pt] (1.634,0.173) circle[radius=.4pt] (3.239,0.796) circle[radius=.4pt] (3.898,1.548) circle[radius=.4pt] (3.421,1.856) circle[radius=.4pt] (4.374,1.633) circle[radius=.4pt] (2.398,2.079) circle[radius=.4pt] (5.042,1.154) circle[radius=.4pt] (0.033,2.392) circle[radius=.4pt] (0.736,0.046) circle[radius=.4pt] (1.408,0.375) circle[radius=.4pt] (3.036,0.690) circle[radius=.4pt];
+\path[fill=teal] (4.000,1.453) circle[radius=.4pt] (3.157,1.904) circle[radius=.4pt] (4.684,1.509) circle[radius=.4pt] (1.444,2.224) circle[radius=.4pt] (4.278,0.707) circle[radius=.4pt] (2.047,2.035) circle[radius=.4pt] (4.850,0.990) circle[radius=.4pt] (0.586,2.302) circle[radius=.4pt] (2.448,0.305) circle[radius=.4pt] (3.915,1.177) circle[radius=.4pt];
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+Two further maps illustrate what the same algorithm detects.
+For the toral cat map of Exercise~\exlink{13.11} start at
+$(1,713801)/1000003$ and update both numerators modulo the denominator.
+The 4000 retained points spread across the square in the gallery.
+This rational trajectory is periodic since the matrix permutes the
+finite grid. For $T(z)=.98e^{.35i}z$, start at $1$ and keep the first
+160 iterates. The inward spiral follows directly from
+$T^n(1)=.98^n e^{.35ni}$.
+
+\exercise{13.13}{Trajectories of the Lorenz and R\"ossler equations}
+For the Lorenz and R\"ossler experiments the right-hand sides are
+respectively
+\[
+ (\sigma(y-x),rx-y-xz,xy-bz),\qquad
+ (-y-z,x+ay,b+z(x-c)).
+\]
+For either vector field $V$, our fourth-order Runge--Kutta step computes
+\[
+ \begin{aligned}
+ k_1&=V(u),& k_2&=V(u+hk_1/2),&
+ k_3&=V(u+hk_2/2),&k_4&=V(u+hk_3),\\[-2pt]
+ u_{\rm next}&=u+\tfrac h6(k_1+2k_2+2k_3+k_4).
+ \end{aligned}
+\]
+All rows start at $(1,1,1)$ and use $h=.01$. We discard $t\le240$ and
+measure the next 120 time units. The script also compares steps
+$.01,.005,.0025$ to time one as a short-time accuracy check.
+
+\smallhead{Lorenz}
+The table changes one parameter at a time from $(10,28,8/3)$.
+A switch is a change in sign of $x$ between successive sampled times.
+The settling coordinates agree with the equilibria $0$ and
+$(\pm\sqrt{b(r-1)},\pm\sqrt{b(r-1)},r-1)$ when these exist.
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+$\sigma$&$r$&$b$&Switches&Observed motion\\
+\midrule
+10&.5&$8/3$&0&Decay toward the origin\\
+10&14&$8/3$&0&Settling near $(5.888,5.888,13)$\\
+10&28&$8/3$&65&Repeated passages between two lobes\\
+6&28&$8/3$&57&Two lobes, different switching times\\
+10&28&4&0&Settling near $(-10.392,-10.392,27)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\smallhead{R\"ossler}
+Fix $b=.4$, $c=8.5$ and record successive local maxima of $x$ on the
+integration grid. For $a=.08$ these all round to $11.119$. For $a=.10$
+they alternate near $10.676$ and $11.963$. For $a=.125$ four successive
+heights near $12.437,10.391,12.805,9.406$ repeatedly occur.
+The sampled orbit changes from one visible loop to two and then four.
+At $a=.173$ the 20 peaks vary from $4.961$ to $14.288$, and the
+trajectory traces a broader folded band. At this $a$, reducing $b$ to
+$.2$ with $c=8.5$ widens the observed peak range to $[3.508,15.557]$
+to three decimals. Reducing $c$ to $6$ with $b=.4$ gives
+$[6.054,10.002]$ instead. These are finite-time comparisons.
+The insets show portions of the standard Lorenz run and the R\"ossler
+run $(.173,.4,8.5)$, beginning just after $t=240$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+\begin{scope}[xshift=0.0cm]
+\draw[black!30,line width=.25pt] (0,0) rectangle (5.1,2.45);
+\node[above] at (2.55,2.45) {Lorenz};
+\node[below] at (0,0) {$-20$};
+\node[below] at (5.1,0) {$20$};
+\node[below] at (2.55,0) {$x$};
+\node[left] at (0,0) {$0$};
+\node[left] at (0,2.45) {$50$};
+\node[left] at (0,1.225) {$z$};
+\draw[teal,line width=.28pt] (2.144,1.081)--(2.155,1.011)--(2.143,0.948)--(2.111,0.895)--(2.057,0.852)--(1.983,0.822)--(1.884,0.810)--(1.760,0.820)--(1.608,0.860)--(1.431,0.939)--(1.238,1.064)--(1.048,1.232)--(0.893,1.427)--(0.810,1.611)--(0.829,1.740)--(0.952,1.788)--(1.155,1.759)--(1.394,1.677)--(1.630,1.571)--(1.835,1.459)--(1.998,1.352)--(2.117,1.252)--(2.199,1.160)--(2.248,1.075)--(2.272,0.997)--(2.275,0.927)--(2.260,0.864)--(2.228,0.808)--(2.179,0.762)--(2.110,0.725)--(2.020,0.703)--(1.903,0.699)--(1.755,0.721)--(1.574,0.780)--(1.362,0.889)--(1.131,1.056)--(0.908,1.279)--(0.740,1.525)--(0.679,1.739)--(0.754,1.860)--(0.956,1.870)--(1.234,1.794)--(1.530,1.675)--(1.799,1.545)--(2.019,1.421)--(2.185,1.307);
+\draw[teal,line width=.28pt] (2.185,1.307)--(2.304,1.204)--(2.385,1.111)--(2.438,1.025)--(2.471,0.946)--(2.490,0.873)--(2.500,0.806)--(2.502,0.744)--(2.500,0.687)--(2.493,0.635)--(2.482,0.587)--(2.466,0.542)--(2.444,0.502)--(2.415,0.466)--(2.375,0.434)--(2.322,0.407)--(2.251,0.387)--(2.155,0.377)--(2.027,0.384)--(1.858,0.416)--(1.637,0.492)--(1.360,0.635)--(1.035,0.873)--(0.701,1.217)--(0.438,1.619)--(0.349,1.961)--(0.500,2.116)--(0.854,2.070)--(1.303,1.909)--(1.740,1.725)--(2.106,1.560)--(2.386,1.424)--(2.591,1.312)--(2.739,1.217)--(2.849,1.137)--(2.937,1.068)--(3.016,1.012)--(3.096,0.968)--(3.184,0.939)--(3.285,0.928)--(3.403,0.938)--(3.540,0.977)--(3.691,1.047)--(3.847,1.151)--(3.993,1.285)--(4.105,1.431);
+\draw[teal,line width=.28pt] (4.105,1.431)--(4.158,1.564)--(4.136,1.657)--(4.039,1.693)--(3.884,1.673)--(3.700,1.613)--(3.517,1.530)--(3.354,1.439)--(3.222,1.347)--(3.125,1.259)--(3.061,1.178)--(3.026,1.103)--(3.018,1.037)--(3.033,0.979)--(3.070,0.930)--(3.129,0.895)--(3.211,0.874)--(3.316,0.873)--(3.446,0.897)--(3.598,0.953)--(3.768,1.047)--(3.941,1.181)--(4.094,1.343)--(4.198,1.511)--(4.223,1.648)--(4.157,1.726)--(4.010,1.734)--(3.813,1.684)--(3.600,1.600)--(3.402,1.501)--(3.236,1.400)--(3.109,1.302)--(3.018,1.212)--(2.962,1.128)--(2.934,1.052)--(2.930,0.983)--(2.948,0.922)--(2.986,0.871)--(3.044,0.831)--(3.124,0.804)--(3.229,0.795)--(3.360,0.811)--(3.520,0.858)--(3.704,0.947)--(3.903,1.084)--(4.095,1.265);
+\draw[teal,line width=.28pt] (4.095,1.265)--(4.244,1.467)--(4.311,1.650)--(4.271,1.768)--(4.124,1.800)--(3.903,1.755)--(3.655,1.663)--(3.418,1.552)--(3.216,1.439)--(3.059,1.331)--(2.945,1.232)--(2.868,1.140)--(2.823,1.056)--(2.801,0.979)--(2.799,0.909)--(2.814,0.846)--(2.845,0.790)--(2.892,0.742)--(2.957,0.705)--(3.044,0.679)--(3.157,0.671)--(3.300,0.688)--(3.477,0.739)--(3.689,0.839)--(3.926,0.999)--(4.163,1.220)--(4.355,1.478)--(4.448,1.715)--(4.399,1.865)--(4.211,1.896)--(3.930,1.829)--(3.621,1.710)--(3.334,1.576)--(3.096,1.447)--(2.914,1.330)--(2.782,1.224)--(2.691,1.128)--(2.630,1.040)--(2.589,0.960)--(2.562,0.886)--(2.543,0.818)--(2.529,0.755)--(2.517,0.697)--(2.506,0.644)--(2.492,0.595)--(2.476,0.550);
+\draw[teal,line width=.28pt] (2.476,0.550)--(2.455,0.508)--(2.428,0.471)--(2.392,0.438)--(2.344,0.410)--(2.280,0.388)--(2.193,0.374)--(2.078,0.374)--(1.924,0.396)--(1.721,0.455)--(1.463,0.571)--(1.152,0.774)--(0.812,1.084)--(0.511,1.479)--(0.350,1.861)--(0.416,2.091)--(0.712,2.107)--(1.144,1.973)--(1.596,1.789)--(1.992,1.615)--(2.303,1.469)--(2.533,1.349)--(2.700,1.249)--(2.821,1.165)--(2.915,1.093)--(2.997,1.033)--(3.075,0.985)--(3.160,0.951)--(3.257,0.934)--(3.369,0.938)--(3.500,0.967)--(3.645,1.027)--(3.800,1.121)--(3.950,1.245)--(4.072,1.388)--(4.144,1.526)--(4.145,1.631)--(4.069,1.684)--(3.931,1.680)--(3.755,1.631)--(3.572,1.554)--(3.403,1.465)--(3.263,1.374)--(3.157,1.285)--(3.084,1.202)--(3.042,1.126);
+\draw[teal,line width=.28pt] (3.042,1.126)--(3.027,1.058)--(3.036,0.998)--(3.067,0.947)--(3.120,0.908)--(3.196,0.884)--(3.294,0.878)--(3.417,0.895)--(3.563,0.943)--(3.728,1.028)--(3.900,1.151)--(4.057,1.306)--(4.173,1.472)--(4.217,1.617)--(4.173,1.709)--(4.045,1.732)--(3.859,1.695)--(3.650,1.618)--(3.450,1.523)--(3.278,1.422)--(3.143,1.325)--(3.045,1.233)--(2.982,1.148)--(2.949,1.071)--(2.941,1.001)--(2.955,0.939)--(2.989,0.887)--(3.044,0.845)--(3.121,0.816)--(3.222,0.805)--(3.349,0.818)--(3.504,0.861)--(3.683,0.944)--(3.878,1.073)--(4.068,1.246)--(4.221,1.443)--(4.297,1.626)--(4.270,1.751)--(4.137,1.792)--(3.928,1.757)--(3.685,1.671)--(3.450,1.563)--(3.247,1.451)--(3.086,1.343)--(2.969,1.244)--(2.890,1.152);
+\draw[teal,line width=.28pt] (2.890,1.152)--(2.842,1.067)--(2.820,0.990)--(2.818,0.920)--(2.833,0.857)--(2.865,0.802)--(2.914,0.755)--(2.982,0.719)--(3.073,0.696)--(3.189,0.691)--(3.336,0.713)--(3.517,0.771)--(3.731,0.878)--(3.964,1.045)--(4.190,1.269)--(4.363,1.519)--(4.430,1.738)--(4.357,1.864)--(4.156,1.877)--(3.875,1.801)--(3.576,1.681)--(3.303,1.550)--(3.080,1.425)--(2.910,1.311)--(2.789,1.207)--(2.706,1.113)--(2.651,1.027)--(2.616,0.948)--(2.595,0.875)--(2.583,0.807)--(2.578,0.745)--(2.576,0.688)--(2.577,0.635)--(2.581,0.586)--(2.588,0.542)--(2.597,0.500)--(2.610,0.462)--(2.627,0.427)--(2.651,0.396)--(2.682,0.368)--(2.725,0.343)--(2.783,0.324)--(2.862,0.312)--(2.969,0.311)--(3.113,0.328)--(3.305,0.377);
+\draw[teal,line width=.28pt] (3.305,0.377)--(3.555,0.480)--(3.866,0.665)--(4.222,0.963)--(4.563,1.369)--(4.787,1.800)--(4.781,2.099)--(4.515,2.164)--(4.073,2.042)--(3.586,1.848)--(3.150,1.662)--(2.803,1.507)--(2.546,1.384)--(2.360,1.284)--(2.225,1.201)--(2.121,1.133)--(2.034,1.077)--(1.951,1.035)--(1.864,1.008)--(1.768,0.997)--(1.659,1.008)--(1.537,1.043)--(1.405,1.105)--(1.273,1.195)--(1.153,1.305)--(1.064,1.424)--(1.024,1.530)--(1.045,1.604)--(1.125,1.634)--(1.251,1.621)--(1.401,1.573)--(1.553,1.505)--(1.691,1.427)--(1.803,1.347)--(1.887,1.269)--(1.942,1.196)--(1.969,1.130)--(1.971,1.072)--(1.949,1.023)--(1.905,0.986)--(1.840,0.963)--(1.752,0.957)--(1.644,0.974)--(1.517,1.016)--(1.376,1.089)--(1.233,1.192);
+\draw[teal,line width=.28pt] (1.233,1.192)--(1.105,1.318)--(1.013,1.451)--(0.979,1.566)--(1.013,1.642)--(1.113,1.665)--(1.261,1.641)--(1.430,1.582)--(1.597,1.504)--(1.743,1.418)--(1.861,1.332)--(1.946,1.249)--(2.000,1.173)--(2.026,1.104)--(2.027,1.042)--(2.004,0.990)--(1.959,0.950)--(1.892,0.922)--(1.803,0.913)--(1.690,0.925)--(1.556,0.964)--(1.404,1.037)--(1.245,1.145)--(1.096,1.283)--(0.981,1.434)--(0.927,1.572)--(0.951,1.667)--(1.053,1.703)--(1.213,1.681)--(1.403,1.618)--(1.591,1.533)--(1.758,1.439)--(1.892,1.345)--(1.991,1.256)--(2.056,1.174)--(2.092,1.098)--(2.101,1.030)--(2.087,0.971)--(2.051,0.921)--(1.994,0.883)--(1.914,0.860)--(1.810,0.856)--(1.681,0.876)--(1.528,0.928)--(1.356,1.019)--(1.177,1.151);
+\draw[teal,line width=.28pt] (1.177,1.151)--(1.013,1.317)--(0.896,1.492)--(0.857,1.642)--(0.912,1.732)--(1.055,1.749)--(1.255,1.704)--(1.475,1.619)--(1.683,1.518)--(1.859,1.414)--(1.995,1.314)--(2.092,1.221)--(2.155,1.135)--(2.189,1.056)--(2.198,0.985)--(2.185,0.922)--(2.153,0.867)--(2.102,0.822)--(2.029,0.790)--(1.933,0.773)--(1.811,0.777)--(1.660,0.811)--(1.480,0.883)--(1.278,1.003)--(1.072,1.174)--(0.892,1.381)--(0.779,1.588)--(0.772,1.746)--(0.883,1.816)--(1.088,1.798)--(1.342,1.717)--(1.599,1.606)--(1.825,1.488)--(2.007,1.375)--(2.142,1.270)--(2.237,1.174)--(2.297,1.086)--(2.331,1.005)--(2.345,0.930)--(2.342,0.863)--(2.324,0.802)--(2.293,0.747)--(2.248,0.700)--(2.185,0.662)--(2.102,0.635)--(1.993,0.624);
+\draw[teal,line width=.28pt] (1.993,0.624)--(1.854,0.636)--(1.678,0.680)--(1.465,0.772)--(1.219,0.926)--(0.963,1.149)--(0.740,1.423)--(0.611,1.692)--(0.630,1.879)--(0.807,1.935)--(1.097,1.876)--(1.429,1.753)--(1.743,1.611)--(2.006,1.476)--(2.208,1.353)--(2.355,1.244)--(2.459,1.146)--(2.531,1.057)--(2.583,0.976)--(2.622,0.901)--(2.654,0.834)--(2.686,0.772)--(2.721,0.716)--(2.762,0.667)--(2.814,0.624)--(2.880,0.589)--(2.966,0.565)--(3.078,0.557)--(3.222,0.570)--(3.406,0.618)--(3.632,0.715)--(3.895,0.882)--(4.174,1.127)--(4.420,1.432)--(4.560,1.732)--(4.534,1.935)--(4.330,1.986)--(4.003,1.909)--(3.637,1.769)--(3.298,1.616)--(3.019,1.475)--(2.807,1.351)--(2.653,1.242)--(2.543,1.145)--(2.464,1.058)--(2.403,0.980);
+\draw[teal,line width=.28pt] (2.403,0.980)--(2.351,0.910)--(2.301,0.848)--(2.246,0.794)--(2.181,0.749)--(2.101,0.715)--(2.000,0.696)--(1.874,0.698)--(1.716,0.728)--(1.526,0.799)--(1.305,0.922)--(1.071,1.105)--(0.856,1.340)--(0.709,1.586)--(0.680,1.782)--(0.791,1.876)--(1.019,1.860)--(1.309,1.768)--(1.603,1.643)--(1.862,1.514)--(2.069,1.392)--(2.224,1.281)--(2.333,1.180)--(2.407,1.088)--(2.455,1.004)--(2.484,0.927)--(2.501,0.855)--(2.510,0.790)--(2.513,0.729)--(2.512,0.673)--(2.507,0.622)--(2.499,0.574)--(2.487,0.530)--(2.470,0.490)--(2.448,0.454)--(2.418,0.421)--(2.377,0.393)--(2.322,0.369)--(2.248,0.353);
+\end{scope}
+\begin{scope}[xshift=6.8cm]
+\draw[black!30,line width=.25pt] (0,0) rectangle (5.1,2.45);
+\node[above] at (2.55,2.45) {R\"ossler};
+\node[below] at (0,0) {$-13$};
+\node[below] at (5.1,0) {$16$};
+\node[below] at (2.55,0) {$x$};
+\node[left] at (0,0) {$-16$};
+\node[left] at (0,2.45) {$14$};
+\node[left] at (0,1.225) {$y$};
+\draw[teal,line width=.28pt] (1.125,1.140)--(1.148,1.106)--(1.176,1.072)--(1.208,1.039)--(1.245,1.006)--(1.285,0.975)--(1.330,0.944)--(1.378,0.914)--(1.431,0.885)--(1.487,0.857)--(1.546,0.831)--(1.609,0.806)--(1.675,0.783)--(1.743,0.761)--(1.815,0.742)--(1.889,0.723)--(1.965,0.707)--(2.043,0.693)--(2.122,0.681)--(2.203,0.671)--(2.286,0.663)--(2.369,0.658)--(2.452,0.654)--(2.536,0.653)--(2.620,0.655)--(2.703,0.658)--(2.786,0.665)--(2.868,0.673)--(2.948,0.684)--(3.027,0.697)--(3.104,0.712)--(3.179,0.730)--(3.251,0.750)--(3.321,0.772)--(3.387,0.797)--(3.450,0.823)--(3.510,0.852)--(3.565,0.882)--(3.616,0.914)--(3.663,0.948)--(3.705,0.983)--(3.743,1.020)--(3.775,1.058)--(3.802,1.098)--(3.823,1.138)--(3.839,1.180);
+\draw[teal,line width=.28pt] (3.839,1.180)--(3.849,1.222)--(3.854,1.265)--(3.852,1.309)--(3.844,1.353)--(3.831,1.396)--(3.811,1.440)--(3.786,1.484)--(3.754,1.528)--(3.717,1.570)--(3.674,1.613)--(3.625,1.654)--(3.572,1.695)--(3.513,1.734)--(3.450,1.772)--(3.382,1.808)--(3.310,1.843)--(3.235,1.876)--(3.155,1.908)--(3.072,1.937)--(2.986,1.965)--(2.897,1.990)--(2.805,2.013)--(2.711,2.033)--(2.615,2.052)--(2.516,2.067)--(2.416,2.080)--(2.315,2.090)--(2.212,2.098)--(2.109,2.103)--(2.006,2.105)--(1.902,2.104)--(1.799,2.100)--(1.696,2.093)--(1.595,2.083)--(1.495,2.071)--(1.397,2.055)--(1.301,2.037)--(1.208,2.015)--(1.118,1.991)--(1.031,1.964)--(0.947,1.935)--(0.868,1.903)--(0.793,1.868)--(0.722,1.831)--(0.657,1.792);
+\draw[teal,line width=.28pt] (0.657,1.792)--(0.596,1.751)--(0.542,1.707)--(0.493,1.662)--(0.449,1.615)--(0.413,1.566)--(0.382,1.516)--(0.358,1.464)--(0.341,1.412)--(0.331,1.358)--(0.327,1.304)--(0.331,1.249)--(0.342,1.194)--(0.360,1.138)--(0.385,1.083)--(0.417,1.028)--(0.457,0.973)--(0.503,0.919)--(0.556,0.866)--(0.617,0.813)--(0.683,0.762)--(0.757,0.713)--(0.836,0.665)--(0.922,0.619)--(1.013,0.575)--(1.111,0.533)--(1.213,0.493)--(1.320,0.456)--(1.432,0.422)--(1.548,0.390)--(1.668,0.362)--(1.791,0.336)--(1.918,0.314)--(2.047,0.295)--(2.179,0.280)--(2.312,0.268)--(2.446,0.259)--(2.581,0.255)--(2.717,0.254)--(2.852,0.257)--(2.986,0.264)--(3.120,0.274)--(3.251,0.289)--(3.381,0.307)--(3.508,0.329)--(3.631,0.355);
+\draw[teal,line width=.28pt] (3.631,0.355)--(3.751,0.384)--(3.866,0.417)--(3.977,0.454)--(4.082,0.494)--(4.182,0.537)--(4.275,0.583)--(4.361,0.633)--(4.439,0.685)--(4.508,0.740)--(4.568,0.797)--(4.617,0.856)--(4.654,0.917)--(4.676,0.980)--(4.681,1.044)--(4.666,1.108)--(4.626,1.172)--(4.557,1.235)--(4.456,1.296)--(4.318,1.355)--(4.147,1.410)--(3.947,1.461)--(3.730,1.506)--(3.511,1.545)--(3.303,1.579)--(3.117,1.608)--(2.958,1.632)--(2.824,1.652)--(2.713,1.669)--(2.619,1.684)--(2.539,1.696)--(2.467,1.706)--(2.402,1.714)--(2.340,1.721)--(2.281,1.726)--(2.223,1.729)--(2.166,1.731)--(2.110,1.732)--(2.054,1.730)--(1.999,1.727)--(1.944,1.723)--(1.890,1.717)--(1.837,1.709)--(1.785,1.700)--(1.734,1.690)--(1.685,1.677);
+\draw[teal,line width=.28pt] (1.685,1.677)--(1.638,1.664)--(1.592,1.649)--(1.549,1.632)--(1.508,1.614)--(1.469,1.595)--(1.432,1.575)--(1.399,1.553)--(1.368,1.531)--(1.340,1.507)--(1.316,1.482)--(1.295,1.456)--(1.277,1.430)--(1.262,1.403)--(1.251,1.375)--(1.244,1.347)--(1.240,1.318)--(1.240,1.288)--(1.244,1.259)--(1.252,1.229)--(1.264,1.200)--(1.279,1.170)--(1.298,1.141)--(1.321,1.112)--(1.348,1.083)--(1.379,1.055)--(1.413,1.027)--(1.450,1.001)--(1.491,0.975)--(1.535,0.949)--(1.583,0.925)--(1.633,0.902)--(1.686,0.881)--(1.742,0.860)--(1.801,0.841)--(1.862,0.823)--(1.925,0.807)--(1.990,0.793)--(2.057,0.780)--(2.125,0.769)--(2.195,0.760)--(2.266,0.753)--(2.337,0.747)--(2.409,0.744)--(2.481,0.743)--(2.554,0.743);
+\draw[teal,line width=.28pt] (2.554,0.743)--(2.626,0.746)--(2.697,0.751)--(2.768,0.757)--(2.838,0.766)--(2.907,0.777)--(2.973,0.790)--(3.039,0.804)--(3.102,0.821)--(3.162,0.840)--(3.220,0.860)--(3.276,0.882)--(3.328,0.906)--(3.377,0.932)--(3.422,0.959)--(3.464,0.988)--(3.502,1.018)--(3.535,1.050)--(3.565,1.083)--(3.590,1.116)--(3.610,1.151)--(3.626,1.187)--(3.637,1.223)--(3.643,1.260)--(3.644,1.298)--(3.640,1.336)--(3.631,1.374)--(3.617,1.412)--(3.598,1.450)--(3.574,1.488)--(3.545,1.526)--(3.511,1.563)--(3.473,1.599)--(3.430,1.635)--(3.382,1.670)--(3.330,1.704)--(3.274,1.736)--(3.214,1.767)--(3.151,1.797)--(3.083,1.826)--(3.013,1.853)--(2.939,1.878)--(2.862,1.901)--(2.783,1.922)--(2.701,1.941)--(2.617,1.958);
+\draw[teal,line width=.28pt] (2.617,1.958)--(2.531,1.973)--(2.443,1.986)--(2.354,1.996)--(2.264,2.004)--(2.173,2.009)--(2.081,2.012)--(1.990,2.012)--(1.898,2.010)--(1.807,2.005)--(1.717,1.998)--(1.628,1.988)--(1.540,1.975)--(1.454,1.960)--(1.371,1.943)--(1.290,1.922)--(1.211,1.900)--(1.136,1.875)--(1.064,1.848)--(0.996,1.818)--(0.931,1.786)--(0.871,1.752)--(0.816,1.717)--(0.765,1.679)--(0.719,1.640)--(0.678,1.599)--(0.643,1.556)--(0.613,1.512)--(0.590,1.467)--(0.572,1.421)--(0.560,1.374)--(0.554,1.326)--(0.554,1.278)--(0.561,1.229)--(0.574,1.180)--(0.593,1.131)--(0.618,1.082)--(0.650,1.034)--(0.688,0.986)--(0.733,0.938)--(0.783,0.891)--(0.839,0.846)--(0.902,0.801)--(0.969,0.758)--(1.043,0.717)--(1.121,0.677);
+\draw[teal,line width=.28pt] (1.121,0.677)--(1.205,0.639)--(1.293,0.603)--(1.386,0.569)--(1.483,0.537)--(1.584,0.508)--(1.689,0.482)--(1.797,0.458)--(1.907,0.437)--(2.021,0.419)--(2.136,0.404)--(2.253,0.392)--(2.371,0.383)--(2.491,0.377)--(2.611,0.375)--(2.730,0.376)--(2.850,0.380)--(2.968,0.388)--(3.086,0.399)--(3.201,0.414)--(3.315,0.432)--(3.425,0.453)--(3.533,0.477)--(3.637,0.505)--(3.737,0.536)--(3.833,0.570)--(3.924,0.607)--(4.009,0.647)--(4.089,0.689)--(4.163,0.734)--(4.229,0.782)--(4.289,0.832)--(4.341,0.883)--(4.384,0.937)--(4.418,0.993)--(4.443,1.049)--(4.456,1.107)--(4.457,1.166)--(4.445,1.225)--(4.419,1.285)--(4.376,1.343)--(4.317,1.402)--(4.239,1.458)--(4.144,1.513)--(4.031,1.566)--(3.905,1.616);
+\draw[teal,line width=.28pt] (3.905,1.616)--(3.769,1.663)--(3.626,1.706)--(3.483,1.746)--(3.344,1.782)--(3.211,1.814)--(3.085,1.844)--(2.968,1.870)--(2.859,1.894)--(2.756,1.914)--(2.658,1.932)--(2.564,1.948)--(2.471,1.961)--(2.380,1.972)--(2.290,1.980)--(2.200,1.986)--(2.110,1.990)--(2.021,1.990)--(1.932,1.989)--(1.843,1.985)--(1.755,1.978)--(1.669,1.969)--(1.584,1.958)--(1.500,1.944)--(1.418,1.927)--(1.339,1.908)--(1.262,1.887)--(1.189,1.863)--(1.118,1.837)--(1.051,1.809)--(0.988,1.779)--(0.929,1.747)--(0.874,1.712)--(0.823,1.676)--(0.778,1.639)--(0.737,1.599)--(0.702,1.558)--(0.672,1.516)--(0.647,1.473)--(0.628,1.428)--(0.615,1.383)--(0.608,1.337)--(0.607,1.290)--(0.612,1.243)--(0.623,1.196)--(0.640,1.148);
+\draw[teal,line width=.28pt] (0.640,1.148)--(0.663,1.101)--(0.693,1.053)--(0.728,1.007)--(0.770,0.960)--(0.817,0.915)--(0.871,0.870)--(0.930,0.827)--(0.994,0.785)--(1.064,0.744)--(1.139,0.705)--(1.219,0.668)--(1.303,0.633)--(1.392,0.599)--(1.485,0.568)--(1.582,0.539)--(1.683,0.513)--(1.787,0.489)--(1.893,0.468)--(2.002,0.450)--(2.114,0.435)--(2.227,0.422)--(2.341,0.413)--(2.457,0.407)--(2.573,0.404)--(2.689,0.404)--(2.805,0.407)--(2.920,0.414)--(3.034,0.424)--(3.146,0.438)--(3.257,0.454)--(3.365,0.474)--(3.470,0.497)--(3.571,0.523)--(3.669,0.552)--(3.763,0.584)--(3.853,0.620)--(3.937,0.657)--(4.016,0.698)--(4.089,0.741)--(4.155,0.787)--(4.215,0.834)--(4.268,0.884)--(4.312,0.936)--(4.349,0.989)--(4.376,1.044);
+\draw[teal,line width=.28pt] (4.376,1.044)--(4.394,1.100)--(4.401,1.157)--(4.397,1.215)--(4.380,1.273)--(4.351,1.331)--(4.306,1.388)--(4.247,1.445)--(4.173,1.500)--(4.084,1.554)--(3.981,1.606)--(3.867,1.655)--(3.744,1.701)--(3.616,1.744)--(3.487,1.784)--(3.359,1.821)--(3.234,1.854)--(3.115,1.885)--(3.001,1.913)--(2.893,1.937)--(2.788,1.960)--(2.687,1.979)--(2.588,1.996)--(2.491,2.010)--(2.394,2.022)--(2.298,2.031)--(2.201,2.038)--(2.105,2.041)--(2.009,2.043)--(1.913,2.041)--(1.818,2.037)--(1.724,2.030)--(1.630,2.021)--(1.538,2.009)--(1.448,1.994)--(1.360,1.976)--(1.275,1.956)--(1.192,1.933)--(1.112,1.908)--(1.036,1.880)--(0.963,1.850)--(0.895,1.818)--(0.831,1.784)--(0.771,1.747)--(0.717,1.708)--(0.667,1.668);
+\draw[teal,line width=.28pt] (0.667,1.668)--(0.623,1.626)--(0.584,1.582)--(0.551,1.537)--(0.525,1.490)--(0.504,1.442)--(0.489,1.393)--(0.481,1.344)--(0.479,1.294)--(0.484,1.243)--(0.495,1.192)--(0.513,1.141)--(0.537,1.090)--(0.569,1.039)--(0.606,0.989)--(0.650,0.939)--(0.701,0.890)--(0.757,0.842)--(0.820,0.795)--(0.889,0.750)--(0.964,0.706)--(1.044,0.664)--(1.129,0.623)--(1.220,0.585)--(1.315,0.549)--(1.415,0.515)--(1.519,0.484)--(1.627,0.455)--(1.738,0.429)--(1.853,0.407)--(1.970,0.387)--(2.089,0.370)--(2.211,0.356)--(2.334,0.346)--(2.458,0.339)--(2.583,0.336)--(2.708,0.335)--(2.833,0.339)--(2.957,0.346)--(3.079,0.356)--(3.201,0.370)--(3.320,0.388)--(3.436,0.409)--(3.549,0.433)--(3.659,0.461)--(3.765,0.492);
+\draw[teal,line width=.28pt] (3.765,0.492)--(3.866,0.526)--(3.963,0.564)--(4.054,0.604)--(4.139,0.648)--(4.217,0.694)--(4.289,0.743)--(4.353,0.794)--(4.409,0.847)--(4.456,0.902)--(4.493,0.960)--(4.519,1.018)--(4.533,1.078)--(4.533,1.138)--(4.517,1.199)--(4.484,1.260)--(4.431,1.321)--(4.356,1.380)--(4.259,1.437)--(4.139,1.492)--(3.999,1.544)--(3.844,1.593)--(3.681,1.637)--(3.515,1.677)--(3.355,1.713)--(3.205,1.745)--(3.068,1.774)--(2.944,1.799)--(2.832,1.821)--(2.730,1.840)--(2.636,1.856)--(2.547,1.871)--(2.463,1.883)--(2.380,1.892)--(2.299,1.900)--(2.219,1.906)--(2.140,1.909)--(2.061,1.910)--(1.982,1.909)--(1.903,1.905)--(1.826,1.900)--(1.749,1.892)--(1.674,1.882)--(1.600,1.870)--(1.528,1.856)--(1.457,1.839);
+\draw[teal,line width=.28pt] (1.457,1.839)--(1.389,1.820)--(1.324,1.800)--(1.261,1.777)--(1.202,1.752)--(1.146,1.726)--(1.093,1.698)--(1.044,1.668)--(0.999,1.636)--(0.959,1.603)--(0.922,1.568)--(0.891,1.532)--(0.864,1.495)--(0.842,1.457)--(0.824,1.418)--(0.812,1.378)--(0.806,1.337)--(0.804,1.296)--(0.808,1.254)--(0.817,1.213)--(0.832,1.171)--(0.852,1.129)--(0.877,1.087)--(0.908,1.046)--(0.944,1.005)--(0.985,0.965)--(1.032,0.925)--(1.083,0.887)--(1.140,0.850)--(1.201,0.814)--(1.267,0.779)--(1.337,0.746)--(1.411,0.714)--(1.489,0.685)--(1.571,0.657)--(1.656,0.631)--(1.745,0.608)--(1.836,0.587)--(1.930,0.568)--(2.026,0.552)--(2.124,0.538)--(2.224,0.527)--(2.325,0.518)--(2.426,0.512)--(2.529,0.510)--(2.631,0.509);
+\draw[teal,line width=.28pt] (2.631,0.509)--(2.733,0.512)--(2.835,0.518)--(2.936,0.526)--(3.035,0.538)--(3.133,0.552)--(3.228,0.569)--(3.322,0.589)--(3.412,0.612)--(3.499,0.638)--(3.582,0.666)--(3.661,0.697)--(3.737,0.730)--(3.807,0.765)--(3.872,0.803)--(3.932,0.843)--(3.987,0.885)--(4.035,0.929)--(4.077,0.975)--(4.112,1.022)--(4.140,1.071)--(4.161,1.120)--(4.175,1.171)--(4.180,1.223)--(4.177,1.275)--(4.166,1.327)--(4.145,1.380)--(4.116,1.432)--(4.078,1.484)--(4.031,1.536)--(3.975,1.586)--(3.911,1.636)--(3.839,1.684)--(3.761,1.730)--(3.676,1.775)--(3.587,1.817)--(3.493,1.858)--(3.397,1.896)--(3.298,1.932)--(3.198,1.965)--(3.097,1.996)--(2.994,2.025)--(2.890,2.050)--(2.786,2.074)--(2.680,2.094)--(2.573,2.112);
+\draw[teal,line width=.28pt] (2.573,2.112)--(2.466,2.127)--(2.357,2.139)--(2.247,2.148)--(2.137,2.154)--(2.027,2.157)--(1.916,2.157)--(1.806,2.154)--(1.696,2.148)--(1.588,2.139)--(1.480,2.127)--(1.375,2.111)--(1.272,2.093)--(1.172,2.071)--(1.074,2.046)--(0.980,2.019)--(0.890,1.988)--(0.803,1.955)--(0.722,1.919)--(0.645,1.881)--(0.573,1.840)--(0.507,1.796)--(0.446,1.751)--(0.391,1.703)--(0.343,1.653);
+\end{scope}
+\end{tikzpicture}
+\end{center}

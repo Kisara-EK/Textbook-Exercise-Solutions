@@ -1,0 +1,9 @@
+{
+  "name": "Two anisotropic branches",
+  "maps": [
+    {"matrix": [[0.4, 0.0], [0.0, 0.2]], "translation": [0.0, 0.0]},
+    {"matrix": [[0.4, 0.0], [0.0, 0.2]], "translation": [0.6, 0.8]}
+  ],
+  "start": [0.0, 0.0],
+  "domain": [0.0, 1.0, 0.0, 1.0]
+}

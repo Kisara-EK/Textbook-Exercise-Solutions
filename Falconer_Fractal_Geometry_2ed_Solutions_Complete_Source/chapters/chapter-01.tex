@@ -1,0 +1,429 @@
+\chapterstart{1}{Mathematical background}
+\exercise{1.1}{Three Euclidean triangle inequalities}
+By Cauchy--Schwarz,
+\[
+ |x+y|^2=|x|^2+2x\cdot y+|y|^2
+ \le (|x|+|y|)^2.
+\]
+Taking square roots proves (i). Applying (i) to $x=(x-y)+y$
+gives $|x|-|y|\le |x-y|$. Interchanging $x$ and $y$ gives the
+opposite difference, proving (ii):
+$\bigl||x|-|y|\bigr|\le |x-y|$. Finally, write
+$x-y=(x-z)+(z-y)$ and apply (i) to obtain (iii).
+
+\exercise{1.2}{Successive parallel bodies}
+The book defines $A_\delta$ by the existence of $a\in A$ with
+$|x-a|\le\delta$, rather than merely by an infimum of distances.
+If $x\in(A_\delta)_{\delta'}$, choose $y\in A_\delta$ and $a\in A$
+with $|x-y|\le\delta'$ and $|y-a|\le\delta$. The triangle inequality
+puts $x$ in $A_{\delta+\delta'}$.
+
+Conversely, suppose $|x-a|\le\delta+\delta'$ for some $a\in A$.
+When $\delta+\delta'>0$, the point
+\[
+ y=a+\frac{\delta}{\delta+\delta'}(x-a)
+\]
+satisfies $|y-a|\le\delta$ and $|x-y|\le\delta'$. Thus
+$x\in(A_\delta)_{\delta'}$. If both radii are zero the assertion is
+immediate. Consequently $A_{\delta+\delta'}=(A_\delta)_{\delta'}$,
+including for nonclosed or empty $A$.
+
+\exercise{1.3}{Boundedness and balls about the origin}
+If $A\subset B(0,r)$, then $|x-y|\le2r$ for all $x,y\in A$, so
+$\diam A<\infty$. Conversely, if $D=\diam A<\infty$, fix $a\in A$.
+Every $x\in A$ satisfies $|x|\le|a|+|x-a|\le|a|+D$.
+Hence $A\subset B(0,|a|+D+1)$, a ball of finite positive radius.
+
+\exercise{1.4}{Open sets, closed sets, interiors and closures}
+In their usual Euclidean ambient spaces, the answers are as follows.
+Put $S=\{0\}\cup\{1/k:k\in\N\}$.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Set & Open? & Closed? & Interior & Closure\\
+\midrule
+Nonempty finite $A\subset\R^n$ & No & Yes & $\varnothing$ & $A$\\
+$(0,1)$ & Yes & No & $(0,1)$ & $[0,1]$\\
+$[0,1]$ & No & Yes & $(0,1)$ & $[0,1]$\\
+$[0,1)$ & No & No & $(0,1)$ & $[0,1]$\\
+$S$ & No & Yes & $\varnothing$ & $S$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A finite set is a finite union of closed singletons and contains no
+ball of positive radius. For the intervals, each interior point has a
+small interval contained in the set, while the endpoints are limits
+of interior points. The only accumulation point of $\{1/k:k\in\N\}$
+is $0$, already included in $S$, so $S$ is closed. It contains no
+nondegenerate interval and hence has empty interior.
+
+\exercise{1.5}{Topology of the middle-third Cantor set}
+Write $C=\bigcap_{k\ge0}C_k$, where $C_k$ is the union of the $2^k$
+closed intervals of length $3^{-k}$ remaining at stage $k$.
+Thus $C$ is a closed subset of $[0,1]$ and is compact.
+Any connected subset of $C$ must lie in a single component interval
+of each $C_k$: two different intervals are separated by an open gap.
+Its diameter is therefore at most $3^{-k}$ for every $k$, and so it
+contains at most one point. This proves total disconnectedness.
+In particular $C$ contains no nondegenerate interval. Therefore
+\[
+ \operatorname{int} C=\varnothing,
+ \qquad \overline C=C,
+ \qquad \partial C=C.
+\]
+
+\exercise{1.6}{Operations on open and closed sets}
+If $x\in\bigcup_\alpha U_\alpha$ with all $U_\alpha$ open, then
+$x\in U_{\alpha_0}$ for some $\alpha_0$, and a sufficiently small
+ball about $x$ is contained in $U_{\alpha_0}$ and hence in the union.
+For a finite intersection, if $x\in\bigcap_{j=1}^m U_j$, choose
+$r_j>0$ with $B(x,r_j)\subset U_j$. Then
+$B(x,\min_jr_j)\subset\bigcap_{j=1}^mU_j$, proving openness.
+
+If $F$ is closed and $x\notin F$, failure of every ball about $x$
+to lie in $F^c$ would give $x_k\in F$ with $|x_k-x|<1/k$.
+Closedness would imply $x\in F$, a contradiction. Thus $F^c$ is
+open. Conversely, if $F^c$ is open and $x_k\in F$ converges to $x$,
+then $x\notin F$ would give a ball about $x$ disjoint from $F$,
+contradicting convergence. Hence $F$ is closed.
+De Morgan's identities now show that arbitrary intersections and
+finite unions of closed sets are closed. The empty union and empty
+intersection give $\varnothing$ and $\R^n$, respectively.
+
+\exercise{1.7}{Nested nonempty compact sets}
+Choose $x_k\in A_k$. Compactness of $A_1$ yields a subsequence
+$x_{k_j}\to x\in A_1$. For each fixed $m$, eventually $k_j\ge m$,
+so $x_{k_j}\in A_m$; closedness gives $x\in A_m$. Thus
+$x\in\bigcap_{m\ge1}A_m$, proving nonemptiness. The intersection
+is closed and contained in the compact set $A_1$, hence is compact.
+
+\exercise{1.8}{A half-open Borel interval}
+We have
+\[
+ [0,1)=\bigcup_{m=2}^{\infty}[0,1-1/m].
+\]
+Each set on the right is closed. A countable union of closed sets
+is Borel, as required.
+
+\exercise{1.9}{Infinitely many occurrences of a digit}
+Use the terminating expansion at numbers with two decimal expansions.
+For $k\ge1$, the set whose $k$th decimal digit is $5$ is
+\[
+ D_k=\bigcup_{j=0}^{10^{k-1}-1}
+ \left[\frac{10j+5}{10^k},\frac{10j+6}{10^k}\right).
+\]
+It is a finite union of Borel intervals. The required set is
+\[
+ F=\bigcap_{m=1}^{\infty}\ \bigcup_{k=m}^{\infty}D_k,
+\]
+so it is Borel. The point $1$ is not in $F$. The answer is independent
+of the expansion convention: the two expansions of an ambiguous
+number are eventually all $0$ or all $9$, so neither has infinitely
+many $5$'s.
+
+\exercise{1.10}{A planar similarity}
+For the positive scale $c$ in the definition of a similarity, write
+the displayed map as $T(x)=cR_\theta x+a$, where
+\[
+ R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\
+                         \sin\theta& \cos\theta\end{pmatrix},
+ \qquad a=(a_1,a_2).
+\]
+Since $R_\theta^{\mathsf T}R_\theta=I$,
+$|T(x)-T(y)|=c|R_\theta(x-y)|=c|x-y|$.
+Geometrically, first rotate counterclockwise through $\theta$ about
+the origin, then dilate by $c$ about the origin, and finally translate
+by $a$.
+
+\exercise{1.11}{Lower and upper limits at zero}
+All limits are taken through positive $x$. The answers are
+\[
+\begin{array}{c|cc}
+ f(x)&\displaystyle\liminf_{x\downarrow0}f(x)
+     &\displaystyle\limsup_{x\downarrow0}f(x)\\ \hline
+ \sin x&0&0\\
+ \sin(1/x)&-1&1\\
+ x^2+(3+x)\sin(1/x)&-3&3
+\end{array}
+\]
+The first row follows from continuity. For the other rows use the
+sequences $x_k=(\pi/2+2\pi k)^{-1}$ and
+$y_k=(3\pi/2+2\pi k)^{-1}$, along which the sine is $1$ and $-1$.
+The bounds $-1\le\sin(1/x)\le1$ give the second row, and
+\[
+ x^2-(3+x)\le x^2+(3+x)\sin(1/x)\le x^2+(3+x)
+\]
+gives the third.
+
+\exercise{1.12}{Sums and products of Lipschitz functions}
+Let $L_f,L_g$ be Lipschitz constants on $[0,1]$. Then
+\[
+ |(f+g)(x)-(f+g)(y)|\le(L_f+L_g)|x-y|.
+\]
+Moreover $|f(x)|\le|f(0)|+L_f$ and
+$|g(x)|\le|g(0)|+L_g$, so both functions are bounded. Writing
+$M_f=\sup_{[0,1]}|f|$ and $M_g=\sup_{[0,1]}|g|$, we obtain
+\begin{align*}
+ |f(x)g(x)-f(y)g(y)|
+ &\le |f(x)|\,|g(x)-g(y)|+|g(y)|\,|f(x)-f(y)|\\
+ &\le(M_fL_g+M_gL_f)|x-y|.
+\end{align*}
+Thus the sum and product are Lipschitz.
+
+\exercise{1.13}{A bounded derivative implies a Lipschitz bound}
+For $x\ne y$, the mean value theorem gives a point $\xi$ strictly
+between $x$ and $y$ with
+$f(x)-f(y)=f'(\xi)(x-y)$. Consequently
+$|f(x)-f(y)|\le c|x-y|$. The same inequality is trivial for $x=y$,
+so $f$ is globally Lipschitz with constant $c$.
+
+\exercise{1.14}{Lipschitz continuity implies continuity}
+If $|f(x)-f(y)|\le L|x-y|$, then for any $a\in\R$ and $\varepsilon>0$,
+choose $\delta=\varepsilon/(L+1)$. Whenever $|x-a|<\delta$,
+we have $|f(x)-f(a)|<\varepsilon$. Hence $f$ is continuous at every
+$a$ (indeed, uniformly continuous).
+
+\exercise{1.15}{Preimages under a quadratic}
+Here $f^{-1}$ denotes a set preimage, since $f(x)=x^2+x$ is not
+injective on $\R$. Solving the equations gives
+\[
+ f^{-1}(\{2\})=\{-2,1\},\qquad
+ f^{-1}(\{-2\})=\varnothing,
+\]
+because $x^2+x+2$ has discriminant $-7$. Finally,
+\[
+ 2\le x^2+x\le6
+ \iff (x\le-2\text{ or }x\ge1)\ \text{and}\ -3\le x\le2.
+\]
+Therefore $f^{-1}([2,6])=[-3,-2]\cup[1,2]$.
+
+\exercise{1.16}{The square map on three domains}
+The identity $|x^2-y^2|=|x-y|\,|x+y|$ gives
+\[
+ |x^2-y^2|\le4|x-y|\quad(x,y\in[0,2]),
+ \qquad
+ 2|x-y|\le|x^2-y^2|\le4|x-y|\quad(x,y\in[1,2]).
+\]
+Thus the first restriction is Lipschitz and the second is bi-Lipschitz.
+On $\R$, taking $y=0$ and $x\ne0$ gives
+$|x^2-y^2|/|x-y|=|x|$, which is unbounded, so no global Lipschitz
+constant exists.
+
+\exercise{1.17}{Continuous images of compact sets}
+Let $\{U_\alpha\}$ be an open cover of $f(E)$. The relatively open sets
+$f^{-1}(U_\alpha)$ cover $E$, so compactness provides a finite subcover
+$E\subset\bigcup_{j=1}^m f^{-1}(U_{\alpha_j})$. Consequently
+$f(E)\subset\bigcup_{j=1}^m U_{\alpha_j}$, proving compactness of $f(E)$.
+The conclusion also holds when $E$ is empty.
+
+\exercise{1.18}{Continuity of measure from above}
+The Borel sets $B_k=A_1\setminus A_k$ increase to $A_1\setminus A$.
+By (1.6), $\mu(B_k)\to\mu(A_1\setminus A)$. Since $\mu(A_1)<\infty$,
+finite subtraction is legitimate and gives
+\[
+ \mu(A_k)=\mu(A_1)-\mu(B_k)
+ \longrightarrow\mu(A_1)-\mu(A_1\setminus A)=\mu(A).
+\]
+Finiteness cannot simply be dropped: for Lebesgue measure,
+$A_k=[k,\infty)$ decrease to the empty set but all have infinite measure.
+
+\exercise{1.19}{A point mass}
+Define $\delta_a(A)=1$ when $a\in A$ and $\delta_a(A)=0$ otherwise.
+It vanishes on the empty set and is monotone. If $a$ belongs to a union
+$\bigcup_i A_i$, it belongs to at least one $A_i$, and therefore
+$\delta_a(\bigcup_i A_i)\le\sum_i\delta_a(A_i)$. If the $A_i$ are
+disjoint, at most one contains $a$, so equality holds, even without a
+Borel hypothesis. Hence $\delta_a$ is a measure in the book's sense.
+Its total mass is one and its support is $\{a\}$, so it is a mass
+distribution.
+
+\exercise{1.20}{Uniform mass on the middle-third Cantor set}
+Let $C$ be the Cantor set. Give each of its $2^k$ level-$k$ basic
+intervals mass $2^{-k}$. This prescription is consistent because every
+basic interval has two children, each assigned half its mass.
+
+A precise construction is as follows. On
+$\Omega=\{0,1\}^{\N}$ take the product probability for which the
+coordinates are independent and each equals zero or one with probability
+$1/2$. The continuous coding map
+\[
+ \pi(\omega)=\sum_{j=1}^{\infty}\frac{2\omega_j}{3^j}
+\]
+maps $\Omega$ onto $C$. Its image probability
+$\mu(A)=\mathbb P(\pi^{-1}(A))$ for Borel $A$ has precisely the masses
+specified above. Extend it to arbitrary sets by the associated outer
+measure, as in Section~1.3. Then $\mu(\R)=1$ and $\mu(\R\setminus C)=0$.
+If $x\in C$, every neighbourhood of $x$ contains a sufficiently small
+basic interval containing $x$ and therefore has positive mass. Thus
+$\spt\mu=C$. This is the usual uniform Cantor probability; ``uniform''
+means equal subdivision at every stage, not uniform Lebesgue density.
+
+\exercise{1.21}{The outer-measure properties of Lebesgue measure}
+Use the definition by countable covers with coordinate boxes, with cost
+equal to their volumes. The empty cover proves $\mathcal L^n(\varnothing)=0$.
+If $A\subset B$, every cover of $B$ covers $A$, so
+$\mathcal L^n(A)\le\mathcal L^n(B)$.
+
+For countable subadditivity, the case $\sum_i\mathcal L^n(A_i)=\infty$
+is automatic. Otherwise, for $\varepsilon>0$, choose a countable box
+cover $\{Q_{ij}\}_j$ of each $A_i$ with
+\[
+ \sum_j\operatorname{vol}_n(Q_{ij})
+ \le\mathcal L^n(A_i)+\varepsilon2^{-i}.
+\]
+The combined countable family covers $\bigcup_i A_i$, and hence
+\[
+ \mathcal L^n\Bigl(\bigcup_i A_i\Bigr)
+ \le\sum_i\sum_j\operatorname{vol}_n(Q_{ij})
+ \le\sum_i\mathcal L^n(A_i)+\varepsilon.
+\]
+Let $\varepsilon\downarrow0$. These are exactly (1.1)--(1.3).
+Here $\mathcal L^n$ on arbitrary sets denotes Lebesgue outer measure,
+as it does in the textbook.
+
+\exercise{1.22}{Mass distributed along a continuous graph}
+Set $T(x)=(x,f(x))$ for $x\in[0,1]$ and let $\Gamma=T([0,1])$.
+For every $A\subset\R^2$ the proposed definition is
+\[
+ \mu(A)=\mathcal L^1\bigl(T^{-1}(A)\bigr),
+\]
+with outer measure on arbitrary preimages. Since preimages preserve
+inclusions and unions, the empty-set, monotonicity and subadditivity
+properties follow from those of $\mathcal L^1$. For disjoint Borel
+$A_i$, their preimages are disjoint Borel subsets of $[0,1]$ because
+$T$ is continuous; thus countable additivity holds on Borel sets.
+Moreover $\mu(\R^2)=1$ and $\mu(\R^2\setminus\Gamma)=0$.
+
+The graph $\Gamma$ is compact by Exercise~\exlink{1.17}. For any
+$T(x)\in\Gamma$ and any neighbourhood $U$ of $T(x)$, continuity gives
+a relative interval about $x$ of positive length whose image lies in
+$U$. Hence $\mu(U)>0$. Therefore $\spt\mu=\Gamma$, a bounded set,
+and $\mu$ is a mass distribution.
+
+\exercise{1.23}{Egoroff's theorem and the measurability hypothesis}
+\correction The exercise does not impose measurability on the functions.
+Assume first that each $f_k$ is Borel measurable on $D$. Its pointwise
+limit $f$ is then Borel measurable. We give the proof under this
+hypothesis, followed by the extension to the completed measure and a
+counterexample for arbitrary functions.
+
+For $m,N\ge1$ put
+\[
+ E_{m,N}=\bigcap_{k\ge N}
+ \{x\in D:|f_k(x)-f(x)|\le 1/m\}.
+\]
+These are Borel sets; for fixed $m$ they increase with $N$, and pointwise
+convergence implies $\bigcup_N E_{m,N}=D$. By (1.6) and $\mu(D)<\infty$,
+choose $N_m$ so that
+$\mu(D\setminus E_{m,N_m})<\varepsilon2^{-m}$. Then the Borel set
+\[
+ A=\bigcap_{m=1}^{\infty}E_{m,N_m}
+ \quad\hbox{satisfies}\quad
+ \mu(D\setminus A)
+ \le\sum_{m=1}^{\infty}\mu(D\setminus E_{m,N_m})<\varepsilon.
+\]
+For $k\ge N_m$ we have
+$\sup_{x\in A}|f_k(x)-f(x)|\le1/m$, which is uniform convergence.
+
+The same conclusion holds if the $f_k$ are measurable for the completion
+of the Borel measure $\mu$. For each $k$ and $r\in\mathbb Q$, the set
+$\{f_k<r\}$ then agrees with a Borel set off a Borel null set. The union
+$N$ of these countably many null sets is Borel and null. On $D\setminus N$
+every $f_k$ is Borel measurable, so the preceding proof on that Borel
+domain gives a Borel $A\subset D\setminus N$ with $\mu(D\setminus A)<
+\varepsilon$.
+
+\smallhead{Why arbitrary functions do not suffice}
+Here is a counterexample using a choice of representatives. On the circle
+$\R/\mathbb Z$ choose one representative from each coset of
+$\mathbb Q/\mathbb Z$, forming a set $V$. Enumerate the latter group as
+$q_1,q_2,\ldots$. The sets $B_j=V+q_j$ partition the circle. Every
+finite union $F_N=\bigcup_{j\le N}B_j$ has arbitrarily many disjoint
+rational translates. Indeed, with $Q_N=\{q_1,\ldots,q_N\}$, recursively
+choose $t_\ell\in\mathbb Q/\mathbb Z$ outside the finite set
+$\bigcup_{m<\ell}(t_m+Q_N-Q_N)$. The sets $F_N+t_\ell$ are then
+pairwise disjoint.
+Consequently a Borel subset of $F_N$ must have length zero, since any
+number $M$ of its disjoint translates have total length at most one.
+
+Identify the circle with $[0,1)$ and set
+$f_k=\mathbf1_{\bigcup_{j\ge k}B_j}$ there, with $f_k(1)=0$.
+Then $f_k\to0$ pointwise on $D=[0,1]$. Uniform convergence on a set $A$
+would imply $A\subset F_{K-1}\cup\{1\}$ for some $K$ (put $F_0=\varnothing$), since all values
+are zero or one. Thus every Borel such $A$ has length zero, contradicting
+the claimed conclusion for, say, $\varepsilon=1/2$.
+
+\exercise{1.24}{A non-negative function of integral zero}
+The function is understood to be Borel measurable, as required by the
+integration convention. For $m\ge1$, put $A_m=\{x\in D:f(x)\ge1/m\}$.
+Monotonicity of the integral gives
+\[
+ 0=\int_D f\,d\mu\ge\frac1m\mu(A_m),
+\]
+so $\mu(A_m)=0$. Since $\{f>0\}=\bigcup_{m\ge1}A_m$, countable
+subadditivity shows $\mu\{f>0\}=0$; equivalently, $f=0$ almost everywhere.
+
+\exercise{1.25}{The variance identity}
+Under the usual finite-second-moment assumption $\mathbb E(X^2)<\infty$,
+Cauchy--Schwarz implies $\mathbb E|X|<\infty$. Put $m=\mathbb E X$.
+Linearity of expectation gives
+\[
+ \operatorname{var}(X)=\mathbb E\bigl((X-m)^2\bigr)
+ =\mathbb E(X^2)-2m\mathbb E X+m^2
+ =\mathbb E(X^2)-(\mathbb E X)^2.
+\]
+If merely $\mathbb E|X|<\infty$, the same identity holds with both sides
+possibly $+\infty$. Indeed, when $\mathbb E(X^2)=\infty$, the inequality
+$X^2\le2(X-m)^2+2m^2$ forces $\mathbb E((X-m)^2)=\infty$.
+An expectation that is undefined or infinite cannot be substituted for $m$.
+
+\exercise{1.26}{The mean and variance of a uniform variable}
+For $a<b$, the density is $(b-a)^{-1}$ on $[a,b]$, and direct integration
+gives
+\[
+ \mathbb E X=\frac1{b-a}\int_a^b x\,dx=\frac{a+b}{2},
+ \qquad
+ \mathbb E(X^2)=\frac1{b-a}\int_a^b x^2\,dx
+ =\frac{a^2+ab+b^2}{3}.
+\]
+By Exercise~\exlink{1.25},
+\[
+ \operatorname{var}(X)
+ =\frac{a^2+ab+b^2}{3}-\frac{(a+b)^2}{4}
+ =\frac{(b-a)^2}{12}.
+\]
+For the degenerate distribution concentrated at $a=b$, the same formulas
+give mean $a$ and variance zero.
+
+\exercise{1.27}{The limiting proportion of successes}
+Define $X_i=\mathbf1_{A_i}$. Independence of the events makes the $X_i$
+independent, identically distributed Bernoulli variables with
+$\mathbb E X_i=p$. Since $N_k=\sum_{i=1}^k X_i$, the strong law gives
+\[
+ \frac{N_k}{k}=\frac1k\sum_{i=1}^kX_i\longrightarrow p
+ \qquad\hbox{with probability one}.
+\]
+Thus the empirical proportion of successes in independent trials with a
+common success probability converges almost surely to that probability.
+
+\exercise{1.28}{At least 1050 sixes in 6000 throws}
+Assume independent fair throws and let $S$ count the sixes. Then
+$S$ has the binomial distribution with parameters $n=6000$ and $p=1/6$,
+so
+\[
+ \mathbb E S=1000,\qquad
+ \operatorname{var}(S)=6000\frac16\frac56=\frac{2500}{3},
+ \qquad \sigma=\frac{50}{\sqrt3}.
+\]
+The central limit theorem suggests approximating $(S-1000)/\sigma$
+by a standard normal variable $Z$. With the usual continuity correction,
+\[
+ \mathbb P(S\ge1050)
+ \approx\mathbb P\!\left(Z\ge\frac{1049.5-1000}{50/\sqrt3}\right)
+ =\frac1{\sqrt{2\pi}}\int_{0.99\sqrt3}^{\infty}e^{-u^2/2}\,du
+ \approx\boxed{0.04320}.
+\]
+Thus the normal approximation gives about $4.32\%$. Without the
+continuity correction the lower integration limit is $\sqrt3$, giving
+$0.04163$ (about $4.16\%$). These are approximations, not exact binomial
+probabilities.

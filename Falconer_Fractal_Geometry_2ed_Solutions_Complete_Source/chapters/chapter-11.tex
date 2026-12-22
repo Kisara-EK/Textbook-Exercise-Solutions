@@ -1,0 +1,680 @@
+\chapterstart{11}{Graphs of functions}
+\exercise{11.1}{Density of a continuously differentiable graph}
+Write $\gamma(t)=(t,f(t))$ and $v(t)=|\gamma'(t)|=\sqrt{1+f'(t)^2}$.
+The graph is a compact injective $C^1$ arc of length
+$\int_0^1v(t)\,dt$, which is positive and finite. Fix $0<t_0<1$ and
+write $v=v(t_0)$. For $0<\varepsilon<v$ and all sufficiently small
+$|t-t_0|$, differentiability and continuity of the speed give
+\[
+ (v-\varepsilon)|t-t_0|\le|\gamma(t)-\gamma(t_0)|
+ \le(v+\varepsilon)|t-t_0|,\qquad |v(t)-v|<\varepsilon.
+\]
+A point of the graph in $B(\gamma(t_0),r)$ satisfies $|t-t_0|\le r$.
+Thus, for small $r$, the inverse image of this ball under $\gamma$
+contains the interval of radius $r/(v+\varepsilon)$ about $t_0$ and is
+contained in the interval of radius $r/(v-\varepsilon)$. The arc-length
+formula gives
+\[
+ \frac{v-\varepsilon}{v+\varepsilon}\le
+ \frac{\mathcal H^1(\operatorname{graph}f\cap B(\gamma(t_0),r))}{2r}
+ \le\frac{v+\varepsilon}{v-\varepsilon}.
+\]
+Let $r\downarrow0$ and then $\varepsilon\downarrow0$. The density is
+one at every interior parameter. The endpoints have zero $\mathcal H^1$
+measure, so the graph is a regular $1$-set.
+
+\exercise{11.2}{Adding a Lipschitz function}
+On $[0,1]\times\R$ set
+\[
+ T(t,y)=(t,y+f(t)),\qquad T^{-1}(t,y)=(t,y-f(t)).
+\]
+If $L$ is a Lipschitz constant for $f$, the Euclidean triangle
+inequality bounds the Lipschitz constant of each map by $1+L$.
+Since $T(\operatorname{graph} g)=\operatorname{graph}(f+g)$,
+bi-Lipschitz invariance gives equality of the Hausdorff dimensions.
+It also gives equality of the lower box dimensions and equality of the
+upper box dimensions, independently of whether a common box dimension exists.
+
+\exercise{11.3}{Adding graphs of unequal box dimensions}
+Use $\delta=2^{-k}$ and $m=\delta^{-1}$. On the $m$ consecutive
+intervals of width $\delta$ write
+\[
+ A_h(\delta)=\delta^{-1}\sum_I\operatorname{osc}_I h,
+ \qquad M_h(\delta)=m+A_h(\delta).
+\]
+Proposition~11.1 and horizontal projection give
+$N_\delta(\operatorname{graph}h)\asymp M_h(\delta)$, with fixed
+constants. On each interval the oscillations satisfy the triangle
+inequality, applied both to $f+g$ and to $f=(f+g)-g$. Hence
+\[
+ M_f-M_g\le M_{f+g}\le M_f+M_g.
+\]
+Suppose $d_f=\dim_{\mathrm B}\operatorname{graph} f$ exceeds
+$d_g=\dim_{\mathrm B}\operatorname{graph}g$. The two assumed limits
+give $M_f=\delta^{-d_f+o(1)}$ and $M_g=\delta^{-d_g+o(1)}$.
+Thus $M_g/M_f\to0$ and $M_{f+g}/M_f\to1$. The box dimension of the
+sum exists and equals $d_f$, since dyadic scales suffice. Interchanging
+$f$ and $g$ gives the other ordering. For equal dimensions, choose a
+Weierstrass function $f$ from Example~11.3 with graph dimension $s>1$
+and take $g=-f$. Reflection preserves its dimension, whereas $f+g=0$
+has graph dimension one.
+
+\exercise{11.4}{Oscillation and nowhere differentiability}
+Set $\alpha=2-s$. If $f$ has a finite derivative at $t$, there are
+$M<\infty$ and $\eta>0$ such that $|f(u)-f(t)|\le M|u-t|$ for
+$|u-t|\le\eta$. At endpoints use the one-sided derivative. Condition
+(11.3) would imply $c\delta^\alpha\le M\delta$ for every sufficiently
+small $\delta>0$, which is impossible when $1<s\le2$. At $s=2$,
+condition (11.3) itself is already incompatible with continuity.
+For the unphased Weierstrass function the oscillation estimate in
+Exercise~\exlink{11.5} applies with all phases zero.
+
+For Example~11.4, let $c_*=\min_i c_i>1/m$. Noncollinearity of the
+interpolation nodes supplies a node whose vertical displacement from
+the chord joining the endpoints has absolute value $d>0$. On a
+level-$k$ basic interval $I_w$ of length $m^{-k}$, the corresponding
+three points are their images under $S_w$. The horizontal affine map
+preserves interpolation weights, and the vertical coordinate of $S_w$
+has the form $A_w t+c_w y+B_w$, where $c_w=\prod_{j=1}^k c_{w_j}$.
+Subtracting the chord cancels the affine function of $t$ and
+multiplies the displacement by $c_w$. It follows that
+\[
+ \operatorname{osc}_{I_w}f\ge d\,c_w\ge d\,c_*^k.
+\]
+Given $t$ and small $\delta$, choose $m^{-k}\le\delta<m^{-k+1}$
+and a level-$k$ interval containing $t$. Its whole length is within
+$\delta$ of $t$, so at least one point $u$ of it satisfies
+\[
+ |f(u)-f(t)|\ge\tfrac12d\,c_*^k
+ \ge\tfrac12 d\,(\delta/m)^\beta,
+ \qquad \beta=-\log c_*/\log m<1.
+\]
+This proves nowhere differentiability for every self-affine function
+under the hypotheses of that example.
+
+\exercise{11.5}{A lacunary sine series with arbitrary phases}
+Let $\alpha=2-s\in(0,1)$ and write $f(t)=\sum_{k\ge1}
+\lambda^{-\alpha k}\sin(\lambda^kt+\theta_k)$. The geometric bound on
+the coefficients gives uniform convergence on $\R$.
+For $0<h<\lambda^{-1}$ choose $N$ so that
+$\lambda^{-(N+1)}\le h<\lambda^{-N}$. Since sine is bounded by one
+and is $1$-Lipschitz, summing the geometric progressions gives
+\[
+ |f(t+h)-f(t)|\le h\sum_{k=1}^N\lambda^{(1-\alpha)k}
+       +2\sum_{k>N}\lambda^{-\alpha k}\le C_{\lambda,\alpha}h^\alpha.
+\]
+Corollary~11.2(a) gives upper box dimension at most $2-\alpha=s$.
+
+\smallhead{The lower bound for large frequency ratios}
+Fix $0<\delta<1/2$ small and $t\in[0,1]$. Choose the first
+$n\ge1$ with $2\pi\lambda^{-n}\le\delta$. On at least one side of $t$
+a full interval of length $2\pi\lambda^{-n}$ is available in $[0,1]$.
+The $n$th sine traverses an entire period there. Some $u$ in this
+interval therefore changes its value by at least one. The total
+change in the other summands is at most
+\[
+ \lambda^{-\alpha n}\left(
+ \frac{2\pi}{\lambda^{1-\alpha}-1}+\frac{2}{\lambda^\alpha-1}\right).
+\]
+Indeed, use their Lipschitz bounds for $k<n$ and twice their amplitudes
+for $k>n$. For $\lambda$ sufficiently large the parenthesis is at most
+$1/2$. Since $\lambda^{-n}>\delta/(2\pi\lambda)$ at small scales,
+we obtain (11.3) with exponent $\alpha$ and a constant independent of
+$t$, $\delta$ and the phases. Corollary~11.2(b) proves the equality
+\[
+ \boxed{\dim_{\mathrm B}\operatorname{graph}(f|_{[0,1]})=s.}
+\]
+
+\smallhead{The full range in the Weierstrass deduction of Exercise \exlink{11.4}}
+For any fixed $\lambda>1$, rescale an interval from its left endpoint $a$
+by setting $H(v)=\lambda^{\alpha n} f(a+\lambda^{-n}v)$. Its frequencies
+are $\pm\lambda^j$ with $j=k-n$, and each real sine has amplitude
+$\lambda^{-\alpha j}$. Apply the second difference
+\[
+ D H(v)=H(v+2\pi)-2H(v+\pi)+H(v).
+\]
+On a complex exponential of frequency $\xi$ this multiplies the
+coefficient by $(e^{i\pi\xi}-1)^2$. The sum of the absolute values of
+the resulting coefficients is bounded independently of $a,n$ and the phases by
+\[
+ B=\sum_{j\in\Z}\lambda^{-\alpha j}\min\{4,\pi^2\lambda^{2j}\}<\infty.
+\]
+The coefficient at frequency $+1$ has modulus $2$. Every other frequency
+has distance at least $\eta=\min(1-\lambda^{-1},\lambda-1)>0$ from $1$.
+By direct integration of each exponential, averaging $D H(v)e^{-iv}$
+over $[0,L]$ extracts the $+1$ coefficient with error at most
+$2B/(L\eta)$. Choose $L$ so that the error is less than one. Then
+$\sup_{[0,L]}|D H|\ge1$, giving
+$\operatorname{osc}_{[0,L+2\pi]} H\ge1/2$.
+Thus every interval of length $(L+2\pi)\lambda^{-n}$ has oscillation
+at least $\lambda^{-\alpha n}/2$. At scale $\delta$ take the first $n$
+for which this length is at most $\delta$. Place such an interval next
+to $t$ on the available side. Some point in it differs from $f(t)$ by at
+least half the oscillation, and $\lambda^{-n}>\delta/((L+2\pi)\lambda)$
+for small $\delta$. This proves (11.3), including the endpoints, for
+every fixed $\lambda>1$.
+
+\exercise{11.6}{Replacing sine by a periodic zig-zag}
+The given function $g$ is continuous, $4$-periodic, $1$-Lipschitz,
+and has minimum $-1$ and maximum $1$. Thus the low- and high-frequency
+estimate in Exercise~\exlink{11.5} applies with $g$ in place of sine.
+It gives a continuous, $\alpha$-H\"older sum for $\alpha=2-s$ and the
+upper box bound $s$ on each bounded interval.
+
+For the reverse inequality fix a closed interval $J$ of positive
+length and $t\in J$. Given $0<\delta<|J|/2$ small, take the first
+$n$ such that $4\lambda^{-n}\le\delta$. From $t$ at least one side of
+$J$ contains a full period at scale $\lambda^{-n}$. Thus for some $u$
+with $|u-t|\le4\lambda^{-n}$ the $n$th copy of $g$ changes by at least
+one. The remaining terms have total change bounded by
+\[
+ \lambda^{-\alpha n}\left(
+ \frac4{\lambda^{1-\alpha}-1}+\frac2{\lambda^\alpha-1}\right).
+\]
+For $\lambda$ sufficiently large this is at most $\lambda^{-\alpha n}/2$.
+Since $\lambda^{-n}>\delta/(4\lambda)$ at small scales, the oscillation
+condition (11.3) follows on $J$. Rescaling $J$ to the unit interval in
+Corollary~11.2 gives
+\[
+ \boxed{\dim_{\mathrm B}\operatorname{graph}(f|_J)=s.}
+\]
+The bounded interval is needed for the book's definition of box
+dimension. The graph over all of $\R$ has infinite covering number
+at every fixed finite scale, since it projects onto the whole real axis.
+
+\exercise{11.7}{Hausdorff dimension under the H\"older map}
+Write $\alpha=2-s$ and $d=\dim_H F$. For $1\le s<2$ we have
+$0<\alpha\le1$. If $U$ is a set in the domain, (11.2) gives
+\[
+ \diam f(U)\le c(\diam U)^\alpha.
+\]
+For any $q>d/\alpha$ we have $\mathcal H^{\alpha q}(F)=0$.
+A cover of $F$ by sets $U_j$ of diameter at most $\delta$ induces a
+cover of $f(F)$ with diameters at most $c\delta^\alpha$ and total
+$q$-cost at most $c^q\sum_j(\diam U_j)^{\alpha q}$. Taking the
+infimum and letting $\delta\downarrow0$ gives $\mathcal H^q(f(F))=0$.
+Since the image lies in the line,
+\[
+ \boxed{\dim_H f(F)\le \min\{1,d/(2-s)\}\qquad(1\le s<2).}
+\]
+At $s=2$ the inequality on differences gives only a bounded
+oscillation. The ambient upper bound $1$ still holds. Even with $f$
+continuous, a set of dimension zero can have an interval as its image.
+For example, let $F$ consist of sums $\sum_{k\ge1}\epsilon_k2^{-k^2}$,
+$\epsilon_k\in\{0,1\}$. The $2^k$ cylinders of length
+$O(2^{-(k+1)^2})$ give $\dim_H F=0$. Each point has a unique address,
+since each weight exceeds the sum of the following ones. Reading the
+same digits as $\sum_{k\ge1}\epsilon_k2^{-k}$ defines a continuous
+surjection $F\to[0,1]$. Extend it linearly across complementary gaps
+and constantly beyond the endpoints of $F$. The extension satisfies
+the $s=2$ oscillation condition.
+
+\exercise{11.8}{Energy of a measure on the graph}
+Put $G(t)=(t,f(t))$. If $f$ is Lebesgue measurable, Lusin's theorem
+gives a compact $K\subset[0,1]$ of positive length on which $f$ is
+continuous. The pushforward $\mu=G_\#(\mathcal L^1|_K)$ is a nonzero
+finite Borel measure supported on the compact set $G(K)$, and
+\[
+ I_s(\mu)=\int_K\!\int_K
+      \frac{dt\,du}{(|t-u|^2+|f(t)-f(u)|^2)^{s/2}}
+ \le\int_0^1\!\int_0^1
+      \frac{dt\,du}{(|t-u|^2+|f(t)-f(u)|^2)^{s/2}}<\infty.
+\]
+The energy criterion in Theorem~4.13(a) yields
+$\boxed{\dim_H\operatorname{graph}f\ge\dim_H G(K)\ge s}$.
+
+\smallhead{Measurability from the stated integral}
+The exercise calls $f$ a function without imposing measurability
+separately. With the displayed iterated integral understood in the
+Lebesgue sense, its inner integrand $k(t,u)$ is measurable in $t$
+for every $u$ in a set $U$ of full measure. For each $u\in U$ the
+function
+\[
+ A_u(t)=k(t,u)^{-2/s}-(t-u)^2=(f(t)-f(u))^2
+\]
+is therefore measurable, with $\infty^{-2/s}=0$ at the diagonal.
+If $f(u)\ne f(v)$ for some $u,v\in U$, the identity
+\[
+ A_u(t)-A_v(t)=2(f(v)-f(u))f(t)+f(u)^2-f(v)^2
+\]
+proves measurability of $f$. In the remaining case $f$ is constant on
+$U$ and hence Lebesgue measurable by completeness. This justifies the
+application of Lusin's theorem under the integral hypothesis itself.
+
+\exercise{11.9}{Box-dimension estimates for a surface graph}
+Let $\Gamma=\{(x,f(x)):x\in D\}$, $D=[0,1]^2$, and first suppose
+$2\le s\le3$. Set $\delta=1/n$, subdivide $D$ into the $n^2$ squares
+$Q$ of the mesh and write $R_Q=\max_Q f-\min_Q f$. Since $f$ is
+continuous and each square is connected, $f(Q)$ is an interval of
+length $R_Q$. The column over $Q$ consequently meets between
+$R_Q/\delta$ and $2+R_Q/\delta$ vertical mesh cubes touching the graph.
+These counts use the cubes over the base tiles in $D$; cubes outside
+$D$ that merely touch its boundary change the count by at most a fixed
+factor. Writing $N$ for the sum of the counts over the tiles, we obtain
+\[
+ \delta^{-1}\sum_Q R_Q\le N\le2\delta^{-2}+\delta^{-1}\sum_Q R_Q.
+\]
+The H\"older condition gives $R_Q\le c(\sqrt2\,\delta)^{3-s}$.
+It follows that $N\le C(\delta^{-2}+\delta^{-s})\le C'\delta^{-s}$.
+Mesh counts give the usual box dimensions, and the scales $1/n$
+suffice by monotonicity of covering numbers. Thus
+\[
+ \boxed{\overline{\dim}_{\mathrm B}\Gamma\le s.}
+\]
+For $s>3$ this upper bound follows from the ambient dimension. If
+$s<2$ is allowed, even a constant function disproves the bound, since
+its graph is a unit square. Thus the natural H\"older range starts at
+$s=2$.
+
+For the analogue of Corollary~11.2(b), let $2\le s<3$. Suppose that
+some $c,\rho_0>0$ satisfy the following condition for each $x\in D$
+and $0<\rho\le\rho_0$. There is $y\in D$ with $|x-y|\le\rho$ and
+$|f(x)-f(y)|\ge c\rho^{3-s}$. Take $x$ to be the centre of each tile
+$Q$ and $\rho=\delta/2$, so the entire allowed ball lies in $Q$.
+Then $R_Q\ge c(\delta/2)^{3-s}$ for every tile, and
+\[
+ N\ge\delta^{-1}\delta^{-2}c(\delta/2)^{3-s}
+    =c2^{s-3}\delta^{-s}.
+\]
+This proves $\boxed{\underline{\dim}_{\mathrm B}\Gamma\ge s}$.
+If both hypotheses hold, the common box dimension is $s$.
+
+
+\smallhead{A surface whose lower and upper box dimensions differ}
+If the first part is read as asserting the existence of the ordinary box
+dimension, it requires a qualification. Fix $2<s<3$, set $\alpha=3-s$,
+take $n_1=2$, $n_{j+1}=n_j^3$, and let
+\[
+ g(t)=\sum_{j\ge1}2^{-\alpha n_j}
+           \operatorname{dist}(2^{n_j}t,\mathbb Z),
+ \qquad f(x_1,x_2)=g(x_1).
+\]
+For $0<h<1/2$, split the sum at $2^{n_j}\le h^{-1}$. The low-frequency
+increments are bounded by $h\sum_{2^{n_j}\le h^{-1}}2^{(1-\alpha)n_j}$
+and the remaining ones by $\sum_{2^{n_j}>h^{-1}}2^{-\alpha n_j}$.
+Both sums with their indicated factors are $O(h^\alpha)$ by comparison
+with geometric series over all integer exponents. Thus $f$ is
+$\alpha$-H\"older as required.
+
+At scale $\delta_j=2^{-n_j}$, consider a dyadic mesh interval of this
+length. Earlier summands of $g$ are affine there. Later summands vanish
+at both endpoints and at the midpoint. The $j$th summand is zero at
+the endpoints and has value $\delta_j^\alpha/2$ at the midpoint.
+The oscillation on each interval is therefore at least $\delta_j^\alpha/2$.
+Using mesh columns as above in the plane, the graph of $g$ requires
+at least $c\delta_j^{\alpha-2}$ squares. Conversely, at scale
+$\rho_j=2^{-n_j^2}$ the tail after term $j$ is
+$O(2^{-\alpha n_{j+1}})=o(\rho_j)$. The first $j$ terms have
+Lipschitz constant $O(2^{(1-\alpha)n_j})$. Counting squares above
+the intervals of length $\rho_j$ gives at most
+$C\rho_j^{-1}(1+2^{(1-\alpha)n_j})$ squares for the full graph.
+Its horizontal projection already needs $\rho_j^{-1}$ intervals.
+Consequently the lower box dimension of the graph of $g$ is $1$.
+Its upper box dimension is $2-\alpha$, using the H\"older upper bound
+of Corollary~11.2(a).
+
+After permuting coordinates, the surface is the product of this graph
+with $[0,1]$. This multiplies dyadic mesh counts by a factor comparable
+to $\delta^{-1}$ at every scale. Its lower and upper box dimensions
+are respectively $2$ and $3-\alpha=s$.
+
+\exercise{11.10}{A binary self-affine interpolation function}
+The two maps have horizontal ratio $1/2$ and vertical factor $c=5/6$.
+They send the successive copies of the horizontal segment from $(0,0)$
+to $(1,0)$ to segments through the knots
+\[
+ (0,0),\qquad (1/2,1/4),\qquad (1,0).
+\]
+To verify directly that their attractor is a graph, work in the
+complete space of continuous functions $u$ with $u(0)=u(1)=0$, in
+the supremum norm. On the two half intervals prescribe
+\[
+ (Tu)(t/2)=t/4+cu(t),\qquad
+ (Tu)((t+1)/2)=(1-t)/4+cu(t),\qquad 0\le t\le1.
+\]
+At the shared endpoint both formulas give $1/4$. Thus $T$ maps this
+space to itself and contracts distances by $c$. Its unique fixed
+function $f$ satisfies the two graph equations, and iterating on
+$u_0=0$ gives uniform convergence to $f$. The plane maps are also
+strict contractions for the equivalent norm $|(t,x)|_\eta=|t|+\eta|x|$
+when $\eta>0$ is sufficiently small. Indeed their Lipschitz constants
+are at most $\max\{1/2+\eta/4,c\}$. This gives uniqueness of the
+compact invariant graph among compact invariant sets.
+
+Here $E_k=\operatorname{graph}(T^k0)$. The sketches use the same
+coordinate scales at every stage. The initial segment is included for
+reference.
+\begin{center}
+\begin{tikzpicture}[x=2.95cm,y=2.95cm]
+\begin{scope}[xshift=0.0cm]
+\draw[black!25,line width=.25pt] (0,0)--(1,0);
+\draw[teal,line width=.65pt] ({0},{0}) -- ({1},{0});
+\node[below,font=\small] at (.5,{-7/50}) {$E_0$};
+\end{scope}
+\begin{scope}[xshift=3.7cm]
+\draw[black!25,line width=.25pt] (0,0)--(1,0);
+\draw[teal,line width=.65pt] ({0},{0}) -- ({1/2},{1/4}) -- ({1},{0});
+\node[below,font=\small] at (.5,{-7/50}) {$E_1$};
+\end{scope}
+\begin{scope}[xshift=7.4cm]
+\draw[black!25,line width=.25pt] (0,0)--(1,0);
+\draw[teal,line width=.65pt] ({0},{0}) -- ({1/4},{1/3}) -- ({1/2},{1/4}) -- ({3/4},{1/3}) -- ({1},{0});
+\node[below,font=\small] at (.5,{-7/50}) {$E_2$};
+\end{scope}
+\begin{scope}[xshift=11.1cm]
+\draw[black!25,line width=.25pt] (0,0)--(1,0);
+\draw[teal,line width=.65pt] ({0},{0}) -- ({1/8},{49/144}) -- ({1/4},{1/3}) -- ({3/8},{67/144}) -- ({1/2},{1/4}) -- ({5/8},{67/144}) -- ({3/4},{1/3}) -- ({7/8},{49/144}) -- ({1},{0});
+\node[below,font=\small] at (.5,{-7/50}) {$E_3$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+The knots are non-collinear and $1/2<c<1$. Example~11.4 therefore gives
+\[
+ \boxed{\dim_{\mathrm B}\operatorname{graph}f
+       =1+\frac{\log(5/3)}{\log2}=\frac{\log(10/3)}{\log2}.}
+\]
+
+\exercise{11.11}{A ternary self-affine interpolation function}
+Now the horizontal ratio is $1/3$ and the vertical factor is $c=1/2$.
+Applying the three maps to the endpoints $(0,0),(1,0)$ gives successive
+segments joining
+\[
+ (0,0),\qquad(1/3,1/3),\qquad(2/3,-1/3),\qquad(1,0).
+\]
+Specifically, for $i=1,2,3$, the interpolation operator on the same
+space of functions with zero endpoint values is
+\[
+ (Tu)((t+i-1)/3)=a_it+\tfrac12u(t)+b_i,
+\]
+where $(a_1,a_2,a_3)=(1/3,-2/3,1/3)$ and
+$(b_1,b_2,b_3)=(0,1/3,-1/3)$.
+The listed knots show that adjacent formulas agree. Again $T$ is a
+supremum-norm contraction, now with constant $1/2$. The three affine
+maps have Lipschitz constants at most $\max\{1/3+2\eta/3,1/2\}$ in
+the norm of Exercise~\exlink{11.10}. Choosing $0<\eta<1$ shows that
+the graph of the fixed function is the attractor.
+
+Starting with the horizontal segment and applying the three maps each
+time gives the following polygonal graphs.
+\begin{center}
+\begin{tikzpicture}[x=2.95cm,y=2.95cm]
+\begin{scope}[xshift=0.0cm]
+\draw[black!25,line width=.25pt] (0,0)--(1,0);
+\draw[teal,line width=.65pt] ({0},{0}) -- ({1},{0});
+\node[below,font=\small] at (.5,{-27/50}) {$E_0$};
+\end{scope}
+\begin{scope}[xshift=3.7cm]
+\draw[black!25,line width=.25pt] (0,0)--(1,0);
+\draw[teal,line width=.65pt] ({0},{0}) -- ({1/3},{1/3}) -- ({2/3},{-1/3}) -- ({1},{0});
+\node[below,font=\small] at (.5,{-27/50}) {$E_1$};
+\end{scope}
+\begin{scope}[xshift=7.4cm]
+\draw[black!25,line width=.25pt] (0,0)--(1,0);
+\draw[teal,line width=.65pt] ({0},{0}) -- ({1/9},{5/18}) -- ({2/9},{1/18}) -- ({1/3},{1/3}) -- ({4/9},{5/18}) -- ({5/9},{-5/18}) -- ({2/3},{-1/3}) -- ({7/9},{-1/18}) -- ({8/9},{-5/18}) -- ({1},{0});
+\node[below,font=\small] at (.5,{-27/50}) {$E_2$};
+\end{scope}
+\begin{scope}[xshift=11.1cm]
+\draw[black!25,line width=.25pt] (0,0)--(1,0);
+\draw[teal,line width=.65pt] ({0},{0}) -- ({1/27},{19/108}) -- ({2/27},{11/108}) -- ({1/9},{5/18}) -- ({4/27},{31/108}) -- ({5/27},{5/108}) -- ({2/9},{1/18}) -- ({7/27},{25/108}) -- ({8/27},{17/108}) -- ({1/3},{1/3}) -- ({10/27},{43/108}) -- ({11/27},{23/108}) -- ({4/9},{5/18}) -- ({13/27},{19/108}) -- ({14/27},{-19/108}) -- ({5/9},{-5/18}) -- ({16/27},{-23/108}) -- ({17/27},{-43/108}) -- ({2/3},{-1/3}) -- ({19/27},{-17/108}) -- ({20/27},{-25/108}) -- ({7/9},{-1/18}) -- ({22/27},{-5/108}) -- ({23/27},{-31/108}) -- ({8/9},{-5/18}) -- ({25/27},{-11/108}) -- ({26/27},{-19/108}) -- ({1},{0});
+\node[below,font=\small] at (.5,{-27/50}) {$E_3$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+The four knots are non-collinear and $1/3<1/2<1$, so Example~11.4 gives
+\[
+ \boxed{\dim_{\mathrm B}\operatorname{graph}f
+       =1+\frac{\log(3/2)}{\log3}=\frac{\log(9/2)}{\log3}.}
+\]
+
+\exercise{11.12}{Autocorrelation of the Weierstrass series}
+Use the extension to the entire time axis given by the same series
+(11.4), and use the long-time mean in (11.11). Set $\alpha=2-s\in(0,1)$.
+For fixed $\lambda>1$ the series is absolutely and uniformly
+convergent. Each sine has mean zero, as does their sum. For $j\ne k$,
+\[
+ \lim_{T\to\infty}\frac1{2T}\int_{-T}^T
+ \sin(\lambda^j(t+h))\sin(\lambda^k t)\,dt=0,
+\]
+by the product-to-sum formula, since the two frequencies are distinct.
+For $j=k$ the same limit is $\tfrac12\cos(\lambda^kh)$. Uniform
+convergence justifies passing from the products of partial sums to the
+full product, and hence
+\[
+ C(0)-C(h)=\frac12\sum_{k=1}^\infty
+       \lambda^{-2\alpha k}\bigl(1-\cos(\lambda^kh)\bigr).
+\]
+All its terms are nonnegative. For $0<|h|\le\lambda^{-1}$ choose $n$
+so that $\lambda^n|h|\le1<\lambda^{n+1}|h|$. From
+$1-\cos u\le\min\{u^2/2,2\}$ and geometric summation,
+\[
+ C(0)-C(h)\le C\left(|h|^2\lambda^{2(1-\alpha)n}
+                    +\lambda^{-2\alpha(n+1)}\right)
+            \le C'|h|^{2\alpha}.
+\]
+For the reverse bound use just the $n$th term. Its phase satisfies
+$1/\lambda<\lambda^n|h|\le1$, and $\lambda^{-n}\ge|h|$. Thus
+\[
+ C(0)-C(h)\ge\tfrac12(1-\cos(1/\lambda))|h|^{2\alpha}.
+\]
+Consequently, with positive comparison constants depending only on
+$\lambda$ and $s$,
+\[
+ \boxed{C(0)-C(h)\asymp |h|^{4-2s}\quad(h\to0).}
+\]
+This estimate holds for every fixed $\lambda>1$ and gives the
+small-lag logarithmic exponent $4-2s$.
+
+\exercise{11.13}{Weierstrass graphs with different frequencies and profiles}
+For $r=\lambda^{s-2}$ the finite series and its truncation error satisfy
+\[
+ W_K(t)=\sum_{k=1}^{K} r^k g(\lambda^kt),\qquad
+ \|f-W_K\|_\infty\le\|g\|_\infty\frac{r^{K+1}}{1-r}.
+\]
+The command \texttt{python graph\_lab.py demo} generates two comparison
+sheets and their data tables. For this exercise we used one-periodic
+profiles $g(t)=\sin(2\pi t)$, $\cos(2\pi t)$ and the continuous
+triangular wave with successive values $0,1,0,-1,0$ at the quarter
+points of $[0,1]$.
+
+Set $L=8192$ and sample $W_K$ at $i/L$, $0\le i\le L$. To compare
+oscillation at a fixed lag, write $D_h$ for the root mean square of
+$W_K(i/L+h)-W_K(i/L)$ over all sample pairs, with $h=37/L$.
+In every row the finest base frequency is $\lambda^K=512$.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Profile & $s$ & $\lambda$ & $K$ & $D_h$ & Tail bound\\
+\midrule
+Sine & 1.25 & 2 & 9 & 0.0986 & 0.0136\\
+Sine & 1.50 & 2 & 9 & 0.2460 & 0.1067\\
+Sine & 1.75 & 2 & 9 & 0.7117 & 1.1111\\
+Sine & 1.50 & 8 & 3 & 0.1585 & 0.0242\\
+Cosine & 1.50 & 2 & 9 & 0.2501 & 0.1067\\
+Triangle & 1.50 & 2 & 9 & 0.2055 & 0.1067\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column gives the uniform tail estimate rounded to four
+decimal places. At fixed $\lambda$, increasing $s$ makes $r$ larger
+and gives the finer oscillations more weight. The sine rows show this
+both in the increment statistic and in the slower convergence of its
+series. With the finest frequency fixed, changing $\lambda$ from $2$
+to $8$ retains just three scales, $8,64,512$. At fixed $s,\lambda$,
+the cosine sum has a common crest at $t=0$, the sine sum vanishes
+there, and the triangular profile gives a polygonal finite graph
+with visible corners. These statistics refer to the specified
+truncation and grid.
+
+The two panels show the sine profile on $0\le t\le1$ with $\lambda=2$,
+$K=4$ and a shared vertical scale. This shorter sum displays the first
+four frequencies at print scale.
+\begin{center}
+\begin{tikzpicture}[x=5.5cm,y=0.5cm]
+\begin{scope}[xshift=0.0cm]
+\draw[gray!35] (0,-2) rectangle (1,2);
+\draw[gray!55,densely dotted] (0,0)--(1,0);
+\node[anchor=south,font=\small] at (.5,2) {$s=1.25$};
+\draw[teal,line width=.45pt] plot coordinates {
+(0.00000,0.00000) (0.00391,0.15268) (0.00781,0.29609) (0.01172,0.42216) (0.01562,0.52495) (0.01953,0.60142) (0.02344,0.65164) (0.02734,0.67863) (0.03125,0.68777) (0.03516,0.68588)
+(0.03906,0.68010) (0.04297,0.67680) (0.04688,0.68064) (0.05078,0.69384) (0.05469,0.71603) (0.05859,0.74434) (0.06250,0.77400) (0.06641,0.79925) (0.07031,0.81433) (0.07422,0.81461)
+(0.07812,0.79738) (0.08203,0.76250) (0.08594,0.71253) (0.08984,0.65247) (0.09375,0.58912) (0.09766,0.53012) (0.10156,0.48281) (0.10547,0.45317) (0.10938,0.44483) (0.11328,0.45852)
+(0.11719,0.49188) (0.12109,0.53969) (0.12500,0.59460) (0.12891,0.64808) (0.13281,0.69160) (0.13672,0.71782) (0.14062,0.72153) (0.14453,0.70040) (0.14844,0.65519) (0.15234,0.58957)
+(0.15625,0.50957) (0.16016,0.42256) (0.16406,0.33626) (0.16797,0.25751) (0.17188,0.19140) (0.17578,0.14057) (0.17969,0.10494) (0.18359,0.08190) (0.18750,0.06689) (0.19141,0.05428)
+(0.19531,0.03839) (0.19922,0.01457) (0.20312,-0.01995) (0.20703,-0.06543) (0.21094,-0.11951) (0.21484,-0.17742) (0.21875,-0.23268) (0.22266,-0.27800) (0.22656,-0.30643) (0.23047,-0.31247)
+(0.23438,-0.29295) (0.23828,-0.24766) (0.24219,-0.17953) (0.24609,-0.09433) (0.25000,-0.00000) (0.25391,0.09433) (0.25781,0.17953) (0.26172,0.24766) (0.26562,0.29295) (0.26953,0.31247)
+(0.27344,0.30643) (0.27734,0.27800) (0.28125,0.23268) (0.28516,0.17742) (0.28906,0.11951) (0.29297,0.06543) (0.29688,0.01995) (0.30078,-0.01457) (0.30469,-0.03839) (0.30859,-0.05428)
+(0.31250,-0.06689) (0.31641,-0.08190) (0.32031,-0.10494) (0.32422,-0.14057) (0.32812,-0.19140) (0.33203,-0.25751) (0.33594,-0.33626) (0.33984,-0.42256) (0.34375,-0.50957) (0.34766,-0.58957)
+(0.35156,-0.65519) (0.35547,-0.70040) (0.35938,-0.72153) (0.36328,-0.71782) (0.36719,-0.69160) (0.37109,-0.64808) (0.37500,-0.59460) (0.37891,-0.53969) (0.38281,-0.49188) (0.38672,-0.45852)
+(0.39062,-0.44483) (0.39453,-0.45317) (0.39844,-0.48281) (0.40234,-0.53012) (0.40625,-0.58912) (0.41016,-0.65247) (0.41406,-0.71253) (0.41797,-0.76250) (0.42188,-0.79738) (0.42578,-0.81461)
+(0.42969,-0.81433) (0.43359,-0.79925) (0.43750,-0.77400) (0.44141,-0.74434) (0.44531,-0.71603) (0.44922,-0.69384) (0.45312,-0.68064) (0.45703,-0.67680) (0.46094,-0.68010) (0.46484,-0.68588)
+(0.46875,-0.68777) (0.47266,-0.67863) (0.47656,-0.65164) (0.48047,-0.60142) (0.48438,-0.52495) (0.48828,-0.42216) (0.49219,-0.29609) (0.49609,-0.15268) (0.50000,-0.00000) (0.50391,0.15268)
+(0.50781,0.29609) (0.51172,0.42216) (0.51562,0.52495) (0.51953,0.60142) (0.52344,0.65164) (0.52734,0.67863) (0.53125,0.68777) (0.53516,0.68588) (0.53906,0.68010) (0.54297,0.67680)
+(0.54688,0.68064) (0.55078,0.69384) (0.55469,0.71603) (0.55859,0.74434) (0.56250,0.77400) (0.56641,0.79925) (0.57031,0.81433) (0.57422,0.81461) (0.57812,0.79738) (0.58203,0.76250)
+(0.58594,0.71253) (0.58984,0.65247) (0.59375,0.58912) (0.59766,0.53012) (0.60156,0.48281) (0.60547,0.45317) (0.60938,0.44483) (0.61328,0.45852) (0.61719,0.49188) (0.62109,0.53969)
+(0.62500,0.59460) (0.62891,0.64808) (0.63281,0.69160) (0.63672,0.71782) (0.64062,0.72153) (0.64453,0.70040) (0.64844,0.65519) (0.65234,0.58957) (0.65625,0.50957) (0.66016,0.42256)
+(0.66406,0.33626) (0.66797,0.25751) (0.67188,0.19140) (0.67578,0.14057) (0.67969,0.10494) (0.68359,0.08190) (0.68750,0.06689) (0.69141,0.05428) (0.69531,0.03839) (0.69922,0.01457)
+(0.70312,-0.01995) (0.70703,-0.06543) (0.71094,-0.11951) (0.71484,-0.17742) (0.71875,-0.23268) (0.72266,-0.27800) (0.72656,-0.30643) (0.73047,-0.31247) (0.73438,-0.29295) (0.73828,-0.24766)
+(0.74219,-0.17953) (0.74609,-0.09433) (0.75000,-0.00000) (0.75391,0.09433) (0.75781,0.17953) (0.76172,0.24766) (0.76562,0.29295) (0.76953,0.31247) (0.77344,0.30643) (0.77734,0.27800)
+(0.78125,0.23268) (0.78516,0.17742) (0.78906,0.11951) (0.79297,0.06543) (0.79688,0.01995) (0.80078,-0.01457) (0.80469,-0.03839) (0.80859,-0.05428) (0.81250,-0.06689) (0.81641,-0.08190)
+(0.82031,-0.10494) (0.82422,-0.14057) (0.82812,-0.19140) (0.83203,-0.25751) (0.83594,-0.33626) (0.83984,-0.42256) (0.84375,-0.50957) (0.84766,-0.58957) (0.85156,-0.65519) (0.85547,-0.70040)
+(0.85938,-0.72153) (0.86328,-0.71782) (0.86719,-0.69160) (0.87109,-0.64808) (0.87500,-0.59460) (0.87891,-0.53969) (0.88281,-0.49188) (0.88672,-0.45852) (0.89062,-0.44483) (0.89453,-0.45317)
+(0.89844,-0.48281) (0.90234,-0.53012) (0.90625,-0.58912) (0.91016,-0.65247) (0.91406,-0.71253) (0.91797,-0.76250) (0.92188,-0.79738) (0.92578,-0.81461) (0.92969,-0.81433) (0.93359,-0.79925)
+(0.93750,-0.77400) (0.94141,-0.74434) (0.94531,-0.71603) (0.94922,-0.69384) (0.95312,-0.68064) (0.95703,-0.67680) (0.96094,-0.68010) (0.96484,-0.68588) (0.96875,-0.68777) (0.97266,-0.67863)
+(0.97656,-0.65164) (0.98047,-0.60142) (0.98438,-0.52495) (0.98828,-0.42216) (0.99219,-0.29609) (0.99609,-0.15268) (1.00000,-0.00000)
+};
+\node[below,font=\scriptsize] at (0,-2) {$0$};
+\node[below,font=\scriptsize] at (1,-2) {$1$};
+\node[left,font=\scriptsize] at (0,2) {$2$};
+\node[left,font=\scriptsize] at (0,-2) {$-2$};
+\end{scope}
+\begin{scope}[xshift=6.6cm]
+\draw[gray!35] (0,-2) rectangle (1,2);
+\draw[gray!55,densely dotted] (0,0)--(1,0);
+\node[anchor=south,font=\small] at (.5,2) {$s=1.75$};
+\draw[teal,line width=.45pt] plot coordinates {
+(0.00000,0.00000) (0.00391,0.41791) (0.00781,0.80147) (0.01172,1.12093) (0.01562,1.35510) (0.01953,1.49398) (0.02344,1.53984) (0.02734,1.50639) (0.03125,1.41640) (0.03516,1.29797)
+(0.03906,1.18012) (0.04297,1.08837) (0.04688,1.04091) (0.05078,1.04598) (0.05469,1.10097) (0.05859,1.19307) (0.06250,1.30171) (0.06641,1.40211) (0.07031,1.46955) (0.07422,1.48367)
+(0.07812,1.43201) (0.08203,1.31242) (0.08594,1.13375) (0.08984,0.91493) (0.09375,0.68228) (0.09766,0.46580) (0.10156,0.29464) (0.10547,0.19269) (0.10938,0.17489) (0.11328,0.24477)
+(0.11719,0.39370) (0.12109,0.60185) (0.12500,0.84090) (0.12891,1.07792) (0.13281,1.28000) (0.13672,1.41882) (0.14062,1.47459) (0.14453,1.43870) (0.14844,1.31474) (0.15234,1.11768)
+(0.15625,0.87149) (0.16016,0.60540) (0.16406,0.34946) (0.16797,0.13010) (0.17188,-0.03365) (0.17578,-0.13284) (0.17969,-0.16951) (0.18359,-0.15598) (0.18750,-0.11250) (0.19141,-0.06365)
+(0.19531,-0.03405) (0.19922,-0.04414) (0.20312,-0.10655) (0.20703,-0.22376) (0.21094,-0.38733) (0.21484,-0.57891) (0.21875,-0.77281) (0.22266,-0.93981) (0.22656,-1.05164) (0.23047,-1.08534)
+(0.23438,-1.02700) (0.23828,-0.87416) (0.24219,-0.63663) (0.24609,-0.33539) (0.25000,-0.00000) (0.25391,0.33539) (0.25781,0.63663) (0.26172,0.87416) (0.26562,1.02700) (0.26953,1.08534)
+(0.27344,1.05164) (0.27734,0.93981) (0.28125,0.77281) (0.28516,0.57891) (0.28906,0.38733) (0.29297,0.22376) (0.29688,0.10655) (0.30078,0.04414) (0.30469,0.03405) (0.30859,0.06365)
+(0.31250,0.11250) (0.31641,0.15598) (0.32031,0.16951) (0.32422,0.13284) (0.32812,0.03365) (0.33203,-0.13010) (0.33594,-0.34946) (0.33984,-0.60540) (0.34375,-0.87149) (0.34766,-1.11768)
+(0.35156,-1.31474) (0.35547,-1.43870) (0.35938,-1.47459) (0.36328,-1.41882) (0.36719,-1.28000) (0.37109,-1.07792) (0.37500,-0.84090) (0.37891,-0.60185) (0.38281,-0.39370) (0.38672,-0.24477)
+(0.39062,-0.17489) (0.39453,-0.19269) (0.39844,-0.29464) (0.40234,-0.46580) (0.40625,-0.68228) (0.41016,-0.91493) (0.41406,-1.13375) (0.41797,-1.31242) (0.42188,-1.43201) (0.42578,-1.48367)
+(0.42969,-1.46955) (0.43359,-1.40211) (0.43750,-1.30171) (0.44141,-1.19307) (0.44531,-1.10097) (0.44922,-1.04598) (0.45312,-1.04091) (0.45703,-1.08837) (0.46094,-1.18012) (0.46484,-1.29797)
+(0.46875,-1.41640) (0.47266,-1.50639) (0.47656,-1.53984) (0.48047,-1.49398) (0.48438,-1.35510) (0.48828,-1.12093) (0.49219,-0.80147) (0.49609,-0.41791) (0.50000,-0.00000) (0.50391,0.41791)
+(0.50781,0.80147) (0.51172,1.12093) (0.51562,1.35510) (0.51953,1.49398) (0.52344,1.53984) (0.52734,1.50639) (0.53125,1.41640) (0.53516,1.29797) (0.53906,1.18012) (0.54297,1.08837)
+(0.54688,1.04091) (0.55078,1.04598) (0.55469,1.10097) (0.55859,1.19307) (0.56250,1.30171) (0.56641,1.40211) (0.57031,1.46955) (0.57422,1.48367) (0.57812,1.43201) (0.58203,1.31242)
+(0.58594,1.13375) (0.58984,0.91493) (0.59375,0.68228) (0.59766,0.46580) (0.60156,0.29464) (0.60547,0.19269) (0.60938,0.17489) (0.61328,0.24477) (0.61719,0.39370) (0.62109,0.60185)
+(0.62500,0.84090) (0.62891,1.07792) (0.63281,1.28000) (0.63672,1.41882) (0.64062,1.47459) (0.64453,1.43870) (0.64844,1.31474) (0.65234,1.11768) (0.65625,0.87149) (0.66016,0.60540)
+(0.66406,0.34946) (0.66797,0.13010) (0.67188,-0.03365) (0.67578,-0.13284) (0.67969,-0.16951) (0.68359,-0.15598) (0.68750,-0.11250) (0.69141,-0.06365) (0.69531,-0.03405) (0.69922,-0.04414)
+(0.70312,-0.10655) (0.70703,-0.22376) (0.71094,-0.38733) (0.71484,-0.57891) (0.71875,-0.77281) (0.72266,-0.93981) (0.72656,-1.05164) (0.73047,-1.08534) (0.73438,-1.02700) (0.73828,-0.87416)
+(0.74219,-0.63663) (0.74609,-0.33539) (0.75000,-0.00000) (0.75391,0.33539) (0.75781,0.63663) (0.76172,0.87416) (0.76562,1.02700) (0.76953,1.08534) (0.77344,1.05164) (0.77734,0.93981)
+(0.78125,0.77281) (0.78516,0.57891) (0.78906,0.38733) (0.79297,0.22376) (0.79688,0.10655) (0.80078,0.04414) (0.80469,0.03405) (0.80859,0.06365) (0.81250,0.11250) (0.81641,0.15598)
+(0.82031,0.16951) (0.82422,0.13284) (0.82812,0.03365) (0.83203,-0.13010) (0.83594,-0.34946) (0.83984,-0.60540) (0.84375,-0.87149) (0.84766,-1.11768) (0.85156,-1.31474) (0.85547,-1.43870)
+(0.85938,-1.47459) (0.86328,-1.41882) (0.86719,-1.28000) (0.87109,-1.07792) (0.87500,-0.84090) (0.87891,-0.60185) (0.88281,-0.39370) (0.88672,-0.24477) (0.89062,-0.17489) (0.89453,-0.19269)
+(0.89844,-0.29464) (0.90234,-0.46580) (0.90625,-0.68228) (0.91016,-0.91493) (0.91406,-1.13375) (0.91797,-1.31242) (0.92188,-1.43201) (0.92578,-1.48367) (0.92969,-1.46955) (0.93359,-1.40211)
+(0.93750,-1.30171) (0.94141,-1.19307) (0.94531,-1.10097) (0.94922,-1.04598) (0.95312,-1.04091) (0.95703,-1.08837) (0.96094,-1.18012) (0.96484,-1.29797) (0.96875,-1.41640) (0.97266,-1.50639)
+(0.97656,-1.53984) (0.98047,-1.49398) (0.98438,-1.35510) (0.98828,-1.12093) (0.99219,-0.80147) (0.99609,-0.41791) (1.00000,-0.00000)
+};
+\node[below,font=\scriptsize] at (0,-2) {$0$};
+\node[below,font=\scriptsize] at (1,-2) {$1$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\exercise{11.14}{Drawing self-affine interpolation graphs}
+Fix knot heights $y_0,\ldots,y_m$ at $t=i/m$. For chosen vertical
+factors $c_i$, the coefficients of (11.8) are determined by the two
+endpoint conditions on each branch:
+\[
+ b_i=y_{i-1}-c_i y_0,\qquad
+ a_i=y_i-y_{i-1}-c_i(y_m-y_0).
+\]
+Indeed $(0,y_0)$ maps to $((i-1)/m,y_{i-1})$ and $(1,y_m)$ maps to
+$(i/m,y_i)$. Thus adjacent pieces agree at the common knot. Start with
+the chord $P_0(t)=(1-t)y_0+t y_m$. For $0\le u\le1$ update by
+\[
+ P_{k+1}\bigl((i-1+u)/m\bigr)=a_i u+c_iP_k(u)+b_i.
+\]
+The program applies this formula to each old vertex, includes the left
+endpoint of every new branch and appends the final right endpoint.
+Linearly joining the resulting $m^{k+1}+1$ vertices gives exactly the
+next polygon, up to numerical rounding. On the space of continuous
+functions with the two fixed endpoint values, the update contracts
+supremum distances by $c=\max_i|c_i|<1$. Consequently $P_k$ converges
+uniformly to the continuous invariant function. The command
+\texttt{python graph\_lab.py affine --help} lists the drawing options.
+
+For the comparison, fix $(y_0,y_1,y_2)=(0,1,0)$ and use depth ten.
+The quarter-point values persist at every stage from the second onward,
+since the two branches send $(1/2,1)$ to those points. In fact
+$f(1/4)=1/2+c_1$ and $f(3/4)=1/2+c_2$.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$c_1$ & $c_2$ & $f(1/4)$ & $f(3/4)$ & $\max P_{10}$ & $\dim_{\rm B}\operatorname{graph} f$\\
+\midrule
+$.55$ & $.55$ & $1.05$ & $1.05$ & $1.4782$ & $1.1375$\\
+$.70$ & $.70$ & $1.20$ & $1.20$ & $2.1670$ & $1.4854$\\
+$.85$ & $.85$ & $1.35$ & $1.35$ & $3.6178$ & $1.7655$\\
+$.55$ & $.85$ & $1.05$ & $1.35$ & $2.3063$ & $1.4854$\\
+$.85$ & $.55$ & $1.35$ & $1.05$ & $2.3063$ & $1.4854$\\
+$.70$ & $-.70$ & $1.20$ & $-.20$ & $1.2553$ & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first five rows the last column follows analytically from
+Example~11.4, which gives $1+\log_2(c_1+c_2)$. Increasing two equal
+factors increases that dimension. Keeping their sum fixed preserves
+the dimension while changing how much detail survives on each branch.
+Exchanging the factors reflects the graph about $t=1/2$, by symmetry
+of the knots and uniqueness of the fixed function. The last row
+extends the experiment to a negative factor. The right branch reverses
+vertical deviations and the value at $3/4$ goes below the endpoint
+chord. The cited example assumes $c_i>1/m$, which accounts for the
+blank dimension entry.
+
+The plots show the symmetric and asymmetric examples of equal dimension
+at stage six, on the same axes. The source package contains the Python
+program and both complete parameter sweeps.
+\begin{center}
+\begin{tikzpicture}[x=5.5cm,y=0.82cm]
+\begin{scope}[xshift=0.0cm]
+\draw[gray!35] (0,0) rectangle (1,2.4);
+\draw[gray!55,densely dotted] (0,0)--(1,0);
+\node[anchor=south,font=\small] at (.5,2.4) {$(c_1,c_2)=(0.70,0.70)$};
+\draw[teal,line width=.45pt] plot coordinates {
+(0.00000,0.00000) (0.01562,0.51012) (0.03125,0.68410) (0.04688,0.95412) (0.06250,0.88800) (0.07812,1.22662) (0.09375,1.22910) (0.10938,1.32762) (0.12500,1.09000) (0.14062,1.47762)
+(0.15625,1.52910) (0.17188,1.67662) (0.18750,1.48800) (0.20312,1.70412) (0.21875,1.58410) (0.23438,1.56012) (0.25000,1.20000) (0.26562,1.62262) (0.28125,1.70910) (0.29688,1.89162)
+(0.31250,1.73800) (0.32812,1.98912) (0.34375,1.90410) (0.35938,1.91512) (0.37500,1.59000) (0.39062,1.89012) (0.40625,1.85410) (0.42188,1.91412) (0.43750,1.63800) (0.45312,1.76662)
+(0.46875,1.55910) (0.48438,1.44762) (0.50000,1.00000) (0.51562,1.44762) (0.53125,1.55910) (0.54688,1.76662) (0.56250,1.63800) (0.57812,1.91412) (0.59375,1.85410) (0.60938,1.89012)
+(0.62500,1.59000) (0.64062,1.91512) (0.65625,1.90410) (0.67188,1.98912) (0.68750,1.73800) (0.70312,1.89162) (0.71875,1.70910) (0.73438,1.62262) (0.75000,1.20000) (0.76562,1.56012)
+(0.78125,1.58410) (0.79688,1.70412) (0.81250,1.48800) (0.82812,1.67662) (0.84375,1.52910) (0.85938,1.47762) (0.87500,1.09000) (0.89062,1.32762) (0.90625,1.22910) (0.92188,1.22662)
+(0.93750,0.88800) (0.95312,0.95412) (0.96875,0.68410) (0.98438,0.51012) (1.00000,0.00000)
+};
+\node[below,font=\scriptsize] at (0,0) {$0$};
+\node[below,font=\scriptsize] at (1,0) {$1$};
+\node[left,font=\scriptsize] at (0,0) {$0$};
+\node[left,font=\scriptsize] at (0,2.4) {$2.4$};
+\end{scope}
+\begin{scope}[xshift=6.6cm]
+\draw[gray!35] (0,0) rectangle (1,2.4);
+\draw[gray!55,densely dotted] (0,0)--(1,0);
+\node[anchor=south,font=\small] at (.5,2.4) {$(c_1,c_2)=(0.55,0.85)$};
+\draw[teal,line width=.45pt] plot coordinates {
+(0.00000,0.00000) (0.01562,0.24111) (0.03125,0.38157) (0.04688,0.55863) (0.06250,0.58013) (0.07812,0.79046) (0.09375,0.84523) (0.10938,0.95657) (0.12500,0.82750) (0.14062,1.06808)
+(0.15625,1.15311) (0.17188,1.29470) (0.18750,1.19588) (0.20312,1.38889) (0.21875,1.34149) (0.23438,1.38152) (0.25000,1.05000) (0.26562,1.31808) (0.28125,1.43061) (0.29688,1.59970)
+(0.31250,1.52838) (0.32812,1.74889) (0.34375,1.72899) (0.35938,1.79652) (0.37500,1.49250) (0.39062,1.75977) (0.40625,1.78662) (0.42188,1.90089) (0.43750,1.64363) (0.45312,1.83738)
+(0.46875,1.65958) (0.48438,1.61689) (0.50000,1.00000) (0.51562,1.29308) (0.53125,1.43061) (0.54688,1.62470) (0.56250,1.57838) (0.57812,1.82389) (0.59375,1.82899) (0.60938,1.92152)
+(0.62500,1.64250) (0.64062,1.93477) (0.65625,1.98662) (0.67188,2.12589) (0.68750,1.89363) (0.70312,2.11238) (0.71875,1.95958) (0.73438,1.94189) (0.75000,1.35000) (0.76562,1.68477)
+(0.78125,1.77912) (0.79688,1.96089) (0.81250,1.77113) (0.82812,2.03238) (0.84375,1.92208) (0.85938,1.94689) (0.87500,1.39750) (0.89062,1.73100) (0.90625,1.69296) (0.92188,1.79002)
+(0.93750,1.31288) (0.95312,1.53276) (0.96875,1.17844) (0.98438,1.03293) (1.00000,0.00000)
+};
+\node[below,font=\scriptsize] at (0,0) {$0$};
+\node[below,font=\scriptsize] at (1,0) {$1$};
+\end{scope}
+\end{tikzpicture}
+\end{center}

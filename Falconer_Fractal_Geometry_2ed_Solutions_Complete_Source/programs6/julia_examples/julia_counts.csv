@@ -1,0 +1,7 @@
+map,grid,half_width,depth,nodes_with_multiplicity,nodes_in_window,occupied_pixels
+circle,241,1.4,12,8191,8191,664
+basilica,241,1.8,13,16383,16383,1088
+cubic_i,241,1.5,9,29524,29524,1521
+dust,241,2.25,9,29524,29524,39
+rational,241,2.0,13,16383,11548,241
+exp,241,7.0,7,97656,42759,596
