@@ -1,0 +1,933 @@
+\subsection*{Exercise 10.7.8}
+\addcontentsline{toc}{subsection}{Exercise 10.7.8}
+\textbf{Global inverse and implicit mappings; a quantitative injectivity radius.}
+Here ``locally invertible'' means a local homeomorphism onto an \emph{open} subset of the target. Being a homeomorphism onto one's image is a weaker condition and does not suffice.
+
+\textbf{A continuation observation.}
+Let $p:E\to V$ be a local homeomorphism, where $E$ is a metric space and $V$ is a normed space. A lift of a path $\gamma$ is a path $\eta$ satisfying $p\eta=\gamma$. A lift with a prescribed starting point is unique: the set of times on which two lifts agree is closed and, by local invertibility, open. Local inverse mappings also construct a lift for a short initial interval.
+
+Suppose a lift on $[0,b[$ has a cluster point $e$ as $t\uparrow b$, and $\gamma$ is continuous at $b$. Then $p(e)=\gamma(b)$, and the lift extends to $b$. Indeed, choose an inverse neighborhood $W$ of $e$ with image $O$. For all sufficiently late times $\gamma(t)\in O$, and at some such time the existing lift lies in $W$. The local inverse on $O$ then agrees with that lift by uniqueness and gives its extension.
+
+If every radial segment starting at $v_0=p(e_0)$ lifts all the way from $e_0$, its lifted endpoint defines a continuous mapping $s:V\to E$ with $ps=\operatorname{id}_V$. To justify continuity, cover the compact lift of one segment by finitely many inverse neighborhoods and subdivide its parameter interval so that consecutive portions lie in these neighborhoods. A sufficiently small perturbation of the endpoint perturbs the entire radial segment uniformly. The same finite chain of inverse mappings therefore constructs the perturbed lift, and its endpoint depends continuously on the perturbation. This also shows that $s$ locally equals an inverse branch of $p$, so $s(V)$ is open in $E$. It is closed in $E$ as well: if $s(v_j)\to e$, then $v_j=p(s(v_j))\to p(e)$ and continuity gives $e=s(p(e))$. Consequently, if $E$ is connected, $s(V)=E$ and $p$ is a homeomorphism. If $E$ is not connected, $s(V)$ is precisely the connected component of $e_0$.
+
+\textbf{(a) Hadamard's condition in finite dimensions.}
+First suppose $f:\mathbb R^n\to\mathbb R^n$ is a homeomorphism. The inverse image of every compact set is compact, because it is the image of that set under the continuous mapping $f^{-1}$. If $|x_j|\to\infty$ but $|f(x_j)|$ does not tend to infinity, a subsequence of the images lies in a compact ball. Its inverse image is compact, contradicting $|x_j|\to\infty$.
+
+Conversely, assume $f$ is a local homeomorphism and
+\[
+ |f(x)|\longrightarrow\infty\qquad\text{as }|x|\longrightarrow\infty.
+\]
+For every compact $K\subset\mathbb R^n$, the set $f^{-1}(K)$ is closed and bounded, hence compact. In other words, $f$ is \emph{proper}. A partial lift of a path with compact parameter interval lies in the compact inverse image of the path's image. It therefore has a cluster point at every finite endpoint and extends by the continuation observation. In particular, all radial segments lift. Applying that observation with $E=V=\mathbb R^n$ proves that $f$ is a homeomorphism.
+
+\textbf{The infinite-dimensional qualification.}
+In a general normed space, norm boundedness is not compactness, and the displayed norm condition cannot simply be retained as an equivalent characterization. Even its necessity fails. On $\ell^2$ define increasing odd homeomorphisms $h_n:\mathbb R\to\mathbb R$ by, for $t\geq0$,
+\[
+ h_n(t)=
+ \begin{cases}
+ t,&0\leq t\leq\tfrac12,\\[2pt]
+ \tfrac12+\dfrac{t-\tfrac12}{2n-1},&\tfrac12\leq t\leq n,\\[5pt]
+ t-n+1,&t\geq n.
+ \end{cases}
+\]
+The mapping $H((x_n))=(h_n(x_n))$ is a homeomorphism of $\ell^2$ onto itself. Indeed, every $\ell^2$ sequence has only finitely many coordinates of magnitude at least $1/2$. In a sufficiently small neighborhood of any fixed sequence, all sufficiently late coordinates have magnitude less than $1/2$, so $H$ is the identity on this common tail and acts continuously on the remaining finite-dimensional part. The same argument applies to $H^{-1}$. Nevertheless,
+\[
+ H(ne_n)=e_n,\qquad \|ne_n\|=n,\qquad\|e_n\|=1.
+\]
+
+The correct topological version, valid for normed spaces of arbitrary dimension, is: a local homeomorphism between connected spaces homeomorphic to normed spaces is a global homeomorphism if and only if it is proper. The proof just given still works: a compact path image has compact inverse image, and radial segments can be transported by the chosen homeomorphism of the target. Necessity follows from continuity of the inverse. Thus, under an arbitrary change of coordinates by homeomorphisms, ``infinity'' is expressed by escape from compact sets, or equivalently here by properness; it must not be identified with increase of an arbitrarily chosen norm without a finite-dimensional compactness argument.
+
+\textbf{(b) The zero set and the necessary uniqueness qualification.}
+Put $S=F^{-1}(0)$ and let $\pi:S\to X$ be the first-coordinate projection. The assertion as printed needs a stronger local hypothesis than the existence of \emph{some} continuous solution through each zero: the zero set must be \emph{locally the graph of a unique continuous function}, so that $\pi$ is a local homeomorphism.
+
+Here is a counterexample to the printed version with mere local existence. Take $X=\mathbb R$, $Y=\mathbb R^2$, and let
+\[
+ S=\{(x,y):|y|=1+|x|\}
+ \ \cup\
+ \{(x,(\cos(1/x),\sin(1/x))):x>0\}.
+\]
+This set is closed: the finite limit points of the oscillating branch at $x=0$ lie on the unit circle already included in the first set. Hence $F(x,y)=\operatorname{dist}((x,y),S)$ is a continuous real-valued function with zero set $S$. Through each point of the first set there is the continuous solution $y(x)=(1+|x|)u$ for a suitable unit vector $u$; through every point of the second set with $x>0$ there is the displayed oscillating solution locally. Also every zero satisfies $|y|\leq1+|x|$, so the stated condition at infinity holds. But a germ on the oscillating branch cannot extend continuously to $x=0$. On $x>0$, the continuous function $(|y(x)|-1)/x$ takes only the values $0$ and $1$, and is therefore constant; a solution cannot change between the two radii. Thus such an extension would have to equal $(\cos(1/x),\sin(1/x))$ for all $x>0$, which has no limit at zero.
+
+A precise version, including arbitrary normed spaces, is the following. Assume $S$ is locally a graph, fix $(x_0,y_0)\in S$, and impose the continuation condition:
+\begin{quote}
+For every continuous path $\gamma:[0,1]\to X$, every partial lift $\eta:[0,b[\to S$ of $\gamma$, with $b\leq1$, has a cluster point as $t\uparrow b$.
+\end{quote}
+Then every initial solution germ extends uniquely to a continuous solution on all of $X$. In fact, apply the continuation observation to $\pi$ and to radial segments from $x_0$. Their lifted endpoints give a continuous section $s:X\to S$, necessarily of the form $s(x)=(x,g(x))$. It agrees with the prescribed germ by local uniqueness, and its image is the whole component of $(x_0,y_0)$. Conversely, if every initial germ has a global continuation and $S$ is locally a graph, any partial lift equals the corresponding global graph along $\gamma$ by uniqueness, and therefore has a limit at a finite endpoint. This proves the stated equivalence in its precise form.
+
+In finite-dimensional $X$ and $Y$, the book's escape condition, interpreted for continuous lifted paths, gives this continuation property. If a partial lift failed to have a cluster point at a finite endpoint, its first coordinate would remain in a compact path image, while its second coordinate would have to tend to infinity; otherwise a bounded subsequence would give a cluster point. This contradicts the escape condition. Conversely, along a global continuous graph, $|y(t)|\to\infty$ forces $|x(t)|\to\infty$: a bounded subsequence of the first coordinate would have a convergent subsequence and hence bounded corresponding second coordinates. In arbitrary normed spaces the appropriate condition is the compactness or path-continuation condition above. Properness of $\pi$ is a useful sufficient condition, but need not be necessary when there are infinitely many distinct global solution branches.
+
+\textbf{(c) John's radius, with the continuation hypothesis made explicit.}
+We prove the standard complete-space version: let $B=B_E(0,1)$ be the open unit ball of a Banach space $E$, let $H$ be a normed space, and let $f:B\to H$ be a local homeomorphism. Interpret the local distortion bound as
+\[
+ k^{-1}\|u-v\|\leq\|f(u)-f(v)\|\leq k\|u-v\|
+\]
+for $u,v$ in a sufficiently small neighborhood of each point of $B$. The same proof applies to pointwise upper and lower metric derivatives bounded by $k$ and $k^{-1}$, respectively, by using an arbitrarily small enlargement of these constants and then taking a limit.
+
+The local upper bound implies the global estimate
+\[
+ \|f(u)-f(v)\|\leq k\|u-v\|\qquad (u,v\in B):
+\]
+a finite subdivision of the segment $[u,v]$ lies in local neighborhoods, and summing the local estimates gives the result. Set $z_0=f(0)$ and $D=B_H(z_0,k^{-1})$. For $z\in D$, lift the segment $\gamma_z(t)=z_0+t(z-z_0)$ from $0$. The local inverse has Lipschitz constant $k$, so on every compact interval where the lift $\eta_z$ exists,
+\[
+ \|\eta_z(t)-\eta_z(s)\|\leq k|t-s|\|z-z_0\|,
+ \qquad
+ \|\eta_z(t)\|\leq kt\|z-z_0\|<1.
+\]
+If a maximal lift ended at $b\leq1$, the first estimate would make it a Cauchy path. Completeness gives a limit $e\in E$, and the second estimate gives $\|e\|\leq k\|z-z_0\|<1$. Thus $e\in B$ and local invertibility continues the lift, a contradiction. All these segments therefore lift to their endpoints.
+
+Their endpoints define a continuous inverse branch $g:D\to B$, with $fg=\operatorname{id}_D$ and $g(z_0)=0$, by the finite inverse-neighborhood argument above. If $x\in B_E(0,k^{-2})$, then
+\[
+ \|f(tx)-z_0\|\leq kt\|x\|<k^{-1}\qquad(0\leq t\leq1).
+\]
+Both $tx$ and $g(f(tx))$ are lifts of the path $t\mapsto f(tx)$ starting at $0$. Uniqueness gives $g(f(x))=x$. Consequently, $f(x)=f(x')$ for $x,x'\in B_E(0,k^{-2})$ implies $x=x'$. This is the required radius.
+
+Completeness in this proof is used at one precise point: a bounded-length lifted path must converge in the source space. For a possibly incomplete normed source, the same conclusion follows if this continuation property is assumed. The proof does not infer that property from norm boundedness, nor does it assert the unrestricted incomplete-space extension. The distinction is separate from the book's warning about the unilateral shift: such a shift is not a local homeomorphism onto open subsets of the whole target in the first place.
+
+\textit{Reference and scope.} The complete-space hypothesis agrees with the setting of I.~A.~Vestfrid, \emph{Affine properties and injectivity of quasi-isometries}, Israel Journal of Mathematics \textbf{141} (2004), 185--210, Lemma~2.3, which records John's radius $rm/M$ for an $(m,M)$-quasi-isometry; see \href{https://doi.org/10.1007/BF02772218}{doi:10.1007/BF02772218}. The proof above is supplied in full. This reference does not settle the unrestricted incomplete-source assertion, which remains unresolved in the present draft.
+
+
+\textbf{Two further conclusions without assuming source completeness.}
+The following arguments settle the exact-isometry case $k=1$ and show that a complete target already forces completeness of the source. They do not settle the remaining case $k>1$ with both spaces incomplete.
+
+\textit{A metric finite-increment lemma.}
+If a continuous mapping $F$ on a convex subset of a normed space satisfies
+\[
+ \limsup_{z\to x}\frac{\|F(z)-F(x)\|}{\|z-x\|}\le M
+\]
+at every point, with limits taken in that subset, then $F$ is $M$-Lipschitz. Indeed, restrict to the segment $x(t)=u+t(v-u)$, $0\le t\le1$, and fix $\varepsilon>0$. At each $t_0$, sufficiently small increments satisfy
+\[
+ \|F(x(t))-F(x(t_0))\|
+ \le(M\|v-u\|+\varepsilon)|t-t_0|.
+\]
+The estimate
+\(\|F(x(t))-F(u)\|\le(M\|v-u\|+\varepsilon)t\)
+therefore propagates from $t=0$ to $t=1$: if its maximal initial interval ended at $t_0<1$, continuity would supply the estimate at $t_0$, and the local estimate there would extend it beyond $t_0$. Letting $\varepsilon\downarrow0$ proves the assertion. The proof uses no completeness. Applying this lemma to a local inverse also converts a pointwise lower metric derivative bound $m>0$ into the corresponding inverse Lipschitz bound $1/m$ on every convex inverse neighborhood.
+
+\textit{First conclusion: the case $k=1$ holds for arbitrary normed spaces.}
+Under the local two-sided distance formulation, $f$ is already a local isometry. Under the pointwise metric-derivative formulation, the lemma makes $f$ $1$-Lipschitz on the convex ball. In a local inverse neighborhood, the inverse has upper metric derivative at most $1$ and hence is $1$-Lipschitz on a smaller convex target ball. Restricting the source neighborhood accordingly gives both inequalities and makes $f$ a local isometry onto an open set.
+
+We prove directly that such a local isometry is locally affine; this is the local reflection argument and does not require a complete space. Fix an isometric chart $f:U\to V$, with $U,V$ open, and $x_0\in U$. Choose $r>0$ so small that
+\[
+ B_E(x_0,3r)\subset U,\qquad
+ B_H(f(x_0),3r)\subset V.
+\]
+For $a,b\in B_E(x_0,r/4)$ define the closed lenses
+\[
+ \begin{split}
+ C&=\{x:\|x-a\|\le r,\ \|x-b\|\le r\},\\
+ D&=\{y:\|y-f(a)\|\le r,\ \|y-f(b)\|\le r\}.
+ \end{split}
+\]
+These sets lie in $U$ and $V$, respectively, and the isometry gives a bijection $f:C\to D$. Write
+\[
+ m=(a+b)/2,\qquad m'=(f(a)+f(b))/2.
+\]
+Reflection $\rho_D(y)=2m'-y$ preserves $D$, so
+\(T=f^{-1}\rho_D f:C\to C\)
+is a bijective isometry interchanging $a$ and $b$. Moreover,
+\[
+ \|T(m)-m\|
+ =\|\rho_D(f(m))-f(m)\|
+ =2\|f(m)-m'\|.
+\]
+Reflection $\rho_C(x)=2m-x$ preserves $C$. For any bijective isometry $S:C\to C$ interchanging $a,b$, the mapping $S^{-1}\rho_C S$ has the same properties and has midpoint displacement
+\[
+ \|(S^{-1}\rho_C S)(m)-m\|=2\|S(m)-m\|.
+\]
+Starting with $S=T$ and iterating would produce arbitrarily large displacements of $m$ unless $\|f(m)-m'\|=0$. This is impossible because $C$ is bounded. Therefore
+\[
+ f\bigl((a+b)/2\bigr)=\bigl(f(a)+f(b)\bigr)/2
+ \qquad(a,b\in B_E(x_0,r/4)).
+\]
+
+For completeness, continuity and this local midpoint identity give a continuous affine mapping on a smaller ball. Put $q(h)=f(x_0+h)-f(x_0)$ there. The identity first gives $q(h/2)=q(h)/2$, then $q(h+k)=q(h)+q(k)$ whenever the displayed vectors remain in the ball; rational homogeneity follows by repeated addition and real homogeneity by continuity. For an arbitrary $v\in E$, define $L(v)=q(tv)/t$ with $t>0$ sufficiently small. Homogeneity makes this independent of $t$, and the preceding local identities make $L$ real linear. The local isometry gives $\|L(v)\|=\|v\|$, and $f(x_0+h)=f(x_0)+L(h)$ on that ball.
+
+Affine expressions that agree on a nonempty open set have the same linear and constant parts: subtract their values at two nearby points, and then scale the resulting small increments to any vector. The local affine expressions consequently agree along a finite chain of overlapping neighborhoods on each segment in $B$. Thus $f$ is the restriction of one affine isometry on the whole ball. In particular it is injective on $B=B_E(0,k^{-2})$ when $k=1$. This proves the requested radius in this case even when both normed spaces are incomplete.
+
+\textit{Second conclusion: a complete target forces a complete source.}
+Suppose $H$ is complete and $f$ satisfies the hypotheses with finite $k$. Fix a local inverse chart $f:U\to V$ at $x_0$. Choose $\delta>0$ with
+\(\overline B_H(f(x_0),\delta)\subset V\).
+By continuity, choose $r>0$ so that
+\[
+ \overline B_E(x_0,r)\subset U,\qquad
+ f(\overline B_E(x_0,r))\subset B_H(f(x_0),\delta/2).
+\]
+The upper distortion bound and the metric finite-increment lemma make $f$ Lipschitz on this source ball. If $(x_j)$ is a fundamental sequence in it, then $(f(x_j))$ is fundamental and has a limit $y$ in $H$, with $\|y-f(x_0)\|\le\delta/2$. In particular $y\in V$, so continuity of the inverse gives
+\(x_j\to f^{-1}(y)\in E\).
+The closed source ball is therefore complete. Every fundamental sequence in $E$ is bounded; one fixed translation and dilation place it in this ball. Hence every such sequence converges and $E$ is a Banach space. The already proved complete-source argument now applies. Thus the only generality still unproved here is $k>1$ when both the source and target may be incomplete.
+
+
+\textit{Why the unfinished continuation step cannot be justified by bounded length alone.}
+Let $E=\ell_0$ with the $\ell^1$ norm, and let $(e_j)$ be its standard vectors. Put
+\[
+ t_n=1-2^{-n},\qquad x_n=\sum_{j=1}^{n}4^{-j}e_j\quad(n\ge0),
+\]
+with $t_0=0$ and $x_0=0$, and interpolate linearly between $(t_n,x_n)$ and $(t_{n+1},x_{n+1})$. This gives a continuous path $x:[0,1[\to E$. On the $n$th segment its speed is
+\[
+ \frac{\|x_{n+1}-x_n\|_1}{t_{n+1}-t_n}=2^{-n-1}\le\tfrac12.
+\]
+The path is therefore $1/2$-Lipschitz and stays in the ball of radius $1/3$. Its coordinatewise limit is $(4^{-j})_{j\ge1}$, which is not a finite sequence, so the path has no limit in $E$ at $t=1$. This is a counterexample to the proposed \emph{continuation shortcut}, not a counterexample to John's assertion: no mapping satisfying the full hypotheses has been constructed with this path as its inverse lift.
+
+The local affine-isometry result is also recorded, without a completeness assumption, in O.~Hatori, \emph{A local Mazur--Ulam theorem}, Lemmas~2.1--2.2 and Theorem~3.1, \href{https://arxiv.org/abs/0905.1050}{arXiv:0905.1050}. The reflection proof above is included so that this partial resolution does not rest on an unexplained appeal to that theorem. The general case $k>1$ with both spaces incomplete remains unresolved in this manuscript; this is a statement of the present proof's status, not a claim that the problem is open in the literature.
+
+
+\textbf{Identification of the classical theorem (fourth installment).}
+The complete-space assertion is precisely a special case of \emph{John's quantitative injectivity theorem}. Its more general form says that an $(m,M)$-quasi-isometry on $B_E(a,r)$, with $E,H$ real Banach spaces, satisfies
+\[
+ m\|x-y\|\leq\|f(x)-f(y)\|\leq M\|x-y\|
+ \quad\text{for }x,y\in B_E(a,rm/M).
+\]
+Here ``quasi-isometry'' means a local homeomorphism with lower and upper metric derivatives bounded by $m>0$ and $M$, respectively. This is the infinitesimal terminology used by John, not the large-scale notion of quasi-isometry used in geometric group theory. Substituting $r=1$, $m=k^{-1}$, and $M=k$ gives the exercise's radius $k^{-2}$.
+
+The original reference is F.~John, \emph{On quasi-isometric mappings, I}, Communications on Pure and Applied Mathematics \textbf{21} (1968), 77--110, Theorem~III, \href{https://doi.org/10.1002/cpa.3160210107}{doi:10.1002/cpa.3160210107}. The theorem number and precise statement are reproduced in J.~Gevirtz, \emph{Injectivity in Banach spaces and the Mazur--Ulam theorem on isometries}, Transactions of the American Mathematical Society \textbf{274} (1982), 307--318, Lemma~9, p.~312, \href{https://doi.org/10.2307/1999511}{doi:10.2307/1999511}; that article explicitly assumes Banach spaces throughout. Vestfrid's Lemma~2.3 cited above provides a second verification.
+
+Thus a citation to John suffices for the Banach-space version, whose injectivity proof has also been supplied above. The proof's continuation step is short; the remaining difficulty is its hypothesis, rather than merely the length of a classical proof. Neither verified formulation justifies deleting completeness. No theorem covering the unrestricted incomplete-space version has been verified here, so that version is not marked as solved by reference.
+
+
+\textbf{A genuine obstruction to extending the image-ball argument.}
+There is a stronger reason not to omit completeness from the preceding continuation proof: its auxiliary image-ball conclusion is false for every incomplete normed space. This observation concerns the proof mechanism, not the injectivity assertion of the exercise.
+
+We use the following known point-deletion result. If $E$ is an incomplete normed space and $k>1$, there exists a $k$-bilipschitz homeomorphism
+\[
+ g:E\setminus\{0\}\longrightarrow E,
+ \qquad g(x)=x\quad\text{for }\|x\|\ge1.
+\]
+This is recorded in J.~V\"ais\"al\"a, \emph{The free quasiworld. Freely quasiconformal and related maps in Banach spaces}, Banach Center Publications \textbf{48} (1999), 55--118, Remark~5.17,
+\href{https://doi.org/10.4064/-48-1-55-118}{doi:10.4064/-48-1-55-118}; see also his \emph{Banach spaces and bilipschitz maps}, Studia Mathematica \textbf{103} (1992), 291--294,
+\href{https://doi.org/10.4064/sm-103-3-291-294}{doi:10.4064/sm-103-3-291-294}.
+We invoke this point-deletion theorem as an external result.
+
+Put $h=g^{-1}:E\to E\setminus\{0\}$ and $a=h(0)$. Then $a\ne0$ and $\|a\|<1$: otherwise $g(a)=a\ne0$, contrary to $g(a)=0$. Choose $0<\rho<k^{-1}$ and define
+\[
+ F_\rho(x)=\rho\,h(x/\rho),\qquad x\in E.
+\]
+This is a $k$-bilipschitz homeomorphism of $E$ onto the open subset $E\setminus\{0\}$. In particular, its restriction to $B_E(0,1)$ satisfies all the local mapping and length-distortion hypotheses of part~(c). Nevertheless,
+\[
+ 0<\|F_\rho(0)\|=\rho\|a\|<k^{-1},
+ \qquad 0\notin F_\rho(B_E(0,1)),
+\]
+so
+\[
+ B_E(F_\rho(0),k^{-1})
+ \not\subset F_\rho(B_E(0,1)).
+\]
+Thus the image-ball inclusion used to construct all radial inverse branches cannot be deduced from the printed hypotheses when the spaces are incomplete. The mapping $F_\rho$ is globally injective, so this example neither disproves John's injectivity radius nor resolves its unrestricted incomplete-space version. It does show why citing a complete-space covering theorem, or applying the same radial-lifting argument without its continuation hypothesis, would leave a substantive gap.
+
+
+\textbf{A further incomplete-space case: uniformly continuous derivative.}
+The missing completion step can be justified under an additional regularity hypothesis. Suppose, besides the hypotheses of part~(c), that $f$ is Fr\'echet differentiable on $B_E(0,1)$ and that
+\[
+ x\longmapsto Df(x)\in\mathcal L(E,H)
+\]
+is uniformly continuous in operator norm. Then the radius $k^{-2}$ is valid even if both $E$ and $H$ are incomplete. No surjectivity assumption on $Df(x):E\to H$ is needed. In particular, this result applies when the derivative is Lipschitz on the ball.
+
+Write $\widehat E,\widehat H$ for the Banach completions. The global upper Lipschitz estimate already proved extends $f$ uniquely to a $k$-Lipschitz mapping
+\[
+ \widehat f:B_{\widehat E}(0,1)\longrightarrow\widehat H.
+\]
+We shall prove that this extension is a local homeomorphism everywhere in its domain, including the points missing from $E$.
+
+\textit{First, the completed derivative is invertible at every original point.}
+Fix $x\in B_E(0,1)$ and set $A=Df(x)$. The local metric bounds, applied to $x+tu$ and then followed by $t\to0$, give
+\[
+ k^{-1}\|u\|\le\|Au\|\le k\|u\|\qquad(u\in E).
+\]
+Thus $A$ extends to an operator $\widehat A:\widehat E\to\widehat H$ with the same bounds. Its range is closed: if $(\widehat A u_j)$ converges, the lower bound makes $(u_j)$ fundamental, and completeness supplies its limit.
+
+We next show that this closed range contains $H$. Choose an inverse chart at $x$, and a sufficiently small convex target ball about $f(x)$ inside its image. The inverse on this target ball is $k$-Lipschitz, by the metric finite-increment lemma applied to its upper metric derivative. Fix $v\in H$. For sufficiently small $t>0$ let
+\[
+ x+u_t=f^{-1}(f(x)+tv)
+\]
+using that inverse chart. Then $\|u_t\|\le kt\|v\|$. Fr\'echet differentiability at $x$ consequently gives
+\[
+ \left\|A\frac{u_t}{t}-v\right\|
+ =\frac{\|Au_t-(f(x+u_t)-f(x))\|}{t}
+ \longrightarrow0.
+\]
+For $v=0$ the assertion is immediate; otherwise the remainder divided by $t$ tends to zero because its ratio to $\|u_t\|$ tends to zero and $\|u_t\|/t$ is bounded. Hence $v$ belongs to the closure of $A(E)$, and therefore to the closed range of $\widehat A$. Density of $H$ in $\widehat H$ proves that $\widehat A$ is onto. It is thus a Banach-space isomorphism with
+\[
+ \|\widehat A\|\le k,\qquad\|\widehat A^{-1}\|\le k.
+\]
+This argument proves surjectivity after completion; it does not assert that $A(E)=H$.
+
+\textit{Second, the derivative extends to every point of the completed ball.}
+Extension of a bounded linear operator preserves its norm. Thus the mappings $\widehat{Df(x)}$ are uniformly continuous into the Banach space $\mathcal L(\widehat E,\widehat H)$ and have a unique continuous extension
+\[
+ \mathcal A:B_{\widehat E}(0,1)\longrightarrow
+ \mathcal L(\widehat E,\widehat H).
+\]
+Every $\mathcal A(z)$ is invertible. Indeed, for $x_j\in E$ with $x_j\to z$, the operators $A_j=\widehat{Df(x_j)}$ converge in norm to $\mathcal A(z)$ and satisfy $\|A_j^{-1}\|\le k$. For large $j$,
+\[
+ \|A_j^{-1}(\mathcal A(z)-A_j)\|<1,
+\]
+so the Neumann-series criterion makes $\mathcal A(z)=A_j[I+A_j^{-1}(\mathcal A(z)-A_j)]$ invertible. Passing to the limit in the lower and upper bounds gives
+\[
+ k^{-1}\|w\|\le\|\mathcal A(z)w\|\le k\|w\|
+ \qquad(w\in\widehat E).
+\]
+
+\textit{Third, this operator field is the derivative of $\widehat f$.}
+Define
+\[
+ \omega(s)=\sup\{\|Df(u)-Df(v)\|:
+ u,v\in B_E(0,1),\ \|u-v\|\le s\}.
+\]
+Then $0\le\omega(s)\le2k$ and $\omega(s)\to0$ as $s\downarrow0$. Applying the finite-increment inequality along the segment from $u$ to $v$ gives
+\[
+ \|f(v)-f(u)-Df(u)(v-u)\|
+ \le\omega(\|v-u\|)\,\|v-u\|.
+\]
+This inequality for normed targets uses no completeness. Approximate any distinct $z,w$ in the completed ball by points of the original ball and pass to the limit. Their approximating distances are eventually at most $2\|w-z\|$, so
+\[
+ \|\widehat f(w)-\widehat f(z)-\mathcal A(z)(w-z)\|
+ \le\omega(2\|w-z\|)\,\|w-z\|.
+\]
+Consequently $D\widehat f(z)=\mathcal A(z)$. The continuity of $\mathcal A$ shows that $\widehat f$ is $C^1$.
+
+The Banach-space inverse function theorem now applies at every point of $B_{\widehat E}(0,1)$. Together with the displayed differential bounds it puts $\widehat f$ under the already proved complete-space version of John's theorem. Hence $\widehat f$, and therefore its restriction $f$, is injective on the ball of radius $k^{-2}$.
+
+Uniform continuity of the derivative is an additional hypothesis, not a consequence proved from the original metric bounds. This argument therefore settles this extra-regularity case but does not settle the unrestricted assertion for two incomplete normed spaces.
+
+
+\textbf{The remaining obstruction in the completion (sixth installment).}
+The extra differentiability hypotheses above can be removed from the first part of the completion argument, but not yet from its final removability step. We record exactly what follows from the original hypotheses alone. Let $\widehat E,\widehat H$ be the completions and let
+\[
+ F:B_{\widehat E}(0,1)\longrightarrow\widehat H
+\]
+be the unique $k$-Lipschitz extension of $f$.
+
+\textit{Completed inverse charts at every original point.}
+Fix $x\in B_E(0,1)$. Choose an original inverse branch $g$ on a target ball $V=B_H(f(x),a)$, shrinking $a$ so that $ka<1-\|x\|$. The metric finite-increment lemma makes $g$ $k$-Lipschitz on $V$. It therefore extends to a $k$-Lipschitz mapping $G$ on $\widehat V=B_{\widehat H}(f(x),a)$. The estimate
+\[
+ \|G(y)-x\|\le k\|y-f(x)\|<ka
+\]
+puts its image inside the completed source ball. By density and continuity, $FG=\operatorname{id}$ on $\widehat V$.
+
+Choose $r>0$ so small that $B_E(x,2r)\subset g(V)$ and $2kr<a$. On $B_E(x,2r)$ the identity $g f=\operatorname{id}$ gives the lower Lipschitz estimate for $f$; its global upper estimate is already known. Both inequalities pass to the completion. Also $GF=\operatorname{id}$ on $B_{\widehat E}(x,r)$. If $z$ belongs to this last ball, continuity of $G$ supplies a target neighborhood of $F(z)$ whose inverse images remain in the ball. The identity $FG=\operatorname{id}$ shows that this neighborhood lies in its image. Thus
+\[
+ F:B_{\widehat E}(x,r)\longrightarrow F(B_{\widehat E}(x,r))
+\]
+is a $k$-bilipschitz homeomorphism onto an \emph{open} subset of $\widehat H$. This uses neither a derivative nor completeness of the original spaces.
+
+Let $U$ be the union of all open subsets of the completed unit ball on which $F$ is a $k$-bilipschitz homeomorphism onto an open set, and put
+\[
+ K=B_{\widehat E}(0,1)\setminus U.
+\]
+Then $K$ is relatively closed and $K\cap E=\varnothing$. If $K$ is empty, the complete-space theorem applied to $F$ proves the original radius. More quantitatively, if $K$ misses $B_{\widehat E}(0,R)$, then $f$ is injective on $B_E(0,Rk^{-2})$. Consequently a genuine collision $f(x)=f(y)$ with $x\ne y$ and $r_0=\max(\|x\|,\|y\|)<k^{-2}$ would force
+\[
+ K\cap B_{\widehat E}(0,R)\ne\varnothing
+ \qquad\text{for every }k^2r_0<R<1.
+\]
+The set $K$ is defined by failure of the \emph{metric inverse-chart property}; it must not be identified without proof with the set where $F$ fails to be a topological local homeomorphism. A lower metric bound at missing points is itself part of the issue.
+
+\textit{Why ordinary finite-codimensional branch constructions cannot supply such a set.}
+A dense linear subspace of a Banach space meets every nonempty $C^1$ submanifold of finite codimension, and its intersection is dense in that submanifold. Here is a local proof. Near a point $z$ of such a submanifold write it as $\Phi^{-1}(0)$, where $\Phi$ is $C^1$ with values in $\mathbb R^d$ and $D\Phi(z)$ is onto. Density of $E$ allows one to choose $e_1,\ldots,e_d\in E$ for which the vectors $D\Phi(z)e_i$ are a basis. Put $Lt=\sum_i t_i e_i$. The implicit function theorem applied to
+\[
+ (p,t)\longmapsto\Phi(p+Lt)
+\]
+at $(z,0)$ gives $t=t(p)$ near $z$, with $t(z)=0$ and $\Phi(p+Lt(p))=0$. Choose $p\in E$ arbitrarily close to $z$. Then $p+Lt(p)\in E$ also lies on the submanifold, and tends to $z$ as $p\to z$. This proves the assertion. In particular, $K$ cannot contain any such submanifold patch. This excludes not only affine branch hyperplanes but also their $C^1$ finite-codimensional deformations as a way of hiding all singularities outside $E$.
+
+There is also a useful topological restriction. For every open ball $W$ contained in the completed unit ball, every continuous map of a finite polyhedron into $U\cap W$ is homotopic there to a constant. Indeed, its compact image has positive distance from the complement of $U\cap W$. After a sufficiently fine triangulation, approximate its vertex values by points of $E$ and interpolate affinely. The resulting map is uniformly close, lies in the convex set $E\cap W\subset U\cap W$, and the straight homotopy to it stays in $U\cap W$. It then contracts inside $E\cap W$. These approximation and contraction properties do not by themselves make $F$ a covering map or provide inverse charts across $K$.
+
+Thus the present attempt reduces the unrestricted question to a precise missing extension step and rules out a broad family of branch-set constructions. It does not prove that $K$ is empty or that it is removable, and it does not produce a noninjective mapping satisfying the exercise. The original assertion for two incomplete normed spaces remains unresolved in this manuscript.
+
+
+\textit{The previous uniform-derivative hypothesis is not automatic, even for smooth mappings.}
+This can be checked by an explicit example on an incomplete normed space. Let $E=\ell_0$ with its $\ell^2$ norm, let $v=e_1$, and choose $a\in\ell^2\setminus E$ with $a_1=0$ and $\|a\|<1/4$. Define
+\[
+ \psi(0)=0,\qquad \psi(r)=r\sin(\log r)\quad(r>0),
+ \qquad f(x)=x+\varepsilon\psi(\|x-a\|)v,
+\]
+where $0<\varepsilon<1/\sqrt2$. Since
+$|\psi'(r)|=|\sin(\log r)+\cos(\log r)|\le\sqrt2$,
+the function $\psi$ is $\sqrt2$-Lipschitz on $[0,\infty)$; the bound across zero follows by continuity. Put $L=\sqrt2\varepsilon<1$. The perturbation of the identity in this formula is $L$-Lipschitz, so
+\[
+ (1-L)\|x-y\|\le\|f(x)-f(y)\|\le(1+L)\|x-y\|.
+\]
+The same formula defines $F$ on all of $\ell^2$. Given $y\in\ell^2$, the equation
+$x=y-\varepsilon\psi(\|x-a\|)v$
+has a unique solution by the contraction principle in $\ell^2$. If $y\in E$, this solution lies in $y+\mathbb Rv\subset E$. Thus $f:E\to E$ is a global bilipschitz homeomorphism. Its restriction to the unit ball satisfies the original hypotheses, for example with $k=(1-L)^{-1}$.
+
+Because $a\notin E$, the quantity $r=\|x-a\|$ is positive at every $x\in E$. Hence $f$ is $C^\infty$ on $E$, and
+\[
+ Df(x)h=h+\varepsilon\bigl(\sin(\log r)+\cos(\log r)\bigr)
+                  \left\langle\frac{x-a}{r},h\right\rangle v.
+\]
+Nevertheless $Df$ is not uniformly continuous on the unit ball. Put
+\[
+ r_n=e^{-2\pi n},\qquad s_n=e^{-2\pi n-\pi},
+ \qquad x_n=a^{(N_n)}+r_nv,\quad y_n=a^{(N_n)}+s_nv,
+\]
+where $a^{(N_n)}$ is a finite truncation chosen so that
+$\|a-a^{(N_n)}\|\le s_n/n$. Both sequences lie in $E$ and eventually in its unit ball, and $\|x_n-y_n\|=r_n-s_n\to0$. Their tail errors are orthogonal to $v$ and negligible relative to $r_n$ and $s_n$. The displayed derivative formula therefore gives
+\[
+ Df(x_n)v\longrightarrow(1+\varepsilon)v,
+ \qquad Df(y_n)v\longrightarrow(1-\varepsilon)v.
+\]
+Consequently $\liminf_n\|Df(x_n)-Df(y_n)\|\ge2\varepsilon>0$.
+Thus the uniform continuity used in the fifth installment cannot be deduced from the original metric assumptions, even after adding $C^\infty$ smoothness. This mapping is globally injective: the example refutes that automatic-regularity shortcut, \emph{not} the exercise's injectivity conclusion.
+
+
+\textbf{Countably many bad values cannot obstruct the radius (seventh installment).}
+The preceding completion reduction permits a further conclusion without any differentiability hypothesis. Retain the completed mapping $F$, its open set $U$ of metric inverse charts, and $K=B_{\widehat E}(0,1)\setminus U$. If
+\[
+ S=F(K)\cap H
+\]
+is countable, then the original mapping $f$ is injective on $B_E(0,k^{-2})$. In particular, a singleton or countable exceptional set $K$ cannot provide a counterexample. We prove the slightly stronger assertion about the number of \emph{bad values}; no closedness of $S$ is assumed.
+
+The case of a finite-dimensional target has already been settled, since that target is complete. We may therefore suppose that $H$ contains a three-dimensional linear subspace $L$. Equip $L$ with ordinary three-dimensional Lebesgue measure. There is a bounded linear projection $P:\widehat H\to L$: extend the three coordinate functionals of $L$ by the Hahn--Banach theorem and use these extensions as the coordinates of $P$.
+
+\textit{An elementary avoidance observation.}
+If $\gamma:[0,1]\to H$ is Lipschitz and $S$ is countable, arbitrarily small translations $\delta\in L$ make
+\[
+ \gamma_\delta([0,1])\cap S=\varnothing,
+ \qquad \gamma_\delta(t)=\gamma(t)+\delta.
+\]
+Indeed, the forbidden translations belong to
+$L\cap\bigcup_{p\in S}(p-\gamma([0,1]))$.
+Applying $P$ puts this set inside a countable union of Lipschitz curves in $L$, which has three-dimensional measure zero.
+
+For such a translated curve, and for any prescribed $c_0\in H$, almost every $c$ in an arbitrarily small three-dimensional ball of the affine space $c_0+L$ has the further property
+\[
+ [c,\gamma_\delta(t)]\cap S=\varnothing
+ \quad\text{for all }t\in[0,1].                         \tag{*}
+\]
+To check this, if $p\in S$ lies on one of these segments, then, since $p\ne\gamma_\delta(t)$,
+\[
+ c=p+u\bigl(p-\gamma_\delta(t)\bigr)
+ \quad\text{for some }u\ge0.
+\]
+For each fixed $p$ and each positive integer $N$, the right side with $0\le u\le N$ is a Lipschitz image of a rectangle. After applying $P(\,\cdot-c_0)$, it has three-dimensional measure zero in $L$. Taking the countable union over $p$ and $N$ proves (*). The measure-zero facts used here are elementary: cover a bounded parameter interval or rectangle by $O(\varepsilon^{-1})$ or $O(\varepsilon^{-2})$ small pieces; a Lipschitz image is covered by the same number of three-dimensional balls of radius $O(\varepsilon)$, whose total volume tends to zero.
+
+\textit{Applying avoidance to a putative collision.}
+Suppose, to the contrary, that $f(x)=f(y)$ for distinct $x,y$ with
+\[
+ \max(\|x\|,\|y\|)<r<k^{-2}.
+\]
+Let $\sigma:[0,1]\to B_E(0,r)$ be the polygonal path that first travels from $0$ to $x$ and then from $x$ to $y$, with $\sigma(1/2)=x$. Put $\gamma=f\circ\sigma$. The global upper Lipschitz bound makes $\gamma$ Lipschitz, and
+\[
+ \|\gamma(t)-f(0)\|\le kr,\qquad
+ \gamma(1/2)=\gamma(1).
+\]
+
+For every sufficiently small $\delta\in H$, the translated path $\gamma_\delta$ has a lift $\sigma_\delta$ close to $\sigma$, constructed from the same finite chain of original inverse charts. Here the starting point is the original inverse, near $0$, of $f(0)+\delta$. To justify the assertion, cover the compact path $\sigma([0,1])$ by inverse-chart domains and subdivide the parameter interval so that each closed subinterval lies in one chart. At a common endpoint the two relevant inverse mappings agree on a sufficiently small target neighborhood, because both are inverses taking the original endpoint value to the same source point. A sufficiently small translation stays within all the finitely many chart images and overlap neighborhoods. Applying these inverses on the subintervals constructs a continuous lift. A finite-cover application of continuity of these inverse mappings also gives $\sigma_\delta\to\sigma$ uniformly as $\delta\to0$.
+
+Choose the small translation $\delta\in L$ by the first avoidance observation. It can additionally be chosen so small that
+\[
+ \sigma_\delta(1/2)\ne\sigma_\delta(1).
+\]
+Both points still map to the same value, because the corresponding values of $\gamma_\delta$ are equal. Choose the center $c$ by the second avoidance observation, with $c_0=\gamma_\delta(0)$ and with $c$ arbitrarily close to this point. In particular $c\in H$. Use the original inverse chart near $0$ to set $a=f^{-1}(c)$. We can make $\delta$ and then $c-\gamma_\delta(0)$ so small that, for some $\eta>0$,
+\[
+ \|c-\gamma_\delta(0)\|<\eta,
+ \qquad \|a\|+k(kr+\eta)<1.                           \tag{**}
+\]
+The whole segment from $c$ to $\gamma_\delta(0)$ can also be required to lie in that same target chart.
+
+\textit{The radial lifts now really continue.}
+For each $t\in[0,1]$ consider
+\[
+ \rho_t(s)=c+s\bigl(\gamma_\delta(t)-c\bigr),
+ \qquad 0\le s\le1.
+\]
+Lift this path under $F|_U$, starting at $a$. Local inverse charts provide an initial lift and uniqueness. Every partial lift has length at most $k$ times the corresponding target length: subdivide any compact portion into finitely many inverse charts, each with $k$-Lipschitz inverse. In particular the lift is Lipschitz with constant at most $k\|\gamma_\delta(t)-c\|$, and every point on it has norm at most
+\[
+ \|a\|+k\|\gamma_\delta(t)-c\|
+ \le\|a\|+k(kr+\eta)<1.
+\]
+At a finite endpoint of a maximal lifting interval the lift is a Cauchy path. It therefore has a limit $z$ in the completed source, and (**) puts $z$ inside the unit ball. Continuity gives $F(z)=\rho_t(s_*)$. The target path lies in $H$, and property (*) says that this value does not belong to $S=F(K)\cap H$, so $z\notin K$. There is consequently an inverse chart at $z$, and the lift continues. This proves existence of the lift on the entire closed interval. Notice exactly where completeness is used: it is used in $\widehat E$, and avoidance of $F(K)\cap H$ guarantees that the resulting endpoint lies in the regular set $U$. No limit in the original incomplete space is asserted.
+
+Let $b(t)$ be the endpoint of this radial lift. It is continuous in $t$: the compact lift for any one parameter value is covered by finitely many inverse charts, and nearby radial paths are uniformly close, so the same finite chain constructs their lifts continuously. Also $F(b(t))=\gamma_\delta(t)$ and, by the choice of the initial target chart, $b(0)=\sigma_\delta(0)$. Both $b$ and $\sigma_\delta$ are lifts of $\gamma_\delta$ under the local homeomorphism $F|_U$. Uniqueness of path lifting gives
+\[
+ b(t)=\sigma_\delta(t)\quad(0\le t\le1).
+\]
+But $\gamma_\delta(1/2)=\gamma_\delta(1)$ makes the corresponding radial paths identical, hence $b(1/2)=b(1)$. This contradicts the preserved distinction between $\sigma_\delta(1/2)$ and $\sigma_\delta(1)$. The radius is proved under the countability condition.
+
+This argument rules out a further family of possible counterexamples, rather than proving the original assertion in full. A counterexample would have to have \emph{uncountably many} bad values belonging to the original target space $H$ in its completed mapping, as well as satisfy the restrictions on $K$ proved in the sixth installment. Countability of $F(K)\cap H$ has not been deduced from the printed hypotheses. The unrestricted incomplete-space case therefore remains unproved and undisproved here.
+
+\textbf{Two further removability criteria for the injectivity radius (eighth installment).}
+The countability condition can be weakened in two different directions. Retain the completed mapping $F$, its regular open set $U$, and $K=B_{\widehat E}(0,1)\setminus U$. Only the following target neighborhood is relevant:
+\[
+ D=B_{\widehat H}(f(0),k^{-1}),\qquad S=F(K)\cap D.
+\]
+Each of the following additional hypotheses suffices for the original radius $k^{-2}$:
+\begin{enumerate}[label=(\roman*)]
+\item The set $S\cap H$, with the metric induced by the norm, has finite Hausdorff dimension.
+\item The full set $S$ is contained in a countable union of compact subsets of $\widehat H$.
+\end{enumerate}
+In particular, (ii) holds if $K$ is $\sigma$-compact, that is, a countable union of compact sets. Neither hypothesis involves differentiability. The distinction between $S\cap H$ in (i) and the full completed set $S$ in (ii) is essential.
+
+If $H$ is finite-dimensional, its completeness already proves the conclusion. We therefore assume that $H$ and $\widehat H$ are infinite-dimensional.
+
+\textit{The common continuation argument.}
+Suppose that $f(x)=f(y)$ for distinct $x,y$ with
+$\max(\|x\|,\|y\|)<r<k^{-2}$. As above, let $\sigma$ be the polygonal path from $0$ to $x$ and then to $y$, with $\sigma(1/2)=x$, and put $\gamma=f\sigma$. This is a Lipschitz curve with
+\[
+ \|\gamma(t)-f(0)\|\le kr<k^{-1},\qquad
+ \gamma(1/2)=\gamma(1).
+\]
+The compact path $\sigma$ lies in $U$. The finite inverse-chart argument from the preceding proof now applies to the \emph{completed} charts: every sufficiently small $\delta\in\widehat H$ gives a continuous lift $\sigma_\delta$ of $\gamma_\delta=\gamma+\delta$, with $\sigma_\delta\to\sigma$ uniformly. Thus its values at $1/2$ and $1$ remain distinct. This assertion does not require $\delta\in H$, nor does it require $\sigma_\delta$ to lie in $E$; its image lies in $U$.
+
+Suppose we can choose such a small $\delta$ and a point $c$ arbitrarily close to $\gamma_\delta(0)$ so that every segment
+\[
+ [c,\gamma_\delta(t)]\quad(0\le t\le1)
+\]
+lies in $D$ and avoids $F(K)$. Let $a$ be the inverse of $c$ in the completed chart near $0$. By choosing the perturbations sufficiently small, we can arrange, for some $\eta>0$,
+\[
+ \|c-\gamma_\delta(0)\|<\eta,
+ \qquad \|a\|+k(kr+\eta)<1.
+\]
+The segment from $c$ to $\gamma_\delta(0)$ is also kept in that initial target chart. Every radial segment then lifts from $a$ under $F|_U$. Indeed, a maximal partial lift is Lipschitz with constant at most $k$ times the radial target speed and remains inside the source ball of radius $\|a\|+k(kr+\eta)<1$. A finite endpoint has a limit in $\widehat E$; avoidance of $F(K)$ puts that limit in $U$, where an inverse chart continues the lift.
+
+The radial endpoints $b(t)$ vary continuously, by a finite inverse-chart chain along each compact radial lift. They satisfy $F(b(t))=\gamma_\delta(t)$ and $b(0)=\sigma_\delta(0)$. Uniqueness of lifts gives $b=\sigma_\delta$. But the equal values $\gamma_\delta(1/2)=\gamma_\delta(1)$ define identical radial paths, so their endpoints are equal, contradicting the distinction just preserved. It remains to justify the two avoidance assertions.
+
+\textit{Proof under (i): a finite-dimensional family of perturbations.}
+Put $d=\dim_{\mathrm H}(S\cap H)<\infty$. Choose an integer $m>d+2$, an $m$-dimensional linear subspace $L\subset H$, and a bounded linear projection $P:\widehat H\to L$, obtained by extending coordinate functionals through Hahn--Banach. Choose a real number $q$ with $d<q<m-2$.
+
+We use the elementary estimate
+\[
+ \dim_{\mathrm H}(A\times[0,N]^j)\le\dim_{\mathrm H}A+j.
+\]
+The required special case follows directly from covers. If $\mathcal H^q(A)=0$, cover $A$ by sets of positive diameters $r_i$ with arbitrarily small $\sum_i r_i^q$. Over the $i$th set, subdivide the parameter cube into $O(r_i^{-j})$ cubes of side at most $r_i$. The resulting product sets have diameter $O(r_i)$ and total $(q+j)$-dimensional covering sum at most $C\sum_i r_i^q$. Thus $\mathcal H^{q+j}(A\times[0,N]^j)=0$. The argument works for arbitrary sets; no measurability or closedness assumption is needed. Lipschitz maps preserve this zero-measure conclusion by sending a cover to a cover with proportionally enlarged diameters.
+
+The forbidden translations $\delta\in L$ are contained in the projection of
+\[
+ \{p-\gamma(t):p\in S\cap H,\ 0\le t\le1\}.
+\]
+This is a Lipschitz image of a product with an interval, so its projection has zero $\mathcal H^{q+1}$ measure and therefore zero $m$-dimensional Lebesgue measure in $L$. Consequently arbitrarily small $\delta\in L$ make $\gamma_\delta$ avoid $S\cap H$.
+
+For this fixed translated curve, a center $c$ is forbidden when some $p\in S\cap H$ lies on a segment from $c$ to $\gamma_\delta(t)$. Since the latter endpoint is not $p$, this requires
+\[
+ c=p+u\bigl(p-\gamma_\delta(t)\bigr),\qquad u\ge0.
+\]
+On each piece $\|p\|\le j$, $0\le u\le N$, the displayed map is Lipschitz in $(p,u,t)$. The same covering argument, now with two interval parameters, shows that its projection to $L$ has zero $\mathcal H^{q+2}$ measure. Taking the countable union over positive integers $j,N$ still gives zero $m$-dimensional measure. Write $\mathcal B$ for this union of forbidden-center sets and $c_0=\gamma_\delta(0)$. A center $c=c_0+\ell$, with $\ell\in L$, satisfies $P(c)=P(c_0)+\ell$. Thus a forbidden $\ell$ must lie in the null set $P(\mathcal B)-P(c_0)$. Every small ball in $L$ has positive measure, so we can choose $c$ arbitrarily close to $c_0$ avoiding all forbidden centers.
+
+Here $\delta,c\in H$, so every radial segment lies in $H$. Making the perturbations small keeps the endpoints, and hence the segments, in the convex ball $D$. Avoiding $S\cap H$ is consequently exactly what is needed to avoid $F(K)$ on these segments. The common continuation argument proves (i).
+
+\textit{Proof under (ii): Baire's theorem in the completed target.}
+Choose compact sets $C_j\subset\widehat H$ with $S\subset C=\bigcup_{j\ge1}C_j$. Every compact subset of an infinite-dimensional Banach space is nowhere dense: it is closed, and if it contained an open ball, a smaller closed ball would be compact, contrary to the separated-unit-vector construction of Riesz's lemma.
+
+For each $j$, the set
+\[
+ C_j-\gamma([0,1])
+\]
+is compact. Baire's theorem in $\widehat H$ therefore provides arbitrarily small $\delta\in\widehat H$ outside their union. This makes $\gamma_\delta([0,1])$ disjoint from all of $C$.
+
+For each pair of positive integers $j,N$, the set
+\[
+ Q_{j,N}=
+ \{p+u(p-\gamma_\delta(t)):
+                  p\in C_j,\ 0\le u\le N,\ 0\le t\le1\}
+\]
+is compact, as the continuous image of a compact product. The union of the $Q_{j,N}$ is again meagre in $\widehat H$. Choose $c$ arbitrarily close to $\gamma_\delta(0)$ outside this union. If a radial segment met $C$, the same elementary rearrangement as above would put $c$ in some $Q_{j,N}$; its other endpoint is already outside $C$. Thus every segment avoids $C$, and in particular avoids $S$.
+
+Small perturbations keep all segments in $D$, so they avoid $F(K)$. The common continuation argument now proves (ii). This time the perturbations can lie outside $H$, and their lifts can lie outside $E$. That causes no problem because every comparison and continuation is made under $F|_U$ in the complete spaces. Applying Baire's theorem directly in the possibly incomplete original target would not be legitimate.
+
+\textit{What these criteria do and do not settle.}
+Criterion (i) permits uncountable exceptional values of any fixed finite Hausdorff dimension. Criterion (ii) also permits compact sets of infinite Hausdorff dimension, and requires no dimension estimate. The condition on $K$ stated above implies (ii) because a continuous image of a compact set is compact. More generally it is enough for the relevant completed bad values to have a compact countable cover.
+
+These conditions have not been deduced from the hypotheses of the exercise. Even relative closedness and disjointness from a dense linear subspace do not force a set to be $\sigma$-compact or finite-dimensional. To see this, take $E=c_{00}\subset\ell^2$, choose $a\in\ell^2$ with all $a_j>0$ and $\|a\|<1/4$, and put
+\[
+ C_0=a+\{u\in\ell^2:u_j\ge0\ (j\ge1),\ \|u\|\le1/4\}.
+\]
+This is a closed bounded subset of the completed unit ball, disjoint from $E$. It contains cubes of every finite dimension and hence has infinite Hausdorff dimension. It is not $\sigma$-compact. Indeed, any nonempty relatively open subset contains a point $a+u$ with $\|u\|<1/4$, and then contains the sequence $a+u+te_j$ for a sufficiently small fixed $t>0$. Its distinct terms are separated by $t\sqrt2$. Thus no compact subset of $C_0$ has relative interior. As $C_0$ is complete, Baire's theorem rules out a countable compact cover.
+
+The set $C_0$ is only an obstruction to an automatic \emph{set-theoretic} smallness inference; no mapping satisfying the exercise with $K=C_0$ has been constructed. Conversely, the new proofs show that a genuine counterexample must have
+\[
+ \dim_{\mathrm H}\bigl(F(K)\cap H\cap D\bigr)=\infty
+\]
+and that $F(K)\cap D$ cannot be contained in a countable union of compact subsets of the completion. In particular its exceptional source set cannot be $\sigma$-compact. The unrestricted assertion remains unproved and undisproved in this manuscript.
+
+\paragraph{Ninth-batch refinement: even continuous finite-codimensional graph patches are excluded.}
+The regularity assumption in the earlier obstruction to a proposed exceptional set can be removed. The following fact concerns \emph{every} dense linear subspace, so it imposes a restriction on $K$ under the original hypotheses of the exercise, without any new assumption on $f$.
+
+\textbf{Dense-subspace intersection lemma.}
+Let $E$ be a dense linear subspace of a Banach space $X$. Suppose
+$X=Y\oplus V$, where $Y$ is closed and $V$ is finite-dimensional, and let
+$g:O\to V$ be continuous on a nonempty open set $O\subset Y$. Then
+\[
+ E\cap\{y+g(y):y\in O\}
+\]
+is dense in the displayed graph. In particular a relatively closed set disjoint from $E$ cannot contain any such graph patch. The statement is about graphs in a continuous \emph{linear} splitting; no assertion about arbitrary ambient topological images of graphs is needed.
+
+\textit{Proof.}
+Write $P:X\to Y$ and $Q:X\to V$ for the bounded projections. The case $V=\{0\}$ follows directly from density, so let $m=\dim V\ge1$, and fix a linear isomorphism $J:\mathbb R^m\to V$. For every $\varepsilon>0$ there is a linear mapping
+\[
+ A:\mathbb R^m\to E,\qquad QA=J,\qquad\|PA\|<\varepsilon.       \tag{J9}
+\]
+Indeed, approximate the finitely many vectors $Je_i$ by vectors of $E$ to obtain a linear $U:\mathbb R^m\to E$ arbitrarily close to $J$. The matrix $M=J^{-1}QU$ is then close to the identity and invertible. Taking $A=UM^{-1}$ gives $QA=J$, while $PA\to0$ as $U\to J$. Only inversion of a finite matrix is used here; completeness of $E$ is irrelevant.
+
+Fix $y_0\in O$ and $x_0=y_0+g(y_0)$. Choose $\rho>0$. By continuity, one can choose $\delta>0$ so small that
+\[
+ \|y-y_0\|<\delta
+ \quad\Longrightarrow\quad
+ y\in O,\qquad |J^{-1}(g(y)-g(y_0))|<\rho/2.
+\]
+Choose $a\in E$ sufficiently close to $x_0$ that
+\[
+ \|Pa-y_0\|<\delta/2,\qquad
+ |J^{-1}(Qa-g(y_0))|<\rho/2,
+\]
+and choose $A$ as in (J9), with $\|PA\|\rho<\delta/2$. On the closed Euclidean ball $\overline B(0,\rho)\subset\mathbb R^m$, the continuous map
+\[
+ \Psi(t)=J^{-1}\bigl(g(Pa+PAt)-Qa\bigr)
+\]
+takes values in that ball, by the two preceding estimates. Brouwer's finite-dimensional fixed-point theorem therefore gives $t=\Psi(t)$. Since $QAt=Jt$, this equality says
+\[
+ Q(a+At)=g(P(a+At)).
+\]
+Thus $a+At\in E$ lies on the graph. Taking $\rho$ and then $\delta$ arbitrarily small makes its $V$ and $Y$ components arbitrarily close to those of $x_0$, respectively. This proves density. The only fixed-point theorem invoked is the usual assertion that a continuous self-map of a closed finite-dimensional ball has a fixed point; no fixed-point theorem in the incomplete space is used. \hfill$\square$
+
+Apply the lemma with $X=\widehat E$. Since the actual completed exceptional set $K$ is disjoint from $E$, it cannot contain a finite-codimensional continuous graph patch, even one which is nowhere differentiable. This strengthens the preceding $C^1$ obstruction. It rules out the corresponding nonsmooth replacements of finite-codimensional winding or folding loci, but it does not show that $K$ is empty.
+
+\textbf{Why a Lipschitz-image smallness argument still needs more information.}
+There is an explicit obstruction to deducing either of the eighth-batch bad-value hypotheses from closedness, avoidance of $E$, and the Lipschitz bound alone. Take
+\[
+ X=\ell^2,\qquad E=c_{00},\qquad
+ a_{2j-1}=a_{2j}>0\ (j\ge1),\qquad\|a\|<1/4,
+\]
+and set
+\[
+ C=a+\{u\in\ell^2:u_j\ge0\ (j\ge1),\ \|u\|\le1/4\}.
+\]
+As above, $C$ is closed, lies inside the completed unit ball, and misses $E$. Define the bounded linear map
+\[
+ T:\ell^2\to\ell^2,\qquad (Tx)_j=x_{2j-1}-x_{2j}.
+\]
+It is $\sqrt2$-Lipschitz, maps $c_{00}$ onto $c_{00}$, and $Ta=0$. For $u_j\ge0$, one has $\|Tu\|\le\|u\|$. Conversely, for any $v\in\ell^2$, the choice
+\[
+ u_{2j-1}=\max\{v_j,0\},\qquad
+ u_{2j}=\max\{-v_j,0\}
+\]
+gives $Tu=v$ and $\|u\|=\|v\|$. Consequently
+\[
+ T(C)=\overline B_{\ell^2}(0,1/4).
+\]
+This image has infinite Hausdorff dimension and is not contained in a countable union of compact subsets of $\ell^2$: intersecting such a cover with this complete ball would contradict Baire's theorem, because compact subsets have empty relative interior. Even its intersection with the original target $c_{00}$ contains a relative neighborhood of zero.
+
+This is \emph{not} a counterexample to the exercise. The map $T$ has a nonzero kernel already on $c_{00}$, for example $T(e_1+e_2)=0$, so it fails both local injectivity and the required lower metric bound. In particular $C$ is not being identified with the actual exceptional set of such a mapping. The example proves only that the remaining argument must exploit the local inverse structure or the lower metric bound, not just the coarse completed-set properties and the upper Lipschitz estimate. No deduction of the needed bad-value smallness, and no genuine noninjective example satisfying all the printed assumptions, has been obtained here. The unrestricted assertion remains unproved and undisproved in this manuscript.
+
+\paragraph{Tenth-batch refinement: perturbations whose completed values remain in the original target.}
+There is a further class in which the local inverse structure itself prevents missing endpoints. In particular, \emph{finite-dimensional-valued perturbations of a linear isomorphism, and compact perturbations with compactness in the original target, satisfy the printed radius without assuming completeness or differentiability}. The perturbation can depend nonlinearly on every source coordinate.
+
+Let $A:E\to H$ be a bounded linear isomorphism with bounded inverse, and write
+\[
+ f(x)=Ax+g(x),\qquad x\in B_E(0,1).
+\]
+Retain all the original local-homeomorphism and distortion hypotheses on $f$. Since $f$ is $k$-Lipschitz, $g$ is $(k+\|A\|)$-Lipschitz. Thus it has a unique continuous extension $G$ to the completed open unit ball, with values a priori in $\widehat H$. Suppose that
+\[
+ G\bigl(B_{\widehat E}(0,1)\bigr)\subset H.                 \tag{J10}
+\]
+Then the exact radius $k^{-2}$ holds. In fact, the completed mapping $F=\widehat A+G$ is locally $k$-bilipschitz everywhere in its completed ball, so its exceptional set $K$ is empty.
+
+\textit{Why (J10) restores continuation.}
+The extensions $\widehat A:\widehat E\to\widehat H$ and $\widehat{A^{-1}}$ are inverse bounded linear isomorphisms. Consequently
+\[
+ \widehat A^{-1}(H)=E.
+\]
+If $z\in B_{\widehat E}(0,1)$ and $F(z)\in H$, condition (J10) gives
+\[
+ \widehat A z=F(z)-G(z)\in H,
+ \qquad\text{hence }z\in E.                              \tag{J10a}
+\]
+In particular no missing source point can have its completed image in the original target.
+
+Consider an original inverse lift $\eta:[0,b[\to B_E(0,1)$ of a Lipschitz target path $\gamma:[0,b]\to H$. Suppose that $\|\eta(t)\|\le r<1$ throughout. Its local inverse Lipschitz bound makes $\eta$ Lipschitz, by subdivision on each compact parameter interval. It has a limit $z$ in $\widehat E$ as $t\uparrow b$. The radius bound puts $z$ inside the completed unit ball, and continuity gives $F(z)=\gamma(b)\in H$. Formula (J10a) therefore puts $z$ in $E$, where the original inverse chart continues the lift. This argument uses both the local inverse structure and the lower metric bound; the upper Lipschitz estimate alone would not control the lifted path.
+
+For the radial segments from $f(0)$ to points of $B_H(f(0),k^{-1})$, the source-radius bound is exactly
+\[
+ \|\eta(t)\|\le k\|\gamma(1)-f(0)\|<1.
+\]
+The preceding argument thus supplies the missing continuation step in the original proof of John's radius, with no change of constants. Its continuous radial inverse and uniqueness of lifts prove injectivity on $B_E(0,k^{-2})$.
+
+Here is also a verification of the stronger assertion that $K=\varnothing$. Fix $x\in E$ and $R>0$ with $\|x\|+R<1$. The same continuation argument gives an inverse branch
+\[
+ h_x:B_H(f(x),R/k)\longrightarrow B_E(x,R),
+ \qquad fh_x=\operatorname{id},\qquad h_x(f(x))=x.
+\]
+This branch is locally a $k$-Lipschitz inverse, hence $k$-Lipschitz on its convex target ball. The path comparison used above also gives
+\[
+ h_x(f(u))=u\qquad\bigl(u\in B_E(x,R/k^2)\bigr).
+\]
+Extend $h_x$ to the completed target ball, calling the extension $\widehat h_x$. Passing to limits in these identities gives
+\begin{align*}
+ F\widehat h_x&=\operatorname{id}
+       &&\hbox{on }B_{\widehat H}(f(x),R/k),\\
+ \widehat h_xF&=\operatorname{id}
+       &&\hbox{on }B_{\widehat E}(x,R/k^2).
+\end{align*}
+In particular, on that source ball,
+\[
+ k^{-1}\|u-v\|\le\|F(u)-F(v)\|\le k\|u-v\|.
+\]
+Its image is open: for any point $z$ in the ball, take a sufficiently small target ball about $F(z)$ whose image under the $k$-Lipschitz map $\widehat h_x$ remains in the source ball. The two displayed inverse identities give an inverse neighborhood of $z$. Every point of the completed unit ball lies in such a ball $B_{\widehat E}(x,R/k^2)$, by choosing $x\in E$ sufficiently close and then $R$ smaller than the distance to the outer boundary. Thus $F$ has the required completed inverse chart at every point.
+
+\textbf{Concrete hypotheses implying (J10).}
+Each of the following is sufficient.
+\begin{enumerate}[label=(\roman*)]
+\item The values of $g$ lie in a linear subspace $W\subset H$ which is complete in the inherited norm. In particular, this holds when $W$ is finite-dimensional. The extension $G$ then still takes values in $W$, because $W$ is closed in $\widehat H$.
+\item For every $r<1$, the closure of $g(B_E(0,r))$ is a compact subset of $H$. Indeed, approximate any $z$ with $\|z\|<r$ by $x_n\in B_E(0,r)$. The sequence $g(x_n)$ converges to $G(z)$ in $\widehat H$ and has a subsequence converging in $H$. The limits agree, so $G(z)\in H$.
+\end{enumerate}
+In (i), no smallness of $g$, finite-dimensional dependence on the source, or regularity of a derivative is required. In (ii), compactness is required in the original normed target $H$, not merely in its completion.
+
+This is distinct from the earlier uniformly continuous derivative criterion. For example, the already constructed smooth mapping on $c_{00}$
+\[
+ f(x)=x+\varepsilon\|x-a\|\sin\bigl(\log\|x-a\|\bigr)e_1,
+ \qquad a\in\ell^2\setminus c_{00},\quad a_1=0,\quad\|a\|<1/4,\quad0<\varepsilon<1/\sqrt2,
+\]
+has a one-dimensional-valued perturbation and falls under (i), although its derivative is not uniformly continuous as shown above. Its known direct bilipschitz proof remains valid; this observation illustrates the different hypotheses rather than supplying a new counterexample.
+
+The distinction between compactness in $H$ and total boundedness is real. On $H=c_{00}$ with its $\ell^2$ norm, let
+\[
+ (Dx)_j=x_j/j.
+\]
+The image of the unit ball under $D$ is totally bounded, since the tail after coordinate $N$ has norm at most $1/(N+1)$ and its first $N$ coordinates form a bounded finite-dimensional set. Nevertheless its closure in $c_{00}$ is not compact. If $a\in\ell^2\setminus c_{00}$ has norm less than $1$, its truncations $a^{(n)}$ lie in the unit ball and $Da^{(n)}\to Da\notin c_{00}$ in $\ell^2$. Thus this compact operator on the completion does not satisfy (J10) as a perturbation on $c_{00}$. The mapping $I+D$ is still injective; the example only shows why replacing (ii) by total boundedness would invalidate this particular continuation argument.
+
+\textbf{Why the extra premise cannot simply be deduced.}
+The earlier point-deletion example supplies an exact limitation. Let $p:E\to E\setminus\{0\}$ be the cited bilipschitz homeomorphism of an incomplete normed space. Its extension $P:\widehat E\to\widehat E$ is a bilipschitz homeomorphism, since both $p$ and its inverse extend from dense subsets. Put $z=P^{-1}(0)$. Then $z\notin E$. For \emph{every} bounded linear automorphism $A:E\to E$ with bounded inverse,
+\[
+ (P-\widehat A)(z)=-\widehat A z\notin E.
+\]
+A simultaneous dilation of source and target puts $z$ inside the completed unit ball without changing the local distortion constant. Thus (J10) can fail for every choice of linear reference map even for a globally injective mapping satisfying the exercise. The premise is useful but is neither automatic nor necessary. This example has $K=\varnothing$; it shows why the stronger requirement of retaining all original-target inverse endpoints is not the same as completed local regularity.
+
+In any genuine counterexample for which a bounded linear reference isomorphism $A:E\to H$ is available, $g=f-A$ must fail (J10), and therefore cannot satisfy either (i) or (ii). This excludes these classes of proposed constructions while leaving the possibility of perturbations whose Cauchy values converge only in the completion. No unrestricted proof or counterexample has been obtained here; the general assertion retains its qualified status.
+
+\paragraph{Eleventh-batch refinement: the earlier small bad-value sets are actually removable.}
+The two eighth-batch criteria yield a stronger conclusion than the injectivity proved there. Retain
+\[
+ X=\widehat E,\quad Y=\widehat H,\quad
+ F:B_X(0,1)\longrightarrow Y,\quad
+ D=B_Y(f(0),k^{-1}),\quad S=F(K)\cap D,
+\]
+where $K$ is the closed exceptional set for completed metric inverse charts. If either
+\begin{enumerate}[label=(\roman*)]
+\item $S\cap H$ has finite Hausdorff dimension, or
+\item $S$ is contained in a countable union of compact subsets of $Y$,
+\end{enumerate}
+then in fact
+\[
+ K\cap F^{-1}(D)=\varnothing,\qquad\text{and hence }S=\varnothing.       \tag{J11}
+\]
+Moreover there is a $k$-Lipschitz completed inverse branch $h:D\to B_X(0,1)$ such that
+\[
+ Fh=\operatorname{id}_D,\qquad
+ hF=\operatorname{id}\quad\hbox{on }B_X(0,k^{-2}).                     \tag{J11a}
+\]
+Thus the completed mapping itself is $k$-bilipschitz on the latter ball. The original mapping need not cover the corresponding original-target ball: $h$ can take values outside $E$, as the point-deletion example demonstrates.
+
+We prove the removability assertion, including openness, rather than inferring openness from a lower metric estimate. The finite-dimensional case was already settled by completeness, so assume $H$ is infinite-dimensional.
+
+\textit{First step: uniform lower distance estimates near missing points.}
+Fix $z\in B_X(0,1)$ with $F(z)\in D$. Choose $\varepsilon>0$ so small that the closed ball $\overline B_X(z,\varepsilon)$ lies inside the completed source ball, its image has positive distance from $Y\setminus D$, and
+\[
+ \|z\|+\varepsilon+2k^2\varepsilon<1.                                \tag{J11b}
+\]
+For $u,v\in B_E(z,\varepsilon):=E\cap B_X(z,\varepsilon)$, let
+$\sigma(t)=(1-t)u+tv$ and $\gamma=f\sigma$. The already proved avoidance arguments give arbitrarily small translations $\delta$ and centers $c$ arbitrarily close to $\gamma(0)+\delta$ such that all segments
+\[
+ [c,\gamma(t)+\delta],\qquad 0\le t\le1,
+\]
+remain in $D$ and avoid $F(K)$. Under (i), $\delta,c\in H$ and the finite-dimensional measure-zero argument is used; under (ii), they lie in $Y$ and the compact-set Baire argument is used.
+
+The finite chain of completed inverse charts along $\sigma$ lifts $\gamma+\delta$ to a curve $\sigma_\delta$ converging uniformly to $\sigma$. Let $a$ be the inverse of $c$ in the initial chart. It tends to $u$. The centers and translations can be chosen so small that
+\[
+ \|a\|+k\sup_t\|\gamma(t)+\delta-c\|<1,
+\]
+because the limiting upper bound is $\|u\|+k^2\|u-v\|<1$ by (J11b). Consequently every displayed radial segment lifts from $a$ all the way: a partial lift is Lipschitz, its completed endpoint stays inside the source ball, and its target value avoids $F(K)$. As before, continuous dependence on $t$ and uniqueness of lifts identify the radial endpoints with $\sigma_\delta(t)$. The initial short segment is kept in the initial inverse chart, so this comparison starts with the same point at $t=0$.
+
+The inverse length bound gives
+\[
+ \|\sigma_\delta(1)-a\|\le k\|\gamma(1)+\delta-c\|.
+\]
+Let the perturbations tend to zero. Since $a\to u$ and $\sigma_\delta(1)\to v$, this proves
+\[
+ \|v-u\|\le k\|f(v)-f(u)\|.
+\]
+Density extends this inequality to every pair in $B_X(z,\varepsilon)$. Together with the known upper bound it makes $F$ a $k$-bilipschitz \emph{embedding} on that ball. At this stage an open image has not yet been proved.
+
+\textit{Second step: a small bad-value set cannot support an internal image boundary.}
+Choose $\rho>0$ so that
+\[
+ C=\overline B_X(z,\rho)\subset B_X(z,\varepsilon),\qquad
+ T=B_Y(F(z),\rho/k)\subset D.
+\]
+The set $F(C)$ is closed in $Y$: if its images form a convergent sequence, the lower Lipschitz bound makes their preimages a Cauchy sequence in the complete set $C$. Put $A=F(C)\cap T$, a relatively closed subset of $T$.
+
+Every $w\in A$ has a unique preimage $x\in C$, and
+\[
+ \|x-z\|\le k\|w-F(z)\|<\rho.
+\]
+Thus $x$ is an interior point of $C$. If $x\notin K$, its completed inverse chart makes $w$ an interior point of $A$ relative to $T$. Therefore
+\[
+ \partial_T A\subset S.                                               \tag{J11c}
+\]
+Also $A$ has nonempty relative interior: take an original point $x\in E$ sufficiently close to $z$ and use its completed inverse chart.
+
+Under (ii), choose compact sets $C_j\subset Y$ covering $S$ and put $Q=\bigcup_j C_j$. The set $T\setminus Q$ is dense and path connected. Density follows from Baire's theorem. For path connectedness, given $y_0,y_1\in T\setminus Q$, choose a bend point $b\in T$ so that both $[y_0,b]$ and $[b,y_1]$ avoid $Q$. For either endpoint $y_i$, every forbidden bend point belongs to one of the compact sets
+\[
+ \{p+t(p-y_i):p\in C_j,\ 0\le t\le N\},\qquad j,N\in\mathbb N.
+\]
+These compact sets are nowhere dense in the infinite-dimensional Banach space $Y$, so Baire's theorem supplies $b$. Convexity keeps the two segments in $T$. By (J11c), $A\cap(T\setminus Q)$ is both open and closed in this connected set. It is nonempty, because $A$ has interior and $Q$ is meagre. Hence it equals $T\setminus Q$. Closedness and density now give $A=T$.
+
+Under (i), the same argument is made in
+\[
+ M=(T\cap H)\setminus(S\cap H).
+\]
+This set is dense in $T$ and path connected. To verify these facts without applying Baire's theorem to $H$, choose a finite-dimensional $L\subset H$ of dimension greater than $\dim_{\rm H}(S\cap H)+2$ and a bounded projection $Y\to L$. The finite-dimensional covering argument already given shows that the forbidden bend points, whose parameter sets have only one additional real parameter, have zero Lebesgue measure in every relevant affine $L$-slice. An arbitrarily small ball in such a slice contains an allowed bend point. This connects any two points of $M$ by two segments inside $T\cap H$. The same measure-zero argument shows that $S\cap H$ contains no relatively open subset of $H$; hence $M$ is dense in $T$. Formula (J11c) again makes $A\cap M$ nonempty, open and closed in $M$. It follows that $M\subset A$, and closedness gives $A=T$.
+
+In both cases $F(C)$ contains the target ball $T$. Its inverse is $k$-Lipschitz there, and its image is $F^{-1}(T)\cap\operatorname{int}C$ within the embedding chart, an open source neighborhood of $z$. Thus it supplies a completed metric inverse chart at $z$. Since $z$ was arbitrary with $F(z)\in D$, this proves (J11).
+
+Finally, every radial segment in $D$ from $f(0)$ lifts from $0$ under the completed regular mapping. Its source norm is bounded by $k$ times its target length, strictly less than $1$. A maximal partial lift therefore has an interior completed endpoint; (J11) puts that endpoint in the regular set, so continuation is valid. The radial endpoints give the inverse branch $h$. Local inverse estimates and convexity of $D$ make $h$ globally $k$-Lipschitz. For $\|x\|<k^{-2}$, the path $t\mapsto F(tx)$ lies in $D$, and uniqueness of lifts gives $h(F(x))=x$. This proves (J11a) with the exact original constants.
+
+\textit{An automatic obstruction to locally flat singularity models.}
+The ninth-batch intersection lemma can also be strengthened without any new assumption on $f$. A dense linear subspace $E$ of a Banach space $X$ meets every nonempty patch of a \emph{locally flat topological submanifold of finite codimension}, even when the ambient coordinate change is only a homeomorphism. Here local flatness means that a neighborhood $O$ has a homeomorphism $\Phi$ onto an open subset of $Z\times\mathbb R^m$, under which the submanifold becomes $Z\times\{0\}$.
+
+For $m\ge1$, choose a small closed transverse disk
+\[
+ h(t)=\Phi^{-1}(z_0,t),\qquad |t|\le r,
+\]
+inside this chart. Its compact image can be approximated uniformly by a continuous $E$-valued map $g$: cover the disk by finitely many sets on which $h$ varies little, approximate one value from each set by a point of $E$, and combine those finitely many points with a continuous partition of unity. All convex combinations remain in $E$. With sufficiently close approximation, $g$ stays in $O$ and, writing $Q$ for the last-coordinate projection, continuity near the compact image gives
+\[
+ |Q\Phi(g(t))-t|<r/2\qquad(|t|\le r).
+\]
+On $|t|=r$, the straight homotopy from $Q\Phi(g(t))$ to $t$ avoids zero. Its Brouwer degree is therefore $1$, so $Q\Phi(g(t_*))=0$ at some point of the disk. This puts $g(t_*)$ both in $E$ and on the submanifold. Shrinking the chart and disk proves density of this intersection in the submanifold; codimension zero follows from density directly.
+
+Since $K\cap E=\varnothing$, the actual exceptional set cannot contain any such patch. This excludes arbitrary ambient homeomorphic deformations of the finite-codimensional flat branch models, not just the continuous graphs excluded earlier. It does not exclude wild sets without local flatness, and it does not prove that every nonempty exceptional set must contain a locally flat patch.
+
+\textbf{Status of the general question.}
+This strengthens the earlier conditional conclusions; it does not make their hypotheses automatic. A genuine nonempty set of completed metric singularities with a value in $D$ must have bad values outside both smallness classes, even if the original map happens to be injective. The closed-set examples from the eighth and ninth installments still show why density of $E$ and the upper Lipschitz bound alone cannot establish the required smallness. Attempts using compact perturbations only in the completion, or local approximate-midpoint estimates, have not supplied the missing unrestricted continuation or removability argument. No general counterexample satisfying local openness and both metric bounds has been obtained either. John's verified Banach-space theorem therefore remains a reference for its exact complete-space scope, and the unrestricted incomplete-space assertion remains qualified here.
+
+\paragraph{Twelfth-batch reduction to maps from one separable normed space to itself.}
+Suppose the assertion of Exercise 10.7.8(c) fails. We prove that it then fails, with the same constant $k$ and the same distances of the two colliding points from the origin, for a local homeomorphism from the unit ball of a single real normed space $V$ into $V$. Moreover, $V$ can be chosen to be a countable union of Lipschitz images in $V$ of compact subsets of finite-dimensional Euclidean spaces. Thus proving the exercise for all such self-maps would settle the original question in every dimension and density character. We may pass to underlying real spaces throughout, since the assumptions concern norms and local homeomorphisms.
+
+We first record which operations preserve this countable-cover property. Each set with such a cover is separable. A relatively open subset has the same property. Indeed, the preimage of an open subset in a compact metric parameter set is a countable union of compact sets. Countable unions, finite products and Lipschitz images also preserve the property. Finally, in a normed space the real linear span of such a set has the property. For a fixed number $m$ of summands, restrict the coefficients to a box $[-N,N]^m$ and let each vector range over one compact parametrized piece. The finite-sum map $(t_j,v_j)\mapsto\sum_{j=1}^{m}t_jv_j$ is Lipschitz there by boundedness. Taking the countable union over all choices of pieces, $m$ and $N$ gives the span.
+
+Translate the target so that $f(0)=0$, and fix distinct $x,y\in B_E(0,k^{-2})$ with $f(x)=f(y)$. We construct increasing real linear subspaces of $E$ and $H$, starting with
+\[
+ E_0=\operatorname{span}_{\mathbb R}\{x,y\},\qquad H_0=\{0\}.
+\]
+They will all have the countable-cover property above. For each $n$, cover $E_n\cap B_E(0,1)$ by original inverse-chart domains. Each chart has the form $f:U_i\to V_i$ with $V_i$ an open target ball and inverse $g_i$ of Lipschitz constant at most $k$. These charts exist under either formulation of the local metric bounds, by the finite-increment lemma used above. The covered space is a separable metric space, so we may select a countable subcover. Retain all the charts selected at stages $0,\ldots,n$ in the countable list $\mathcal C_n$. Now put
+\begin{align*}
+ H_{n+1}&=\operatorname{span}_{\mathbb R}
+       \bigl(H_n\cup f(E_n\cap B_E(0,1))\bigr),\\
+ E_{n+1}&=\operatorname{span}_{\mathbb R}
+       \left(E_n\cup\bigcup_{i\in\mathcal C_n}
+                      g_i(V_i\cap H_{n+1})\right).
+\end{align*}
+The map $f$ is globally $k$-Lipschitz on the convex source ball. The closure properties just proved therefore give the desired countable covers at each step. In particular, the next countable chart selection always exists.
+
+Let $E_*=\bigcup_n E_n$ and $H_*=\bigcup_n H_n$, with their inherited norms. Both have the stated countable covers, and $f(E_*\cap B_E(0,1))\subset H_*$. To see why openness survives restriction, fix a selected chart $i$ and any $w\in V_i\cap H_*$. At some sufficiently late stage $n$ we have both $i\in\mathcal C_n$ and $w\in H_{n+1}$, so $g_i(w)\in E_{n+1}\subset E_*$. It follows that
+\[
+ f:U_i\cap E_*\longrightarrow V_i\cap H_*
+\]
+is a homeomorphism between relatively open sets, with the same bounds on the map and its inverse. These charts cover the entire restricted source ball. The restriction is therefore an instance of the original problem, and it retains the points $x,y$ and their collision. Retaining old charts at every later stage is essential for this argument, since their target neighborhoods acquire new points as $H_n$ increases.
+
+To identify source and target spaces, choose a restricted inverse branch $g$ at $0$ on $B_{H_*}(0,r)$, with $g(0)=0$. The branch maps this ball homeomorphically onto an open subset of $E_*$. Its upper Lipschitz bound is $k$ and its lower bound is $k^{-1}$ by the upper Lipschitz bound of $f$. On $B_{H_*}(0,1)$ define $p(h)=g(rh)/r$. In the space $V=E_*\times H_*$ with norm $\|(u,h)\|=\max(\|u\|,\|h\|)$ the unit ball is a product, and
+\[
+ P:B_V(0,1)\longrightarrow V,\qquad P(u,h)=(p(h),f(u))
+\]
+is a local homeomorphism with the same two local metric bounds. This follows by taking products of the two inverse charts and interchanging the factors. We have $P(0,0)=(0,0)$ and $P(x,0)=P(y,0)$, with $\|(x,0)\|=\|x\|$ and $\|(y,0)\|=\|y\|$. The product $V$ still has the countable-cover property. This proves the reduction. As the complete case is settled, a counterexample obtained this way would necessarily have infinite-dimensional incomplete $V$.
+
+The dimensions of the compact parameter sets in this reduction need not have a common finite bound. For each $m$, an infinite-dimensional normed space contains a bi-Lipschitz linear image of the Euclidean unit ball in $\mathbb R^m$. The countable cover of $V$ does not give a cover of its completion or its completed bad values. Thus neither of the hypotheses on the exceptional values in the preceding removal theorem follows from this construction alone.
+
+\textit{Why an exact linear restriction need not have countable Hamel dimension.}
+Define $g(t)=(2^{-j}t^j)_{j\ge1}\in\ell^2$ for $|t|<1$ and let $L$ be the real linear span of these vectors. The map $g$ is Lipschitz since
+\[
+ \|g(t)-g(s)\|_2^2\le |t-s|^2\sum_{j\ge1}j^2 4^{-j}.
+\]
+The span $L$ is dense in $\ell^2$. In fact any vector orthogonal to $L$ has a power series $\sum_{j\ge1}w_j2^{-j}t^j$ vanishing for $|t|<1$, so all its coefficients vanish. It is a proper subspace. If $e_1$ were a finite sum $\sum_{i=1}^m b_i g(t_i)$, combine repetitions and omit zero parameters. The coordinate equations at $j=2,\ldots,m+1$ then have zero right-hand sides. Their coefficient matrix is invertible by the Vandermonde determinant for the distinct nonzero $t_i$, so every $b_i$ would vanish. Thus $L$ is incomplete.
+
+On the unit ball of $\mathbb R\times L$ with its maximum norm, consider the shear
+\[
+ (t,v)\longmapsto(t,v+g(t)).
+\]
+The displayed map and its explicit inverse $(t,w)\mapsto(t,w-g(t))$ are Lipschitz on the open slab $|t|<1$, where they are mutual homeomorphisms. If a real linear source restriction contains the $t$-axis, its restricted target must contain $(t,g(t))$ for each $0<t<1$. Any finite set of vectors $g(t_i)$ with distinct $t_i\in(0,1)$ is linearly independent, by the coordinate equations at $j=1,\ldots,m$ and the same Vandermonde argument. Hence every such target restriction has uncountable Hamel dimension. The shear is injective. It exhibits a limitation of finite- or countable-Hamel-dimensional invariant linear restrictions while satisfying the countable geometric cover property used in the reduction.
+
+\paragraph{Approximation by complete subspaces and an obstruction to finite-dimensional projections.}
+There is a direct way to pass the sharp radius to an incomplete space when compatible approximations are available. Suppose that $E$ contains increasing complete linear subspaces $X_j$ with dense union $E_*$. Let $Y_j$ be complete subspaces of $\widehat H$. Suppose that there are local homeomorphisms
+\[
+ g_j:B_{X_j}(0,1)\longrightarrow Y_j
+\]
+with local distortion constants $k_j$ in the sense of the exercise, where $\limsup_{j\to\infty}k_j\le k$. Assume that for every fixed $u\in E_*\cap B_E(0,1)$,
+\[
+ g_j(u)-g_j(0)\longrightarrow f(u)-f(0)\quad\text{in }\widehat H.
+\]
+Only indices large enough that $u\in X_j$ occur in this limit. Fix $u,v\in E_*\cap B_E(0,k^{-2})$. For all sufficiently large $j$ both points lie in $B_{X_j}(0,k_j^{-2})$. The complete-space inverse branch constructed above is $k_j$-Lipschitz on $B_{Y_j}(g_j(0),k_j^{-1})$ and takes $g_j(u),g_j(v)$ back to $u,v$. Passing to the limit in its distance bound gives
+\[
+ \|u-v\|\le k\|f(u)-f(v)\|.
+\]
+By density and continuity this inequality holds throughout the completed ball $B_{\widehat E}(0,k^{-2})$ for the extension $F$, and in particular proves the printed injectivity assertion on the original ball.
+
+For instance, suppose the $X_j$ are finite dimensional, $\dim Y_j=\dim X_j$, and $f(B_{X_j}(0,1))-f(0)\subset Y_j$. One may take $g_j=f|_{B_{X_j}(0,1)}-f(0)$. The restriction is locally one-to-one, so invariance of domain in equal finite dimensions makes it a local homeomorphism into $Y_j$. Its local bounds are inherited from $f$. This proves the asserted radius under the stated preservation of subspaces.
+
+Can such approximations always be obtained by composing $f$ with suitable finite-dimensional target projections? The following example answers this question even when the distortion is arbitrarily close to one. Give $E=H=c_{00}(\mathbb Z;\mathbb R)$ its $\ell^2$ norm, and put $X=\ell^2(\mathbb Z;\mathbb R)$. We construct an orthogonal path $U_s$ on $X$, $s\in\mathbb R$, such that $U_s$ and its inverse preserve $E$ and
+\[
+ \|U_s-U_t\|\le\pi|s-t|,\qquad U_n=S^n\quad(n\in\mathbb Z),
+\]
+where $S e_j=\pm e_{j+1}$ is a signed bilateral shift. To do this, take $R_0(t)$ to rotate each of the disjoint coordinate pairs $\{j,-j\}$, $j>0$, through angle $\pi t/2$, fixing $e_0$. Let $R_1(t)$ rotate each pair $\{j,1-j\}$, $j\ge1$, by the same angle. In each plane choose either fixed ordering of its basis. For $0\le t\le1$ the product $V_t=R_1(t)R_0(t)$ is $\pi$-Lipschitz in operator norm. At $t=1$ the first rotation sends $e_j$ to $\pm e_{-j}$ and the second sends that vector to $\pm e_{j+1}$. Thus $V_0=I$ and $V_1=S$. Defining $U_{n+t}=S^nV_t$ gives the required path. Each of these operators and its inverse sends every coordinate vector to a finite linear combination of coordinate vectors.
+
+Given $k>1$, take $0<a\le(k-1)/\pi$. Define
+\[
+ f(0)=0,\qquad f(x)=U_{a\log(1/\|x\|)}x\quad(x\ne0).
+\]
+It preserves norms, and its inverse is given by the same formula with $U_s^{-1}$ in place of $U_s$. If $r=\|x\|\ge s=\|y\|>0$, comparison first with $U_{a\log(1/r)}y$ gives
+\[
+ \|f(x)-f(y)\|\le\|x-y\|+\pi a s\log(r/s)
+                  \le(1+\pi a)\|x-y\|.
+\]
+Here $s\log(r/s)\le r-s\le\|x-y\|$. The inverse path has the same operator-norm Lipschitz bound, so this defines a global $k$-bilipschitz self-homeomorphism of both $X$ and $E$.
+
+Now take any unit $v\in E$, any bounded linear map $Q:E\to W$ to a finite-dimensional normed space, and $r_n=e^{-n/a}$. Then
+\[
+ \frac{\|Qf(r_nv)-Qf(0)\|}{r_n}=\|QS^n v\|\longrightarrow0.
+\]
+Indeed $S^n v$ is bounded and its finite support escapes to infinity. It converges weakly to zero in $X$. The map $Q$ extends continuously to $X$, and weak convergence in $W$ implies norm convergence. Thus \emph{every} finite-dimensional linear observation destroys the positive lower metric derivative at the origin on \emph{every} nonzero linear source subspace. The same computation applies to a finite-dimensional observation Fr\'echet differentiable at zero by using its derivative and the $o(r_n)$ remainder. In particular, no choice of finite-dimensional linear target subspaces can capture the exact images of nontrivial source slices in this example. If a projected model does converge pointwise to $f$ as the projection rank grows, this fact alone gives no lower distortion estimate for that model. The example satisfies the full injectivity conclusion globally. It rules out the proposed projection argument for deducing the finite-model hypotheses from the printed assumptions.
+
+\paragraph{Thirteenth-batch result for holomorphic mappings on incomplete spaces.}
+The exact radius can also be proved when $E$ and $H$ are complex normed spaces and $f$ is complex Fr\'echet differentiable on its unit ball. No completeness of either space and no separate continuity assumption on $Df$ are needed. All the original local-homeomorphism and metric hypotheses remain in force. In fact, in this class the completed exceptional set $K$ is empty.
+
+The global estimate $\|f(u)-f(v)\|\le k\|u-v\|$ follows from the original upper metric bound as before. Fix $0<r<1$, $x,y\in B_E(0,r)$ and a unit vector $h\in E$. For $0<\rho<1-r$, both maps
+\[
+ \zeta\longmapsto f(x+\zeta h),\qquad
+ \zeta\longmapsto f(y+\zeta h)
+\]
+are holomorphic on a neighborhood of the closed disc $|\zeta|\le\rho$. Regard their values as lying in the Banach completion $\widehat H$. The vector-valued Cauchy formula follows from the scalar formula by applying each bounded complex linear functional on $\widehat H$ and using Hahn--Banach separation. The contour integrals exist in $\widehat H$, so no integration in the incomplete target is assumed. Subtracting the two derivative formulas gives
+\[
+ \bigl(Df(x)-Df(y)\bigr)h
+ =\frac{1}{2\pi i}\int_{|\zeta|=\rho}
+       \frac{f(x+\zeta h)-f(y+\zeta h)}{\zeta^2}\,d\zeta.
+\]
+The Lipschitz estimate for $f$ therefore implies
+\[
+ \|Df(x)-Df(y)\|
+ \le\frac{k}{\rho}\|x-y\|.
+\]
+Taking $\rho\uparrow1-r$ proves the quantitative estimate
+\[
+ \boxed{\quad
+ \|Df(x)-Df(y)\|\le\frac{k}{1-r}\|x-y\|
+ \qquad(x,y\in B_E(0,r)).\quad}
+\]
+Thus operator-norm Lipschitz continuity of the derivative on every smaller ball follows from holomorphy and the original upper metric bound.
+
+For completeness, apply the earlier derivative-extension argument to
+\[
+ f_r(u)=\frac{f(ru)-f(0)}{r},\qquad \|u\|<1.
+\]
+Its distortion constant is still $k$, and
+$Df_r(u)=Df(ru)$ is Lipschitz with constant at most $kr/(1-r)$. At each original point the completed derivative is onto, by applying the original inverse chart to $f(x)+tv$ and using the differentiability remainder. Its inverse norm is at most $k$. Uniform continuity then extends this operator field to the completed ball. The uniform inverse bound and the Neumann-series argument keep every limiting operator invertible. The finite-increment remainder identifies that field as the derivative of the completed mapping. Hence the Banach inverse function theorem supplies completed local inverse charts, and John's theorem gives injectivity of $f$ on $B_E(0,rk^{-2})$. Given any two points of $B_E(0,k^{-2})$, choose $r<1$ larger than $k^2$ times both of their norms. This proves the exact requested radius. The completed charts obtained for every $r<1$ also prove $K=\varnothing$.
+
+This argument uses complex analyticity in an essential place. Real analyticity on the original incomplete ball does not automatically give the displayed derivative modulus. In the earlier example
+\[
+ f(x)=x+\varepsilon\|x-a\|\sin\bigl(\log\|x-a\|\bigr)e_1,
+ \qquad x\in c_{00},\quad a\in\ell^2\setminus c_{00},
+\]
+take the same $a_1=0$, $\|a\|<1/4$ and $0<\varepsilon<1/\sqrt2$ as above. At every original point the positive function $\|x-a\|$ is real analytic on a neighborhood, and so is $t\mapsto t\sin(\log t)$ for $t>0$. Thus this previously constructed global bilipschitz mapping is real analytic on $c_{00}$. The already computed two sequences approaching $a$ show that $Df$ is not uniformly continuous even on a smaller ball containing those sequences. This example is injective. It only prevents replacing the complex Cauchy argument by an automatic real-analytic regularity assertion.
+
+The unrestricted case of two incomplete real normed spaces remains unproved and undisproved here. The verified classical reference is still John's Banach-space theorem. The holomorphic argument settles a further class under its stated analytic hypothesis and does not infer that hypothesis from the printed exercise.
+
+\paragraph{Coverage-audit installment: rechecking the unrestricted hypotheses.}
+The source context does not remove the completeness issue. On printed p.~97 the implicit-function theorem explicitly requires completeness of its unknown-variable space $Y$ as a hypothesis of that theorem. Exercise 10.7.8(c), on printed p.~108, again speaks of a normed target and local invertibility; it does not repeat a completeness assumption for the source or target. The theorem's local hypothesis is therefore not a blanket convention that can simply be imported into this different question. The verified John--Gevirtz--Vestfrid formulations remain references for the Banach-space assertion proved above, not verified references for its unrestricted incomplete-space extension.
+
+The topological continuation route was reconsidered as well. Write $U$ for the open subset of the completed source where the extension has metric inverse charts, and $K$ for its complement in the completed unit ball. The earlier finite-polyhedron approximation shows that maps into $U\cap W$ contract there for every completed ball $W$ contained in the unit ball. However, a local homeomorphism from such a space has not thereby been shown to be a covering of a target ball. A finite cover by inverse charts can be extracted \emph{after} a compact lifted path or lifted homotopy exists; using it to prove existence through the first missing endpoint would be circular. The local length bound makes a maximal lift Cauchy, but its completed limit may still lie in $K$.
+
+The earlier real-analytic example also continues to obstruct an automatic derivative-modulus argument: real analyticity at every original point does not give uniform derivative control near a missing completion point. The complex Cauchy estimate proved in the preceding installment uses an additional hypothesis and cannot repair that real-variable step. This investigation supplies neither a removal theorem for the remaining $K$ nor a counterexample satisfying all the original local openness and two-sided metric bounds. Thus the general case $k>1$ with both normed spaces incomplete retains its qualified status. This is a statement of the present proof's limits, not a claim that the question is open in the literature.
+

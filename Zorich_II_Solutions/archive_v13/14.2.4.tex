@@ -1,0 +1,962 @@
+\subsection*{Exercise 14.2.4}
+\addcontentsline{toc}{subsection}{Exercise 14.2.4}
+\textbf{Magnetic sources and Earnshaw's theorem.}
+
+\textbf{(a)} The Maxwell equation $\operatorname{div}B=0$ says that the magnetic source density vanishes. The divergence theorem therefore gives zero flux through every small closed surface. A point source of strength $q_m$ would give a nonzero limiting flux $q_m$ through spheres enclosing it, or distributionally a term $q_m\delta$ in $\operatorname{div}B$. Such a source is excluded by Maxwell's equation understood on the whole domain, including possible singular sources. The condition merely $\operatorname{div}B=0$ away from a missing point would not exclude it: $x/|x|^3$ provides the familiar warning.
+
+\textbf{(b)} In a charge-free neighborhood the electrostatic equations give $\operatorname{curl}E=0$ and $\operatorname{div}E=0$. Hence locally $E=-\nabla\phi$ and $\Delta\phi=0$. For a rigid configuration with charges $q_i$, fixed relative positions $a_i$, translation $a$, and orientation $R$, its external electrostatic potential energy is
+\[
+ U(a,R)=\sum_iq_i\phi(a+Ra_i).
+\]
+Its internal energy is constant and can be omitted. Choose the translational neighborhood so that every charge stays in a charge-free region. For every fixed $R$,
+\[
+ \Delta_aU(a,R)=\sum_iq_i\Delta\phi(a+Ra_i)=0.
+\]
+The same reasoning applies to a compactly supported rigid charge distribution, with a finite signed measure in place of the finite sum, whenever its translates remain inside the smooth field region.
+
+We prove directly from Gauss' theorem the needed obstruction to a local minimum. If $u$ is harmonic near $a$, let
+\[
+ M(r)=\frac1{4\pi}\int_{S^2}u(a+r\theta)\,d\sigma(\theta).
+\]
+Differentiation and the divergence theorem give
+\[
+ M'(r)=\frac1{4\pi r^2}\int_{\partial B(a,r)}\partial_nu\,d\sigma
+ =\frac1{4\pi r^2}\int_{B(a,r)}\Delta u\,dV=0.
+\]
+Thus $M(r)=u(a)$. If $a$ were a local minimum, the continuous nonnegative function $u(a+r\theta)-u(a)$ would have zero average and would vanish on every sufficiently small sphere. Therefore $u$ would be constant throughout a neighborhood. In particular a harmonic function has no strict local minimum.
+
+Apply this to $a\mapsto U(a,R_0)$ at a proposed equilibrium. A strict local energy minimum for the full rigid configuration would in particular have to be strict under translations with orientation fixed, which is impossible. This proves the static, energetic version of Earnshaw's assertion suggested by the exercise's Gauss-theorem argument. Flat, neutral equilibria, for example stationary configurations in the zero field, are not excluded as equilibria, but provide no electrostatic restoring force.
+
+\textit{The meaning of stability must not be silently strengthened.} Absence of a local energy minimum is not, for an arbitrary smooth mechanical potential, a proof of Lyapunov instability. For a point particle, or a rigid configuration constrained to translations, the dynamical conclusion for a nonconstant harmonic potential follows from the stronger theorem of J.~Rauch, \emph{Earnshaw's Theorem in Electrostatics and a Conditional Converse to Dirichlet's Theorem}, S\'eminaire Laurent Schwartz (2013--2014), Expos\'e XII, Theorem~1.2 and Section~4; see \href{https://www.numdam.org/item/SLSEDP_2013-2014____A12_0.pdf}{the primary paper}. A constant local potential gives free translation and instability under arbitrarily small initial velocities. The elementary argument above establishes the stated energetic obstruction for freely rotating rigid configurations, but is not asserted here to prove the stronger Lyapunov statement for their coupled translational and rotational dynamics. Accordingly, this exercise retains a qualified status under that stronger reading of ``stable equilibrium''; the unrestricted dynamical assertion is not established in this manuscript, and no assertion about its current status in the literature is made.
+
+
+\paragraph{Further dynamical conclusions for a freely rotating rigid body.}
+The preceding qualification can be narrowed without freezing the orientation. Use the center of mass $a$ as the translational coordinate and write the configuration as $(a,R)\in\mathbb R^3\times SO(3)$. For a genuine three-dimensional rigid body its kinetic energy has the form
+\[
+ T=\frac m2|\dot a|^2+\frac12\omega^TI\omega,
+ \qquad m>0,\quad I>0,
+\]
+where $\omega$ is its body angular velocity and $I$ its inertia matrix. The usual reduction to the actual orientation space applies to degenerate point or line configurations. We consider an equilibrium at rest, not a spinning relative equilibrium.
+
+\textbf{1. Every local energy minimum is dynamically unstable in this setting.}
+This assertion includes non-strict minima and does not invoke a converse to Dirichlet's theorem. Suppose $U(a,R)\ge U(a_0,R_0)=U_0$ on a product neighborhood $B(a_0,r)\times\mathcal V$. The harmonic function $a\mapsto U(a,R_0)$ has a local minimum and is therefore constant on a possibly smaller ball, by the mean-value argument already proved. Consequently every $(a,R_0)$ in that smaller ball is itself a local minimum of the \emph{full} potential. All its first derivatives vanish: both the resultant force and the torque are zero there.
+
+It follows that, for any sufficiently small constant vector $v$, the exact rigid-body motion
+\[
+ a(t)=a_0+tv,\qquad R(t)=R_0,\qquad\omega(t)=0
+\]
+satisfies both the translation and rotation equations for as long as $a(t)$ stays in this ball. Fix $0<\rho<r/2$, decreasing $r$ first if necessary. Initial data $(a_0,R_0,v,0)$ approach the equilibrium as $v\to0$, but at time $2\rho/|v|$ their centers of mass have moved distance $2\rho$. The entire segment lies in the ball of equilibria. They therefore leave the fixed configuration neighborhood $|a-a_0|<\rho$. This is Lyapunov instability, including velocity perturbations. Thus a hypothetical stable equilibrium in the remaining problem cannot be a local minimum at all.
+
+\textbf{2. The full Hessian gives a precise second-order reduction.}
+Take local orientation coordinates $\theta\in\mathbb R^3$ centered at $R_0$. At the equilibrium put
+\[
+ H=D^2U(a_0,0)=
+ \begin{pmatrix}A&B\\B^T&C\end{pmatrix},
+ \quad A=D^2_{aa}U,\quad B=D^2_{a\theta}U,
+ \quad C=D^2_{\theta\theta}U.
+\]
+Harmonicity gives $\operatorname{tr}A=0$. The Hessian is nonnegative definite if and only if
+\[
+ \boxed{A=0,\qquad B=0,\qquad C\ \hbox{is nonnegative definite}.}
+\]
+Indeed, nonnegativity of $H$ implies nonnegativity of $A$; its zero trace forces $A=0$. If $B\eta\ne0$, then on the vector $(sB\eta,\eta)$ its quadratic form equals $2s|B\eta|^2+\eta^TC\eta$, which is negative for sufficiently negative $s$. Hence $B=0$, and then the condition is exactly $C\ge0$. The converse is immediate.
+
+Whenever this boxed condition fails, $H$ has a negative direction and the \emph{coupled} rigid-body equilibrium is dynamically unstable. To check the connection with the dynamics, write the kinetic energy in the chosen coordinates as $\frac12\dot q^TM(q)\dot q$, with $M_0=M(q_0)>0$. Linearization at rest gives
+\[
+ M_0\ddot\xi+H\xi=0.
+\]
+The symmetric matrix $M_0^{-1/2}HM_0^{-1/2}$ has a negative eigenvalue $-\lambda^2$, so the first-order linearized system has the positive real eigenvalue $\lambda$. The ordinary linearized-instability theorem now applies to the smooth nonlinear equations.
+
+For completeness, its relevant implication follows directly from variation of constants. The first-order linear matrix $L$ here has semisimple nonzero real eigenvalues, semisimple imaginary eigenvalues, and at most size-two Jordan blocks at zero. If $\mu>0$ is its largest real eigenvalue, then $\|e^{tL}\|\le K e^{\mu t}$ for $t\ge0$. Write the nonlinear equation as $\dot z=Lz+N(z)$ with $|N(z)|\le c|z|^2$ locally, and start at $z(0)=\delta w$ for a real eigenvector $Lw=\mu w$, $|w|=1$. A bootstrap in the variation-of-constants identity gives
+\[
+ |z(t)-\delta e^{\mu t}w|
+ \le C\delta^2e^{2\mu t},\qquad
+ |z(t)|\le2K\delta e^{\mu t}
+\]
+while $\delta e^{\mu t}\le\varepsilon$, provided the fixed $\varepsilon>0$ is sufficiently small. If the trajectory exits the local coordinate neighborhood first, instability is already established. Otherwise, at $t=\mu^{-1}\log(\varepsilon/\delta)$ the first estimate gives $|z(t)|\ge\varepsilon-C\varepsilon^2\ge\varepsilon/2$, whereas $|z(0)|=\delta\to0$. This proves the claimed nonlinear instability; zero eigenvalues alone would not give this conclusion.
+
+\textbf{3. Why the higher-order case is not removed by harmonicity alone.}
+The potential is real analytic in all six local configuration variables, but the equation $\Delta_aU=0$ differentiates only three of them. It is not an elliptic equation on the full configuration space. In particular it does not force the first nonzero homogeneous term of $U-U_0$ to change sign.
+
+An explicit electrostatic example illustrates this point. Put charges $+q$ and $-q$, with $q>0$, at the body points $e_3$ and $-e_3$, and use the harmonic external potential
+\[
+ \phi(x,y,z)=-Ez+\epsilon z\operatorname{Re}(x+iy)^3,
+ \qquad E>0,\quad\epsilon\ne0.
+\]
+Writing $n=Re_3$, the energy is $U(a,R)=q\phi(a+n)-q\phi(a-n)$. Near $a=0$, $n=e_3$, use $n=(u,v,\sqrt{1-u^2-v^2})$, together with a local spin coordinate. Then
+\[
+ U(a,R)+2qE=qE(u^2+v^2)
+       +\hbox{terms of total degree at least three}.
+\]
+Thus $A=B=0$, $C\ge0$, and the leading term is nonnegative. Nevertheless, at fixed orientation $R=I$,
+\[
+ U(a,I)+2qE=2q\epsilon\operatorname{Re}(a_1+ia_2)^3,
+\]
+which takes negative values arbitrarily close to $a=0$. This is not a stability counterexample: in this particular example free translation along the $z$-axis already proves instability. Its purpose is to show, within the class of actual rigid test-charge configurations, why a sign-changing-leading-term criterion is not automatic.
+
+\textbf{Literature check and remaining scope.}
+J.~M.~Burgos's preprint \href{https://arxiv.org/abs/2108.05829}{arXiv:2108.05829} originally claimed the general Palamodov theorem and the charged-rigid-body application. Its current version~5, dated 16 July 2022, is withdrawn; the author's record identifies an incorrect asymptotic estimate in Lemma~2.2. That claimed proof therefore cannot close this exercise.
+
+The later paper J.~M.~Burgos, \emph{McGehee blowup for Lagrangian systems and instability of equilibria}, \emph{Journal of Differential Equations} \textbf{454} (2026), 114005, \href{https://doi.org/10.1016/j.jde.2025.114005}{doi:10.1016/j.jde.2025.114005}, provides criteria rather than an unrestricted converse. For example, Proposition~1.2 assumes that the first homogeneous term restricted to the kinetic unit sphere is Morse and has zero as a regular value; Proposition~1.3 imposes a further sign condition involving higher terms. These hypotheses have not been deduced from the rigid-charge assumptions here.
+
+Accordingly, the unresolved part of this manuscript is now confined to equilibria that are \emph{not} local minima and whose Hessian satisfies $A=B=0$, $C\ge0$, beyond the special cases already treated. The two arguments above establish genuine dynamical instability for additional classes of freely rotating bodies, but neither proves nor disproves the remaining degenerate case. No claim about the current literature's ultimate resolution of that specific remaining case is made.
+
+
+\paragraph{Eighth-batch refinement: splitting off the restoring rotations.}
+The preceding residual case can be narrowed further by a classical instability theorem that permits a variable kinetic-energy metric. In particular, \emph{all cases in which the rotational Hessian is positive definite are now covered}, including the cases with zero translational Hessian and zero mixed Hessian.
+
+We use the following form of Kozlov's theorem. For a smooth natural mechanical system with positive-definite kinetic energy
+\[
+ T(q,\dot q)=\tfrac12\dot q^T G(q)\dot q,
+\]
+suppose the potential at a rest equilibrium has expansion
+\[
+ V(q)=V(0)+V_2(q)+V_m(q)+V_{m+1}(q)+\cdots,
+ \qquad m\ge3,\quad V_2\ge0,
+\]
+where the subscripts denote homogeneous degrees and the degrees between $2$ and $m$ vanish. If $V_m$ takes a negative value on $\ker V_2$, the equilibrium is unstable. This is Theorem~2.1, p.~643, of V.~V.~Kozlov, \emph{Euler and mathematical methods in mechanics}, \emph{Russian Mathematical Surveys} \textbf{62}:4 (2007), 639--661,
+\href{https://doi.org/10.1070/RM2007v062n04ABEH004427}{doi:10.1070/RM2007v062n04ABEH004427}; the author's \href{https://homepage.mi-ras.ru/~vvkozlov/fulltext/199_e.pdf}{full text} explicitly allows $G$ to depend on $q$. Its original source is Kozlov, \emph{Asymptotic motions and the inversion of the Lagrange--Dirichlet theorem}, \emph{Journal of Applied Mathematics and Mechanics} \textbf{50}:6 (1986), 719--725. We use this theorem as a cited result, rather than claim to reproduce its asymptotic-existence proof.
+
+Here is a reduction which checks its hypotheses for additional freely rotating rigid bodies. Translate the equilibrium to $(a,\theta)=(0,0)$. Cases with a negative direction of the full Hessian were already proved unstable, so assume
+\[
+ D^2U(0,0)=\begin{pmatrix}0&0\\0&C\end{pmatrix},\qquad C\ge0.
+\]
+By a constant linear change of orientation coordinates write $\theta=(y,z)$, where $y\in\mathbb R^r$ spans the positive eigenspaces of $C$ and $z\in\mathbb R^{3-r}$ its kernel. Use the actual orientation dimension in place of $3$ when the body has fewer orientation degrees of freedom. The potential is analytic: the external potential is harmonic near every charge, and the rotation map is analytic.
+
+For $r>0$, the analytic implicit-function theorem gives a function $y=f(a,z)$, with $f(0,0)=0$, satisfying
+\[
+ U_y(a,f(a,z),z)=0.
+\]
+After shrinking the neighborhood, $K_0=U_{yy}(a,f(a,z),z)$ is positive definite. Define
+\[
+ W(a,z)=U(a,f(a,z),z)-U(0,0).
+\]
+All derivatives in the following identity are evaluated at $(a,f(a,z),z)$. Differentiating the stationarity equation gives
+\[
+ f_{a_j}=-K_0^{-1}U_{y a_j},\qquad
+ W_{a_j a_j}=U_{a_j a_j}-U_{a_j y}K_0^{-1}U_{y a_j}.
+\]
+Since the original potential satisfies $\Delta_aU=0$ with the orientation held fixed,
+\[
+ \boxed{\quad
+ \Delta_aW=-\sum_{j=1}^3
+ U_{a_j y}K_0^{-1}U_{y a_j}\le0.
+ \quad}                                                     \tag{*}
+\]
+Also $W(0,0)=0$, $dW(0,0)=0$, and $D^2W(0,0)=0$, by the displayed form of the original Hessian. If $r=0$, put $W=U-U(0,0)$; the same assertions hold, with equality in~$(*)$.
+
+Importantly, using $W$ here does not constrain the motion to the graph $y=f(a,z)$. An actual change of \emph{all} configuration coordinates gives the required conclusion. Put $s=y-f(a,z)$. Taylor's formula yields
+\[
+ U(a,f(a,z)+s,z)-U(0,0)
+ =W(a,z)+\tfrac12s^TK(a,z,s)s,
+\]
+where
+\[
+ K(a,z,s)=2\int_0^1(1-t)
+ U_{yy}(a,f(a,z)+ts,z)\,dt
+\]
+is analytic, symmetric, and positive definite locally. Its positive square root is analytic, and
+\[
+ \eta=K(a,z,s)^{1/2}s
+\]
+defines an analytic local coordinate change because its derivative with respect to $s$ at the origin is invertible. Thus the full potential becomes exactly
+\[
+ \boxed{\quad U-U(0,0)=\tfrac12|\eta|^2+W(a,z).\quad}       \tag{**}
+\]
+The kinetic energy in these coordinates remains a positive-definite smooth quadratic form in all velocities, as required by Kozlov's theorem. No dynamically invariant minimizing graph is asserted or needed. A local configuration diffeomorphism, together with its induced velocity transformation, preserves Lyapunov stability or instability.
+
+We need one elementary polynomial observation. If a polynomial $p:\mathbb R^3\to\mathbb R$ satisfies $p\ge0$ and $\Delta p\le0$ everywhere, then $p$ is constant. Indeed, its spherical mean $M(\rho)$ satisfies
+\[
+ M'(\rho)=\frac{1}{|S^2|\rho^2}
+              \int_{B(0,\rho)}\Delta p\,da\le0,
+ \qquad 0\le M(\rho)\le p(0).
+\]
+If $p$ were nonconstant, its highest-degree homogeneous part would be a nonzero nonnegative form: this follows by sending the positive scaling parameter to infinity in $p(ta)\ge0$. That form has a strictly positive integral over the unit sphere. Consequently $M(\rho)$ would tend to $+\infty$ with a positive power of $\rho$, a contradiction.
+
+If $W$ is nonconstant, let $P_m(a,z)$ be its first nonzero homogeneous term. Here $m\ge3$. Scaling $(a,z)$ to $(ta,tz)$ in~$(*)$, dividing by $t^{m-2}$ and taking $t\downarrow0$ gives
+\[
+ \Delta_aP_m(a,z)\le0\quad\hbox{for every }(a,z).
+\]
+Suppose $P_m$ were nonnegative everywhere. For each fixed $z$, the polynomial $a\mapsto P_m(a,z)$ would satisfy the preceding observation, and hence would be constant in $a$. Therefore
+\[
+ \boxed{\quad
+ P_m\hbox{ depends nontrivially on }a
+ \ \Longrightarrow\ P_m\hbox{ takes a negative value}.
+ \quad}                                                     \tag{***}
+\]
+In the coordinates of~$(**)$, the quadratic term is $|\eta|^2/2$ and its kernel is the full $(a,z)$ space. There are no terms of degrees $3,\ldots,m-1$, and the degree-$m$ term restricted to this kernel is precisely $P_m$. Thus a negative value of $P_m$, in particular the condition in~$(***)$, implies \emph{instability of the coupled translation--rotation system} by Kozlov's theorem.
+
+If $W$ is locally constant, it is zero, and~$(**)$ makes the original equilibrium a local minimum of the full potential. The exact free-translation argument proved above then establishes instability. In particular, if $C>0$, there are no variables $z$: any nonconstant $W$ has a nonzero homogeneous first term depending on $a$, and the preceding alternatives exhaust all possibilities. This proves the claimed result for every positive-definite rotational Hessian, without restrictions on the order of translational degeneracy.
+
+\textbf{Precisely what is still not established.}
+Combining the preceding arguments, any case still unproved here must be a nonminimum with $A=B=0$ and singular $C\ge0$. After the explicit splitting above, its reduced potential must be nonconstant and its first nonzero term must have the form
+\[
+ P_m(a,z)=P_m(z)\ge0,\qquad P_m\not\equiv0.
+\]
+Its degree is necessarily even, hence $m\ge4$. All dependence on translation then begins in later terms. Such a first term does not verify Kozlov's hypothesis. Neither an invariant-submanifold argument nor a converse to the Lagrange--Dirichlet theorem has been proved for this final case here, and the cited theorem is not presented as solving it. Thus this refinement resolves a substantial part of the earlier residual case but does not yet settle the exercise in its most general dynamical interpretation.
+
+
+
+\paragraph{Ninth-batch test: actual rigid configurations with an arbitrarily late translational term.}
+The residual first-term obstruction is not merely an artefact of considering arbitrary partially harmonic functions. It occurs for explicit finite collections of fixed charges. We construct a family in which the full Hessian vanishes, the first nonzero term is a nonnegative quartic depending only on orientation, and the first term involving translation has arbitrarily large degree. Every member of this family is nevertheless dynamically unstable, by an exact trajectory of the coupled system. Thus these are examples beyond the preceding first-term criterion, not counterexamples to the exercise.
+
+Fix an even integer $\ell\ge6$. Let $P_\ell$ be the Legendre polynomial normalized by $P_\ell(1)=1$, and let
+\[
+ H_\ell(x)=|x|^\ell P_\ell(x_3/|x|),\qquad
+ \lambda_\ell=P_\ell'(1)=\frac{\ell(\ell+1)}2.
+\]
+The parity of $P_\ell$ makes $H_\ell$ a homogeneous polynomial, including at zero. The Legendre equation
+\[
+ (1-s^2)P_\ell''(s)-2sP_\ell'(s)+\ell(\ell+1)P_\ell(s)=0
+\]
+and the spherical-coordinate formula for the Laplacian give $\Delta H_\ell=0$. Also $H_\ell(te_3)=t^\ell$, and evaluating the Legendre equation and its derivative at $s=1$ gives
+\[
+ P_\ell''(1)=\frac{(\ell-1)\ell(\ell+1)(\ell+2)}8>0.
+\]
+Take the external electrostatic potential
+\[
+ \phi(x)=H_\ell(x)-\lambda_\ell x_3.
+\]
+It is harmonic everywhere, so it is an admissible charge-free external potential in the neighborhood where the body moves. It can also be generated there by an external charge distribution on a remote sphere: choose $b$ large enough to contain the moving body, keep $\phi$ on $|x|<b$, and define on $|x|>b$
+\[
+ \phi_{\rm ext}(x)=
+ \frac{b^{2\ell+1}H_\ell(x)}{|x|^{2\ell+1}}
+             -\frac{\lambda_\ell b^3x_3}{|x|^3}.
+\]
+This exterior potential is harmonic, tends to zero at infinity, and agrees with $\phi$ on $|x|=b$. Its jump of normal derivative represents a fixed surface-charge distribution on that sphere; there is no external charge in the region occupied by the body.
+
+Choose $\ell+1$ distinct real numbers $s_0,\ldots,s_\ell$ and charges $q_0,\ldots,q_\ell$ with moments
+\[
+ M_j:=\sum_{i=0}^\ell q_i s_i^j,
+ \qquad M_1=M_\ell=1,
+ \qquad M_j=0\quad(0\le j\le\ell,\ j\ne1,\ell).
+                                                               \tag{9a}
+\]
+Such real charges exist uniquely because the moment equations have an invertible Vandermonde matrix. Both signs of charge are allowed in the original question. Fix the charges at the body points $s_i e_3$. They may be carried by an ordinary rigid body with center of mass zero and positive-definite inertia tensor; electrically neutral mass away from the axis can supply any missing rotational inertia. Collinearity of the charged points therefore imposes no degeneracy on the kinetic energy and no restriction on the body's allowed rotations.
+
+Write $n=Re_3$, where $R\in SO(3)$. Taylor expansion of the polynomial in the scalar $s_i$ gives
+\[
+ H_\ell(a+s_i n)=\sum_{j=0}^\ell\frac{s_i^j}{j!}
+                         D_n^jH_\ell(a).
+\]
+Using (9a), homogeneity, and $|n|=1$, the exact potential of the configuration is
+\[
+ \boxed{\quad
+ U(a,R)=P_\ell(n_3)-\lambda_\ell n_3+D_nH_\ell(a).
+ \quad}                                                       \tag{9b}
+\]
+In particular, $U_0:=U(0,I)=1-\lambda_\ell$.
+
+To determine its first term, use orientation coordinates $(u,v,w)$ near $I$ in which
+\[
+ n=(u,v,\sqrt{1-u^2-v^2});
+\]
+the third coordinate $w$ parametrizes rotation about the charged axis and does not enter the potential. Such coordinates exist by choosing a local section of $R\mapsto Re_3$. Since the first derivative of $P_\ell(s)-\lambda_\ell s$ vanishes at $s=1$,
+\[
+ P_\ell(n_3)-\lambda_\ell n_3-U_0
+ =\frac{P_\ell''(1)}8(u^2+v^2)^2
+                  +O\bigl((u^2+v^2)^3\bigr).
+\]
+The last term of (9b) is homogeneous of degree $\ell-1$ in $a$, with analytic orientation-dependent coefficients. Its degree-$\ell-1$ term in all the local variables is $D_{e_3}H_\ell(a)$, which is not zero. Consequently the origin is a rest equilibrium, its \emph{entire} Hessian is zero, and its first nonzero homogeneous term is
+\[
+ \frac{P_\ell''(1)}8(u^2+v^2)^2\ge0.
+\]
+Translation first appears at degree $\ell-1$, which can be arbitrarily large. Since there are no positive quadratic directions to split off, this is also the reduced first term of the preceding argument.
+
+The equilibrium is not a local minimum, because
+\[
+ U(te_3,I)-U_0=\ell t^{\ell-1}
+\]
+has both signs. We next prove instability without treating a curve of lower potential as a trajectory by fiat. Axial symmetry gives
+\[
+ \nabla H_\ell(te_3)=\ell t^{\ell-1}e_3,
+ \qquad
+ \nabla\bigl(D_{e_3}H_\ell\bigr)(te_3)
+                =\ell(\ell-1)t^{\ell-2}e_3.
+\]
+At $a=te_3$, $n=e_3$, the derivative of (9b) in every tangent direction to the unit sphere is zero: its gradient with respect to $n$ is parallel to $e_3$. The derivative in $w$ is also zero. Thus the full torque vanishes, while the full translational force is axial. Starting with zero angular velocity, the \emph{unconstrained} rigid-body equations therefore have the exact invariant motion
+\[
+ R(t)=I,\qquad a(t)=\xi(t)e_3,\qquad
+ m\ddot\xi=-\ell(\ell-1)\xi^{\ell-2},                       \tag{9c}
+\]
+where $m>0$ is the mass. No artificial orientation constraint is imposed.
+
+Fix a sufficiently small $r>0$. For any $0<\varepsilon<r$, start (9c) at $\xi(0)=-\varepsilon$, $\dot\xi(0)=0$. Because $\ell-2$ is even, the acceleration is negative and the solution moves toward more negative $\xi$. While $-r<\xi\le-\varepsilon$,
+\[
+ \ddot\xi\le-\frac{\ell(\ell-1)}m\varepsilon^{\ell-2}<0.
+\]
+It reaches $-r$ in finite time. Indeed, integration of this fixed negative bound forces exit, and conservation of the one-dimensional energy bounds the velocity before that exit, so no failure of local existence can intervene. Initial phase points tend to the rest equilibrium as $\varepsilon\downarrow0$, but each trajectory leaves the fixed translation neighborhood $|a|<r$. This proves Lyapunov instability of the full system for every configuration in this family.
+
+For a completely numerical instance, take $\ell=6$ and $s=-3,-2,-1,0,1,2,3$ in that order. The charges
+\[
+ (q_{-3},q_{-2},q_{-1},q_0,q_1,q_2,q_3)
+       =\frac1{720}(-11,102,-525,-20,555,-114,13)
+\]
+satisfy (9a). With $\rho^2=x_1^2+x_2^2$,
+\[
+ H_6=x_3^6-\frac{15}{2}x_3^4\rho^2
+                 +\frac{45}{8}x_3^2\rho^4-\frac5{16}\rho^6.
+\]
+Here $\lambda_6=21$, the quartic term is $\frac{105}{4}(u^2+v^2)^2$, the axial potential difference is $6\xi^5$, and the axial equation is $m\ddot\xi=-30\xi^4$.
+
+\textbf{What this resolves and what it does not.}
+The construction rules out the proposed shortcut that the fixed-charge structure automatically forces translation to occur, or forces a negative value, in the first nonzero reduced homogeneous term. It also proves actual instability for a family in the formerly untreated class, even with arbitrarily late translational dependence. The invariant axial motion relies on the verified symmetry of this family; it has not been obtained for every configuration. In particular, an arbitrary negative-potential curve or a singular orientation-minimizing graph is not a substitute for such a dynamically invariant family. The unrestricted freely rotating case of the exercise remains unproved and undisproved here.
+
+
+\paragraph{Tenth-batch theorem: all cubic external potentials, and charged bodies in quartic external potentials.}
+The degeneracy in the preceding example cannot occur in the same way for every low-degree external field. We can now prove the full dynamical assertion for the following classes, without any nondegeneracy condition on the rotational Hessian:
+\begin{itemize}
+\item every finite rigid configuration of fixed charges when the external potential is a harmonic polynomial of degree at most three;
+\item every such configuration with nonzero total charge when the external potential is a harmonic polynomial of degree at most four.
+\end{itemize}
+Here the polynomial hypothesis means that the external potential agrees with one such polynomial throughout a neighborhood of the moving configuration. It is an exact hypothesis, not a truncation of a general harmonic potential. The body is free to translate and rotate, and its mass and inertia tensor give positive-definite kinetic energy.
+
+Choose the center of mass as the translation coordinate, put the equilibrium at $(a,R)=(0,I)$, and write
+\[
+ U(a,R)=\sum_i q_i\phi(a+Rr_i),\qquad
+ Q=\sum_iq_i,\qquad d=\sum_iq_ir_i.
+\]
+In these physical coordinates the kinetic energy is the sum of $m|\dot a|^2/2$ and the rotational kinetic energy. As before, $\Delta_aU=0$. If the full Hessian has a negative direction, the equilibrium is already known to be unstable. Otherwise its positive semidefiniteness and the zero trace of its translational block imply
+\[
+ D^2U(0,I)=\begin{pmatrix}0&0\\0&C\end{pmatrix},
+ \qquad C\ge0.                                           \tag{10E1}
+\]
+Indeed, the translational block is positive semidefinite with zero trace and hence is zero; positivity of the full quadratic form then forces the mixed block to vanish.
+
+We use exactly the full-coordinate splitting established in the eighth batch. Let $\theta=(y,z)$ be local orientation coordinates, with $C_+>0$ on the $y$ variables and zero quadratic form on the $z$ variables. The stationary equation $U_y=0$ has an analytic solution
+\[
+ y=h(a,z)=O\bigl(|(a,z)|^2\bigr),\qquad
+ W(a,z)=U(a,h(a,z),z)-U(0,I).
+\]
+There are no terms in $W$ of degree at most two. An analytic change of all configuration coordinates gives the exact potential
+\[
+ U-U(0,I)=\tfrac12|\eta|^2+W(a,z),                       \tag{10E2}
+\]
+while preserving a positive-definite kinetic metric. If there are no positive rotational directions, omit $y,\eta,h$ and put $W=U-U(0,I)$. By the previously stated theorem of Kozlov, the full system is unstable whenever the first nonzero homogeneous term of $W$ takes a negative value. In particular, this holds if its cubic term $W_3$ is nonzero, since a homogeneous cubic is odd. The uses below involve either $W_3\ne0$, or $W_3=0$ and a negative value of $W_4$, so all intermediate-degree hypotheses of that theorem are satisfied. This procedure makes no assumption that the graph $y=h(a,z)$ is dynamically invariant.
+
+\textit{External potentials of degree at most three.}
+Write the harmonic polynomial as
+\[
+ \phi(x)=c+e\cdot x+\tfrac12S[x,x]+\tfrac16T[x,x,x],
+\]
+where $S$ is symmetric bilinear and $T$ is symmetric trilinear. Its exact translation expansion is
+\begin{align*}
+ U(a,R)&=V(R)+L(R)\cdot a+\tfrac12 A(R)[a,a]
+                         +\tfrac Q6T[a,a,a],\\
+ A(R)&=QS+T[Rd,\cdot,\cdot],\\
+ L(R)\cdot a&=Qe\cdot a+S[Rd,a]
+                   +\tfrac12\sum_iq_iT[Rr_i,Rr_i,a],
+ \qquad V(R)=U(0,R).
+                                                               \tag{10E3}
+\end{align*}
+Equilibrium and (10E1) imply
+\[
+ L(I)=0,\qquad dV(I)=0,\qquad A(I)=0,\qquad dL(I)=0.
+                                                               \tag{10E4}
+\]
+Here $d$ on a coefficient denotes its derivative with respect to orientation; the vector $d=\sum_iq_ir_i$ in (10E3) is the fixed charge moment.
+
+If $Q\ne0$ and $T\ne0$, then
+\[
+ W_3(a,0)=\tfrac Q6T[a,a,a]\not\equiv0.
+\]
+Substitution of $h=O(|(a,z)|^2)$ cannot change this cubic restriction: the quadratic positive part first contributes at degree four. Polarization shows that the displayed cubic is nonzero whenever the symmetric tensor $T$ is nonzero. Thus this case is unstable. If $Q\ne0$ and $T=0$, then (10E3)--(10E4) give $QS=0$ and subsequently $Qe=0$. Hence $S=e=0$, the potential is constant, and an arbitrarily small nonzero initial translational velocity gives a free trajectory leaving a fixed small neighborhood. This case is unstable as well.
+
+It remains to consider $Q=0$, when
+\[
+ A(R)=T[Rd,\cdot,\cdot].                                 \tag{10E5}
+\]
+An elementary rigidity of this particular orientation dependence is decisive:
+\[
+ A(I)=0\text{ and }dA(I)=0\quad\Longrightarrow\quad
+ A(R)\equiv0.                                             \tag{10E6}
+\]
+If the charge moment $d$ is zero, this is immediate. If $d\ne0$, the derivative vectors $\Omega d$, for skew-symmetric $\Omega$, span $d^\perp$. The two assumptions in (10E6) therefore say that $T[v,\cdot,\cdot]=0$ both for $v=d$ and for every $v\in d^\perp$. By linearity $T=0$, proving (10E6).
+
+If $A\equiv0$, the exact potential is affine in translation:
+\[
+ U(a,R)=V(R)+L(R)\cdot a.
+\]
+Equations (10E4) show that both its translational derivative and its full orientation derivative vanish at $(a,I)$ for every sufficiently small $a$. Thus the physical rigid-body equations have the exact motion
+\[
+ R(t)=I,\qquad a(t)=tv
+\]
+for any sufficiently small initial velocity $v$, until it leaves the coordinate neighborhood. The center-of-mass kinetic energy has no translation--rotation cross term, so zero torque and zero initial angular velocity really do keep $R$ fixed. Taking $v\to0$, $v\ne0$, proves Lyapunov instability; this argument does not merely exhibit a curve of critical points.
+
+Finally suppose $A\not\equiv0$. By (10E6), $dA(I)\ne0$. If $W_3\ne0$ we are done. Assume $W_3=0$. The term with degree two in $a$ and degree one in $z$ in this cubic is
+\[
+ \tfrac12\bigl(d_zA(I)[z]\bigr)[a,a].
+\]
+No other cubic term has these separate degrees, so $d_zA(I)=0$ by polarization. Consequently $d_yA(I)\ne0$, and there is at least one positive rotational direction. Define the nonzero vector-valued homogeneous quadratic polynomial
+\[
+ b_j(a)=\tfrac12\bigl(\partial_{y_j}A\bigr)(I)[a,a],
+ \qquad 1\le j\le\dim y.
+\]
+At $y=z=0$, (10E3)--(10E4) give the exact identities
+\[
+ U(a,0,0)=U(0,I),\qquad U_y(a,0,0)=b(a).
+\]
+The implicit equation therefore gives
+\[
+ h(a,0)=-C_+^{-1}b(a)+O(|a|^3).
+\]
+Taylor expansion in $y$, with $U_{yy}(a,0,0)=C_++O(|a|)$, now yields
+\[
+ W(a,0)=-\tfrac12 b(a)^TC_+^{-1}b(a)+O(|a|^5).
+                                                               \tag{10E7}
+\]
+Since $b\not\equiv0$, the quartic in (10E7) has a negative value. Together with $W_3=0$, this proves instability by (10E2) and Kozlov's theorem. All cases for external degree at most three are exhausted.
+
+\textit{External potentials of degree four and nonzero total charge.}
+Suppose now $Q\ne0$ and the top homogeneous part $\phi_4$ of $\phi$ is nonzero. If it is zero the preceding result applies. We again reduce to (10E1)--(10E2). If $W_3\ne0$, instability follows immediately. Assume $W_3=0$.
+
+The term of translation degree four in $U(a,R)$ is exactly $Q\phi_4(a)$, independently of $R$. At fixed orientation $I$, its terms of translation degrees one and two vanish by (10E1) and equilibrium, and its cubic term equals $W_3(a,0)=0$. Hence
+\[
+ U(a,0,0)=U(0,I)+Q\phi_4(a).
+\]
+Let $b_2(a)$ denote the homogeneous quadratic part of $U_y(a,0,0)$; its constant and linear parts vanish. The same implicit-equation calculation as above gives
+\[
+ h(a,0)=-C_+^{-1}b_2(a)+O(|a|^3),\qquad
+ W_4(a,0)=Q\phi_4(a)-\tfrac12 b_2(a)^TC_+^{-1}b_2(a).
+                                                               \tag{10E8}
+\]
+When the positive block is absent, the second term is zero. The harmonicity of $\phi$ implies $\Delta\phi_4=0$. A nonzero homogeneous harmonic polynomial cannot be nonnegative everywhere: its average on a sphere equals its value at zero, namely zero, whereas a nonzero nonnegative continuous function has a positive spherical integral. Thus $Q\phi_4(a)<0$ for some $a$. At the same $a$, (10E8) is negative. Since $W_3=0$, the first nonzero reduced term is $W_4$, and Kozlov's theorem proves instability of the coupled system.
+
+\textbf{Remaining scope.}
+These are conclusions about the actual freely rotating dynamics, including singular or zero rotational Hessians. They do not cover every electrically neutral body in a quartic external potential, or every body in a general analytic harmonic potential. In higher-degree fields a nonnegative term depending only on the null rotational variables may precede the negative translational term, as the ninth-batch family already demonstrates. An exact polynomial calculation cannot be transferred to a general field merely by dropping its higher terms. No proof or counterexample for the unrestricted residual case is supplied by this refinement, and the general exercise retains that qualification.
+
+
+\paragraph{Eleventh-batch theorem: all quartic external potentials.}
+The electrically neutral quartic case left open in the preceding paragraph can also be settled. Consequently, \emph{every rest equilibrium of a freely translating and rotating rigid charge configuration is Lyapunov unstable if the external potential is exactly a harmonic polynomial of degree at most four near the moving body}. No condition on the total charge, dipole moment, or rank of the rotational Hessian is required. The proof below also gives a sufficient condition involving charge moments in polynomial fields of any degree. Throughout, the center of mass is the translation coordinate, and the physical kinetic energy is positive definite on the body's actual configuration space.
+
+\textit{A lemma for energy of translation degree at most two.}
+Suppose an analytic rigid-body potential is harmonic in $a$ and has the exact form
+\[
+ U(a,R)=V(R)+L(R)\cdot a+\tfrac12 A(R)[a,a].       \tag{11E1}
+\]
+Then every rest equilibrium is unstable. Put it at $(0,I)$. If the full Hessian has a negative direction, the previously proved linear-instability argument applies. Otherwise translation harmonicity and positive semidefiniteness again give (10E1), and equilibrium gives
+\[
+ L(I)=0,\qquad dV(I)=0,\qquad A(I)=0,\qquad dL(I)=0.
+                                                               \tag{11E2}
+\]
+All derivatives $d$ in this lemma are orientation derivatives.
+
+First suppose $dA(I)=0$. At every sufficiently small translation $a$, the full translation and orientation derivatives at $(a,I)$ vanish:
+\[
+ D_aU(a,I)=0,\qquad
+ D_RU(a,I)=dV(I)+dL(I)\cdot a+\tfrac12dA(I)[a,a]=0.
+\]
+Therefore $R(t)=I$, $a(t)=tv$ is an exact motion for every small constant vector $v$, until the body leaves the neighborhood. This uses the product form of the physical center-of-mass and rotational kinetic energies. Arbitrarily small nonzero $v$ move the body outside a fixed smaller neighborhood, proving instability.
+
+Now suppose $dA(I)\ne0$. Split the positive and null rotational directions as $(y,z)$, and use the exact analytic splitting (10E2) with reduced potential $W(a,z)$. If $W_3\ne0$, its oddness proves instability by the previously cited theorem of Kozlov. Suppose $W_3=0$. Its term of degree two in $a$ and one in $z$ is
+\[
+ \tfrac12\bigl(d_zA(I)[z]\bigr)[a,a],
+\]
+so $d_zA(I)=0$. It follows that $d_yA(I)\ne0$; in particular the positive rotational block $C_+$ is present. Set
+\[
+ b_j(a)=\tfrac12\bigl(\partial_{y_j}A\bigr)(I)[a,a].
+\]
+This vector-valued homogeneous quadratic polynomial is nonzero. Equations (11E1)--(11E2) give exactly
+\[
+ U(a,0,0)=U(0,I),\qquad U_y(a,0,0)=b(a).
+\]
+As in (10E7), stationary elimination of the positive rotational variables gives
+\[
+ h(a,0)=-C_+^{-1}b(a)+O(|a|^3),\qquad
+ W_4(a,0)=-\tfrac12 b(a)^TC_+^{-1}b(a).             \tag{11E3}
+\]
+Thus $W_4$ is negative somewhere. Since $W_3=0$, it is the first nonzero reduced term, and Kozlov's theorem applies to the full system. If there are no positive rotational directions, the branch $W_3=0$, $dA(I)\ne0$ is impossible. This proves the lemma. Notice that $dA(I)=0$ is sufficient for the free-drift branch; unlike the earlier cubic argument, it need not imply $A(R)\equiv0$.
+
+\textit{Neutral bodies in a quartic field.}
+The charged case is already proved in the tenth batch, so suppose
+\[
+ Q=\sum_iq_i=0,\qquad d=\sum_iq_ir_i.
+\]
+Write the external polynomial, with symmetric tensors, as
+\[
+ \phi(x)=c+e\cdot x+\tfrac12S[x,x]
+              +\tfrac16T[x,x,x]+\tfrac1{24}H[x,x,x,x].
+\]
+Here $H$ is allowed to be zero. Its exact translation expansion is
+\begin{align*}
+ U(a,R)&=V(R)+L(R)\cdot a+\tfrac12 A(R)[a,a]
+                              +\tfrac16 B(R)[a,a,a],\\
+ A(R)[u,v]&=T[Rd,u,v]
+                +\tfrac12\sum_iq_i H[Rr_i,Rr_i,u,v],\\
+ B(R)[u,v,w]&=H[Rd,u,v,w].                         \tag{11E4}
+\end{align*}
+The omitted fourth-degree translation term is zero precisely because $Q=0$; the remaining coefficients $V$ and $L$ include all lower-degree terms. If $d=0$, then $B(R)\equiv0$, so the lemma applies immediately.
+
+Suppose $d\ne0$. Again discard the already unstable negative-Hessian case. Conditions (11E2) still hold, and the exact splitting is available. If $W_3\ne0$, Kozlov's theorem proves instability. Otherwise its pure-translation restriction is
+\[
+ W_3(a,0)=\tfrac16 B(I)[a,a,a]=0.
+\]
+Polarization therefore gives
+\[
+ H[d,u,v,w]=0\quad\hbox{for all }u,v,w\in\mathbb R^3.
+                                                               \tag{11E5}
+\]
+Since $A(I)=0$, contracting its formula in (11E4) with $d$ and an arbitrary $v$ now gives
+\[
+ 0=A(I)[d,v]=T[d,d,v],\qquad v\in\mathbb R^3.       \tag{11E6}
+\]
+These identities imply an exact line of zero force \emph{and zero torque}, rather than merely a line on which the energy is constant.
+
+Indeed, $L(I)=A(I)=B(I)=0$ gives
+\[
+ D_aU(sd,I)=0
+\]
+for every sufficiently small real $s$. To check torque, let $\Omega$ be any skew-symmetric matrix and differentiate at $R=I$ along $R(\tau)=\exp(\tau\Omega)$. Denote this derivative by $D_\Omega$. The first two terms in
+\[
+ D_\Omega U(sd,I)=D_\Omega V(I)
+       +s\,D_\Omega L(I)\cdot d
+       +\tfrac{s^2}{2}D_\Omega A(I)[d,d]
+       +\tfrac{s^3}{6}D_\Omega B(I)[d,d,d]          \tag{11E7}
+\]
+vanish by (11E2). The remaining derivatives, computed from (11E4), are
+\begin{align*}
+ D_\Omega A(I)[d,d]
+   &=T[\Omega d,d,d]
+            +\sum_iq_iH[\Omega r_i,r_i,d,d]=0,\\
+ D_\Omega B(I)[d,d,d]&=H[\Omega d,d,d,d]=0.
+\end{align*}
+The equalities follow from (11E5)--(11E6) and tensor symmetry. Thus (11E7) vanishes for every $\Omega$ and every such $s$.
+
+Consequently, for every sufficiently small $\varepsilon\ne0$ the physical motion
+\[
+ a(t)=\varepsilon t d,\qquad R(t)=I,\qquad\omega(t)=0
+                                                               \tag{11E8}
+\]
+is an exact solution as long as the body remains in the polynomial-field neighborhood. Its initial state converges to the equilibrium as $\varepsilon\to0$, while its center of mass reaches any fixed sufficiently small distance $\rho>0$ at time $\rho/(|\varepsilon|\,|d|)$. Choosing a smaller test neighborhood than this displacement proves Lyapunov instability. The nonzero dipole moment is used only to make the drift direction nonzero. This exhausts the neutral case and completes the quartic theorem.
+
+The argument also explains why a possible negative sixth-degree term after rotational elimination was not the decisive obstruction in the previous investigation. It is unnecessary to make that later term the first reduced term: in the relevant neutral, nonzero-dipole branch, (11E8) already solves the full equations.
+
+\textit{A moment criterion in polynomial fields of arbitrary degree.}
+Let $N\ge3$, and suppose $\phi$ is a harmonic polynomial of degree at most $N$. Define the symmetric charge moments
+\[
+ M_0=Q,\qquad M_j=\sum_iq_i r_i^{\otimes j}\quad (j\ge1).
+\]
+If
+\[
+ M_0=M_1=\cdots=M_{N-3}=0,                         \tag{11E9}
+\]
+then every rest equilibrium is unstable. To see this, use the exact finite Taylor expansion in the body displacement:
+\[
+ U(a,R)=\sum_{j=0}^{N}\frac1{j!}
+            D^j\phi(a)\bigl[R^{\otimes j}M_j\bigr].
+\]
+The brackets denote complete tensor contraction; for $j=0$ the summand is $Q\phi(a)$. Under (11E9), only terms with $j\ge N-2$ remain. Each is a polynomial in $a$ of degree at most $N-j\le2$. The energy therefore has the exact form (11E1), and the lemma proves the assertion. This sufficient condition is not claimed necessary. For example, with $m=N-2$, collinear positions $r_j=(j-m/2)e_3$ and charges $q_j=(-1)^{m-j}\binom mj$, $0\le j\le m$, satisfy (11E9), since the $m$th finite difference annihilates polynomials of degree below $m$. Positive physical masses may be chosen independently of these signed charges; equal masses place the center of mass at zero. The usual actual-orientation-space convention applies, or neutral mass can supply a nonsingular three-dimensional inertia tensor.
+
+All the polynomial arguments in this and the preceding batch also hold for a compactly supported finite signed charge measure, with sums replaced by integrals. The relevant moments exist, and finite polynomial expansion and orientation differentiation commute with these integrals. The physical mass and kinetic-energy assumptions are unchanged.
+
+\textit{Why the newer nongeneric criterion does not directly close the residual case.}
+One can make the remaining literature obstruction more explicit. In physical center-of-mass and orientation coordinates, suppose the first nonzero homogeneous term $P_\ell$ of $U-U_0$ is nonnegative and depends only on orientation. Normalize the kinetic metric at the origin by separate linear changes of the translation and orientation variables; translation needs only a scalar rescaling. Every unit pure-translation vector $(a,0)$ is then a zero critical point of $P_\ell$ restricted to the kinetic unit sphere. Let $P_k$, $k>\ell$, be the second nonzero homogeneous term, when it exists. In Burgos's Proposition~1.3, in the \href{https://arxiv.org/pdf/2506.19135}{primary preprint corresponding to the later paper cited above}, the kinetic correction is multiplied by $P_\ell$ and vanishes at these points. The required strictly positive criterion there becomes either zero, or
+\[
+ -(k-\ell)P_k(a,0)>0\quad\hbox{for every unit translation }a.
+\]
+Neither is possible: $P_k(a,0)$ is a homogeneous harmonic polynomial in $a$, since $\Delta_aU=0$, and its spherical mean is zero. This is a specific obstruction to applying that criterion directly in these coordinates, not a proof that no other coordinate reformulation or instability theorem could work. If the potential has only one homogeneous term, the stated two-term criterion is inapplicable in the first place.
+
+There is also a useful dated distinction in the primary historical record. Rauch's \href{https://lsa.umich.edu/math/news-events/all-events.detail.html/82603-21135889.html}{University of Michigan seminar abstract of 4 March 2021} separates the conductor and dielectric results proved with Allaire from the charged rigid-body problem, which it described as unresolved at that time. This supports keeping those different dynamical models separate; it is not evidence that the latter problem remains open as of this manuscript's date.
+
+\textbf{Remaining scope.}
+The quartic gap is now closed. The general analytic harmonic-field problem is still neither proved nor refuted here. For degree greater than four, or for a general analytic field, the exact translation expansion can contain additional terms whose force and torque need not vanish on the line (11E8), and condition (11E9) is an additional sufficient assumption. A nonnegative pure null-rotation term can still precede all translation terms in the reduced potential. The verified Kozlov theorem does not cover that residual case merely because a later coefficient takes negative values. The more recent generic instability results discussed above likewise have extra hypotheses. Thus the unrestricted dynamical interpretation of Exercise 14.2.4(b) remains qualified; no claim of a general proof, a stable counterexample, or the ultimate literature status of this specific residual problem is made.
+
+\paragraph{Twelfth installment. Arbitrary harmonic fields for a rigid body with two charge sites.}
+Suppose the body's charge is supported at two distinct points, with nonzero signed charges $q_1,q_2$. In every external potential harmonic near the moving charge sites, every rest equilibrium of this body is Lyapunov unstable. The sites may have unequal charges, and the physical mass distribution may be asymmetric. The proof allows every positive-definite kinetic metric that arises from the physical body, including the cross terms introduced by the following change of coordinates.
+
+Let $p_1,p_2$ be the equilibrium site positions, let $L=|p_2-p_1|$ and $n_0=(p_2-p_1)/L$. Use the displacement $b$ of the first site as translation coordinate. The unit direction $n$ of the bond has two local tilt coordinates $v\in n_0^\perp$ given by
+\[
+ n(v)=v+\sqrt{1-|v|^2}\,n_0.
+\]
+If the physical body can also spin about its bond, retain that angle as a third orientation coordinate. In these coordinates the entire potential energy is independent of the spin angle and equals
+\[
+ U(b,v)=q_1\phi(p_1+b)+q_2\phi\bigl(p_2+b+L(n(v)-n_0)\bigr).
+ \tag{12E1}
+\]
+For a full rigid body these are local configuration coordinates because $SO(3)\to S^2$, $R\mapsto Rn_0$, has smooth local sections. A physical line body only needs the two tilt coordinates. The kinetic metric need not be independent of the spin angle.
+
+Write $g_i=\nabla\phi(p_i)$ and $H_i=D^2\phi(p_i)$. A negative direction of the full Hessian gives instability by the earlier linear argument. Assume henceforth that the Hessian is positive semidefinite. Its translation block $q_1H_1+q_2H_2$ has zero trace and must vanish. The mixed block then also vanishes. Differentiating (12E1) in $b$ and $v$ gives
+\[
+ q_1H_1+q_2H_2=0,\qquad q_2L H_2[\xi,w]=0
+ \quad(\xi\in\mathbb R^3,\ w\in n_0^\perp).
+\]
+By symmetry, the only possibly nonzero entry of $H_2$ is its normal--normal entry. Its trace is zero, so $H_2=0$ and $H_1=0$. Equilibrium in translation and tilt gives $q_1g_1+q_2g_2=0$ and $g_2=\gamma n_0$ for some real $\gamma$. The tilt Hessian is consequently
+\[
+ D^2_{vv}U(0,0)=-q_2 L\gamma\,I_2. \tag{12E2}
+\]
+Here only the second derivative of the square root in $n(v)$ contributes.
+
+If $\gamma\ne0$, positive semidefiniteness in (12E2) makes both tilt directions strictly restoring. Apply the previously proved analytic splitting to these two variables. The stationary tilt $v=h(b)$ and the reduced energy $W(b)=U(b,h(b))-U(0,0)$ are independent of the possible spin angle. Since $\Delta_bU=0$, the Schur-complement calculation~$(*)$ gives $\Delta_bW\le0$. If $W$ is nonconstant, its first nonzero homogeneous term depends on $b$ and takes a negative value by~$(***)$. In the full split coordinates the potential is exactly $U(0,0)+|\eta|^2/2+W(b)$, including any spin variable in the null space. Kozlov's Theorem~2.1 quoted above therefore gives Lyapunov instability. If $W$ is constant locally, the equilibrium is a full local energy minimum, already proved unstable by exact center-of-mass drift.
+
+If $\gamma=0$, both gradients and both Hessians vanish. Harmonicity gives analyticity at each site. If both germs are constant, there is exact free translation in the neighborhood. Otherwise let $m\ge3$ be the least degree of a nonconstant Taylor term at either site, and write $P_i$ for its degree-$m$ homogeneous Taylor polynomial at $p_i$, allowing $P_i=0$. Each $P_i$ is harmonic. Since $n(v)-n_0=v+O(|v|^2)$, degrees below $m$ in $U-U(0,0)$ vanish, and its term of degree $m$ is
+\[
+ P(b,v)=q_1P_1(b)+q_2P_2(b+Lv). \tag{12E3}
+\]
+Suppose $P$ were independent of $b$. The coefficient linear in $v$ gives $q_2L\,D_wP_2(b)$ independent of $b$ for every $w\in n_0^\perp$. This coefficient is homogeneous in $b$ of degree $m-1>0$, so it vanishes. Hence $P_2$ depends only on $b\cdot n_0$. A one-variable harmonic polynomial is affine, so homogeneity forces $P_2=0$. Taking $v=0$ then gives $P_1=0$, contradicting the choice of $m$. Thus (12E3) is nonzero and depends on $b$. For each fixed $v$ it is harmonic in $b$, so~$(***)$ shows that $P$ takes a negative value. With vanishing full quadratic part, Kozlov's theorem gives instability. This finishes the two-site proof for arbitrary harmonic germs.
+
+For one nonzero charge site use its displacement $b$ as above. If the germ of $q_1\phi(p_1+b)$ is nonconstant, its first nonzero homogeneous term at equilibrium is a nonconstant harmonic polynomial and takes a negative value. The negative-Hessian case or the same higher-degree criterion applies to the full configuration. A locally constant energy again permits free translation. These conclusions also cover charge distributions that are sums of at most two compactly supported finite signed measures, each rotationally invariant about its own body-fixed center, provided the external field potential is harmonic on the entire swept balls enclosed by their outer radii locally. Indeed, averaging $\phi$ over each concentric sphere gives its value at the corresponding center. Integrating against the signed radial measure reduces the full energy exactly to the point-site formula with the two total charges. Vanishing effective charges can be omitted.
+
+\textit{A higher-order extension for arbitrarily placed sites.}
+Let $s\ge2$ nonzero charges occupy any distinct body-fixed positions $r_1,\ldots,r_s$. Suppose all positive Taylor degrees of $\phi$ below $m$ vanish at every equilibrium site, at least one degree-$m$ term is nonzero, and $m\ge\max(3,s)$. Then the rest equilibrium is unstable. Use the displacement $b$ of a body-fixed origin and exponential rotation coordinates $\omega$, identifying the infinitesimal rotation with $r\mapsto\omega\times r$. Choose spatial axes so that the equilibrium orientation is the identity. If $P_i$ is the homogeneous degree-$m$ Taylor polynomial of $\phi$ at site $i$, the first possible nonconstant term of the energy is
+\[
+ P(b,\omega)=\sum_{i=1}^s q_iP_i(b+\omega\times r_i).
+\]
+Indeed the actual displacement differs from $b+\omega\times r_i$ by $O(|\omega|^2)$, and each lower Taylor degree at this site is zero. For a physical line body choose the first site as origin, so $r_i=c_i n_0$. The polynomial depends on $\omega$ only through $\omega\times n_0$, which ranges over the two physical tilt directions. Any negative value it attains thus gives a negative value in the actual configuration coordinates.
+
+We prove that $P$ depends on $b$. Choose $i$ with $P_i\ne0$. For every $j\ne i$ consider the constant directional derivative on the parameter space $(b,\omega)$ in direction $(-\eta_j\times r_j,\eta_j)$. It annihilates the $j$th summand identically. On the $i$th it acts by differentiating $P_i$ along
+\[
+ w_j=\eta_j\times(r_i-r_j),
+\]
+which can be any vector of $(r_i-r_j)^\perp$. If $P$ were independent of $b$, its derivative in every pure translation direction $e$ would be zero. Applying all $s-1$ of the preceding constant derivatives to that identity, and using commutativity to eliminate every summand except $i$, gives
+\[
+ D_e\!\left(\prod_{j\ne i}D_{w_j}\right)P_i=0
+ \quad\text{for all }e\in\mathbb R^3,\quad w_j\in(r_i-r_j)^\perp.
+\]
+This is impossible. A nonzero homogeneous harmonic polynomial of degree at least two has a nonzero directional derivative in some direction of any prescribed plane through the origin. Otherwise it depends only on the normal coordinate, and a univariate harmonic polynomial is affine. Choose the $w_j$ successively, each time retaining a nonzero homogeneous harmonic derivative. The degree before the last choice is $m-(s-2)\ge2$. The remaining polynomial has degree $m-(s-1)\ge1$, so some $e$ gives a nonzero final derivative. This contradiction proves the claimed dependence. As in (12E3), $P$ is harmonic in translation, takes a negative value and is the first nonzero term of the energy. Kozlov's theorem now applies. The sitewise vanishing of all lower jets is an additional hypothesis in this extension.
+
+\textit{The first-jet argument at the threshold $s=m+1$.}
+For every even $m\ge4$ there is an example with $m+1$ distinct sites for which the first nonconstant term of the full energy is nonnegative and depends only on tilt. Take the sites $p_j=je_3$ and charges $q_j=(-1)^{m-j}\binom{m}{j}$ for $0\le j\le m$. Hermite interpolation at the real knots $0,\ldots,m$ gives a real polynomial $p$ such that
+\[
+ p^{(d)}(j)=0\quad(0\le d<m),\qquad
+ p^{(m)}(j)/m!=(-1)^{m/2}\quad(0\le j\le m).
+\]
+The external field potential $\phi(x)=\operatorname{Re}p(x_3+i x_1)$ is harmonic. Its first nonzero homogeneous term at every site is the same polynomial $H(w)=(-1)^{m/2}\operatorname{Re}(w_3+i w_1)^m$. If $b$ denotes the first site's displacement and $v\perp e_3$ the infinitesimal tilt, the degree-$m$ energy term is
+\[
+ \sum_{j=0}^m(-1)^{m-j}\binom mj H(b+jv)=m!H(v)=m!v_1^m.
+\]
+Indeed the $m$th forward difference of the polynomial $t\mapsto H(b+tv)$ is $m!$ times its coefficient of $t^m$. All smaller energy degrees vanish. Thus at $m=s-1$ the annihilator argument cannot in general force the first energy term to depend on translation. The actual body in this example is unstable. Since $\phi$ is independent of $x_2$ and each equilibrium site gradient is zero, all forces and torques remain zero under a common translation in the $e_2$ direction. Keeping the orientation fixed and giving the center of mass an arbitrarily small velocity in that direction yields an exact escaping trajectory.
+
+\textit{An obstruction to a field-independent elliptic equation on configuration space.}
+Rauch's elliptic criterion suggests looking for a single scalar elliptic operator on all rigid configurations that annihilates the energies of all harmonic external fields. For any finite rigid configuration with at least two distinct nonzero charge sites and free rotations, even the required differential identity at one point is impossible.
+
+Write $X_i(z)$ for the spatial site positions in local configuration coordinates $z$, fixed at $z_*$ for the following calculation. Suppose
+\[
+ \mathcal L=\sum A^{\alpha\beta}\partial_{\alpha\beta}+\sum B^\alpha\partial_\alpha+C,
+ \qquad (A^{\alpha\beta}(z_*))>0,
+\]
+satisfied $\mathcal L(\sum_iq_i\phi(X_i))(z_*)=0$ for every harmonic polynomial $\phi$. Put $\mathcal L_0=\mathcal L-C$. We can test one gradient at a time. For any real unit vector $d$, choose a unit $e\perp d$ so the complex numbers $w_j=(d+ie)\cdot X_j(z_*)$ are pairwise distinct. If $d$ is orthogonal to a difference of sites, only finitely many choices of $e$ are forbidden by that difference. For a chosen $i$, univariate Hermite interpolation supplies a polynomial $p$ with
+\[
+ p(w_j)=p''(w_j)=0,\qquad p'(w_j)=\delta_{ij}.
+\]
+The real polynomial $\phi(x)=\operatorname{Re}p((d+ie)\cdot x)$ is harmonic since $(d+ie)\cdot(d+ie)=0$. Its values and Hessians vanish at every site, and its only nonzero site gradient is $d$ at site $i$. The chain rule in the proposed identity gives $q_i\,d\cdot\mathcal L_0X_i(z_*)=0$. Varying $d$ gives $\mathcal L_0X_i(z_*)=0$ for all $i$.
+
+For two distinct sites put $D=X_i-X_j$. The squared length $|D|^2$ is constant on configuration space, so the product rule at $z_*$ gives
+\[
+ 0=\mathcal L_0 |D|^2
+   =2D\cdot\mathcal L_0 D
+    +2\sum A^{\alpha\beta}\partial_\alpha D\cdot\partial_\beta D.
+\]
+The first term vanishes. The last one is strictly positive because infinitesimal rotations change the nonzero bond vector in some direction and the principal form is positive definite. This contradiction rules out the proposed universal elliptic operator. The argument leaves open criteria adapted to individual fields. For a general multisite body in an arbitrary harmonic external field the full Lyapunov assertion still has neither a proof nor a counterexample here.
+
+\paragraph{Thirteenth installment. Three sites at critical points of the external field.}
+For any three distinct charge sites, the arbitrary-field conclusion can be proved under the additional hypothesis that each site is individually a critical point of the external potential at the equilibrium configuration. The three nonzero charges may have either sign. The external potential need only be harmonic near the moving sites, with no degree restriction. Every rest equilibrium satisfying these hypotheses is Lyapunov unstable for the physical positive-definite kinetic metric. The individual critical-point hypothesis is stronger than vanishing total force and torque and is retained explicitly.
+
+First suppose that the sites are noncollinear. Choose an orthonormal spatial frame and use the first site as the body-fixed origin. At equilibrium the site offsets are
+\[
+ r_1=0,\qquad r_2=L e_1,\qquad r_3=Ae_1+B e_2,
+ \qquad L>0,\quad B>0.
+\]
+Let $p_i$ denote the equilibrium spatial positions. Write $b$ for displacement of the first site and $R=\exp\Omega$ for the nearby orientation, where $\Omega x=\omega\times x$. Thus the site positions are $p_i+b+(R-I)r_i$. Incorporate the charges into the Taylor coefficients
+\[
+ H_i=q_iD^2\phi(p_i),\qquad
+ P_i(x)=\frac{q_i}{6}D^3\phi(p_i)[x,x,x].
+\]
+Every $H_i$ is symmetric and trace free. All three linear Taylor terms vanish by the hypothesis $\nabla\phi(p_i)=0$.
+
+A negative direction of the full Hessian already gives instability. Assume that this Hessian is positive semidefinite. Its translation block is $\sum_i H_i$, which has zero trace and must therefore be zero. Positive semidefiniteness then makes the mixed translation--rotation block zero as well. If $C_jx=e_j\times x$, these identities read
+\[
+ H_1+H_2+H_3=0,\qquad
+ K C_1+J C_2=0,\qquad
+ K=LH_2+AH_3,\quad J=BH_3. \tag{13E1}
+\]
+The three columns of the second identity give $J e_3=K e_3=0$ and $J e_1=K e_2$. Symmetry and zero trace consequently force, for real numbers $\alpha,\beta$,
+\[
+ K=\begin{pmatrix}\alpha&\beta&0\\\beta&-\alpha&0\\0&0&0\end{pmatrix},
+ \qquad
+ J=\begin{pmatrix}\beta&-\alpha&0\\-\alpha&-\beta&0\\0&0&0\end{pmatrix}.
+ \tag{13E2}
+\]
+In particular, every $H_i$ annihilates $e_3$. The rotational quadratic form is
+\[
+ \sum_i H_i[\omega\times r_i,\omega\times r_i].
+\]
+For $\omega$ in the $e_1,e_2$ plane, each $\omega\times r_i$ is parallel to $e_3$. Both the quadratic form and its mixed terms with the $e_3$ rotation vanish. Hence the full quadratic potential is $\kappa\omega_3^2/2$ with $\kappa\ge0$.
+
+Suppose first that some $H_i$ is nonzero. We show that the first reduced cubic term is nonzero. If $\kappa>0$, perform the earlier exact analytic splitting of the single positive variable $\omega_3$. Its stationary value has order at least two in $(b,\omega_1,\omega_2)$, so the reduced cubic term is the original cubic term restricted to $\omega_3=0$. If $\kappa=0$, no splitting is needed and it suffices to show that this same restriction is nonzero.
+
+Put $\omega=(u,v,0)$. The expansion $R-I=\Omega+\Omega^2/2+O(|\omega|^3)$ and $H_i e_3=0$ show that the restricted cubic term is
+\[
+ \begin{split}
+ C(b,u,v)={}&P_1(b)+P_2(b-Lv e_3)
+                   +P_3\bigl(b+(Bu-Av)e_3\bigr)\\
+ &+\tfrac12 b\cdot\bigl(K\Omega^2e_1+J\Omega^2e_2\bigr).
+ \end{split} \tag{13E3}
+\]
+Indeed the degree-three term from the quadratic site energies is
+$\frac12\sum_iH_i[b+\Omega r_i,\Omega^2r_i]$, and the part containing $\Omega r_i$ vanishes. Formula (13E2) gives
+\[
+ K\Omega^2e_1+J\Omega^2e_2
+ =\begin{pmatrix}
+ \alpha(u^2-v^2)+2\beta uv\\
+ \beta(u^2-v^2)-2\alpha uv\\0
+ \end{pmatrix}. \tag{13E4}
+\]
+If $C$ vanished identically, its terms quadratic in $b$ and linear in $(u,v)$ would give
+\[
+ B\,\partial_3P_3=0,\qquad
+ -L\,\partial_3P_2-A\,\partial_3P_3=0.
+\]
+Since $B,L>0$, both $P_2$ and $P_3$ would be independent of the third coordinate. The terms cubic in $b$ would also give $P_1+P_2+P_3=0$. The three cubic-polynomial terms in (13E3) would therefore cancel for every $(b,u,v)$. Equations (13E3)--(13E4) would then force $\alpha=\beta=0$. Equations (13E1)--(13E2) would imply $H_3=H_2=H_1=0$, a contradiction. Thus the reduced cubic term is nonzero. It is odd and takes a negative value on the kernel of the quadratic part. The previously cited variable-metric theorem of Kozlov proves Lyapunov instability of the full coupled system.
+
+It remains to consider $H_1=H_2=H_3=0$. All first and second spatial Taylor terms then vanish at all three sites. If a nonconstant site germ exists, let $m\ge3$ be its first degree among the three germs. The preceding installment's arbitrary-position site-jet theorem applies with $s=3$ and $m\ge\max(3,s)$, and gives instability. If all three germs are constant, the energy is locally constant and an arbitrarily small center-of-mass velocity gives exact free drift. This proves the stated three-site result.
+
+\textit{Completion for three collinear sites.}
+The same individual-critical-point hypothesis also suffices when the three sites are collinear. Consequently the preceding result holds for any three distinct charge sites.
+
+Choose the first site as origin and write $r_i=c_i e_3$, where the three real numbers $c_i$ are distinct. A nearby bond direction has tilt coordinates $v=xe_1+ye_2$ and is
+\[
+ n(v)=v+\sqrt{1-|v|^2}\,e_3,
+ \qquad s(v)=\sqrt{1-|v|^2}-1.
+\]
+The site displacements are $b+c_i(v+s(v)e_3)$. Retain a spin coordinate if the physical body has one. The potential is exactly independent of that spin, even if the positive-definite kinetic metric is not.
+
+Continue to incorporate the nonzero charges into the symmetric trace-free matrices $H_i$ and the homogeneous harmonic cubic polynomials $P_i$. Discard the negative-Hessian case. The zero translation and mixed blocks give
+\[
+ \sum_iH_i=0,\qquad \left(\sum_i c_iH_i\right)e_1
+ =\left(\sum_i c_iH_i\right)e_2=0.
+\]
+The remaining matrix is symmetric and trace free, so it is zero. There are unique scalars $\alpha_i$ such that
+\[
+ \sum_i\alpha_i=\sum_i c_i\alpha_i=0,
+ \qquad\sum_i c_i^2\alpha_i=1.
+\]
+Uniqueness follows from the Vandermonde determinant. The two matrix identities imply
+\[
+ H_i=\alpha_i A,\qquad A=\sum_i c_i^2H_i. \tag{13E5}
+\]
+Each $\alpha_i$ is nonzero. In particular, all site Hessians vanish if and only if $A=0$. That case is already covered by the $s=3$ site-jet theorem. Assume $A\ne0$.
+
+The sum of the quadratic site energies simplifies exactly to
+\[
+ \frac12\sum_i H_i[b+c_i(v+s e_3),b+c_i(v+s e_3)]
+       =\frac12 A[v+s e_3,v+s e_3]. \tag{13E6}
+\]
+The tilt Hessian is $A$ restricted to $e_3^\perp$, and is positive semidefinite. If it has rank two, eliminate both restoring tilts by the exact analytic splitting. The reduced potential $W(b)$ is independent of spin and is superharmonic in translation. A nonconstant $W$ has a first nonzero homogeneous term with a negative value, while a constant $W$ gives a full local minimum. The earlier Kozlov and exact-drift arguments respectively prove instability in these two cases.
+
+If the tilt Hessian has rank zero, trace freedom gives $A[e_3,e_3]=0$. The full quadratic potential is zero and the cubic term is
+\[
+ U_3(b,v)=\sum_iP_i(b+c_i v)-\tfrac12 |v|^2A[v,e_3].
+ \tag{13E7}
+\]
+If this polynomial is nonzero, its oddness proves instability. If it were zero, $\sum_iP_i(b+c_i v)$ would be independent of $b$. The annihilator argument in the preceding installment, with $m=s=3$ and arbitrary tilt $v\in e_3^\perp$, forces every $P_i$ to be zero. Equation (13E7) would then force $A[v,e_3]=0$ for every tangent vector $v$. This would imply $A=0$, contrary to the present case. Thus the rank-zero case is settled.
+
+It remains to consider rank one. Rotate the transverse axes so that
+\[
+ A=\begin{pmatrix}\lambda&0&a\\0&0&d\\a&d&-\lambda\end{pmatrix},
+ \qquad\lambda>0.
+\]
+The $x$ tilt is restoring and the $y$ tilt is null. Split the $x$ variable exactly. Its stationary value has order two in $(b,y)$, so the reduced cubic term is
+\[
+ W_3(b,y)=\sum_iP_i(b+c_i y e_2)-\tfrac12 d y^3.
+ \tag{13E8}
+\]
+A nonzero $W_3$ again proves instability. Assume $W_3=0$. Its coefficients in $y$ give
+\[
+ \sum_iP_i=0,\qquad \sum_i c_i\partial_2P_i=0,
+ \qquad \sum_i c_i^2\partial_2^2P_i=0.
+\]
+Differentiating the first identity in $b_2$ and combining it with the second, the one-dimensional kernel of the first two Vandermonde rows gives a homogeneous quadratic polynomial $Q$ such that
+\[
+ \partial_2P_i=\alpha_i Q.
+\]
+The third identity then implies $\partial_2Q=0$. Integration in $b_2$ yields homogeneous cubic polynomials $R_i$ in the other two variables with
+\[
+ P_i(b)=\alpha_i b_2 Q(b_1,b_3)+R_i(b_1,b_3). \tag{13E9}
+\]
+It follows that every $\partial_2^3P_i$ is zero, and the coefficient of $y^3$ in (13E8) forces $d=0$. Harmonicity also makes $Q$ and all $R_i$ harmonic in $(b_1,b_3)$, although only their displayed degrees will be needed below.
+
+Let $T_i$ be the weighted degree-four spatial Taylor polynomial at site $i$ and put $d_i=T_i(e_2)$. We compute the reduced fourth-degree term on the two-dimensional set
+\[
+ b=t e_2,\qquad v=y e_2.
+\]
+By (13E6), the contribution of the quadratic site terms is $-\lambda y^4/8$. In the cubic terms, the degree-four correction caused by $s(v)$ is
+\[
+ -\tfrac12 y^2\sum_i c_i\partial_3P_i((t+c_i y)e_2)=0.
+\]
+The equality follows directly from (13E9), since $Q$ has degree two and each $R_i$ degree three. The fourth-degree site terms contribute $\sum_i d_i(t+c_i y)^4$.
+
+Finally, if $S_2(b,y)$ is the degree-two term of $\partial_xU(b,x,y)$ at $x=0$, the exact splitting subtracts $S_2^2/(2\lambda)$ from the restricted fourth-degree term. The cubic formula (13E7) remains valid in the rank-one case. Differentiating it and using $d=0$ gives
+\[
+ S_2(t e_2,y)=-\tfrac12 a y^2
+              +\sum_i c_i\partial_1P_i((t+c_i y)e_2)
+            =-\tfrac12 a y^2,
+\]
+since the last derivatives vanish by (13E9). Consequently
+\[
+ W_4(t e_2,y)=\sum_i d_i(t+c_i y)^4
+            -\frac{\lambda^2+a^2}{8\lambda}y^4. \tag{13E10}
+\]
+This computation includes the effect of the restoring tilt, without assuming its stationary graph to be dynamically invariant.
+
+The exact reduced potential is superharmonic in $b$. Since $W_3=0$, its fourth-degree term satisfies $\Delta_bW_4\le0$. If $W_4$ were nonnegative everywhere, the earlier polynomial superharmonicity argument would make it independent of $b$. Equation (13E10) would then be independent of $t$. Its coefficients of $t^4,t^3y,t^2y^2$ give
+\[
+ \sum_i d_i=\sum_i c_i d_i=\sum_i c_i^2d_i=0.
+\]
+The Vandermonde determinant makes every $d_i$ zero. Equation (13E10) would then be strictly negative for $y\ne0$, a contradiction. Thus $W_4$ takes a negative value. With $W_3=0$, Kozlov's theorem applies to the fully split potential and proves instability in the rank-one case. This completes the proof for three sites in every arrangement, under the stated individual critical-point hypothesis.
+
+The proof does not establish the assertion for an arbitrary three-site equilibrium. Individual site forces can be nonzero while their total force and torque vanish. Those forces contribute additional terms to the rotational Hessian and its cubic expansion, so equations (13E2)--(13E4) do not by themselves settle that case. The unrestricted dynamical interpretation of the exercise remains qualified.
+
+\paragraph{Thirteenth-batch refinement: what an elliptic reduction cannot do.}
+The previous obstruction concerned one operator that would work for every external field. There is a stronger obstruction for an individual potential with a nonnegative first term. It applies directly to the remaining reduced potentials in this manuscript.
+
+\textbf{A first-term obstruction for a field-dependent operator.}
+Let $V$ be a nonzero real analytic germ at $0\in\mathbb R^d$, normalized by $V(0)=0$, and suppose
+\[
+ V(x)=P_m(x)+O(|x|^{m+1}),\qquad m\ge2,
+ \qquad P_m\ge0,\quad P_m\not\equiv0,
+\]
+where $P_m$ is homogeneous of degree $m$. There is no operator
+\[
+ L=\sum_{i,j=1}^d a_{ij}(x)\partial_i\partial_j
+       +\sum_{i=1}^d b_i(x)\partial_i+c(x)                 \tag{13G1}
+\]
+such that $LV=0$ near $0$, the principal coefficients are continuous at $0$, their symmetric matrix $A(0)$ is definite, and the lower coefficients are locally bounded. In particular, the operator cannot be chosen separately for this one field. If $A(0)$ is positive definite, even $LV\le0$ near $0$ is impossible.
+
+Replace $L$ by $-L$ in the equation case if necessary, so that $A(0)>0$. For each fixed $x$, differentiate the analytic expansion and let $t\downarrow0$ to obtain
+\[
+ t^{2-m}(LV)(tx)\longrightarrow
+       \sum_{i,j}a_{ij}(0)\partial_i\partial_jP_m(x).
+\]
+The first-order contribution is $O(t)$ and the zeroth-order contribution is $O(t^2)$. Consequently the constant-coefficient elliptic operator on the right annihilates $P_m$. With $x=A(0)^{1/2}y$, the polynomial $p(y)=P_m(A(0)^{1/2}y)$ is nonnegative, homogeneous of positive degree and harmonic. Its average on every sphere equals $p(0)=0$, so continuity and nonnegativity give $p=0$, a contradiction. In the inequality case the same argument gives $\Delta p\le0$. The spherical mean is then nonincreasing in the radius and starts at zero. Nonnegativity again forces it to vanish, giving the same contradiction.
+
+This obstruction survives every nonsingular smooth change of local configuration coordinates and multiplication by a smooth function nonzero at the equilibrium. Indeed, the first nonzero term becomes
+\[
+ h(0)P_m(Bx),\qquad h(0)\ne0,\quad \det B\ne0,
+\]
+which still has one sign and is nonzero. Reverse that sign before applying the equation argument if necessary. No new mechanical equivalence is asserted for multiplication of a potential. The statement only rules out obtaining an elliptic differential identity by these transformations.
+
+In the residual case where the full Hessian is positive semidefinite, the translation and mixed blocks vanish. Thus a nonzero rotational quadratic part is the entire first term and already has this obstruction for the full potential. After the exact splitting of restoring rotations, the residual case has a first reduced term $P_m(z)\ge0$, $P_m\not\equiv0$, and has the same obstruction even when its later terms depend on translation and take negative values. Thus choosing a regular scalar elliptic operator tailored to that reduced potential cannot close the remaining case. An operator which degenerates or has singular coefficients at the equilibrium is outside (13G1) and outside the cited regular elliptic criterion.
+
+\textit{Normalization in the cited theorem.}
+The normalized first-term argument is also the substance of Theorem~4.2 in Rauch's \href{https://www.numdam.org/item/SLSEDP_2013-2014____A12_0.pdf}{primary paper}, printed p.~XII--8. That theorem explicitly assumes $V(0)=0$. If a zeroth-order coefficient is allowed, this condition cannot simply be dropped when describing an elliptic instability criterion. For example,
+\[
+ V(x)=1+|x|^2,\qquad
+ L=\Delta-\frac{2d}{1+|x|^2}
+\]
+satisfy $LV=0$, but $\ddot x=-\nabla V=-2x$ has a stable equilibrium. The Newton equation is unchanged by subtracting $V(0)$, but the elliptic identity becomes $L(V-V(0))=-c(x)V(0)$. The earlier applications to harmonic potentials are unaffected, since the Laplacian annihilates constants. Here the potential difference $U-U_0$, or the already normalized reduced potential $W$, is always the germ to which (13G1) refers.
+
+\textbf{A translation symmetry that proves instability for arbitrary bodies.}
+There is a useful direct conclusion when the energy has a free translational direction, without any restrictions on the number of charged sites or the order of its first nonzero term. Let $a$ be the physical center of mass and suppose that for a fixed unit vector $e$,
+\[
+ e\cdot\nabla_a U(a,R)=0                                \tag{13G2}
+\]
+throughout a neighborhood of the rest equilibrium, with all nearby orientations included. The physical kinetic energy has translational part $M|\dot a|^2/2$ and no translation--rotation cross terms. Therefore the full equations give
+\[
+ \frac{d^2}{dt^2}(e\cdot a)=0.
+\]
+Start at the equilibrium configuration with translational velocity $\varepsilon e$ and zero angular velocity. For as long as the solution stays in the neighborhood where (13G2) holds,
+\[
+ e\cdot(a(t)-a(0))=\varepsilon t.
+\]
+Fix a smaller phase-space neighborhood with compact closure in that domain. If a trajectory exits it first, the required fixed-size departure has already occurred. Otherwise the smooth equations extend the trajectory while it stays there, and the displayed identity forces exit by the time its translational projection reaches the fixed boundary distance. The initial velocities tend to zero as $\varepsilon\downarrow0$. This proves Lyapunov instability. The orientation need not remain fixed during this argument.
+
+For instance, suppose the external potential has a fixed direction $e$ in which its derivative is a constant $c$ on the whole region swept by the charges locally. For a finite signed rigid charge distribution of total charge $Q$,
+\[
+ e\cdot\nabla_aU=cQ.
+\]
+Existence of a rest equilibrium forces $cQ=0$, so (13G2) holds. Thus every such equilibrium is unstable for every rigid charge distribution and every positive physical mass distribution. This covers arbitrary harmonic potentials independent of one spatial coordinate, and also potentials of the form
+\[
+ \phi(x)=h\bigl(x-(e\cdot x)e\bigr)+c(e\cdot x),
+ \qquad \Delta_{e^\perp}h=0,
+\]
+whenever the stated local swept-region condition holds. It is an exact symmetry condition and is not implied by the vanishing of finitely many derivatives at the equilibrium.
+
+Neither the symmetry condition nor its negation is forced by the unrestricted exercise. The general coupled rigid-body problem therefore retains its qualified status.
+
+\paragraph{Coverage-audit installment: three collinear sites with nonzero individual forces.}
+The individual critical-point premise in the preceding three-site theorem can be relaxed for collinear sites. Write the equilibrium sites as $p_i=p_0+c_i e_3$, with three distinct real $c_i$, and incorporate the nonzero charges in
+\[
+ g_i=q_i\nabla\varphi(p_i),\qquad
+ H_i=q_iD^2\varphi(p_i).
+\]
+Thus $g_i$ is the gradient of potential energy, the negative of the physical force. Force and torque balance give
+\[
+ \sum_i g_i=0,\qquad \sum_i c_i g_i=\gamma e_3
+ \tag{14E1}
+\]
+for a real scalar $\gamma$. The value of $\gamma$ does not depend on the chosen origin on the line or on its orientation. We prove instability under the single additional condition
+\[
+                         \boxed{\gamma\ge0.} \tag{14E2}
+\]
+No individual $g_i$ is required to vanish. As before, the body has positive physical mass and a positive-definite kinetic metric on its actual configuration coordinates; a physical spin about the line is retained if present.
+
+Subtract the equilibrium value of the energy. In the preceding coordinates
+$n(v)=v+\sqrt{1-|v|^2}\,e_3$, put $s(v)=\sqrt{1-|v|^2}-1$ and $w=v+s(v)e_3$. The linear spatial Taylor terms now sum \emph{exactly} to $\gamma s(v)$, because (14E1) cancels their entire translation dependence. If the full Hessian has a negative direction, the earlier linear instability argument applies. Otherwise its translation block is positive semidefinite and has trace zero by harmonicity, so it vanishes; positive semidefiniteness also forces all mixed blocks to vanish. Consequently, just as in (13E5),
+\[
+ \sum_iH_i=\sum_i c_iH_i=0,\qquad H_i=\alpha_i A,
+ \quad \sum_i\alpha_i=\sum_i c_i\alpha_i=0,
+ \quad\sum_i c_i^2\alpha_i=1.
+\]
+The lower spatial Taylor terms are therefore exactly
+\[
+                   \gamma s(v)+\tfrac12 A[w,w]. \tag{14E3}
+\]
+The tilt Hessian is
+\[
+                  C=A|_{e_3^\perp}-\gamma I_2\ge0. \tag{14E4}
+\]
+
+If $\gamma=0$, all linear spatial terms cancel for \emph{every} nearby translation and orientation. They can thus be omitted from the local energy without changing the mechanical system. The preceding three-collinear-site proof applies word for word to the remaining harmonic site germs, whose linear parts now vanish. This proves the result for $\gamma=0$ even with nonzero individual $g_i$. Assume henceforth that $\gamma>0$.
+
+If $C$ has rank two, the earlier exact splitting eliminates the two restoring tilts. The reduced potential depends on translation and is independent of spin. It is superharmonic in translation. If it is nonconstant, its first nonzero homogeneous term takes a negative value and Kozlov's theorem proves instability. If constant, the full energy has a local minimum and the already established exact center-of-mass drift argument proves instability. These arguments retain the variable kinetic metric.
+
+Suppose next that $C$ has rank one. Choose transverse axes with $C=\operatorname{diag}(\lambda,0)$, $\lambda>0$. Trace freedom of $A$ gives
+\[
+ A=\begin{pmatrix}
+ \lambda+\gamma&0&a\\
+ 0&\gamma&d\\
+ a&d&-\lambda-2\gamma
+ \end{pmatrix}.
+\]
+Let $P_i$ and $T_i$ denote the weighted harmonic spatial Taylor polynomials of degrees three and four at site $i$. After exact splitting of the restoring $x$ tilt, the reduced cubic is still
+\[
+ W_3(b,y)=\sum_iP_i(b+c_i y e_2)-\tfrac12d y^3.
+\]
+A nonzero cubic has a negative value. If it vanishes identically, the coefficient and Vandermonde argument in (13E8)--(13E9) gives
+\[
+ d=0,\qquad P_i(b)=\alpha_i b_2 Q(b_1,b_3)+R_i(b_1,b_3),
+\]
+where $Q$ and $R_i$ have degrees two and three. In particular $\nabla P_i(t e_2)=0$ for every $t$.
+
+On $b=t e_2$, $v=y e_2$, expansion of (14E3) through degree four gives
+\[
+ -\frac{\lambda+3\gamma}{8}y^4.
+\]
+Indeed $s=-y^2/2-y^4/8+O(y^6)$; the quadratic terms in $y$ cancel, while the fourth-order coefficient is
+$-\gamma/8+(-\lambda-2\gamma)/8$.
+The cubic spatial corrections vanish on this slice because $\nabla P_i(t e_2)=0$. The degree-two stationary forcing of the restoring tilt is still $-a y^2/2$, so its exact elimination contributes $-a^2y^4/(8\lambda)$. Writing $d_i=T_i(e_2)$, we obtain
+\[
+ W_4(t e_2,y)=\sum_i d_i(t+c_i y)^4
+ -\frac{\lambda^2+3\lambda\gamma+a^2}{8\lambda}y^4.
+ \tag{14E5}
+\]
+The exact reduced energy is superharmonic in $b$. If $W_4$ were nonnegative, the polynomial argument already established would make it independent of $b$. The coefficients of $t^4,t^3y,t^2y^2$ in (14E5) would then force $d_1=d_2=d_3=0$. Since $\lambda^2+3\lambda\gamma+a^2>0$, the remaining coefficient is negative, a contradiction. Thus $W_4$ takes a negative value; with $W_3=0$, Kozlov's theorem proves instability. In fact this rank-one argument also works for negative $\gamma$ whenever $\lambda^2+3\lambda\gamma+a^2>0$.
+
+Finally suppose $C=0$. Then $A|_{e_3^\perp}=\gamma I_2$ and $A_{33}=-2\gamma$. The full quadratic potential is zero. Its cubic part is
+\[
+ U_3(b,v)=\sum_iP_i(b+c_i v)-\tfrac12|v|^2 A[v,e_3].
+\]
+If nonzero, oddness again suffices. If zero, the $m=s=3$ annihilator argument from the preceding installments forces each $P_i=0$: their sum displayed here is independent of $b$. It then forces $A[v,e_3]=0$ for every transverse $v$. Formula (14E3) now contributes $-3\gamma|v|^4/8$ at degree four. On the same two-dimensional slice as above,
+\[
+ U_4(t e_2,y e_2)=\sum_i d_i(t+c_i y)^4-\frac{3\gamma}{8}y^4.
+ \tag{14E6}
+\]
+Harmonicity in translation, nonnegativity, and the same three Vandermonde equations would again force all $d_i=0$, contradicting $\gamma>0$. Therefore $U_4$ takes a negative value and Kozlov's theorem applies. This exhausts the ranks of $C$ and proves (14E2).
+
+\textit{Why this does not settle the original general assertion.}
+Neither equilibrium nor a nonnegative full Hessian implies $\gamma\ge0$. For example take $c_i=-1,0,1$, $q_i=1/2,-1,1/2$, and the harmonic quadratic field
+\[
+ \varphi(x)=\tfrac12(2x_1^2-x_2^2-x_3^2).
+\]
+At bond direction $e_3$, total force and torque vanish, but $\gamma=-1$, $A=\operatorname{diag}(2,-1,-1)$, and $C=\operatorname{diag}(3,0)$. The numerator in (14E5) is zero. In this example the energy is exactly translation independent and free drift proves instability, so it is not a counterexample to the exercise. It does show that the sign condition and the strict quartic coefficient cannot be inferred from equilibrium and positive semidefiniteness. The unresolved negative-$\gamma$ degeneracies, arbitrary noncollinear equilibria without the earlier individual-critical-point premise, and arbitrary larger configurations still prevent a general dynamical conclusion here.
+

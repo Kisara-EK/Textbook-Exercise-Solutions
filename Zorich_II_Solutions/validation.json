@@ -1,0 +1,23 @@
+{
+  "exercises": 413,
+  "complete": 411,
+  "qualified": 2,
+  "other_411_exercise_bodies_unchanged": true,
+  "10.7.8_a_b_unchanged": true,
+  "14.2.4_a_unchanged": true,
+  "original_two_exercises_characters": 173230,
+  "final_two_exercises_characters": 113032,
+  "baseline_sha256": "877fbeedd3122cfc1e15ef80046bbfda6ff6bfb474196008f34178d6a27c7e8b",
+  "final_tex_sha256": "9ec6c307ff4b87cb07fefe0ffb58e7d71fb5833a045494a6ece8e3386db8fdc5",
+  "general_proofs_obtained": false,
+  "pdf_pages": 398,
+  "latex_complete_passes": 3,
+  "latex_warnings_or_box_diagnostics": [],
+  "pdf_selected_region_bounds_issues": [],
+  "affected_pages_rendered": 39,
+  "visually_reviewed": true,
+  "visual_review": "All 39 affected/front-matter pages reviewed in rendered contact sheets; final scope notes also inspected at full page scale. No clipping or overlap observed.",
+  "retained_formula_references_checked": true,
+  "pdf_sha256": "d968b5f27b59697214bdbd5c16fa153c60036778d761897ade0780625089684b",
+  "validation_scope": "Inventory and preservation checks, retained-reference checks, full LaTeX build and selected-region visual QA; not a new proof audit of all 413 solutions."
+}
