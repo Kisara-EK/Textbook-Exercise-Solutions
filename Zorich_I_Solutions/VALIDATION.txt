@@ -1,0 +1,74 @@
+VALIDATION — coverage-corrected Volume I — 4 November 2026
+
+CURRENT COVERAGE
+316 unique numbered exercise headings and PDF bookmarks, matched to the supplied
+source inventory: 246 chapter, 46 midterm, 24 appendix. The unnumbered B.3
+verification remains additional. The old 313-item count was wrong.
+Recovered and supplied 5.3.15(a,b), 6.1.6(a-e), and 6.2.4(a-d).
+All prior numbered proof bodies were preserved except for explicit part-marker
+clarifications in M4.7 and F.4. Source-page ranges, front counts, and metadata updated.
+The simultaneous Volume II audit confirms 413 numbered entries, 411 Complete draft
+and 2 Qualified. See COVERAGE_AUDIT.txt and inventory_729.json.
+This is a coverage check, not an independent re-proof of every prior solution.
+
+CURRENT PRODUCTION CHECKS
+The final cumulative Volume I PDF has 312 pages and 316 numbered exercise bookmarks.
+Repeated pdflatex passes completed; the final log has no warnings, undefined
+references, missing characters, overfull boxes, or underfull boxes.
+New proof pages, title, updated inventory pages and section transitions were rendered
+and visually inspected. All extracted text bounds in both compiled volumes lie within
+the physical pages. The final section-source ranges were checked after correction.
+Volume II's updated TeX was also compiled to 415 pages for validation; no warnings
+or box errors. Its new research pages were rendered and inspected.
+
+MATHEMATICAL VALIDATION IN THIS AUDIT
+The new Volume I arguments were checked directly against the source questions,
+including n>=2, the finite-dimensional vector interpretation, the p=0 convention,
+the false signed reverse Minkowski claim, and Jensen for negative c.
+The three-collinear-site extension in Volume II was checked by Hessian rank and
+Taylor order, retaining the full variable kinetic metric. Exact standard-library
+rational polynomial arithmetic verifies the new cubic/quartic coefficients and
+stationary-elimination correction; see audit_reproduction/check_quartic.py and
+its captured output. This computation is not a proof certification.
+No independent-agent review was performed in this installment.
+
+HISTORICAL VALIDATION FOLLOWS (SUPERSEDED COUNTS AND PAGE TOTALS)
+
+VALIDATION — Complete Volume I draft — 28 October 2026
+
+COVERAGE
+313 unique numbered exercise headings and PDF bookmarks; all present in PDF text.
+243 previous chapter exercises preserved exactly in their proof body.
+46 new midterm problems: M1 13, M2 13, M3 11, M4 9.
+24 new appendix problems: A 6, C 3, D 7, E 2, F 6.
+One additional unnumbered B.3 verification and its bookmark.
+All printed subparts of the new collections matched against the source.
+Examination Topics are not counted as exercises. Source PDF not redistributed.
+
+MATHEMATICAL CHECKS IN THIS RUN
+New proofs reviewed while drafting, with explicit qualifications and counterexamples.
+Key source formulas checked in rendered textbook pages, including the nested-power
+limit, bilinear coordinate conventions, Legendre derivatives, and Euler--MacLaurin
+signs. Arithmetic checks caught and corrected the initial exp truncation degree
+and the iceberg's detachment cosine before delivery.
+verify_backmatter.py checks minimal exp truncation with exact rational arithmetic,
+series coefficients, rational-function differentiation, Newton errors, the column
+height, and the exact detachment cosine. It also checks 60 numerical signed
+Bernoulli remainder inequalities, 42 exact finite Euler--MacLaurin polynomial
+identities, and 8 Bernoulli-polynomial finite-difference identities.
+The signed remainder inequalities in the manuscript have proofs independent of
+these numerical checks. Computation is a supplement, not proof certification.
+No new independent-agent review is claimed. Earlier chapter proofs were retained,
+not newly audited in full during this installment.
+
+PRODUCTION
+Final PDF: 308 pages, with exercise-level bookmarks.
+Final pdflatex compilation succeeds with stable references and no LaTeX warnings,
+missing characters, overfull boxes, or underfull boxes.
+Every page rendered for contact-sheet layout review; new backmatter reviewed in
+larger sheets. Front matter and the revised final midterm page inspected separately
+at readable scale. No text lies outside page boundaries. All eight external vector
+figure PDFs are present; other chapter figures are embedded TikZ/pgfplots.
+Archive includes one authoritative cumulative TeX file and all its figure assets.
+The backmatter module is also included for convenience; it is already embedded in
+the cumulative file. Reproduction scripts and numerical output are included.
