@@ -1,0 +1,838 @@
+\documentclass[11pt,a4paper,oneside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,geometry,microtype,needspace,fancyhdr}
+\geometry{left=26mm,right=26mm,top=25mm,bottom=23mm,headheight=14pt}
+\definecolor{ink}{HTML}{172D38}\definecolor{accent}{HTML}{175853}
+\definecolor{meta}{HTML}{4C6066}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksnumbered=false,
+pdftitle={Introduction to Smooth Manifolds: Solutions, Part IV},pdfauthor={Independent study companion to John M. Lee}]{hyperref}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\N}{\mathbb N}
+\newcommand{\RP}{\mathbb{RP}}\newcommand{\CP}{\mathbb{CP}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{meta}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{meta}GTM 218\enspace /\enspace Part IV}
+\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus .6pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\unit}[2]{\clearpage\phantomsection\label{unit:#1}\addcontentsline{toc}{section}{#2}%
+\markboth{#2}{}{\sffamily\Large\bfseries\color{ink}#2\par}\medskip}
+\newcommand{\collection}[1]{\Needspace{9\baselineskip}\phantomsection\addcontentsline{toc}{subsection}{#1}%
+{\sffamily\large\bfseries\color{accent}#1\par}}
+\newcommand{\entry}[4]{\Needspace{6\baselineskip}\medskip\phantomsection\label{item:#2}%
+\addcontentsline{toc}{subsubsection}{#1 #2. #3}%
+{\small\sffamily\bfseries\color{accent}#1 #2}\hfill{\footnotesize\color{meta}Lee, p.~#4}\par\nopagebreak
+{\large\bfseries\color{ink}#3\par}\nopagebreak}
+\newcommand{\exercise}[3]{\entry{Exercise}{#1}{#2}{#3}}
+\newcommand{\problem}[3]{\entry{Problem}{#1}{#2}{#3}}
+
+
+\begin{document}
+\thispagestyle{empty}\pdfbookmark[0]{Coverage and contents}{cover}
+{\small\sffamily\color{accent}GRADUATE TEXTS IN MATHEMATICS\enspace 218\par}
+\vspace{7mm}
+{\Huge\bfseries\color{ink}Introduction to Smooth Manifolds\par}
+\vspace{1mm}{\Large Exercises and Problems\par}
+\medskip
+{\large Part IV\enspace\textcolor{meta}{/}\enspace Chapters 10--12 and Appendix B (continued)\par}
+\vspace{3mm}
+An independent solution companion to John M. Lee's second edition (Springer, 2013).
+The numbers and printed page references identify each item in the supplied edition.
+The PDF bookmarks lead to the individual solutions.
+
+\bigskip
+{\sffamily\large\bfseries\color{ink}Contents\par}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule & Exercises & Problems & Starts on\\\midrule
+\hyperref[unit:10]{10\quad Vector Bundles}&9&19&\pageref*{unit:10}\\
+\hyperref[unit:11]{11\quad The Cotangent Bundle}&14&18&\pageref*{unit:11}\\
+\hyperref[unit:12]{12\quad Tensors}&13&12&\pageref*{unit:12}\\
+\hyperref[unit:B]{B\quad Review of Linear Algebra (continued)}&16&0&\pageref*{unit:B}\\\midrule
+Total&52&49&\\\bottomrule
+\end{tabular*}
+
+\medskip
+This part contains all 101 numbered items in the indicated ranges. The appendix continues Part II and covers Exercises B.27 through B.56, whose labels share the numbering of the intervening results.
+
+\bigskip
+{\sffamily\large\bfseries\color{ink}Notes on the statements\par}
+\hyperref[item:10-18]{Problem 10-18} proves the normal-frame criterion for an arbitrary embedded submanifold. \hyperref[item:10-19]{Problem 10-19} treats compactness even when the base is non-Hausdorff and records what happens for an empty base.
+
+\hyperref[item:11-13]{Problem 11-13} explains the positive-dimension hypothesis for curve length. \hyperref[item:11-18]{Problem 11-18} exhibits the zero natural transformation and proves the corrected assertions about natural isomorphisms. It also specifies the category in which the Lie bracket defines a natural transformation.
+
+\hyperref[item:12.26]{Exercise 12.26(e)} uses composable pullbacks and identifies the domain of each tensor.
+
+\medskip
+\href{https://sites.math.washington.edu/~lee/Books/ISM/errata.pdf}{John M. Lee, Corrections to the second edition.}
+
+
+\unit{10}{Chapter 10. Vector Bundles}
+
+\collection{In-text exercises}
+
+\exercise{10.1}{The differential of a bundle projection}{250}
+In a smooth local trivialization over \(U\), the projection \(\pi\) is the first projection \((p,v)\mapsto p\). Thus it is smooth, and its differential sends \((\xi,w)\in T_pU\oplus\R^k\) to \(\xi\). Each \(\xi\) has the lift \((\xi,0)\), so the differential is surjective everywhere, including over the boundary in product coordinates. Each fiber contains its zero vector, giving surjectivity of \(\pi\).
+
+\exercise{10.9}{Regularity of the zero section}{256}
+Denote the zero section by \(z\). Every local trivialization \(\Phi\) over \(U\) is linear on the fibers, so \(\Phi(z(p))=(p,0)\). Hence \(z|_U\) is the continuous map \(p\mapsto(p,0)\) followed by the homeomorphism \(\Phi^{-1}\). These domains cover the base, proving continuity. In a smooth bundle use smooth trivializations and the same expression to obtain smoothness.
+
+\exercise{10.11}{The module of bundle sections}{257}
+\textbf{(a)} In a smooth trivialization write \(\Phi(\sigma(p))=(p,a(p))\) and \(\Phi(\tau(p))=(p,b(p))\). Both coefficient maps are smooth. By fiberwise linearity, the coefficient map of \(f\sigma+g\tau\) is \(fa+gb\), a smooth map to \(\R^k\). The prescribed combination is a section since its value at \(p\) belongs to \(E_p\), and the local calculation proves it is smooth.
+
+\textbf{(b)} Pointwise addition makes \(\Gamma(E)\) an abelian group, with the smooth zero section as identity and \(-\sigma\) as inverse. Part (a) shows multiplication by \(C^\infty(M)\) is defined on this group. Evaluating at each \(p\) reduces both distributive laws, \((fg)\sigma=f(g\sigma)\), and \(1\sigma=\sigma\) to scalar identities in the vector space \(E_p\). This proves the module axioms.
+
+\exercise{10.13}{Extending sections with prescribed support}{257}
+Fix an open neighborhood \(U\) of the closed set \(A\). For each \(a\in A\) choose an open \(U_a\subset U\) and a smooth local section \(s_a\) on \(U_a\) agreeing with the given section \(s\) on \(A\cap U_a\). Add \(M\setminus A\) to the cover and assign it the zero section. Choose a smooth locally finite partition of unity subordinate to this cover. Multiply each assigned local section by its partition function, and extend this product by zero to the rest of \(M\). Each product extends smoothly because the support of the corresponding function lies in its assigned open set. The locally finite sum \(\widetilde s\) is a smooth global section, by Exercise~10.11. On \(A\), summands of positive weight all have the prescribed value before multiplication, and their weights add to one. The union of the supports of the partition functions assigned to sets \(U_a\) is closed by local finiteness and contained in \(U\). Since \(\widetilde s\) vanishes off this union, \(\operatorname{supp}\widetilde s\subset U\), proving Lemma~10.12.
+
+\exercise{10.14}{A global section through a prescribed vector}{257}
+Given \(e\in E_p\), write \(\Phi(e)=(p,v)\) in a smooth trivialization. The smooth local section \(q\mapsto\Phi^{-1}(q,v)\) realizes the prescribed value at \(p\). The singleton \(\{p\}\) is closed. Apply Lemma~10.12 to the section on this singleton, using the displayed local extension, to obtain a smooth global section whose image contains \(e\).
+
+\exercise{10.16}{Completing a family to a local frame}{258}
+\textbf{(a)} Trivialize near \(p\) inside the common domain of the independent smooth sections \(s_1,\ldots,s_m\). Complete their coefficient vectors at \(p\) to a basis of \(\R^k\) by adjoining vectors \(w_{m+1},\ldots,w_k\). Use the latter as constant coefficient vectors for new smooth local sections. The determinant of the combined \(k\) columns is smooth and nonzero at \(p\). On its nonvanishing neighborhood the combined sections form a frame.
+
+\textbf{(b)} Trivialize at \(p\), take the coefficient vectors of the prescribed independent elements of \(E_p\), and complete these to a basis of \(\R^k\). Use all \(k\) basis vectors as constant columns on that trivialization. The associated sections give a smooth frame and take the requested values at \(p\).
+
+\textbf{(c)} Extend the \(k\) given sections on the closed set \(A\) to global smooth sections by Lemma~10.12. Their locus of independence is open by the local determinant test in (a). It contains \(A\), and on it the extended sections form a smooth frame agreeing with the prescribed sections on \(A\).
+
+\exercise{10.23}{Continuity in local frames}{260}
+Over a frame domain, choose a topological trivialization near any one point. In that trivialization put the coordinate vectors of the continuous frame sections in the columns of a matrix \(C(p)\). Its entries are continuous and \(C(p)\in\mathrm{GL}(k,\R)\). If the rough section has trivialization coordinate \(v(p)\) and frame components \(a(p)\), then \(v(p)=C(p)a(p)\). Inversion is continuous on \(\mathrm{GL}(k,\R)\), so \(a=C^{-1}v\) is continuous whenever \(v\) is. Conversely continuous components give continuous \(v=Ca\). Continuity of the section is locally equivalent to continuity of \(v\), since its other coordinate is \(p\) itself. Every point has a local frame from a trivialization, so testing the components in each local frame proves the claim.
+
+\exercise{10.27}{A product bundle and a global trivialization}{262}
+A smooth global trivialization \(\Phi:E\to M\times\R^k\) is a diffeomorphism covering \(\mathrm{id}_M\) that is a linear isomorphism on each fiber. Its smooth inverse also covers \(\mathrm{id}_M\) and is fiberwise linear, so \(\Phi\) is a smooth bundle isomorphism over \(M\). Conversely, a smooth bundle isomorphism over \(M\) from \(E\) onto the product has exactly these properties and therefore serves as a smooth global trivialization.
+
+\exercise{10.31}{The inclusion of a smooth subbundle}{265}
+Since \(D\) is an embedded smooth submanifold of \(E\), its inclusion \(i\) is smooth. The projection of \(D\) is the restriction of the projection of \(E\), so \(\pi_E\circ i=\pi_D\). On each fiber \(i_p:D_p\to E_p\) includes a linear subspace with its inherited vector space operations, hence is linear. These are the required conditions for a smooth bundle homomorphism over \(M\).
+
+
+\clearpage\collection{End-of-chapter problems}
+
+\problem{10-1}{The smooth structure and nontriviality of the M\"obius line bundle}{268}
+\textbf{(a)} Write \(T_n(x,y)=(x+n,(-1)^ny)\), \(q(x,y)=[x,y]\), and \(c(x)=e^{2\pi ix}\). The map \(q\) is open because \(q^{-1}(q(O))=\bigcup_{n\in\Z}T_n(O)\) is open for each open \(O\subset\R^2\). If \(I\) is an open interval of length less than one, \(q\) maps \(I\times\R\) homeomorphically onto its open image \(W_I\), and
+\[
+ q^{-1}(W_I)=\coprod_{n\in\Z}(I+n)\times\R.
+\]
+These strips map homeomorphically to \(W_I\). The inverse charts \((q|_{I\times\R})^{-1}\) furnish Euclidean coordinates on \(E\). On overlaps their transitions are locally some \(T_n\), hence smooth. The quotient is second countable because the images under \(q\) of a countable base form a base. It is Hausdorff: the map \([x,y]\mapsto c(x)\) is continuous by the quotient property and separates points with distinct base values by disjoint neighborhoods. Points over the same base value both lie in a common Hausdorff open strip chart and so also have disjoint neighborhoods. Thus these charts define a smooth manifold structure and make \(q\) a smooth covering. For any other such structure, \(q\) must be a local diffeomorphism. The restrictions to the strips are then bijective local diffeomorphisms, hence diffeomorphisms. Their inverse charts therefore determine that same smooth structure.
+
+\textbf{(b)} Over an arc \(U=c(I)\) choose the inverse branch \(s:U\to I\). Every vector over \(z\in U\) has a unique representative \([s(z),y]\). The map \([s(z),y]\mapsto(z,y)\) is a diffeomorphism \(\pi^{-1}(U)\to U\times\R\) by the strip charts, and it intertwines the projections. On an overlap two branches differ by a locally constant integer \(n\). The corresponding fiber coordinates differ by multiplication by \((-1)^n\), so the vector space structure transported from \(\R\) to each fiber is independent of the branch. These trivializations give \(\pi\) the structure of a smooth line bundle.
+
+\textbf{(c)} A global trivialization would pull the constant section of fiber coordinate 1 back to a continuous nowhere-zero section \(s_0\). Write \(s_0(c(x))=[x,a(x)]\) for the unique \(a(x)\in\R\). The strip trivializations show that \(a\) is continuous; the quotient relation gives \(a(x+1)=-a(x)\). Either \(a(0)=0\) or \(a(0)\) and \(a(1)\) have opposite signs. The intermediate value theorem forces a zero in both cases. This excludes even a continuous global trivialization.
+
+\problem{10-2}{Deformation retraction onto the zero section}{269}
+Let \(z\) be the continuous zero section. Then \(\pi z=\mathrm{id}_M\). Define \(H(e,t)=(1-t)e\), using scalar multiplication in \(E_{\pi(e)}\). In every trivialization this sends \(((p,v),t)\) to \((p,(1-t)v)\), so \(H\) is continuous. It begins at \(\mathrm{id}_E\), ends at \(z\pi\), and fixes every zero vector throughout. Hence \(z(M)\) is a strong deformation retract of \(E\) and \(z\) is a homotopy inverse for \(\pi\).
+
+\problem{10-3}{The tangent functor}{269}
+The tangent bundle \(TM\) is a smooth vector bundle by Proposition~10.4. A smooth map \(F:M\to N\) gives the total differential \(dF:TM\to TN\). It covers \(F\) and acts linearly on fibers by the definition of \(dF_p\). In induced tangent coordinates it sends \((x,v)\) to \((\widehat F(x),D\widehat F(x)v)\), a smooth map (using local smooth extensions when there is boundary). Thus \(dF\) is a morphism of smooth vector bundles. On each fiber \(d(\mathrm{id}_M)_p=\mathrm{id}_{T_pM}\), and the chain rule gives \(d(G\circ F)_p=dG_{F(p)}\circ dF_p\). Together these say that the assignment preserves identities and composition in the given order, as required for a covariant functor.
+
+\problem{10-4}{Smoothness of a matrix transition function}{269}
+On the overlap \(U\cap V\), write \(\Phi\circ\Psi^{-1}(p,v)=(p,A(p)v)\). Fiberwise linearity and invertibility give \(A(p)\in\mathrm{GL}(k,\R)\). For the \(j\)th standard basis vector \(e_j\), the map \(p\mapsto A(p)e_j\) is the composite of the smooth map \(p\mapsto(p,e_j)\), the smooth transition \(\Phi\circ\Psi^{-1}\), and the second projection. Each column and hence every entry of \(A\) is smooth. Since \(\mathrm{GL}(k,\R)\) is open in the matrix space, \(A\) is smooth into the required target.
+
+\problem{10-5}{The transition function identity}{269}
+For \(p\in U_\alpha\cap U_\beta\cap U_\gamma\), write \(L_{\alpha,p}:E_p\to\R^k\) for the fiber-coordinate isomorphism of \(\Phi_\alpha\). The convention of (10.3) gives \(\tau_{\alpha\beta}(p)=L_{\alpha,p}L_{\beta,p}^{-1}\). Consequently
+\[
+ \tau_{\alpha\beta}(p)\tau_{\beta\gamma}(p)
+ =L_{\alpha,p}L_{\beta,p}^{-1}L_{\beta,p}L_{\gamma,p}^{-1}
+ =L_{\alpha,p}L_{\gamma,p}^{-1}
+ =\tau_{\alpha\gamma}(p).
+\]
+
+
+\problem{10-6}{Building a bundle from its transition functions}{269}
+The cocycle identity and invertibility give \(\rho_{\alpha\alpha}=I\) and \(\rho_{\beta\alpha}=\rho_{\alpha\beta}^{-1}\) wherever these are defined. In the disjoint union of the \(U_\alpha\times\R^k\), identify \((p,v)_\beta\) with \((p,\rho_{\alpha\beta}(p)v)_\alpha\) on each overlap. The two identities just obtained give reflexivity and symmetry, and the cocycle identity gives transitivity. On the resulting set \(E\), define \(\pi[(p,v)_\alpha]=p\). For \(p\in U_\alpha\), every class over \(p\) has exactly one representative with index \(\alpha\). Thus the map \(\Phi_\alpha\) taking that representative to \((p,v)\) is a bijection \(\pi^{-1}(U_\alpha)\to U_\alpha\times\R^k\). Transporting the vector space operations to each fiber is independent of \(\alpha\), since the changes are linear. By construction
+\[
+ \Phi_\alpha\Phi_\beta^{-1}(p,v)=(p,\rho_{\alpha\beta}(p)v).
+\]
+These changes are smooth, with smooth inverses, including on boundary charts. The vector bundle chart lemma (Lemma~10.6) supplies the required topology and smooth structure.
+
+\problem{10-7}{The stereographic transition on the tangent bundle}{269}
+Write \(u=\varphi_N(p)\) for the coordinates from the north pole and \(w=\varphi_S(p)\) for those from the south pole. Problem~1-7 gives \(w=I(u)=u/|u|^2\) away from both poles. A tangent vector with north coordinate column \(b\) therefore has south coordinate column
+\[
+ \rho_{SN}(p)b=DI(u)b=\frac{b}{|u|^2}
+       -\frac{2u(u^{T}b)}{|u|^4}.
+\]
+In particular, with \(u=(u_1,u_2)\), the matrix is
+\[
+ \rho_{SN}(p)=
+ \frac{1}{(u_1^2+u_2^2)^2}
+ \begin{pmatrix}u_2^2-u_1^2&-2u_1u_2\\-2u_1u_2&u_1^2-u_2^2\end{pmatrix}.
+\]
+Since inversion \(I\) is its own inverse, the reverse transition is the same formula evaluated at \(w\), and \(DI(w)DI(u)=I_2\).
+
+\problem{10-8}{Applying a smooth functor to the fibers}{269}
+Use local trivializations of the original rank-\(k\) bundle and denote their fiber maps by \(a_{\alpha,p}:E_p\to\R^k\). Put \(W=F(\R^k)\) and take the disjoint union of the vector spaces \(F(E_p)\) over \(p\in M\). Since a functor preserves inverses, the maps
+\[
+ v\in F(E_p)\longmapsto (p,F(a_{\alpha,p})v)\in U_\alpha\times W
+\]
+are bijections over each patch and linear isomorphisms on the fibers. Their changes have linear part
+\(F(a_{\alpha,p})F(a_{\beta,p})^{-1}=F(\rho_{\alpha\beta}(p))\).
+The composite of \(p\mapsto\rho_{\alpha\beta}(p)\) with the stipulated smooth map \(\mathrm{GL}(\R^k)\to\mathrm{GL}(W)\) is smooth. Choosing a basis of \(W\), the bundle chart lemma now gives a smooth bundle of rank \(\dim W\). Any additional smooth trivialization of \(E\) produces compatible charts by the same calculation.
+
+\problem{10-9}{Extending sections from a submanifold}{270}
+Around each point of \(S\) choose an ambient slice or half-slice chart which also trivializes \(E\). There the components of the prescribed section are smooth functions on the slice. In a half-slice each extends locally across its boundary by the definition of smoothness. Extending these functions constantly in the remaining normal coordinates gives smooth local ambient sections, after shrinking about the chosen point. A smooth partition of unity on the union of these neighborhoods combines them into a section agreeing with the given one on \(S\). If \(S\) is properly embedded, it is closed. Adjoin \(M\setminus S\) with the zero section to the cover before taking the partition of unity. The same argument produces a global extension.
+
+Conversely, suppose the rank is positive and \(S\) is not closed. In one ambient chart with a trivialization about \(q\in\overline S\setminus S\), choose distinct \(p_j\in S\) tending to \(q\). Pass to a subsequence whose distances to \(q\) in the chart decrease by a factor of at least four. Choose disjoint coordinate balls around the \(p_j\) with radii less than one quarter of those distances and closures in the chart. These balls accumulate only at \(q\) (choose them all inside a fixed compact coordinate neighborhood). Choose smooth bumps \(\chi_j\) supported in the balls and equal to one at \(p_j\). In the chosen trivialization let \(e_1\) be the first constant frame vector. The sum \(\sum_j j\chi_j e_1\), restricted to \(S\) and extended by zero off the chart, defines a smooth section on \(S\), since the supports are locally finite there. Its first coefficient equals \(j\) at \(p_j\), so a continuous extension to \(q\) is impossible. Hence the global extension property implies closedness, equivalent to proper embeddedness for an embedded submanifold.
+
+\problem{10-10}{Making the zero set of a section transverse}{270}
+Write \(m=\dim M\) and let \(Z\subset E\) denote the zero section, an embedded submanifold of codimension \(k\). Compactness gives finitely many global smooth sections \(s_1,\ldots,s_N\) spanning each fiber: multiply local frame vectors by cutoffs equal to one on smaller open sets that still cover \(M\), then extend by zero. Consider
+\[
+ H:M\times\R^N\longrightarrow E,\qquad H(p,a)=\sum_j a_js_j(p).
+\]
+At \((p,a)\), differentiation in the parameter variables spans the whole vertical tangent space, as seen in any trivialization. Also \(\pi H(p,a)=p\), so the remaining derivatives project onto \(T_pM\). Thus \(H\) is a submersion, in particular transverse to \(Z\). Parametric transversality gives a parameter \(a\) such that the section \(s=H(\cdot,a)\) is transverse to \(Z\). At a zero, transversality requires a surjection from \(T_pM\) onto a \(k\)-dimensional normal space. If \(k>m\) there are consequently no zeros. Otherwise the transverse preimage theorem gives a smooth codimension-\(k\) zero set, possibly empty. It is closed (locally it is the common zero set of the component functions), hence compact. Taking \(E=TM\), the zero set is compact and discrete, so it consists of finitely many points.
+
+\problem{10-11}{The inverse of a bijective bundle homomorphism}{270}
+Let \(A:E\to E'\) cover the identity on \(M\). Bijectivity makes every fiber restriction a linear bijection: a preimage of a vector over \(p\) necessarily lies over \(p\). In common local trivializations \(A(p,v)=(p,B(p)v)\), where evaluating on the constant basis vectors shows that every column of \(B\) is smooth. The matrices are invertible, and matrix inversion is smooth, so \(A^{-1}(p,w)=(p,B(p)^{-1}w)\) is smooth locally and hence globally. Its restrictions are linear, proving Proposition~10.26.
+
+\problem{10-12}{Changing the local trivializations}{270}
+Let \(A:E\to\widetilde E\) be a smooth isomorphism over \(M\). Its formula in the two trivializations over \(U_\alpha\) is \((p,v)\mapsto(p,g_\alpha(p)v)\). The columns show that \(g_\alpha\) is a smooth map into \(\mathrm{GL}(k,\R)\). Converting from \(\beta\)- to \(\alpha\)-coordinates before or after applying \(A\) gives
+\[
+ g_\alpha\rho_{\alpha\beta}
+     =\widetilde\rho_{\alpha\beta}g_\beta ,
+\]
+which is the requested identity. Conversely, given such \(g_\alpha\), use the same formula on each patch. The displayed equation proves agreement on all overlaps. The resulting smooth bundle map is a linear isomorphism on every fiber, so its inverse is smooth by Problem~10-11.
+
+\problem{10-13}{Two arc trivializations of the M\"obius bundle}{270}
+Use the quotient model \((t,v)\sim(t+n,(-1)^nv)\) over \(z=e^{2\pi it}\). On \(U=S^1\setminus\{1\}\) choose the lift \(t_U\in(0,1)\); on \(V=S^1\setminus\{-1\}\) choose \(t_V\in(-1/2,1/2)\). In either patch every point over \(z\) is uniquely \([t_U(z),v_U]\) or \([t_V(z),v_V]\), giving a smooth fiber coordinate by the quotient covering charts. On the upper semicircle the two lifts coincide and \(v_U=v_V\); on the lower semicircle \(t_U=t_V+1\), hence \(v_U=-v_V\). These are the given transition functions. Identifying equal fiber coordinates patchwise is therefore a well-defined smooth isomorphism over \(S^1\).
+
+\problem{10-14}{The tangent bundle as a restricted subbundle}{270}
+Write \(i:S\hookrightarrow M\) for the immersed inclusion, and use the intrinsic manifold topology on \(S\) and the restricted bundle over that base. In charts of \(S\) and \(M\) the map
+\[
+ TS\longrightarrow TM|_S,\qquad (p,v)\longmapsto(p,di_pv)
+\]
+is fiberwise multiplication by the derivative matrix of the coordinate expression of \(i\), which is smooth and has rank \(\dim S\) at every point. The images of an intrinsic local coordinate frame are therefore smooth, pointwise independent sections of \(TM|_S\), spanning exactly the indicated tangent subspaces. The local frame criterion makes their union a smooth subbundle. The same frames identify it smoothly with \(TS\). In boundary charts one computes the derivatives by smooth local extensions, so the argument covers boundary points of either manifold.
+
+\problem{10-15}{The tautological bundle on the Grassmannian}{270}
+Fix a splitting \(V=P\oplus Q\) with \(\dim P=k\). The subspaces on which projection to \(P\) is invertible form a Grassmann chart. Each is the graph of a unique \(A:P\to Q\), and the entries of \(A\) are smooth coordinates. For a basis \(e_1,\ldots,e_k\) of \(P\), the vectors \(e_j+Ae_j\) give smooth local sections of the product bundle. They form a basis of the graph of \(A\). Since such charts cover the Grassmannian, the local frame criterion makes the union of these fibers a smooth rank-\(k\) subbundle. For \(k=0\) the construction gives the zero bundle.
+
+\problem{10-16}{The tautological line on the real projective line}{271}
+Identify \(S^1\) with \(G_1(\R^2)\) by the map
+\[
+ e^{2\pi it}\longmapsto\ell_t=\R u_t,\qquad
+ u_t=(\cos\pi t,\sin\pi t).
+\]
+It is a diffeomorphism: an unoriented line is determined by its angle modulo \(\pi\), and on a Grassmann chart a smooth local inverse angle is obtained from the arctangent of its slope (or the slope relative to the other axis). From the quotient description of the M\"obius bundle define \([t,v]\mapsto(\ell_t,vu_t)\). Since \(u_{t+n}=(-1)^nu_t\), this is well defined and linear bijective on each fiber. On every arc permitting a smooth lift \(t\), its inverse takes \((\ell_t,w)\) to \([t,\langle w,u_t\rangle]\). These formulas give smooth local expressions in both directions, hence the claimed bundle isomorphism over the stated base identification.
+
+\problem{10-17}{Tangent and normal summands}{271}
+The restricted bundle is \(M\times\R^n\) over the intrinsic manifold \(M\). By immersion, the tangent planes form a smooth subbundle, and the Euclidean normal spaces are their fiberwise orthogonal complements. For an explicit smooth splitting, let \(C(p)\) be the \(n\times\dim M\) matrix whose columns are the ambient images of any local tangent frame. The orthogonal projection onto the tangent plane is
+\[
+ P_p=C(p)(C(p)^TC(p))^{-1}C(p)^T .
+\]
+Its coefficients are smooth because the Gram matrix is invertible. These local projections agree intrinsically on overlaps. The complementary projection \(I-P_p\) has constant rank, so its image is the smooth normal subbundle (independent local columns give a frame). Fiberwise addition from \(TM\oplus NM\) to the restricted bundle has smooth inverse \((p,w)\mapsto(p,P_pw,(I-P_p)w)\), using \(di_p\) to identify tangent vectors with their images.
+
+\problem{10-18}{A defining function and a normal framing}{271}
+We prove the result for any embedded \(S\), as in Lee's errata. Suppose \(S=\Phi^{-1}(c)\) in an open neighborhood \(U\subset\R^n\) for a regular value of \(\Phi:U\to\R^k\). The gradients of its component functions restrict to \(k\) smooth independent normal fields: their differentials annihilate \(T_pS=\ker d\Phi_p\) and are independent by regularity. They form a global normal frame.
+
+Conversely take a global normal frame \(n_1,\ldots,n_k\). By the tubular neighborhood theorem there is an open neighborhood of the zero section in \(NS\) on which \((p,v)\mapsto p+v\) is a diffeomorphism onto an open neighborhood \(U\) of \(S\). Invert it, write \(v=\sum_j a_j n_j(p)\), and put \(\Phi(p+v)=(a_1,\ldots,a_k)\). The coefficients depend smoothly on \((p,v)\) by the global frame. The zero fiber is exactly \(S\); at \(p\in S\), the derivative along \(p+tn_j(p)\) gives the \(j\)th standard basis vector. Thus zero is a regular value. The variable-radius tubular neighborhood used here exists even when \(S\) is not closed in \(\R^n\).
+
+\problem{10-19}{Projection and compactness for fiber bundles}{271}
+\textbf{(a)} Over a trivializing open set \(U\), the projection is identified with \(U\times F\to U\), which is open by the product topology. These patches prove openness globally. A continuous open surjection is a quotient map.
+
+\textbf{(b)} In smooth trivializations its differential is projection onto the base tangent factor and is surjective. Thus \(\pi\) is a smooth submersion.
+
+\textbf{(c)} Assume the base is nonempty. If \(\pi\) is proper, the inverse image of a singleton is compact and is homeomorphic to \(F\). Conversely assume \(F\) is compact. For compact \(K\subset M\), take an open cover of \(\pi^{-1}(K)\), represented by ambient open sets. At \(p\in K\), finitely many members cover the compact fiber. In a trivialization about \(p\), their union contains \(U_p\times F\) for some open neighborhood \(U_p\) of \(p\): cover \(\{p\}\times F\) by open rectangles in that union, extract finitely many whose second factors cover \(F\), and intersect their first factors. Finitely many of these neighborhoods cover \(K\), so the original cover has a finite subcover. This proves properness.
+
+\textbf{(d)} If \(M,F\) are compact, (c) gives compactness of \(E=\pi^{-1}(M)\). Conversely, compact \(E\) has compact image \(M\). For a nonempty base choose a finite open trivializing cover of \(M\) and discard redundant members. If \(U_1\) is a remaining member, the complement \(C\) of the union of the others is nonempty, closed, and lies in \(U_1\). Thus \(\pi^{-1}(C)\) is closed in compact \(E\), hence compact. Trivialization identifies it with \(C\times F\); projection onto \(F\) proves compactness of the fiber, even without a Hausdorff assumption on \(M\).
+
+With an empty base the total space is empty and the local bundle conditions impose no condition on the chosen model fiber. Then \(\pi\) is proper and \(E\) compact even for \(F=\R\); the implications forcing compactness of \(F\) in (c) and (d) require a nonempty base.
+
+
+\unit{11}{Chapter 11. The Cotangent Bundle}
+
+\collection{In-text exercises}
+
+\exercise{11.2}{The dual basis}{273}
+Let \(E_1,\ldots,E_n\) be a basis of \(V\). Define \(\varepsilon^i(\sum_j v^jE_j)=v^i\). Uniqueness of coordinates makes this well-defined, and addition and scalar multiplication of coordinates give linearity. In particular \(\varepsilon^i(E_j)=\delta^i_j\). These values uniquely specify each functional because a linear map is determined on a basis. If \(\sum_i a_i\varepsilon^i=0\), evaluation on \(E_j\) gives \(a_j=0\). Conversely every \(\omega\in V^*\) agrees with \(\sum_i\omega(E_i)\varepsilon^i\) on the basis, hence on \(V\). Thus the displayed covectors form a basis of \(V^*\), which has dimension \(n\).
+
+\exercise{11.3}{Linearity of the dual map}{273}
+For \(A:V\to W\) linear and \(\omega\in W^*\), the functional \(A^*\omega=\omega\circ A\) is linear as a composition of linear maps. For \(\omega,\eta\in W^*\), scalars \(s,t\), and \(v\in V\),
+\[
+ [A^*(s\omega+t\eta)](v)
+ =s\omega(Av)+t\eta(Av)=[sA^*\omega+tA^*\eta](v).
+\]
+Equality on every \(v\) proves that \(A^*:W^*\to V^*\) is linear.
+
+\exercise{11.5}{Composition and identity under duality}{274}
+For composable linear maps \(U\xrightarrow{B}V\xrightarrow{A}W\), any \(\omega\in W^*\), and \(u\in U\),
+\[
+ ((A\circ B)^*\omega)(u)=\omega(A(Bu))=(B^*(A^*\omega))(u).
+\]
+This proves \((A\circ B)^*=B^*\circ A^*\). For any vector space \(V\) and \(\lambda\in V^*\), \((\mathrm{id}_V)^*\lambda=\lambda\circ\mathrm{id}_V=\lambda\). Thus the dual of the identity is the identity on \(V^*\).
+
+\exercise{11.7}{Evaluation in the double dual}{274}
+Write \(J(v)(\omega)=\omega(v)\).
+\textbf{(a)} With \(v\) fixed, \(J(v)(s\omega+t\eta)=s\omega(v)+t\eta(v)\), so \(J(v)\) belongs to \(V^{**}\).
+\textbf{(b)} With \(\omega\) fixed, linearity of \(\omega\) gives
+\(J(sv+tw)(\omega)=sJ(v)(\omega)+tJ(w)(\omega)\). This proves linearity of \(J:V\to V^{**}\).
+
+\exercise{11.10}{The smooth structure on the dual bundle}{277}
+In a trivialization of a rank-\(k\) bundle \(E\) over \(U_\alpha\), write a vector in \(E_p\) as a column \(v_\alpha\in\R^k\). Assign to \(\lambda\in E_p^*\) the column \(\lambda_\alpha\) characterized by \(\lambda(v)=\lambda_\alpha^T v_\alpha\) for every \(v\). This gives a fiberwise linear bijection over \(U_\alpha\) to \(U_\alpha\times\R^k\). If \(v_\beta=g_{\beta\alpha}(p)v_\alpha\) on an overlap, preservation of this pairing gives
+\[
+ \lambda_\beta=\bigl(g_{\beta\alpha}(p)^{-1}\bigr)^T\lambda_\alpha .
+\]
+The new transition matrices are smooth because inversion and transpose are smooth on \(\mathrm{GL}(k,\R)\). The vector bundle chart lemma equips \(\coprod_p E_p^*\) with the claimed smooth rank-\(k\) bundle structure, with projection \(\lambda\in E_p^*\mapsto p\). The same overlap calculation with any other trivialization gives compatibility with this atlas.
+
+\exercise{11.12}{Tests for smoothness of a covector field}{278}
+In natural bundle coordinates a section has the expression \(x\mapsto (x,\omega_1(x),\ldots,\omega_n(x))\). Smoothness gives smooth components in every chart, hence in one chart near each point. Conversely the latter local condition proves that the section is smooth. This gives (a), (b), and (c).
+
+In those charts \(\omega(X)=\sum_i\omega_i X^i\), which gives (c)\(\Rightarrow\)(d). For (d)\(\Rightarrow\)(e), take \(p\in U\) and a smooth field \(X\) on \(U\). Choose a smooth bump function supported in \(U\) and equal to \(1\) near \(p\). Multiplying \(X\) by this function and extending by zero gives a smooth global field \(\widetilde X\). Now \(\omega(X)=\omega(\widetilde X)\) near \(p\), hence is smooth there. Finally (e) applied on a chart domain to \(X=\partial/\partial x^i\) gives smoothness of each \(\omega_i\), proving (b). All charts and bump functions here can be taken on manifolds with boundary.
+
+\exercise{11.16}{Components in a smooth coframe}{279}
+Let \((\varepsilon^1,\ldots,\varepsilon^n)\) be the coframe on \(U\), and \(E_i\) its dual vector fields. In each coordinate chart the matrix of the coframe is a smooth invertible matrix. Solving \(\varepsilon^j(E_i)=\delta^j_i\) uses its smooth inverse, so the \(E_i\) are smooth. Write \(\omega=\sum_i a_i\varepsilon^i\). If \(\omega\) is smooth, each \(a_i=\omega(E_i)\) is smooth by Exercise~11.12. Conversely, if the \(a_i\) are smooth, this expression writes \(\omega\) as a finite sum of smooth covector fields.
+
+\exercise{11.17}{A gradient in polar coordinates}{280}
+On a polar coordinate neighborhood, the coordinate change applied to \(\partial_x\) gives
+\(\partial_x=\cos\theta\,\partial_r-(\sin\theta/r)\partial_\theta\). Since \(x=r\cos\theta\),
+\[
+ X=2r\cos^2\theta\,\partial_r-2\sin\theta\cos\theta\,\partial_\theta .
+\]
+On the other hand \(f=r^2\cos^2\theta\), and its raw partial derivatives would give
+\[
+ f_r\partial_r+f_\theta\partial_\theta
+ =2r\cos^2\theta\,\partial_r-2r^2\sin\theta\cos\theta\,\partial_\theta .
+\]
+For example at \(r=2,\ \theta=\pi/4\), the angular coefficients are \(-1\) and \(-4\), respectively.
+
+\exercise{11.21}{Algebraic rules for the differential}{282}
+Fix \(p\in M\) and \(v\in T_pM\), so \(df_p(v)=v(f)\).
+\textbf{(a)} Linearity of \(v\) gives \(d(af+bg)=a\,df+b\,dg\) for constants \(a,b\).
+\textbf{(b)} The derivation identity \(v(fg)=f(p)v(g)+g(p)v(f)\) gives \(d(fg)=f\,dg+g\,df\).
+\textbf{(c)} On \(g\ne0\), apply the product rule to \(f=(f/g)g\) and solve for \(d(f/g)\), obtaining \((g\,df-f\,dg)/g^2\).
+\textbf{(d)} In local coordinates the one-variable chain rule gives \(\partial_i(h\circ f)=h'(f)\partial_i f\). Thus \(d(h\circ f)=(h'\circ f)\,df\), using smooth local extensions at endpoints when necessary.
+\textbf{(e)} Every coordinate partial derivative of a constant is zero, so its differential is zero.
+
+\exercise{11.24}{Critical points of a real function}{283}
+Identify \(T_{f(p)}\R\) with \(\R\) using the standard coordinate on the target. The tangent map of \(f\) then sends \(v\) to \(df_p(v)\). A linear map into a one-dimensional space is surjective exactly when it is nonzero. Thus \(p\) is a critical point exactly when the covector \(df_p\) vanishes.
+
+\exercise{11.30}{Restricting a differential to a submanifold}{287}
+For the inclusion \(\iota:S\to M\) and \(v\in T_pS\), the chain rule gives
+\[
+ [d(f|_S)]_p(v)=d(f\circ\iota)_p(v)
+ =df_{\iota(p)}(d\iota_pv)=(\iota^*df)_p(v).
+\]
+By Proposition~11.22 on \(S\), this vanishes for all \(p,v\) exactly when \(f|_S\) is constant on each connected component of \(S\). Here the components use the manifold topology of the immersed submanifold.
+
+\exercise{11.32}{Sign under decreasing reparametrization}{288}
+Let \(\varphi:[c,d]\to[a,b]\) be the decreasing diffeomorphism and write the covector field as \(\omega=f(t)\,dt\). Its pullback is \(f(\varphi(s))\varphi'(s)\,ds\). Substitution with \(\varphi(c)=b\), \(\varphi(d)=a\) gives
+\[
+ \int_{[c,d]}\varphi^*\omega
+ =\int_b^a f(t)\,dt=-\int_{[a,b]}\omega .
+\]
+
+\exercise{11.35}{Four rules for line integrals}{290}
+Choose a partition into smooth pieces for \(\gamma:[a,b]\to M\). On each piece the integral is the ordinary integral of \(t\mapsto\omega_{\gamma(t)}(\dot\gamma(t))\). Refining the partition preserves the sum by additivity of ordinary integrals.
+
+\textbf{(a)} Fiberwise linearity and linearity of integration give
+\(\int_\gamma(c_1\omega_1+c_2\omega_2)=c_1\int_\gamma\omega_1+c_2\int_\gamma\omega_2\).
+\textbf{(b)} On a constant curve \(\dot\gamma=0\), so the integral is zero.
+\textbf{(c)} Insert the splitting point \(c\) in the partition. Grouping the pieces on its two sides gives
+\(\int_\gamma\omega=\int_{\gamma|_{[a,c]}}\omega+\int_{\gamma|_{[c,b]}}\omega\).
+\textbf{(d)} For a smooth \(F:M\to N\) and covector field \(\eta\) on \(N\), the integrand of \(\int_\gamma F^*\eta\) on a smooth piece is
+\(\eta_{F(\gamma(t))}(dF_{\gamma(t)}\dot\gamma(t))=\eta_{F(\gamma(t))}((F\circ\gamma)'(t))\).
+Summation over the pieces gives \(\int_\gamma F^*\eta=\int_{F\circ\gamma}\eta\).
+
+\exercise{11.41}{Conservative fields and path independence}{292}
+Assume \(\omega\) integrates to zero on each closed piecewise smooth curve. Given two piecewise smooth paths \(\gamma_1,\gamma_2\) from \(p\) to \(q\), follow \(\gamma_1\) by the reverse of \(\gamma_2\). Additivity of integrals and the sign change on reversal show that the resulting loop has integral \(\int_{\gamma_1}\omega-\int_{\gamma_2}\omega\). Its vanishing gives path independence. Conversely, path independence equates the integral of a closed path based at \(p\) with that of the constant path at \(p\), which is zero.
+
+
+\clearpage\collection{End-of-chapter problems}
+
+\problem{11-1}{Naturality of evaluation in the double dual}{299}
+\textbf{(a)} Write \(J_V(v)(\lambda)=\lambda(v)\) for the evaluation map, and take \(\omega\in W^*\). Then
+\[
+ ((A^*)^*J_V(v))(\omega)
+ =J_V(v)(A^*\omega)=\omega(Av)=J_W(Av)(\omega).
+\]
+Equality for all \(\omega,v\) proves \((A^*)^*J_V=J_W A\).
+
+\textbf{(b)} The proposed square requires \(\beta_V=A^*\beta_W A\). Set \(V=W=\R\) and \(A=2\,\mathrm{id}_V\). Its dual doubles covectors, so the right side is \(4\beta_V\). This forces \(\beta_V=0\), contradicting invertibility.
+
+\problem{11-2}{The dimension of the algebraic dual}{299}
+\textbf{(a)} Choose a Hamel basis \((e_s)_{s\in S}\) of \(V\) and let \(e^s\in V^*\) extract the \(s\)-coordinate. The \(e^s\) are linearly independent by evaluation on the basis vectors. Extending \(e_s\mapsto e^s\) linearly therefore gives an injection \(V\to V^*\).
+
+\textbf{(b)} Put \(\kappa=|S|\), an infinite cardinal. We construct \(2^\kappa\) independent covectors. The set of pairs \((D,H)\), with \(D\subset S\) finite and \(H\subset D\), has cardinality \(\kappa\). Indeed the singletons give the lower bound. For each positive size \(n\), the pairs can be encoded by \(n\) elements of \(S\) and \(n\) binary choices, giving an upper bound \(\kappa^n2^n=\kappa\). A countable union still has cardinality \(\kappa\). Relabel a basis of \(V\) as \(b_{D,H}\) using these pairs.
+
+For every subset \(A\subset S\), prescribe a linear functional \(L_A\) on the basis by
+\[
+ L_A(b_{D,H})=
+ \begin{cases}1&\text{if }A\cap D=H,\\0&\text{otherwise}.\end{cases}
+\]
+Each prescription extends to \(V\) since vectors have finite basis expansions. For distinct \(A_1,\ldots,A_m\), select a point in each pairwise symmetric difference and collect the selected points into a finite set \(D\). The traces \(A_i\cap D\) are pairwise distinct. Evaluating \(\sum_i c_iL_{A_i}=0\) on \(b_{D,A_j\cap D}\) yields \(c_j=0\) for every \(j\). Thus the family is independent and \(\dim V^*\ge 2^\kappa>\kappa=\dim V\), the strict inequality being Cantor's theorem. An injection \(V^*\to V\) would carry this family to an independent family in \(V\), which is impossible.
+
+\textbf{(c)} By (a), \(V^*\) is infinite dimensional and itself admits a linear injection into \(V^{**}\). An isomorphism \(V^{**}\to V\) would compose with it to give precisely the injection excluded by (b).
+
+\problem{11-3}{The cotangent bundle from a covariant functor}{299}
+For an isomorphism \(A:V\to W\), \(F(A)=(A^{-1})^*:V^*\to W^*\) is an isomorphism. If \(B:W\to Z\) is another isomorphism, then
+\[
+ F(B\circ A)=(A^{-1}\circ B^{-1})^*
+ =(B^{-1})^*\circ(A^{-1})^*=F(B)\circ F(A).
+\]
+Also \(F(\mathrm{id}_V)=\mathrm{id}_{V^*}\). In bases of \(V,W\) and their dual bases, the induced mapping of isomorphism spaces is the matrix map \(P\mapsto(P^{-1})^T\), which is smooth on the open set of invertible matrices. This verifies smooth covariance.
+
+On each fiber of \(TM\) the construction gives \(F(T_pM)=(T_pM)^*\). If a tangent trivialization is given by \(\phi_p:T_pM\to\R^n\), its induced trivialization on \(F(TM)\) sends \(\omega\) to \((\phi_p^{-1})^*\omega\). Its values on the standard basis are precisely the components of \(\omega\) in the coframe dual to this tangent frame. Thus these trivializations agree with the cotangent trivializations after identifying \((\R^n)^*\) by its standard dual basis. The fiberwise identity is a smooth vector bundle isomorphism in both directions, and its definition is independent of the chosen frame.
+
+
+\problem{11-4}{Functions vanishing to second order}{299}
+\textbf{(a)} The first Taylor polynomial of a smooth function \(f\) in coordinates centered at \(p\) has constant term \(f(p)\) and linear part representing \(df_p\). Thus its vanishing is coordinate independent. If \(g,h\in I_p\), then \((gh)(p)=0\) and \(d(gh)_p=g(p)\,dh_p+h(p)\,dg_p=0\). Both conclusions persist under finite linear combinations.
+
+Conversely suppose \(f(p)=0\) and \(df_p=0\). Choose coordinates centered at \(p\) on a ball or half-ball. In the boundary case take a smooth extension \(\widehat f\) to the full ball, shrinking it if needed. In these coordinates integration along radial segments gives
+\[
+ f(x)=\sum_i x^i h_i(x),\qquad h_i(x)=\int_0^1 \partial_i\widehat f(tx)\,dt .
+\]
+Each \(h_i\) is smooth and \(h_i(0)=0\). Choose a bump \(\chi\) with compact support in the chart equal to one near \(p\), and another chart-supported bump \(\rho\) equal to one near \(\operatorname{supp}\chi\). The functions \(\rho x^i\) and \(\chi h_i\), extended by zero, lie in \(I_p\). We have the global identity
+\[
+ f=(1-\chi)f+\sum_i(\rho x^i)(\chi h_i).
+\]
+The first term too is a product of two functions in \(I_p\). Hence \(f\in I_p^2\).
+
+\textbf{(b)} The kernel of the linear map \(f\mapsto df_p\) on \(I_p\) is exactly \(I_p^2\) by (a). The images of the globally defined functions \(\rho x^i\) are the coordinate covectors \(dx^i|_p\), a basis. The induced map \(I_p/I_p^2\to T_p^*M\) is therefore a linear isomorphism.
+
+\problem{11-5}{Triviality of the tangent and cotangent bundles}{300}
+A trivial tangent bundle has a global smooth frame \(E_1,\dots,E_n\). The dual covectors \(\theta^i\), characterized by \(\theta^i(E_j)=\delta^i_j\), form a global smooth coframe. Smoothness follows in every chart from the smooth inverse of the frame coefficient matrix. Conversely, given a global smooth coframe, the same matrix inversion produces a smooth tangent frame dual to it. A global frame trivializes its bundle by sending a point and a coefficient tuple to the corresponding linear combination.
+
+\problem{11-6}{Recognizing and completing coordinate functions}{300}
+\textbf{(a)} Write \(Y=(y^1,\ldots,y^n)\). The dual map of \(dY_p\) sends the standard coordinate covectors on \(\R^n\) to \(dy^1|_p,\ldots,dy^n|_p\). These form a basis, so \(dY_p\) is invertible. The inverse function theorem makes \(Y\) a smooth chart on a neighborhood of \(p\).
+
+\textbf{(b)} Start with the \(k\) given covectors and adjoin covectors from an arbitrary coordinate basis \(dx^1|_p,\ldots,dx^n|_p\), each time choosing one outside the current span. The process ends in a basis because the coordinate covectors span. The \(n-k\) corresponding coordinate functions extend the given list as required by (a).
+
+\textbf{(c)} Select a basis from the spanning list. Apply (a) to the corresponding \(n\) functions on their common neighborhood.
+
+\problem{11-7}{Three pullbacks of covector fields}{300}
+\textbf{(a)} Substitute \(x=st,\ y=e^t\) in \(x\,dy-y\,dx\) to obtain
+\[
+ F^*\omega=st e^t\,dt-e^t(t\,ds+s\,dt)
+            =-te^t\,ds+s(t-1)e^t\,dt .
+\]
+\textbf{(b)} Here \(z\circ F=\sin\varphi\) and \(x\circ F=(2+\cos\varphi)\cos\theta\). Thus \(F^*(z^2\,dx)\) equals
+\[
+ -\sin^2\!\varphi\,(2+\cos\varphi)\sin\theta\,d\theta
+ -\sin^3\!\varphi\,\cos\theta\,d\varphi .
+\]
+\textbf{(c)} Put \(w=(1-s^2-t^2)^{1/2}>0\). Since \(dw=-(s\,ds+t\,dt)/w\), the pullback of \((1-x^2-y^2)\,dz\) is \(-w(s\,ds+t\,dt)\).
+
+\problem{11-8}{The cotangent functor on diffeomorphisms}{300}
+\textbf{(a)} For a covector \(\alpha_q\), the value of \(dF^*\) is \(\alpha_q\circ dF_p\), where \(p=F^{-1}(q)\). Thus it is linear on fibers and covers \(F^{-1}\). In bundle coordinates it has the expression
+\[
+ (q,a)\longmapsto\bigl(F^{-1}(q),[DF(F^{-1}(q))]^{\mathsf T}a\bigr).
+\]
+All coefficients are smooth. Its inverse is \(d(F^{-1})^*\).
+
+\textbf{(b)} For composable diffeomorphisms \(F:M\to N\) and \(G:N\to P\), evaluating any covector on a tangent vector and applying the chain rule gives \(d(G\circ F)^*=dF^*\circ dG^*\). Identity maps induce identities on cotangent bundles. These are the contravariant functor laws.
+
+\problem{11-9}{Differentiating the squared norm after stereographic inversion}{301}
+Set \(r=u^2+v^2\), \(D=1+r\), and write \(F=(X,Y,Z)=(2u/D,2v/D,(r-1)/D)\). Pulling back \(df=2x\,dx+2y\,dy+2z\,dz\) gives \(2X\,dX+2Y\,dY+2Z\,dZ\). The first two terms sum to \(d(4r/D^2)\), and \(dZ=2\,dr/D^2\). Hence
+\[
+ F^*df=\left(\frac4{D^2}-\frac{8r}{D^3}+\frac{4(r-1)}{D^3}\right)dr=0.
+\]
+Independently, \(f\circ F=(4r+(r-1)^2)/D^2=1\), so \(d(f\circ F)=0\) as well.
+
+\problem{11-10}{Differentials and critical points in coordinates}{301}
+\textbf{(a)} For \(x>0\), direct differentiation yields
+\[
+ df=\frac{(y^2-x^2)\,dx-2xy\,dy}{(x^2+y^2)^2}.
+\]
+Vanishing of the \(dy\) coefficient forces \(y=0\), where the \(dx\) coefficient is \(-1/x^2\). The critical set is empty.
+
+\textbf{(b)} Here \(r>0\), \(-\pi/2<\theta<\pi/2\), and \(f=\cos\theta/r\). Therefore
+\(df=-(\cos\theta/r^2)\,dr-(\sin\theta/r)\,d\theta\). Its radial coefficient never vanishes.
+
+\textbf{(c)} In stereographic coordinates \((u,v)\) from the north pole, \(r=u^2+v^2\) gives \(z=(r-1)/(r+1)\), hence
+\[
+ df=\frac{4(u\,du+v\,dv)}{(1+u^2+v^2)^2}.
+\]
+Its only zero on this chart is the south pole. For coordinates from the south pole, \(z=(1-r)/(1+r)\), giving the negative of the same coordinate expression, with its only zero at the north pole. The critical set consists of the two poles.
+
+\textbf{(d)} For \(f(x)=|x|^2\), \(df=2\sum_i x^i\,dx^i\), so \(df_p=0\) exactly at the origin.
+
+\problem{11-11}{The differential at a constrained extremum}{301}
+At an extremum of \(f|_C\), its differential vanishes on \(T_pC\). Writing \(A=d\Phi_p\), the defining function property gives \(T_pC=\ker A\) and \(A:T_pM\to\R^k\) is onto. Thus \(\ell(Av)=df_p(v)\) defines a linear functional on \(\R^k\): any two lifts of the same vector differ by an element of \(\ker A\). Write \(\ell=\sum_i\lambda_i\,du^i\). Then \(df_p=\ell\circ A=\sum_i\lambda_i\,d\Phi^i|_p\), with the multipliers unique for this defining function.
+
+\problem{11-12}{Joining two points by a smooth segment}{301}
+Fix \(p\). In a convex coordinate ball, or half-ball at a boundary, any two points are joined by the inverse coordinate image of a straight segment. Being joined by a finite chain of these segments is an equivalence relation whose classes are open. Connectedness gives just one class, so a finite chain joins \(p\) to any \(q\). Choose a nonnegative smooth bump supported in \((0,1)\) with integral one, and let \(h(t)\) be its integral from \(0\) to \(t\). Reparametrize each segment on \([0,1]\) by \(h\). Each resulting curve is constant near both endpoints, so the concatenation is smooth even at its joins. A final affine rescaling yields a segment on \([0,1]\).
+
+\problem{11-13}{Length and reversal of a curve}{301}
+For \(n>0\), take \(\gamma(t)=t e_1\), \(0\le t\le1\), and its reverse \(\bar\gamma(t)=\gamma(1-t)\). Both have length one. Every covector field satisfies \(\int_{\bar\gamma}\omega=-\int_\gamma\omega\) by change of variables, so it cannot give the length of both curves. The restriction \(n>0\) in the author's correction is necessary: on \(\R^0\) the zero field represents the length of every curve, all of which are constant.
+
+\problem{11-14}{Integrating two forms along the diagonal}{301}
+\textbf{(a)} Take \(\gamma(t)=(t,t,t)\), \(0\le t\le1\). Substituting in the two forms gives
+\begin{align*}
+ \int_\gamma\omega
+ &=\int_0^1\left(-\frac{4t}{(1+t^2)^2}+\frac{4t}{1+t^2}\right)dt
+ =\left[\frac{2}{1+t^2}+2\log(1+t^2)\right]_0^1=2\log 2-1,\\
+ \int_\gamma\eta
+ &=\int_0^1\left(-\frac{4t^2}{(1+t^2)^2}
+       +\frac{2t}{1+t^2}+\frac{2}{1+t^2}\right)dt
+ =\left[\frac{2t}{1+t^2}+\log(1+t^2)\right]_0^1=1+\log 2.
+\end{align*}
+\textbf{(b)} At the origin the derivative with respect to \(z\) of the \(dx\) coefficient of \(\omega\) is \(-4\), whereas the derivative with respect to \(x\) of its \(dz\) coefficient is \(2\). Equality of mixed partials excludes exactness. For \(\eta\), integrating its \(dz\) coefficient suggests
+\[
+ H(x,y,z)=\frac{2z}{1+x^2}+\log(1+y^2).
+\]
+Its \(x,y,z\) partial derivatives are \(-4xz/(1+x^2)^2,\ 2y/(1+y^2),\ 2/(1+x^2)\), exactly the coefficients of \(\eta\).
+
+\textbf{(c)} The endpoint calculation yields \(H(1,1,1)-H(0,0,0)=1+\log 2\).
+
+\problem{11-15}{Conservative fields, gradients, and curl}{302}
+\textbf{(a)} The covector field \(\omega=\sum_i X^i\,dx^i\) integrates along every path to the prescribed vector-field line integral. If \(X=\operatorname{grad}f\), then \(\omega=df\) and every closed-curve integral vanishes. Conversely, on each component choose a base point and define \(f(x)\) by integrating \(\omega\) along a piecewise smooth path to \(x\). Such paths exist, and concatenating one path with the reverse of another proves independence of the path. For sufficiently small \(h\) the coordinate segment from \(x\) to \(x+h e_j\) lies in \(U\), so
+\[
+ f(x+h e_j)-f(x)=\int_0^h X^j(x+s e_j)\,ds .
+\]
+Thus \(\partial_j f=X^j\). These partial derivatives are smooth, so \(f\) is smooth and \(X=\operatorname{grad} f\).
+
+\textbf{(b)} Writing \(X^j=\partial_j f\), each component of \(\operatorname{curl}X\) is the difference of equal mixed partial derivatives.
+
+\textbf{(c)} If \(U\) is star-shaped about \(p\) and \(\operatorname{curl}X=0\), then \(\partial_j X^i=\partial_i X^j\) for all \(i,j\). Put \(v=x-p\) and \(f(x)=\int_0^1\sum_i X^i(p+tv)v^i\,dt\). Differentiation under the integral and this symmetry give
+\[
+ \partial_j f(x)=\int_0^1\left(X^j(p+tv)+t\sum_i v^i\partial_i X^j(p+tv)\right)dt
+ =\big[tX^j(p+tv)\big]_0^1=X^j(x).
+\]
+Part (a) proves conservativity, and (b) gives the converse.
+
+\problem{11-16}{Two zeros of an exact covector field}{302}
+Write the field as \(df\). Each component \(C\) is closed in compact \(M\), hence compact, and is open since manifolds are locally connected. The restriction \(f|_C\) attains its maximum and minimum. If the values differ, the two extrema occur at different points, and \(df=0\) at both by the usual extremum criterion on the manifold without boundary. If the values coincide, \(f\) is constant on \(C\), so \(df\) vanishes everywhere there. Positive dimension guarantees at least two points in \(C\).
+
+\problem{11-17}{The periods of a closed form on a torus}{302}
+An exact form integrates to zero around every loop, in particular each coordinate circle \(\gamma_j\). Conversely let \(\pi:\R^n\to T^n\) be the product exponential covering from the question. The pullback of the closed form \(\omega\) is closed and \(\R^n\) is star-shaped, so \(\pi^*\omega=dg\) for a smooth \(g\). For the standard basis vector \(e_j\), translation by \(e_j\) preserves \(\pi^*\omega\). Hence \(g(x+e_j)-g(x)\) has zero differential and is constant on \(\R^n\). Evaluating at \(0\) gives
+\[
+ g(e_j)-g(0)=\int_{t\mapsto te_j}\pi^*\omega=\int_{\gamma_j}\omega=0.
+\]
+Thus \(g\) is invariant under every integral translation and descends to \(f:T^n\to\R\). Local smooth sections of \(\pi\) show \(f\) is smooth. Since \(\pi^*(df-\omega)=0\) and \(\pi\) is a surjective local diffeomorphism, \(df=\omega\).
+
+\problem{11-18}{Naturality of evaluation and the Lie bracket}{302}
+\textbf{(a)} For any real vector space \(V\), the evaluation map \(\iota_V(v)(\alpha)=\alpha(v)\) is linear in \(v\) and takes values in \(V^{**}\). For \(A:V\to W\) and \(\beta\in W^*\),
+\[
+ (A^{**}\iota_V(v))(\beta)=\iota_V(v)(A^*\beta)=\beta(Av)=\iota_W(Av)(\beta).
+\]
+This is naturality, including for infinite-dimensional spaces.
+
+\textbf{(b)} Use the reversed-arrow convention of the problem: a family \(L_V:V\to V^*\) must satisfy \(L_V=A^*L_W A\) for every \(A:V\to W\). The zero family satisfies this condition, so the printed assertion about transformations is false. In fact substituting \(A=2\operatorname{id}_V\) gives \(L_V=4L_V\), whence \(L_V=0\) for every \(V\). On any nonzero space such a component is not invertible. This proves the author's corrected assertion about natural \emph{isomorphisms}.
+
+\textbf{(c)} For a diffeomorphism \(F:M\to N\) the required equation is \(L_M=dF^*\circ L_N\circ dF\). The zero homomorphisms over the respective identity maps satisfy it. To exclude a natural isomorphism, take \(M=N=\R\) and \(F(x)=2x\). Even if \(L_{\R}\) covers an arbitrary base diffeomorphism \(b\), the equation implies \(b=F^{-1}\circ b\circ F\), hence \(b(0)=0\). The tangent and cotangent maps of \(F\) each multiply by two on the respective fibers at zero. Therefore the linear component \((L_{\R})_0\) equals four times itself, and must vanish. It cannot be invertible on this one-dimensional fiber.
+
+\textbf{(d)} As the author corrects, use the category of sets for the two target categories here. Indeed, the bracket as a function of the pair is bilinear and generally fails to be linear on the direct product. On \(\R\), the pairs \((\partial_x,0)\) and \((0,x\partial_x)\) both have bracket zero, whereas their sum has bracket \(\partial_x\). To see the required naturality in sets, let \(F:M\to N\) be a diffeomorphism. For any \(h\in C^\infty(N)\), the pushforward satisfies \(((F_*X)h)\circ F=X(h\circ F)\). Apply this identity twice and subtract the two orders to get
+\[
+ \big([F_*X,F_*Y]h\big)\circ F=[X,Y](h\circ F)
+      =\big((F_*[X,Y])h\big)\circ F .
+\]
+Since \(F\) is onto and functions distinguish derivations, \([F_*X,F_*Y]=F_*[X,Y]\), as required.
+
+
+\unit{12}{Chapter 12. Tensors}
+
+\collection{In-text exercises}
+
+\exercise{12.3}{Products of multilinear functions}{306}
+Write \(v,w,z\) for consecutive blocks of arguments. By definition \((F\otimes G)(v,w)=F(v)G(w)\). Replacing \(F\) by \(aF_1+bF_2\) distributes the scalar product into \(aF_1(v)G(w)+bF_2(v)G(w)\). The same expansion in the second factor proves linearity in \(G\). On every triple of blocks the two parenthesizations of the product equal \(F(v)G(w)H(z)\). Hence they are equal as multilinear functions.
+
+\exercise{12.6}{Extending a map from the generators of a free vector space}{308}
+Regard \(s\in S\) as the point mass \(\delta_s\). Given \(A:S\to W\), define
+\[
+ \overline A(f)=\sum_{s\in S} f(s) A(s),\qquad f\in\mathcal F(S).
+\]
+Each \(f\) has finite support, so this sum is defined even when \(S\) is infinite. Pointwise addition and scaling make \(\overline A\) linear, and \(\overline A(\delta_s)=A(s)\). Since \(f=\sum_s f(s)\delta_s\), linearity forces this formula for every extension. If \(S\) is empty the sum is zero and the extension is the unique map from the zero space.
+
+\exercise{12.13}{Recognizing symmetry on basis vectors}{314}
+Every permutation is a product of transpositions. Invariance under each interchange, as in (a), therefore implies the full permutation invariance in (b). Evaluating (b) on an arbitrary tuple of vectors from a chosen basis gives exactly the component invariance in (c), in every basis. Conversely, suppose (c) holds even for just one basis. For any interchange of slots, the difference between the original form and the permuted form is multilinear and zero on all tuples of those basis vectors. Expanding arbitrary inputs in the basis gives zero everywhere, proving (a). The argument includes degrees zero and one, where no nontrivial interchange is possible.
+
+\exercise{12.16}{Commutativity and bilinearity of the symmetric product}{315}
+\textbf{(a)} Write \(\alpha\beta=\operatorname{Sym}(\alpha\otimes\beta)\). Symmetrization averages over all permutations of the input slots. A fixed permutation interchanging the two consecutive blocks of sizes \(k,\ell\), while preserving their internal orders, changes the product of the two values into the terms used to compute \(\operatorname{Sym}(\beta\otimes\alpha)\), in a different order. Both sums have denominator \((k+\ell)!\), so \(\alpha\beta=\beta\alpha\). Symmetrization is linear, and the tensor product is bilinear by Exercise~12.3. Consequently \((a\alpha+b\beta)\gamma=a\alpha\gamma+b\beta\gamma=\gamma(a\alpha+b\beta)\) whenever the degrees permit addition. The product itself is symmetric by construction.
+
+\textbf{(b)} For covectors the average has just the two permutations of two slots. On \((v,w)\) it is \(\tfrac12(\alpha(v)\beta(w)+\alpha(w)\beta(v))\), so \(\alpha\beta=\tfrac12(\alpha\otimes\beta+\beta\otimes\alpha)\).
+
+\exercise{12.17}{Recognizing alternation on basis vectors}{316}
+If (a) holds, applying the transpositions of any decomposition of a permutation \(\sigma\) multiplies the value of \(\alpha\) by \((-1)^r\), where \(r\) is their number. This factor equals \(\operatorname{sgn}(\sigma)\), giving (b). Apply (b) to a transposition and evaluate on basis vectors to get (c), in any basis. Conversely, (c) in a single basis makes the sum of \(\alpha\) and the form with any specified two slots exchanged vanish on every basis tuple. This multilinear sum vanishes identically, giving (a). Repeated indices are included: the corresponding component must then equal its negative. For degree zero or one all the conditions are automatic.
+
+\exercise{12.18}{Smooth structures and ranks of the tensor bundles}{317}
+On a coordinate chart of an \(n\)-manifold choose the tangent frame \(E_i=\partial_{x^i}\) and dual coframe \(\epsilon^j=dx^j\). For type \((k,\ell)\) take the fiber basis
+\[
+ E_{i_1}\otimes\cdots\otimes E_{i_k}\otimes
+ \epsilon^{j_1}\otimes\cdots\otimes\epsilon^{j_\ell}.
+\]
+Sending a fiber element to its coefficients and its base point gives a fiberwise linear trivialization. If another tangent frame is obtained by a change-of-basis matrix \(C(p)\), its dual changes by the inverse transpose. Thus the induced basis change on tensors is the tensor product of \(k\) copies of \(C(p)\) and \(\ell\) copies of \(C(p)^{-T}\). It and its inverse depend smoothly on \(p\), including in boundary charts. The vector bundle chart lemma gives a smooth vector bundle, independent of the coordinates chosen because every change of coordinates passes this same compatibility test. Its rank is \(n^{k+\ell}\). By taking only covector factors or only vector factors one obtains the two pure tensor bundles, each of rank \(n^k\) in degree \(k\). For degree zero the empty tensor product gives the trivial real line bundle.
+
+\exercise{12.20}{Five smoothness tests for covariant tensor fields}{318}
+For a rough covariant \(k\)-tensor field \(A\), a bundle chart writes its section as \(x\mapsto(x,(A_{i_1\ldots i_k}(x)))\). Thus (a) implies (b), (b) implies (c), and smoothness being local gives (c) implies (a). If \(X_1,\ldots,X_k\) are smooth on an open set \(U\), their contraction with \(A\) in a chart is
+\[
+ A(X_1,\ldots,X_k)=\sum_{i_1,\ldots,i_k}
+ A_{i_1\ldots i_k}X_1^{i_1}\cdots X_k^{i_k}.
+\]
+Consequently (a) implies (e) and then (d) by taking \(U=M\). Finally suppose (d) holds. At any \(p\) pick a chart and a smooth bump supported there and equal to one on a neighborhood of \(p\). Multiply the coordinate fields by the bump and extend them by zero. These global smooth fields agree with the original coordinate fields near \(p\). Testing \(A\) there on their ordered \(k\)-tuples yields each local coefficient as a smooth function by (d), proving (c). For \(k=0\) the contraction is the scalar field itself.
+
+\exercise{12.21}{Testing mixed and contravariant fields}{318}
+For a rough field \(A\) of type \((k,\ell)\), replace the arguments in the two evaluation tests of Proposition~12.19 by \(k\) smooth covector fields \(\omega_1,\ldots,\omega_k\) followed by \(\ell\) smooth vector fields \(X_1,\ldots,X_\ell\). The five equivalent conditions are smoothness of the section, smoothness of components in every chart, smoothness of components in a chart about each point, smoothness of all such evaluations on global arguments, and smoothness on arguments defined on any open set.
+
+Indeed the bundle chart of Exercise~12.18 proves equivalence of the first three. Evaluation in a chart is the finite sum of the products
+\[
+ A^{i_1\ldots i_k}_{j_1\ldots j_\ell}
+ (\omega_1)_{i_1}\cdots(\omega_k)_{i_k}
+ X_1^{j_1}\cdots X_\ell^{j_\ell}.
+\]
+This gives the local evaluation condition and hence the global one for smooth \(A\). Conversely, test on the coordinate coframe and frame after multiplying each by a bump equal to one near the given point and extending by zero. Every component is one of these evaluations near the point, giving smoothness there. Taking \(\ell=0\) proves the corresponding statement for contravariant fields of degree \(k\).
+
+\exercise{12.23}{Components of scalar and tensor products}{318}
+For \(A\) of covariant degree \(k\), \(B\) of degree \(\ell\), and smooth \(f\), compute components by evaluation on coordinate vectors. Pulling out the scalar gives \((fA)_{i_1\ldots i_k}=fA_{i_1\ldots i_k}\). The pointwise tensor product evaluates its two factors on the consecutive blocks, giving
+\[
+ (A\otimes B)_{i_1\ldots i_{k+\ell}}=
+ A_{i_1\ldots i_k} B_{i_{k+1}\ldots i_{k+\ell}} .
+\]
+These are products of smooth component functions, so both fields are smooth by Exercise~12.20.
+
+\exercise{12.26}{Six rules for pullbacks of covariant tensors}{320}
+Fix \(F:M\to N\). At \(p\in M\), abbreviate \(q=F(p)\) and \(w_i=dF_p(v_i)\). Pullback evaluates \(B_q\) on the tuple of \(w_i\).
+\textbf{(a)} Multiplying by \(f\) scales this value by \(f(q)\). Thus \(F^*(fB)=(f\circ F)F^*B\).
+\textbf{(b)} Evaluating a product on the \(w_i\) uses the first block for \(A\) and the remaining block for \(B\). Hence \(F^*(A\otimes B)=F^*A\otimes F^*B\).
+\textbf{(c)} Evaluation distributes over addition of equal-degree tensors, so \(F^*(A+B)=F^*A+F^*B\).
+\textbf{(d)} In source and target coordinates the components are
+\[
+ (F^*B)_{i_1\ldots i_k}
+  =\sum_{j_1,\ldots,j_k}(B_{j_1\ldots j_k}\circ F)
+        \frac{\partial F^{j_1}}{\partial x^{i_1}}\cdots
+        \frac{\partial F^{j_k}}{\partial x^{i_k}} .
+\]
+They are continuous for continuous \(B\) and smooth for smooth \(B\).
+\textbf{(e)} With \(B\) on \(N\), the composable maps are \(P\xrightarrow{G}M\xrightarrow{F}N\), as corrected in Lee's errata to p.~320. By the chain rule each input to \(B\) under pullback by \(F\circ G\) is first mapped by \(dG\) and then by \(dF\). Thus \((F\circ G)^*B=G^*(F^*B)\).
+\textbf{(f)} The identity differential fixes every argument, giving \((\mathrm{id}_N)^*B=B\).
+
+\exercise{12.27}{Pullback and the symmetric product}{320}
+In the definition of \(F^*A\), permuting the input vectors permutes their images under \(dF\) in the same order. Thus symmetry of \(A\) implies symmetry of \(F^*A\), and likewise for \(B\). More generally pullback commutes with permutation of slots and hence with their average \(\operatorname{Sym}\). Using Exercise~12.26(b),
+\[
+ F^*(AB)=F^*\operatorname{Sym}(A\otimes B)
+ =\operatorname{Sym}(F^*A\otimes F^*B)=(F^*A)(F^*B).
+\]
+
+\exercise{12.31}{Existence and smoothness of the Lie derivative}{321}
+Let \(\theta_t\) denote the local flow of \(V\). About a fixed \(p\), choose a chart and shrink the time interval and source neighborhood so that \(q\) and \(\theta_t(q)\) are in that chart. The components of \((\theta_t^* A)_q\), computed by Exercise~12.26(d), are finite sums of products of the smooth functions \(A_J(\theta_t(q))\) and the spatial derivatives of the smooth flow components. These sums are jointly smooth in \((t,q)\). For each fixed \(q\) they are components in a basis of the single vector space \(T^k(T_q^*M)\), independent of \(t\). Their time derivatives at zero give the derivative in that fiber, and each derivative is smooth in \(q\). The resulting field is intrinsic because it is defined by the fiberwise limit of tensors. Thus it is smooth everywhere. The proof applies in boundary charts when the field is tangent to the boundary and has a local flow there.
+
+\exercise{12.38}{Flow invariance and vanishing Lie derivative}{324}
+If the covariant tensor field \(A\) is invariant, \((\theta_t^*A)_p=A_p\) throughout the time interval of the flow from \(p\). Differentiation at zero gives \((\mathcal L_V A)_p=0\). Conversely, if \(\mathcal L_V A=0\), Proposition~12.36 gives, at every admissible time,
+\[
+ \frac{d}{dt}(\theta_t^*A)_p=(\theta_t^*(\mathcal L_V A))_p=0 .
+\]
+The curve takes values in the fixed tensor space at \(p\) and its time domain is an interval containing zero. It is constant there, with value \((\theta_0^*A)_p=A_p\). This proves invariance for the entire flow domain, also when \(V\) is incomplete.
+
+
+\clearpage\collection{End-of-chapter problems}
+
+\problem{12-1}{A tensor that is not a single product}{324}
+Take \(V=W=\R^2\), let \(e_1,e_2\) be the standard basis, and set \(T=e_1\otimes e_1+e_2\otimes e_2\). The coefficient matrix of \(v\otimes w\) in the product basis is the outer product \(v w^{\mathsf T}\). Its columns are scalar multiples of \(v\), so its rank is at most one. The coefficient matrix of \(T\) is the identity of rank two. Thus \(T\) cannot equal \(v\otimes w\).
+
+\problem{12-2}{The scalar line as a tensor factor}{324}
+Bilinearity of scalar multiplication induces a unique linear map \(m:\R\otimes V\to V\) with \(m(a\otimes v)=av\). Its inverse is the linear map \(i(v)=1\otimes v\): \(mi(v)=v\), while \(im(a\otimes v)=1\otimes(av)=a\otimes v\). Simple tensors span, so the latter identity holds on the whole tensor product. For \(V\otimes\R\) the maps \(v\otimes a\mapsto av\) and \(v\mapsto v\otimes1\) are inverse by the same identities. These isomorphisms use no choice of basis. They commute with every linear map \(T:V\to W\), because \(T(av)=aT(v)\).
+
+\problem{12-3}{Uniqueness of a tensor product}{324}
+Write \(\pi(v,w)=v\otimes w\), and let \(\widetilde\pi:V\times W\to Z\) have the stated universal property. Apply the universal property of \(V\otimes W\) to \(\widetilde\pi\) to obtain a unique linear \(\Phi:V\otimes W\to Z\) with \(\Phi\pi=\widetilde\pi\). In the opposite direction, the property of \(Z\) applied to \(\pi\) gives a unique linear \(\Psi:Z\to V\otimes W\) with \(\Psi\widetilde\pi=\pi\). Both \(\Psi\Phi\) and the identity have the same composite with \(\pi\), namely \(\pi\). Uniqueness for \(V\otimes W\) gives \(\Psi\Phi=\mathrm{id}\). Likewise \(\Phi\Psi\) and the identity have composite \(\widetilde\pi\) with \(\widetilde\pi\), so uniqueness for \(Z\) gives \(\Phi\Psi=\mathrm{id}\). Hence \(\Phi\) is the unique isomorphism intertwining the two bilinear maps.
+
+
+\problem{12-4}{Multilinear maps as tensors}{325}
+Send a tuple \((\lambda_1,\ldots,\lambda_k,w)\in V_1^*\times\cdots\times V_k^*\times W\) to the multilinear map
+\[
+ (v_1,\ldots,v_k)\longmapsto \lambda_1(v_1)\cdots\lambda_k(v_k)w.
+\]
+The assignment is multilinear in the \(k+1\) entries. The tensor product's universal property therefore gives a linear map \(\Phi:V_1^*\otimes\cdots\otimes V_k^*\otimes W\to L(V_1,\ldots,V_k;W)\). This definition uses only evaluation.
+
+To see that \(\Phi\) is bijective, choose a basis \(e_{a,i}\) in each \(V_a\), with dual basis \(\epsilon_a^i\). For a multilinear map \(A\), set
+\[
+ \Psi(A)=\sum_{i_1,\ldots,i_k}\epsilon_1^{i_1}\otimes\cdots\otimes\epsilon_k^{i_k}
+       \otimes A(e_{1,i_1},\ldots,e_{k,i_k}).
+\]
+The values of \(\Phi\Psi(A)\) agree with those of \(A\) on every basis tuple, hence on every tuple. Conversely, applying \(\Psi\Phi\) to a simple tensor just expands each \(\lambda_a\) in its dual basis and returns the original simple tensor. Such tensors span, so both composites are identities. In particular the inverse is independent of the auxiliary bases. For \(k=1\), this gives the claimed identification of \(V^*\otimes W\) with \(L(V;W)\).
+
+\problem{12-5}{Counting independent symmetric components}{325}
+Fix a basis of \(V\). A symmetric \(k\)-linear form assigns equal coefficients to any two ordered basis tuples that differ by a permutation. Conversely, assigning one real number to each orbit prescribes all coefficients and yields a symmetric form by multilinear extension. An orbit is specified by its multiplicities \((m_1,\ldots,m_n)\), with \(m_i\ge0\) and \(\sum_i m_i=k\). For \(n\ge1\), a row of \(k\) identical marks with \(n-1\) separators records the multiplicities uniquely. Thus
+\[
+ \dim\Sigma^k(V^*)=\binom{n+k-1}{k}=\frac{(n+k-1)!}{k!(n-1)!}.
+\]
+For \(n=0\) the factorial expression is undefined. The space of positive-degree forms then has dimension zero, while degree zero always has dimension one.
+
+\problem{12-6}{Recovering a symmetric tensor from its diagonal}{325}
+\textbf{(a)} Write \(P_S(v)=S(v,\ldots,v)\). For symmetric \(S\), the coefficient of \(t_1\cdots t_k\) in the polynomial \(P_S(\sum_j t_jv_j)\) is \(k!\,S(v_1,\ldots,v_k)\). Indeed, its terms use each input exactly once, and symmetry makes all \(k!\) terms equal. Thus the diagonal determines every value of \(S\). The tensor \(\operatorname{Sym}\alpha\) is symmetric and its permutation average on a repeated input equals \(\alpha(v,\ldots,v)\), proving existence and uniqueness. In degree zero the diagonal is the scalar itself.
+
+\textbf{(b)} On a diagonal the symmetric product has value \(P_{\alpha\beta}(v)=P_\alpha(v)P_\beta(v)\), since every summand of the symmetrization has that value. The two parenthesizations of a triple product are symmetric and have the same diagonal, so (a) makes them equal.
+
+\textbf{(c)} The product of the \(k\) covectors and the averaged tensor
+\[
+  \frac1{k!}\sum_{\sigma\in S_k}\omega^{\sigma(1)}\otimes\cdots\otimes\omega^{\sigma(k)}
+\]
+are both symmetric. On a diagonal each has value \(\prod_{j=1}^k\omega^j(v)\). Part (a) identifies the two tensors.
+
+\problem{12-7}{A tensor outside the sum of the symmetric and alternating subspaces}{325}
+An even permutation of the inputs fixes both symmetric and alternating trilinear forms. It must therefore fix any sum of one of each. But \(e^1\otimes e^2\otimes e^3\) takes value \(1\) on \((e_1,e_2,e_3)\) and \(0\) on \((e_2,e_3,e_1)\). These tuples differ by an even three-cycle, ruling out the proposed decomposition.
+
+\problem{12-8}{Changing coordinates on a covariant tensor}{326}
+Evaluate \(A\) on \((\partial_{x^{i_1}},\ldots,\partial_{x^{i_k}})\). The value of \(d\widetilde x^j\) on \(\partial_{x^i}\) is \(\partial\widetilde x^j/\partial x^i\). At each point of the overlap we get
+\[
+ A_{i_1\ldots i_k}
+ =\sum_{j_1,\ldots,j_k}\widetilde A_{j_1\ldots j_k}
+       \frac{\partial\widetilde x^{j_1}}{\partial x^{i_1}}
+       \cdots
+       \frac{\partial\widetilde x^{j_k}}{\partial x^{i_k}} .
+\]
+All factors are evaluated at the same point in their indicated coordinates.
+
+\problem{12-9}{Changing coordinates on a mixed tensor}{326}
+Use \(k\) tangent factors and \(\ell\) cotangent factors. In the expansion in the tilded frame substitute
+\[
+ \partial_{\widetilde x^r}=\sum_i \frac{\partial x^i}{\partial\widetilde x^r}\partial_{x^i},
+ \qquad d\widetilde x^s=\sum_j\frac{\partial\widetilde x^s}{\partial x^j}dx^j.
+\]
+Distribute the tensor product and read off the coefficient of the desired untilded basis element. This gives
+\[
+ A^{i_1\ldots i_k}_{j_1\ldots j_\ell}
+ =\sum_{r_1,\ldots,r_k}\sum_{s_1,\ldots,s_\ell}
+ \widetilde A^{r_1\ldots r_k}_{s_1\ldots s_\ell}
+ \prod_{a=1}^{k}\frac{\partial x^{i_a}}{\partial\widetilde x^{r_a}}
+ \prod_{b=1}^{\ell}\frac{\partial\widetilde x^{s_b}}{\partial x^{j_b}} .
+\]
+An empty product is one, so the formula includes both pure types as well as scalar fields.
+
+\problem{12-10}{Transporting mixed tensors by a diffeomorphism}{326}
+For \(q=F(p)\) write \(L=dF_p\). To define \((F_*A)_q\), apply \(L\) to each tangent factor of \(A_p\) and \((L^{-1})^*\) to each cotangent factor. By the universal property this defines a linear map on the whole tensor fiber. Define \((F^*B)_p\) by applying \(L^{-1}\) and \(L^*\) to the corresponding factors of \(B_q\). Both operations are smooth by their coordinate formulas, which involve only derivatives of \(F\) and \(F^{-1}\) and the given components. Scalars are transported by composition with \(F^{-1}\) for pushforward and \(F\) for pullback. The definitions on a single tangent factor and on pure covariant tensors give the usual vector-field pushforward and tensor pullback.
+
+\textbf{(a)} On each factor the two fiber maps are inverses. The base maps too are inverses, so \(F_*=(F^*)^{-1}\) on sections.
+
+\textbf{(b)} Applying the factor maps to the factors of \(A\otimes B\) gives \(F^*A\otimes F^*B\), using the usual order of tangent and cotangent factors. Simple tensors span, so bilinearity gives the identity for all fields.
+
+\textbf{(c)} The chain rule gives \(d(F\circ G)=dF\circ dG\) at corresponding points. On cotangent factors, dualizing the inverse of this composite gives \(((dF)^{-1})^*\circ((dG)^{-1})^*\). Thus \((F\circ G)_*=F_*\circ G_*\).
+
+\textbf{(d)} Taking inverses in (c) and using (a) gives \((F\circ G)^*=G^*\circ F^*\).
+
+\textbf{(e)} For the identity diffeomorphism every factor map is the identity, proving both assertions.
+
+\textbf{(f)} Let \(A\) be covariant on \(N\) and \(X_i\) vector fields there. At \(p\), the inverse pushforward of \(X_i\) is \(L^{-1}X_i(q)\). Evaluating \(F^*A\) on those vectors gives \(A_q(X_1(q),\ldots,X_k(q))\), which is exactly \(F^*(A(X_1,\ldots,X_k))(p)\).
+
+\problem{12-11}{The commutator of two Lie derivatives}{326}
+For a one-form \(\omega\), use \((\mathcal L_V\omega)(X)=V(\omega(X))-\omega([V,X])\). On substituting this twice, the terms with only one derivative of \(\omega([\,\cdot\,,X])\) cancel and one gets
+\[
+ \bigl((\mathcal L_V\mathcal L_W-\mathcal L_W\mathcal L_V)\omega\bigr)(X)
+ = [V,W](\omega(X))
+   +\omega\bigl([W,[V,X]]-[V,[W,X]]\bigr).
+\]
+Jacobi's identity changes the last term to \(-\omega([[V,W],X])\), giving \((\mathcal L_{[V,W]}\omega)(X)\). On functions the asserted commutator identity is the definition of the bracket. Finally the commutator of two tensor-product derivations is a derivation: expanding both double derivatives cancels the two cross terms. Hence \([\mathcal L_V,\mathcal L_W]-\mathcal L_{[V,W]}\) is a derivation zero on functions and one-forms. In each chart a covariant tensor is a sum of products of component functions and coordinate one-forms. Locality and the product rule now give zero on every covariant tensor field.
+
+\problem{12-12}{Characterizing the Lie derivative on covariant tensors}{326}
+The Lie derivative is real-linear because pullback and differentiation are real-linear. Proposition~12.32 gives (b) and (c). Corollary~12.33 gives (d) by evaluating a one-form on a vector field. Suppose \(D\) is any family with properties (a)--(d). From (b) and (c) it satisfies
+\[
+ D(fA)=V(f)A+fD(A).
+\]
+This gives locality: if \(A\) vanishes near \(p\), choose a smooth bump function \(\chi=1\) near \(p\) supported where \(A=0\). Evaluating \(D(\chi A)=0\) at \(p\) gives \(D(A)_p=0\). By linearity this lets us compute on locally defined fields, extending them after multiplication by a cutoff equal to one near the point.
+
+For every one-form \(\omega\), (b) and (d) force \((D\omega)(X)=V(\omega(X))-\omega([V,X])\), determining \(D\omega\) since vector fields can have arbitrary values at a point. In coordinates this gives \(D(dx^j)=dV^j\), where \(V=V^j\partial_{x^j}\): indeed, evaluating on \(\partial_{x^i}\) yields \(\partial_iV^j\). Write \(A=A_{i_1\ldots i_k}\,dx^{i_1}\otimes\cdots\otimes dx^{i_k}\) with repeated indices summed. Linearity and the product rule then force
+\[
+ (DA)_{i_1\ldots i_k}=V(A_{i_1\ldots i_k})+
+ \sum_{s=1}^k\sum_j A_{i_1\ldots i_{s-1}j i_{s+1}\ldots i_k}
+                       \,\partial_{i_s}V^j .
+\]
+Thus the axioms determine the operator in every degree, and the Lie derivative is the unique such family.
+
+
+\unit{B}{Appendix B. Review of Linear Algebra (continued)}
+
+\collection{In-text exercises}
+
+\exercise{B.27}{Transpositions and the sign of a permutation}{629}
+\textbf{(a)} Decompose a permutation into the cycles traced by the orbits of its action on \(\{1,\ldots,n\}\). With composition read from right to left, each cycle of length \(k\ge2\) satisfies
+\[
+ (a_1\,a_2\,\cdots\,a_k)=(a_1\,a_k)(a_1\,a_{k-1})\cdots(a_1\,a_2).
+\]
+Indeed the right-hand side sends \(a_j\) to \(a_{j+1}\) for \(j<k\) and \(a_k\) to \(a_1\), fixing every other element. The identity uses the empty product.
+
+\textbf{(b)} Consider the nonzero polynomial \(D=\prod_{i<j}(x_j-x_i)\) over \(\R\). Swapping \(x_i,x_{i+1}\) changes the sign of their common factor and merely interchanges all other factors involving these variables in pairs. A swap of \(x_i,x_j\) for \(i<j\) is a sequence of \(j-i\) adjacent swaps that move \(x_i\) to position \(j\), followed by \(j-i-1\) that return \(x_j\) to position \(i\). Hence each transposition sends \(D\) to \(-D\). A product of \(r\) transpositions therefore acts on \(D\) by \((-1)^r\). Two decompositions of one permutation perform the same substitution on \(D\), so their lengths have the same parity.
+
+\textbf{(c)} Concatenating decompositions adds their lengths. Thus \(\operatorname{sgn}(\sigma\tau)=\operatorname{sgn}(\sigma)\operatorname{sgn}(\tau)\). The identity has sign \(+1\), and for \(n\ge2\) the transposition \((1\,2)\) has sign \(-1\), proving surjectivity.
+
+\exercise{B.29}{Column operations as right multiplications}{632}
+Let \(A\) have \(n\) columns, let \(e_1,\ldots,e_n\) be the standard basis of \(\R^n\), and write \(A_j=Ae_j\). For each operation form \(E\) by applying it to the columns of \(I_n\). The \(j\)th column of \(AE\) is \(A(Ee_j)\). Thus replacing \(e_j\) by \(ce_j\) scales \(A_j\) by \(c\), exchanging \(e_i,e_j\) exchanges \(A_i,A_j\), and replacing \(e_j\) by \(e_j+be_i\), \(i\ne j\), replaces \(A_j\) by \(A_j+bA_i\). The three determinants of \(E\) are, respectively, \(c\) by multilinearity, \(-1\) by alternation, and \(1\) because the extra term has two equal columns. Here \(\det I_n=1\).
+
+\exercise{B.30}{Reducing an invertible matrix by columns}{632}
+\textbf{(a)} For \(n=1\), scale the column by the reciprocal of its entry. Inductively, the first row of an invertible \(n\times n\) matrix has a nonzero entry. Swap its column into position one, scale the column to make this entry \(1\), and subtract suitable multiples of it from the other columns to clear their first entries. The resulting matrix has the form
+\[
+  \begin{pmatrix}1&0\\ b&C\end{pmatrix}.
+\]
+All operations used are invertible. If \(Cx=0\), the displayed matrix annihilates \((0,x)\), so \(x=0\) and the square matrix \(C\) is invertible. The induction hypothesis reduces \(C\) to \(I_{n-1}\) using only the last \(n-1\) columns, whose first entries remain zero. Subtract \(b_j\) times column \(j+1\) from the first column for each \(1\le j<n\). This yields \(I_n\).
+
+\textbf{(b)} By B.29 we have \(AE_1\cdots E_r=I_n\) for the elementary matrices used in (a). The inverses are elementary: a swap undoes itself, a nonzero scaling is undone by reciprocal scaling, and an addition by adding the opposite multiple. Thus \(A=E_r^{-1}\cdots E_1^{-1}\).
+
+\exercise{B.39}{The norm of an inner product}{636}
+Write \(|v|=\sqrt{\langle v,v\rangle}\). Positive definiteness gives \(|v|\ge0\), with equality exactly at zero. Bilinearity gives \(|cv|^2=c^2|v|^2\), hence \(|cv|=|c||v|\). If \(w\ne0\), setting \(a=\langle v,w\rangle/|w|^2\) gives
+\[
+ 0\le |v-aw|^2=|v|^2-\frac{\langle v,w\rangle^2}{|w|^2}.
+\]
+Taking square roots proves \(|\langle v,w\rangle|\le|v||w|\). For \(w=0\) both sides vanish. Finally,
+\[
+ |v+w|^2=|v|^2+2\langle v,w\rangle+|w|^2
+ \le (|v|+|w|)^2,
+\]
+which yields the triangle inequality.
+
+\exercise{B.41}{Complex Gram--Schmidt orthogonalization}{636}
+Use \(z\cdot w=\sum_j z^j\overline{w^j}\), which is linear in the first entry and satisfies \(w\cdot z=\overline{z\cdot w}\). Given a complex basis \(E_1,\ldots,E_n\), define successively
+\[
+ v_k=E_k-\sum_{j<k}(E_k\cdot u_j)u_j,\qquad
+ u_k=v_k/\sqrt{v_k\cdot v_k}.
+\]
+Suppose \(u_1,\ldots,u_{k-1}\) are orthonormal and span the first \(k-1\) original vectors. For \(\ell<k\),
+\[
+ v_k\cdot u_\ell=E_k\cdot u_\ell-
+      \sum_{j<k}(E_k\cdot u_j)(u_j\cdot u_\ell)=0 .
+\]
+Conjugate symmetry gives orthogonality in the other order. Since \(E_k\) is outside the previous span, \(v_k\ne0\), so the denominator is positive and \(u_k\cdot u_k=1\). The difference \(E_k-v_k\) is in the previous span, hence adjoining \(u_k\) or \(E_k\) gives the same next span. The empty sum at \(k=1\) starts the induction. At \(k=n\) this yields an orthonormal basis with all the claimed intermediate spans.
+
+\exercise{B.42}{Geometry preserved by a linear isometry}{637}
+For a linear isometry \(T:V\to W\), the identity \(\langle Tv,Tv\rangle_W=\langle v,v\rangle_V\) gives equality of lengths. Applying it to \(v-w\) proves \(|Tv-Tw|_W=|v-w|_V\). Since \(T\) is bijective by definition, it and its inverse preserve distances, hence are continuous. For nonzero \(v,w\), both the numerator and denominator in \(\langle v,w\rangle/(|v||w|)\) are preserved, so the angle in \([0,\pi]\) is preserved. Orthogonality follows from preservation of the inner product even when one vector is zero. An isomorphism takes bases to bases, and the Gram matrix of each image basis equals its original Gram matrix. In particular an orthonormal basis has orthonormal image.
+
+\exercise{B.43}{An inner product specified by a basis}{637}
+Write \(v=\sum_i a_i E_i\), \(w=\sum_i b_i E_i\) in the prescribed real basis and define \(\langle v,w\rangle=\sum_i a_i b_i\). Unique coordinates make this well defined, and the formula is symmetric and bilinear. Since \(\sum_i a_i^2\) is positive unless all \(a_i=0\), it is positive definite. Its Gram matrix on the given basis is the identity. Conversely, bilinearity forces any such inner product to have value \(\sum_{i,j}a_i b_j\langle E_i,E_j\rangle=\sum_i a_i b_i\), proving uniqueness.
+
+\exercise{B.44}{The basis map of an orthonormal frame}{637}
+The basis map \(E:\R^n\to V\), \(E(x)=\sum_i x^i E_i\), is a linear isomorphism because every vector has unique coefficients. Orthonormality gives
+\[
+ \langle E(x),E(y)\rangle=\sum_{i,j}x^i y^j\langle E_i,E_j\rangle
+ =\sum_i x^i y^i=x\cdot y .
+\]
+It follows that \(E\) is a linear isometry.
+
+\exercise{B.45}{Decomposition along an orthogonal complement}{637}
+For \(s\in S\), the map \(v\mapsto\langle v,s\rangle\) is linear. The intersection of its kernels as \(s\) varies is \(S^\perp\), so \(S^\perp\) is a subspace. Choose an orthonormal basis \(u_1,\ldots,u_k\) of \(S\), allowing the empty basis for \(S=0\). Set \(s_v=\sum_j\langle v,u_j\rangle u_j\). Then \(s_v\in S\) and \(\langle v-s_v,u_i\rangle=0\) for each \(i\), so \(v-s_v\in S^\perp\). This decomposes every \(v\). If \(x\in S\cap S^\perp\), then \(\langle x,x\rangle=0\), hence \(x=0\). Therefore the decomposition is direct.
+
+\exercise{B.48}{Submultiplicativity of the Frobenius norm}{638}
+For \(A=(a_{ij})\) of size \(m\times n\) and \(B=(b_{j\ell})\) of size \(n\times k\), Cauchy--Schwarz applied to row \(i\) and column \(\ell\) gives
+\[
+ |(AB)_{i\ell}|^2\le
+ \Big(\sum_j |a_{ij}|^2\Big)\Big(\sum_j |b_{j\ell}|^2\Big).
+\]
+Summing over \(i,\ell\) factors the right side as \(\big(\sum_{i,j}|a_{ij}|^2\big)\big(\sum_{j,\ell}|b_{j\ell}|^2\big)\). Thus \(\|AB\|_F^2\le\|A\|_F^2\|B\|_F^2\), and taking square roots proves the assertion.
+
+\exercise{B.49}{Open sets for equivalent norms}{638}
+Suppose \(c\|v\|_1\le\|v\|_2\le C\|v\|_1\), with \(c,C>0\). Let \(B_i(x,r)\) denote the open ball for norm \(i\). Applying the bounds to \(v=y-x\) gives
+\[
+ B_1(x,r/C)\subset B_2(x,r),\qquad B_2(x,cr)\subset B_1(x,r).
+\]
+Each basic neighborhood for either norm therefore contains a basic neighborhood for the other with the same center. The open sets coincide.
+
+\exercise{B.50}{Equivalence of finite-dimensional norms}{638}
+For a space of positive dimension, choose a basis \(e_1,\ldots,e_n\) and give \(v=\sum_i x^i e_i\) the Euclidean coordinate norm \(|v|_2=(\sum_i|x^i|^2)^{1/2}\). For any norm \(q\), the triangle and Cauchy--Schwarz inequalities give
+\[
+ q(v)\le\sum_i |x^i|q(e_i)\le M|v|_2,\qquad M=\Big(\sum_i q(e_i)^2\Big)^{1/2}.
+\]
+Since \(|q(v)-q(w)|\le q(v-w)\le M|v-w|_2\), the function \(q\) is continuous for the Euclidean topology. On the compact Euclidean unit sphere it attains a minimum \(m>0\), because every vector there is nonzero. Scaling to that sphere gives \(m|v|_2\le q(v)\le M|v|_2\) for every vector, including zero. Comparing each of two norms with this same coordinate norm gives equivalence. In dimension zero any positive pair of constants works.
+
+\exercise{B.51}{Boundedness and continuity of a linear map}{638}
+A bound \(\|Tv\|_W\le C\|v\|_V\) gives \(\|Tv-Tw\|_W\le C\|v-w\|_V\), so \(T\) is continuous. Conversely, continuity at zero gives \(\delta>0\) for which \(\|u\|_V<\delta\) implies \(\|Tu\|_W<1\). For \(v\ne0\) take \(u=\delta v/(2\|v\|_V)\). Linearity and homogeneity give \(\|Tv\|_W<2\|v\|_V/\delta\). At zero the weak inequality also holds, proving boundedness.
+
+\exercise{B.52}{Linear maps with finite-dimensional domain}{638}
+If the domain is zero the assertion is immediate. Otherwise fix a basis \(e_i\) of the domain and its Euclidean coordinate norm \(|\cdot|_2\). By B.50, \(\|v\|_V\ge m |v|_2\) for some \(m>0\). For \(v=\sum_i x^i e_i\) we have
+\[
+ \|Tv\|_W\le\sum_i |x^i|\,\|Te_i\|_W
+ \le \frac{1}{m}\Big(\sum_i \|Te_i\|_W^2\Big)^{1/2}\|v\|_V .
+\]
+This gives a finite bound (take \(C=1\) if \(T=0\)). Exercise B.51 gives continuity. The argument applies to any normed codomain.
+
+\exercise{B.54}{The universal property of the direct product}{639}
+Let \(G_\alpha:W\to V_\alpha\) be \(R\)-linear. For \(w\in W\) define \(G(w)=(G_\alpha(w))_{\alpha\in A}\). This belongs to the product and \(\pi_\alpha G(w)=G_\alpha(w)\). For \(a,b\in R\) and \(v,w\in W\), the \(\alpha\)-component of \(G(av+bw)\) is \(aG_\alpha(v)+bG_\alpha(w)\), so equality in every component gives \(G(av+bw)=aG(v)+bG(w)\). Any map satisfying the prescribed projection equations must have precisely these components at every \(w\), which proves uniqueness.
+
+\exercise{B.56}{The universal property of the direct sum}{640}
+Given \(R\)-linear maps \(G_\alpha:V_\alpha\to W\), assign to \(v=(v_\alpha)\in\bigoplus_{\alpha\in A}V_\alpha\) the value
+\[
+ G(v)=\sum_{\alpha\in\operatorname{supp}(v)}G_\alpha(v_\alpha),
+ \qquad \operatorname{supp}(v)=\{\alpha:v_\alpha\ne0\}.
+\]
+The sum is finite by definition, and adding zero coordinates leaves it unchanged. For \(v,w\) use their finite union of supports to sum both expressions. The coordinatewise module operations and linearity of the \(G_\alpha\) then yield \(G(av+bw)=aG(v)+bG(w)\). On a summand, \(G(\iota_\beta(x))=G_\beta(x)\). Finally every \(v\) is the finite sum of \(\iota_\alpha(v_\alpha)\) over its support, so linearity forces these same values for any map extending the \(G_\alpha\).
+
+
+\end{document}

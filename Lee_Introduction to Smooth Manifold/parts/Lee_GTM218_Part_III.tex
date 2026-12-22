@@ -1,0 +1,853 @@
+\documentclass[11pt,a4paper,oneside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,geometry,microtype,needspace,fancyhdr}
+\geometry{left=26mm,right=26mm,top=25mm,bottom=23mm,headheight=14pt}
+\definecolor{ink}{HTML}{172D38}\definecolor{accent}{HTML}{175853}
+\definecolor{meta}{HTML}{4C6066}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksnumbered=false,
+pdftitle={Introduction to Smooth Manifolds: Solutions, Part III},pdfauthor={Independent study companion to John M. Lee}]{hyperref}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\N}{\mathbb N}
+\newcommand{\RP}{\mathbb{RP}}\newcommand{\CP}{\mathbb{CP}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{meta}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{meta}GTM 218\enspace /\enspace Part III}
+\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus .6pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\unit}[2]{\clearpage\phantomsection\label{unit:#1}\addcontentsline{toc}{section}{#2}%
+\markboth{#2}{}{\sffamily\Large\bfseries\color{ink}#2\par}\medskip}
+\newcommand{\collection}[1]{\Needspace{9\baselineskip}\phantomsection\addcontentsline{toc}{subsection}{#1}%
+{\sffamily\large\bfseries\color{accent}#1\par}}
+\newcommand{\entry}[4]{\Needspace{6\baselineskip}\medskip\phantomsection\label{item:#2}%
+\addcontentsline{toc}{subsubsection}{#1 #2. #3}%
+{\small\sffamily\bfseries\color{accent}#1 #2}\hfill{\footnotesize\color{meta}Lee, p.~#4}\par\nopagebreak
+{\large\bfseries\color{ink}#3\par}\nopagebreak}
+\newcommand{\exercise}[3]{\entry{Exercise}{#1}{#2}{#3}}
+\newcommand{\problem}[3]{\entry{Problem}{#1}{#2}{#3}}
+
+
+\begin{document}
+\thispagestyle{empty}\pdfbookmark[0]{Coverage and contents}{cover}
+{\small\sffamily\color{accent}GRADUATE TEXTS IN MATHEMATICS\enspace 218\par}
+\vspace{7mm}
+{\Huge\bfseries\color{ink}Introduction to Smooth Manifolds\par}
+\vspace{1mm}{\Large Exercises and Problems\par}
+\medskip
+{\large Part III\enspace\textcolor{meta}{/}\enspace Chapters 7--9 and Appendix D\par}
+\vspace{3mm}
+An independent solution companion to John M. Lee's second edition (Springer, 2013).
+The numbers and printed page references identify each item in the supplied edition.
+The PDF bookmarks lead to the individual solutions.
+
+\bigskip
+{\sffamily\large\bfseries\color{ink}Contents\par}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule & Exercises & Problems & Starts on\\\midrule
+\hyperref[unit:7]{7\quad Lie Groups}&6&24&\pageref*{unit:7}\\
+\hyperref[unit:8]{8\quad Vector Fields}&6&31&\pageref*{unit:8}\\
+\hyperref[unit:9]{9\quad Integral Curves and Flows}&5&24&\pageref*{unit:9}\\
+\hyperref[unit:D]{D\quad Review of Differential Equations}&1&0&\pageref*{unit:D}\\\midrule
+Total&18&79&\\\bottomrule
+\end{tabular*}
+
+\medskip
+This part covers all 97 numbered items in these sections. In-text exercises share their numbering with the surrounding results. Exercise~D.7 comprises seven initial value problems.
+
+\bigskip
+{\sffamily\large\bfseries\color{ink}Notes on the statements\par}
+\hyperref[item:7-21]{Problem 7-21} classifies the direct products in all four cases. In odd real dimension, a central section of the determinant supplies the splitting.
+
+\hyperref[item:8-15]{Problem 8-15} gives the positive-dimensional extension criterion and a zero-dimensional counterexample.
+
+\hyperref[item:9-21]{Problem 9-21} places the velocity of an isotopy in the tangent space at the current point.
+\hyperref[item:9-22]{Problem 9-22(c)} solves the printed and corrected equations, and \hyperref[item:9-23]{Problem 9-23} explains why their global behavior differs.
+
+\medskip
+\href{https://sites.math.washington.edu/~lee/Books/ISM/errata.pdf}{John M. Lee, Corrections to the second edition.}
+
+
+\unit{7}{Chapter 7. Lie Groups}
+
+\collection{In-text exercises}
+
+\exercise{7.2}{Recovering both group operations}{151}
+Let \(D(g,h)=gh^{-1}\) be smooth, and write \(e\) for the identity. Then \(i(h)=D(e,h)\) is smooth by composition with the smooth slice map \(h\mapsto(e,h)\). Multiplication is \(m(g,h)=D(g,i(h))\), another composition of smooth maps. This proves Proposition~7.1.
+
+\exercise{7.8}{Inverses on the universal cover}{155}
+Write \(\pi:\widetilde G\to G\) for the covering, \(\widetilde e\) for the chosen lift of \(e\), and \(j\) for the lifted inversion, with \(j(\widetilde e)=\widetilde e\). The lifted product satisfies \(\pi(xy)=\pi(x)\pi(y)\), and \(\pi(j(x))=\pi(x)^{-1}\). Thus each of the continuous maps \(x\mapsto j(x)x\) and \(x\mapsto xj(x)\) takes values in the discrete fiber \(\pi^{-1}(e)\). The domain \(\widetilde G\) is connected, so both maps are constant. At \(\widetilde e\) both equal \(\widetilde e\), using the lifted identity law. Hence \(j(x)\) is a two-sided inverse for every \(x\).
+
+\exercise{7.13}{Words in generators}{156}
+Let \(W\) be the set of finite words with letters in \(S\cup S^{-1}\), evaluated in \(G\) and including the empty word \(e\). Concatenation gives closure under multiplication, and reversing the letters and inverting each gives closure under inverses. Thus \(W\) is a subgroup containing \(S\). Conversely every subgroup containing \(S\) contains its inverses and all finite products of these letters. Taking the intersection of all such subgroups yields \(W=\langle S\rangle\). The empty word also gives the correct answer when \(S\) is empty.
+
+\exercise{7.20}{An irrational line in the three-torus}{158}
+For the irrational slope \(\alpha\) of Example~4.20, use the homomorphism
+\[
+ i:\R\longrightarrow T^3,\qquad
+ t\longmapsto(e^{2\pi it},e^{2\pi i\alpha t},1).
+\]
+Irrationality gives trivial kernel, and the first component has nonzero derivative, so \(i\) is an injective immersion. Transport the Lie group structure of \(\R\) to its image \(S\). Then \(S\) is a Lie subgroup. Density of the irrational line in \(T^2\) (Problem~4-4) gives \(\overline S=T^2\times\{1\}=:K\). This is a closed embedded subgroup, hence properly embedded. It is a proper subset of \(T^3\), while \(S\) is a proper subset of \(K\): its points with first coordinate 1 have second coordinates in the countable set \(\{e^{2\pi i\alpha k}:k\in\Z\}\). Thus \(S\) is neither closed nor dense in \(T^3\).
+
+If \(S\) were an embedded submanifold, a slice chart about its identity would make \(S\cap U\) relatively closed in an ambient open neighborhood \(U\). Density in \(K\) then gives \(K\cap U=S\cap U\). But \(K\cap U\) contains a whole arc of points with first coordinate 1, contradicting the countable fiber just computed. This also rules out any embedded structure on the same subset.
+
+\exercise{7.31}{The semidirect product law}{168}
+Use \(\theta_h\) for the automorphism of \(N\) defined by \(h\in H\). The action law gives \(\theta_{hh'}=\theta_h\circ\theta_{h'}\). Both associations of three factors have second coordinate \(hh'h''\); their first coordinates agree because
+\[
+ n\theta_h(n')\theta_{hh'}(n'')
+ =n\theta_h\bigl(n'\theta_{h'}(n'')\bigr).
+\]
+Since \(\theta_e\) is the identity and \(\theta_h(e)=e\), the pair \((e,e)\) is the identity on both sides. The candidate inverse \((\theta_{h^{-1}}(n^{-1}),h^{-1})\) has product with \((n,h)\) equal to \((e,e)\) in either order: the respective first coordinates are \(nn^{-1}\) and \(\theta_{h^{-1}}(n^{-1}n)\). The product formula uses only the smooth action and the two smooth group multiplications. The inverse formula similarly uses the smooth action and inversions. Thus the product manifold carries the asserted Lie group structure.
+
+\exercise{7.34}{The two factors of a semidirect product}{169}
+\textbf{(a)} In \(G=N\rtimes_\theta H\), set \(N_0=N\times\{e\}\) and \(H_0=\{e\}\times H\). The slice maps \(n\mapsto(n,e)\) and \(h\mapsto(e,h)\) are embeddings and, by the multiplication formula, homomorphisms. The indicated coordinate projections are their smooth inverses on their images. Each image is closed as the preimage of a closed singleton under the other projection, so these are closed Lie subgroups isomorphic to their respective factors.
+
+\textbf{(b)} The second projection \((n,h)\mapsto h\) is a homomorphism. Its kernel is \(N_0\), which is therefore normal.
+
+\textbf{(c)} The intersection of the two slices is \(\{(e,e)\}\). The identity \((n,h)=(n,e)(e,h)\) gives \(N_0H_0=G\).
+
+
+\clearpage\collection{End-of-chapter problems}
+
+\problem{7-1}{Multiplication is a submersion}{171}
+The multiplication map is smooth by hypothesis. At any \((g,h)\), restricting it to \(\{g\}\times G\) gives left translation \(L_g\), a diffeomorphism with inverse \(L_{g^{-1}}\). Hence \(dm_{(g,h)}(0,v)=d(L_g)_h v\) already ranges over \(T_{gh}G\). Thus \(m\) is a submersion everywhere.
+
+\problem{7-2}{Differentials of multiplication and inversion}{171}
+\textbf{(a)} The maps \(g\mapsto(g,e)\) and \(h\mapsto(e,h)\) compose with \(m\) to give the identity. Differentiation at \(e\) yields \(dm_{(e,e)}(X,0)=X\) and \(dm_{(e,e)}(0,Y)=Y\). Linearity on the product tangent space gives \(dm_{(e,e)}(X,Y)=X+Y\).
+
+\textbf{(b)} Write \(i(g)=g^{-1}\). The map \(g\mapsto m(g,i(g))\) is constant with value \(e\). The chain rule and (a) give \(0=X+di_e(X)\) for all \(X\in T_eG\). Thus \(di_e=-\mathrm{id}_{T_eG}\).
+
+\problem{7-3}{Smooth multiplication implies smooth inversion}{171}
+Assume only that multiplication \(m\) is smooth. For every fixed \(a\), the translations \(L_a\) and \(L_{a^{-1}}\) are smooth and are inverses of each other. Now \(F(g,h)=(g,gh)\) is smooth and bijective, with set-theoretic inverse \((g,k)\mapsto(g,g^{-1}k)\). Its differential is block triangular:
+\[
+ dF_{(g,h)}(u,v)
+   =\bigl(u,\ d(R_h)_g u+d(L_g)_h v\bigr).
+\]
+The first diagonal block is the identity and the second is an isomorphism. The inverse function theorem makes \(F\) a local diffeomorphism, so bijectivity gives a global smooth inverse. The second projection of \(F^{-1}(g,e)\) is \(g^{-1}\), proving smoothness of inversion.
+
+\problem{7-4}{The derivative of the determinant}{171}
+\textbf{(a)} Let \(a_j\) be column \(j\) of \(A\). By multilinearity in the columns, the coefficient of \(t\) in \(\det(I+tA)\) is the sum of the \(n\) determinants obtained by replacing just column \(j\) of \(I\) with \(a_j\). That determinant equals the \(j\)th entry of \(a_j\), since every other component of \(a_j\) repeats a different standard column. The constant term is 1, so
+\(\det(I+tA)=1+t\operatorname{tr}A+O(t^2)\), giving the required derivative.
+
+\textbf{(b)} At an invertible \(X\), the curve \(t\mapsto X+tB\) stays invertible for sufficiently small \(|t|\) and has velocity \(B\). Factoring \(X+tB=X(I+tX^{-1}B)\) and differentiating along the curve gives
+\[
+                 d(\det)_X(B)=\det(X)\operatorname{tr}(X^{-1}B).
+\]
+
+\problem{7-5}{Uniqueness of the universal covering group}{172}
+Let \(p:G_1\to G\) and \(p':G_2\to G\) be the given covering homomorphisms, with identities \(e_1,e_2\). Since \(G_1\) is simply connected, the covering lifting criterion gives a unique continuous \(\Phi:G_1\to G_2\) lifting \(p\) and sending \(e_1\) to \(e_2\). It is smooth, because near each point it is \(p\) followed by a smooth inverse branch of \(p'\). Interchanging the covers gives a smooth identity-preserving lift \(\Psi:G_2\to G_1\). The composites \(\Psi\Phi\) and \(\Phi\Psi\) agree with the respective identity maps by uniqueness of lifts based at the identities. Thus \(\Phi\) is a diffeomorphism over \(G\).
+
+The two maps \((x,y)\mapsto\Phi(xy)\) and \((x,y)\mapsto\Phi(x)\Phi(y)\) both lift \((x,y)\mapsto p(x)p(y)\) through \(p'\). They agree at \((e_1,e_1)\), hence on the connected product \(G_1\times G_1\). Therefore \(\Phi\) is a Lie group isomorphism. Any isomorphism over \(G\) must have the same value at the identity, so the lift is also unique.
+
+\problem{7-6}{Shrinking an identity neighborhood}{172}
+Choose an open neighborhood \(U_0\) of \(e\) inside \(U\). The continuous map \(D:G\times G\to G\), \(D(g,h)=gh^{-1}\), sends \((e,e)\) to \(e\). Thus there are open neighborhoods \(V_1,V_2\) of \(e\) with \(V_1\times V_2\subset D^{-1}(U_0)\). Then \(V=V_1\cap V_2\cap U_0\) is an open identity neighborhood in \(U\) and satisfies \(VV^{-1}\subset U\).
+
+\problem{7-7}{The identity component and its cosets}{172}
+Let \(G_0\) be the identity component. The continuous image of \(G_0\times G_0\) under \((x,y)\mapsto xy^{-1}\) is connected and contains \(e\), hence lies in \(G_0\). This proves that \(G_0\) is a subgroup. Conjugation by any \(g\) is a homeomorphism fixing \(e\), so it preserves the entire identity component. Thus \(G_0\) is normal. Manifolds are locally connected, and consequently their components are open. If \(H\) is another connected open subgroup, it is contained in \(G_0\) by connectedness. Its other cosets are open, so \(H\) is also closed. It gives a nonempty clopen subset of the connected space \(G_0\), forcing \(H=G_0\). Finally left translation by \(g\) sends the component of \(e\) onto the component of \(g\). It restricts to a diffeomorphism between these open submanifolds, with inverse given by translation by \(g^{-1}\).
+
+\problem{7-8}{A connected group acting on a discrete space}{172}
+For each \(k\in K\), the orbit map \(g\mapsto g\cdot k\) is continuous. Its image is connected and contains \(e\cdot k=k\). A connected subset of a discrete space has at most one point. Hence every \(g\) fixes \(k\). This holds for all \(k\).
+
+\problem{7-9}{The action on real projective space}{172}
+An invertible matrix sends a nonzero vector to a nonzero vector, and sends scalar multiples of \(x\) to the same multiples of \(Ax\). Thus \(A\cdot[x]=[Ax]\) is well defined. The identities \(Ix=x\) and \((AB)x=A(Bx)\) give a left action. Given two nonzero vectors, extend each to an ordered basis and take the invertible linear map matching the first basis to the second. This sends the first line to the second, proving transitivity.
+
+To see joint smoothness, choose an affine input chart by normalizing \(x_j=1\). At any point of the product domain choose \(k\) with \((Ax)_k\ne0\). This inequality holds throughout a neighborhood. In the \(k\)th affine output chart the components are
+\[
+                  \frac{\sum_\ell A_{i\ell}x_\ell}
+                       {\sum_\ell A_{k\ell}x_\ell},\qquad i\ne k.
+\]
+Each is smooth in the matrix entries and input chart variables there.
+
+\problem{7-10}{The action on complex projective space}{172}
+For \(A\in\mathrm{GL}(n+1,\C)\), the identity \(A(\lambda z)=\lambda Az\) for \(\lambda\in\C^*\) gives a well-defined map on complex lines. The identity and composition laws for matrices give the left action axioms. Extending representatives of any two lines to complex bases produces a complex-linear isomorphism carrying one line to the other. In input coordinates normalized by \(z_j=1\), choose an output index \(k\) with \((Az)_k\ne0\). The affine output coordinates are \((Az)_i/(Az)_k\), \(i\ne k\), rational expressions with nonvanishing denominator on this open neighborhood. Complex multiplication and reciprocal on \(\C^*\) are smooth in real coordinates, proving joint smoothness.
+
+
+\problem{7-11}{The circles of the Hopf action}{172}
+Multiplication by \(z\in S^1\) preserves the Hermitian norm, and the laws \(1w=w\), \((z_1z_2)w=z_1(z_2w)\) give a left action. Coordinatewise complex multiplication is a smooth real bilinear map before restriction, so the action is smooth into the embedded sphere. For fixed unit \(w\), the map \(\C\to\C^{n+1}\), \(a\mapsto aw\), is a real-linear isometry onto the complex line \(\C w\). Its unit circle is exactly the orbit of \(w\). Distinct complex lines through zero meet only at zero, hence their unit circles are disjoint. Every unit vector belongs to the circle in its own complex line.
+
+\problem{7-12}{Constant rank from equivariance}{172}
+Given a Lie group homomorphism \(F:G\to H\), let \(G\) act on itself by left translations and on \(H\) by \(g\cdot h=F(g)h\). Both actions are smooth, and the second action law follows from multiplicativity of \(F\). The first action is transitive. Since \(F(gg')=F(g)F(g')=g\cdot F(g')\), the equivariant rank theorem (Theorem~7.25) gives constant rank on all of \(G\), including when \(G\) has several components.
+
+\problem{7-13}{The unitary group as a regular fiber}{172}
+Let \(\mathcal H_n=\{T:T^*=T\}\). Its real dimension is \(n+2\binom n2=n^2\): each diagonal entry is real and each entry above the diagonal can be any complex number. The map
+\[
+ f:\mathrm{GL}(n,\C)\longrightarrow\mathcal H_n,\qquad
+ f(A)=A^*A
+\]
+is smooth over \(\R\) with differential \(df_A(B)=B^*A+A^*B\). For \(A^*A=I\) and any \(T\in\mathcal H_n\), the choice \(B=AT/2\) gives \(df_A(B)=T\). Thus \(I\) is a regular value. Its fiber \(\mathrm U(n)\) is closed and embedded of real dimension \(2n^2-n^2=n^2\). It contains the identity and is closed under products and inverses, since \(A^*=A^{-1}\) on the fiber. Restricting the smooth group operations to this embedded subgroup gives its Lie group structure, and closedness makes its inclusion proper.
+
+\problem{7-14}{The determinant-one unitary group}{172}
+On \(\mathrm U(n)\) the determinant takes values in \(S^1\), since \(|\det A|^2=\det(A^*A)=1\). It is a smooth homomorphism. For every \(A\in\mathrm U(n)\), the curve \(t\mapsto A\operatorname{diag}(e^{it},1,\ldots,1)\) has determinant \(e^{it}\det A\), with nonzero velocity at zero. Hence the determinant is a submersion onto the circle (surjectivity also follows by diagonal matrices). Its fiber over \(1\) is the closed, embedded kernel \(\mathrm{SU}(n)\), of dimension \(n^2-1\). It is a Lie subgroup with proper inclusion by the same restriction and closedness arguments as in Problem~7-13.
+
+\problem{7-15}{Three models of the circle group}{172}
+The map \(z\mapsto[z]\) from \(S^1\) to \(\mathrm U(1)\), using a one-by-one matrix, identifies both their smooth structures and their multiplication. Multiplication on \(\C=\R^2\) by \(z=a+ib\) with \(|z|=1\) gives
+\[
+ z\longmapsto \begin{pmatrix}a&-b\\ b&a\end{pmatrix}\in\mathrm{SO}(2).
+\]
+Composition of these linear maps corresponds to multiplying the scalars. An orthogonal matrix with first column \((a,b)^T\) must have second column \(\pm(-b,a)^T\). Positive determinant forces the displayed choice, so reading the first column is the inverse. Both maps are smooth by their coordinate formulas.
+
+\problem{7-16}{The unit three-sphere and special unitary matrices}{172}
+For \((a,b)\in S^3\subset\C^2\) set
+\[
+ Q(a,b)=\begin{pmatrix}a&-\bar b\\ b&\bar a\end{pmatrix}.
+\]
+The columns are orthonormal and the determinant is \(|a|^2+|b|^2=1\). Conversely a matrix in \(\mathrm{SU}(2)\) has some first column \((a,b)^T\in S^3\). Its second column is a unit vector in the complex orthogonal complement, so equals \(\lambda(-\bar b,\bar a)^T\) for \(|\lambda|=1\). Its determinant is then \(\lambda\), forcing \(\lambda=1\). Thus \(Q\) is bijective. It and its inverse (reading the first column) are restrictions of real-linear maps, smooth into the respective embedded submanifolds. This proves the diffeomorphism.
+
+\problem{7-17}{Compact and noncompact matrix groups}{172}
+For every \(n\ge1\), \(\mathrm U(n)\) is closed in the entire matrix space by the equation \(A^*A=I\), and bounded since all columns have norm one. It is therefore compact, as is its closed subset \(\mathrm{SU}(n)\). Over either \(\mathbb K=\R\) or \(\C\), the scalar matrices \(tI\) for \(t>0\) form an unbounded subset of \(\mathrm{GL}(n,\mathbb K)\), so this group is noncompact. For \(n\ge2\) the matrices \(\operatorname{diag}(t,t^{-1},1,\dots,1)\) likewise make \(\mathrm{SL}(n,\mathbb K)\) unbounded. For \(n=1\), each special linear group consists of the identity and is compact.
+
+\problem{7-18}{Internal semidirect products}{172}
+Use the hypotheses of Theorem~7.35: \(N,H\) are Lie subgroups of \(G\), \(N\) is closed and normal, \(N\cap H=\{e\}\), and \(NH=G\). Closedness of \(N\) makes it embedded by Theorem~7.21. Thus conjugation \(\theta(h,n)=hnh^{-1}\), smooth as a map to \(G\), is smooth with values in \(N\). It defines an action of \(H\) on \(N\) by group automorphisms. With the associated semidirect product law the smooth multiplication map \(m(n,h)=nh\) satisfies
+\[
+ m\big(n\theta_h(n'),hh'\big)=nhn'h'=m(n,h)m(n',h').
+\]
+It is onto by \(NH=G\), and injective since \(nh=n'h'\) gives \(n'^{-1}n=h'h^{-1}\in N\cap H\). Every Lie group homomorphism has constant rank (Theorem~7.5), and the global rank theorem makes a bijective constant-rank map a diffeomorphism. This proves the assertion also in the erratum's formulation, which only requires \(N\) to be closed.
+
+\problem{7-19}{Split homomorphisms and semidirect products}{172}
+For \(G=N\rtimes_\theta H\), projection \(\phi(n,h)=h\) and the section \(\psi(h)=(e,h)\) are smooth homomorphisms. Their composite on \(H\) is the identity and \(\ker\phi=N\times\{e\}\cong N\). Transport these maps across any given isomorphism.
+
+Conversely suppose \(\phi\psi=\mathrm{id}_H\). The kernel \(K\) of \(\phi\) is a closed embedded normal Lie subgroup by the Lie homomorphism kernel theorem (or constant rank). The subgroup \(J=\psi(H)\) is embedded: \(\psi\) is an injective immersion since it has smooth left inverse \(\phi\), and \(\phi|_J\) gives its continuous inverse in the subspace topology. It is also closed, being the equalizer of \(\psi\phi\) and the identity on the Hausdorff group \(G\). An element of \(K\cap J\) has the form \(\psi(h)\) with \(h=\phi\psi(h)=e\), and every \(g\in G\) has the factorization
+\[
+ g=\big(g\psi(\phi(g))^{-1}\big)\psi(\phi(g)),\qquad g\psi(\phi(g))^{-1}\in K.
+\]
+Problem~7-18 now gives \(G\cong K\rtimes J\). The given Lie isomorphism \(N\cong K\) and \(\psi:H\cong J\) carry this action back to \(N\) and \(H\), as required.
+
+\problem{7-20}{Four determinant splittings}{172}
+In each case take \(\phi=\det\) and \(D(t)=\operatorname{diag}(t,1,\dots,1)\). The four pairs consisting of the kernel and the group of allowed \(t\)'s are
+\[
+\begin{array}{c|cc}
+  &\ker\det & t\\ \hline
+\mathrm{(a)}\ \mathrm O(n) & \mathrm{SO}(n)& \mathrm O(1)=\{\pm1\}\\
+\mathrm{(b)}\ \mathrm U(n) & \mathrm{SU}(n)& \mathrm U(1)=S^1\\
+\mathrm{(c)}\ \mathrm{GL}(n,\R) & \mathrm{SL}(n,\R)& \R^*\\
+\mathrm{(d)}\ \mathrm{GL}(n,\C) & \mathrm{SL}(n,\C)& \C^*
+\end{array}
+\]
+In each row \(D\) is a smooth homomorphism into the listed full group and \(\det D(t)=t\). Problem~7-19 applies. Explicitly \(t\) acts on the kernel by \(B\mapsto D(t)BD(t)^{-1}\), the isomorphism is \((B,t)\mapsto BD(t)\), and its inverse is \(A\mapsto (A D(\det A)^{-1},\det A)\).
+
+\problem{7-21}{Which determinant splittings give a direct product?}{173}
+The printed assertion fails already in dimension three. The classification in Lee's errata is that the groups in (a) and (c) are isomorphic to the indicated direct products exactly for odd \(n\), while those in (b) and (d) are so exactly for \(n=1\).
+
+\textbf{Real groups (a), (c).} For odd \(n\) choose a central section of the determinant: \(t\mapsto tI\) for \(t\in\{\pm1\}\) in (a), and \(t\mapsto \sqrt[n]{t}\,I\) for \(t\in\R^*\) in (c). The real odd root is smooth and multiplicative on \(\R^*\). With a central section the conjugation action in Problem~7-19 is trivial, yielding the direct product. For even \(n\ge2\), the center of either full group consists of scalar matrices: commuting with all diagonal sign changes forces a matrix to be diagonal, and commuting with permutation matrices forces its entries to agree. Each of these centers has only two solutions of \(C^2=I\), namely \(\pm I\). The proposed product, however, has at least four central solutions, since its first factor contains both \(I\) and \(-I\) and its scalar second factor contains \(\pm1\). An isomorphism preserves the center and the squaring equation, so no such isomorphism exists.
+
+\textbf{Complex groups (b), (d).} The same sign and permutation test shows that the centers of \(\mathrm U(n)\) and \(\mathrm{GL}(n,\C)\) are the scalar copies of \(S^1\) and \(\C^*\), both connected. Every member of either full group is a scalar times an element of its special subgroup: choose an \(n\)th root of its determinant, of modulus one in the unitary case. Consequently an element central in the special subgroup commutes with the whole group. Its center is therefore exactly \(\{\zeta I:\zeta^n=1\}\). For \(n>1\) the center of the proposed product has \(n\) connected components, whereas the center of the full group is connected. A Lie group isomorphism restricts to a homeomorphism of centers. For \(n=1\) the special subgroup is trivial in both cases.
+
+\problem{7-22}{Quaternionic multiplication and the Euclidean norm}{173}
+Extend the real-linear matrix map of Problem~7-16 to all of \(\mathbb H=\C^2\):
+\[
+ Q(a,b)=\begin{pmatrix}a&-\bar b\\ b&\bar a\end{pmatrix}.
+\]
+It is injective by its first column. For \(p=(a,b),\ q=(c,d)\), matrix multiplication gives
+\[
+ Q(p)Q(q)=Q(ac-\bar b d,\,bc+\bar a d)=Q(pq).
+\]
+\textbf{(a)} Associativity follows from injectivity and associativity of matrices. The stated basis satisfies \(ij=k\) and \(ji=-k\), so multiplication is noncommutative.
+
+\textbf{(b)} The definition \(p^*=(\bar a,-b)\) gives \(Q(p^*)=Q(p)^*\), where the matrix star is conjugate transpose. Reversing products with that operation and using injectivity gives \((pq)^*=q^*p^*\).
+
+\textbf{(c)} The matrix of \(p^*p\) is \((|a|^2+|b|^2)I\). Applying this identity to \(p+q\) and subtracting the two individual identities shows
+\[
+ \tfrac12(p^*q+q^*p)=\operatorname{Re}(\bar a c+\bar b d)\,1 .
+\]
+After identifying real quaternions with \(\R\), this is the Euclidean inner product on \(\R^4\). Moreover \(|p|^2=\det Q(p)\); multiplicativity of determinants gives \(|pq|^2=|p|^2|q|^2\), and taking nonnegative square roots yields the norm law.
+
+\textbf{(d)} Direct multiplication gives \(Q(p)Q(p)^*=Q(p)^*Q(p)=|p|^2I\). Thus for \(p\ne0\), \(|p|^{-2}p^*\) is both a left and a right inverse.
+
+\textbf{(e)} The open subset \(\mathbb H^*=\R^4\setminus\{0\}\) is closed under products by the norm law. It has identity \(1\) and inverses by (d). Multiplication is real bilinear and inversion is given by the smooth formula in (d), proving the Lie group assertion.
+
+\problem{7-23}{The group of unit quaternions}{173}
+The unit-norm set \(\mathcal S\) is a subgroup by the multiplicative norm and the inverse formula. It is the regular level \(1\) of \(p\mapsto|p|^2\) on \(\mathbb H^*\), since the derivative in the radial direction \(p\) at a unit point is \(2\). It is therefore closed and embedded and its inclusion is proper. Its Lie group operations are the restrictions of those of \(\mathbb H^*\). By Problem~7-16, \(Q|_{\mathcal S}\) maps diffeomorphically onto \(\mathrm{SU}(2)\), and the matrix identity of Problem~7-22 makes it a group homomorphism. This is the required Lie group isomorphism.
+
+\problem{7-24}{The polynomial representation is faithful}{173}
+For \(d,n\ge1\), substitution \(T_Ap=p\circ A^{-1}\) is linear and preserves the space of polynomials of degree at most \(d\). Moreover
+\[
+ T_A(T_Bp)=p\circ B^{-1}\circ A^{-1}=T_{AB}p,\qquad T_Ip=p,
+\]
+so \(T_A\) is invertible with inverse \(T_{A^{-1}}\). In the monomial basis, each matrix coefficient of \(T_A\) is a polynomial in the entries of \(A^{-1}\), obtained by expanding the substituted monomial. Inversion is smooth on the general linear group, proving smoothness of the representation. Finally if \(T_A\) fixes every polynomial, it fixes each coordinate function \(x^j\) since \(d\ge1\). Thus every coordinate of \(A^{-1}x\) equals the corresponding coordinate of \(x\) for every \(x\), hence \(A=I\). The kernel is trivial.
+
+
+\unit{8}{Chapter 8. Vector Fields}
+
+\collection{In-text exercises}
+
+\exercise{8.9}{The module of smooth vector fields}{177}
+\textbf{(a)} Write \(X=\sum_i X^i\partial_{x^i}\) and \(Y=\sum_iY^i\partial_{x^i}\) in a chart. The coefficients of the pointwise field \(fX+gY\) are \(fX^i+gY^i\). They are smooth functions, also in a boundary chart, so Proposition~8.1 gives smoothness.
+
+\textbf{(b)} Addition makes the smooth fields an abelian group with zero section and additive inverse \(-X\). Multiplication by functions is closed by (a). The distributive laws, \((fg)X=f(gX)\), and \(1X=X\) may each be evaluated at \(p\): they become the ordinary real vector space identities in \(T_pM\) with scalars \(f(p),g(p)\). Hence these operations give a module over \(C^\infty(M)\).
+
+\exercise{8.18}{The rotation field along the circle}{182}
+Put \(F(t)=(\cos t,\sin t)\) and \(Y=-y\partial_x+x\partial_y\). Directly,
+\[
+ dF_t(\partial_t)=-\sin t\,\partial_x|_{F(t)}+\cos t\,\partial_y|_{F(t)}=Y_{F(t)} .
+\]
+For the test-function proof, take any smooth \(h\) on any open subset of the plane. On its preimage,
+\[
+ \frac{d}{dt}(h\circ F)(t)
+   =-\sin t\,h_x(F(t))+\cos t\,h_y(F(t))=(Yh)(F(t)).
+\]
+Proposition~8.16 now proves the same relatedness.
+
+\exercise{8.29}{The Lie bracket of fields with variable coefficients}{188}
+Apply the bracket to any smooth test function \(h\) and use the derivation rule twice:
+\[
+\begin{aligned}
+ \relax [fX,gY]h
+ &=fX(gYh)-gY(fXh)\\
+ &=fg[X,Y]h+f(Xg)Yh-g(Yf)Xh.
+\end{aligned}
+\]
+Equality on all smooth functions is equality of the corresponding vector fields. This is Proposition~8.28(d).
+
+\exercise{8.34}{The kernel and image of a Lie homomorphism}{190}
+Let \(A:\mathfrak g\to\mathfrak h\) preserve brackets. Both kernel and image are vector subspaces by linearity. For \(X,Y\in\ker A\), one has \(A[X,Y]=[0,0]=0\). For two elements \(AX,AY\) of the image one has \([AX,AY]=A[X,Y]\) in the image. Each subspace therefore inherits a Lie bracket.
+
+\exercise{8.35}{Testing bracket preservation on a basis}{190}
+Necessity follows by applying the homomorphism identity to pairs of basis vectors. Conversely suppose it holds on a basis \(E_1,\dots,E_n\). For \(X=\sum_i x_iE_i\) and \(Y=\sum_j y_j E_j\), bilinearity of the two brackets and linearity of \(A\) give
+\[
+ A[X,Y]=\sum_{i,j}x_i y_j A[E_i,E_j]
+ =\sum_{i,j}x_i y_j[AE_i,AE_j]=[AX,AY].
+\]
+Thus the test on one basis suffices.
+
+\exercise{8.43}{The Lie algebra of the general linear group of a vector space}{195}
+Let \(E:\R^n\to V\) be a basis isomorphism. Conjugation \(C(T)=E^{-1}TE\) is a real-linear isomorphism \(\operatorname{End}(V)\to M_n(\R)\) preserving products and commutators. On the open sets of invertible elements it is a Lie group isomorphism. Its pushforward takes left-invariant vector fields to left-invariant vector fields, since it intertwines corresponding left translations, and it preserves their brackets by naturality under diffeomorphisms. At the identity its derivative, under the tangent identifications of the open sets, is exactly the same linear map \(C\). Thus evaluation of \(C_*X\) at the matrix identity equals \(C(X_{\mathrm{id}_V})\). Proposition~8.41 identifies this matrix evaluation with a Lie algebra isomorphism. Conjugating that isomorphism back proves that the canonical evaluation \(X\mapsto X_{\mathrm{id}_V}\in\operatorname{End}(V)\) is a Lie algebra isomorphism, with bracket \(AB-BA\).
+
+
+\clearpage\collection{End-of-chapter problems}
+
+\problem{8-1}{Extending a smooth vector field from a closed set}{199}
+For each \(a\in A\), take an open \(V_a\subset U\) and a smooth field \(X_a\) there extending the given field on \(A\cap V_a\). Include the open set \(M\setminus A\) in the cover, with local field zero. Choose a locally finite smooth partition of unity subordinate to this cover, with supports contained in the assigned open sets. Multiply each local field by its partition function and extend the product by zero to all of \(M\). The locally finite sum is a smooth global field. At \(p\in A\) every term with nonzero weight gives that weight times \(X(p)\), since all local extensions agree there. The weights sum to one. The union of the supports of the terms assigned to the \(V_a\)'s is closed by local finiteness and contained in \(U\); it therefore contains the support of the sum. The construction also works in boundary charts.
+
+\problem{8-2}{Euler's identity for a homogeneous function}{199}
+Fix \(x\ne0\). Differentiate \(f(\lambda x)=\lambda^c f(x)\) with respect to \(\lambda>0\) at \(\lambda=1\). The chain rule gives
+\[
+ (Vf)(x)=\sum_{j=1}^n x^j\frac{\partial f}{\partial x^j}(x)=cf(x).
+\]
+
+\problem{8-3}{Infinitely many independent vector fields}{199}
+A nonempty positive-dimensional manifold has an interior coordinate ball \(U\), even if its boundary is nonempty. Choose a smooth bump \(\chi\) supported in \(U\) and equal to one on a smaller ball \(B\). For \(k=0,1,\ldots\), extend \(\chi(x)(x^1)^k\partial_{x^1}\) by zero outside \(U\). A finite real-linear dependence among these fields would give a polynomial in \(x^1\) that vanishes throughout \(B\), and hence on an interval. Every coefficient must vanish. Thus \(\mathfrak X(M)\) is infinite-dimensional over \(\R\).
+
+\problem{8-4}{Fields pointing inward and outward along the boundary}{200}
+Cover \(\partial M\) by boundary charts with \(x^n\ge0\), and assign each the local vector field \(\partial_{x^n}\). Assign the zero field to \(\operatorname{Int}M\). Patch by a subordinate smooth partition of unity as in Problem~8-1. At a boundary point \(p\) the interior term vanishes, and each boundary chart with positive weight supplies an inward-pointing vector. In any fixed boundary chart at \(p\) all these vectors have positive last component by Proposition~5.41. Their convex combination therefore has positive last component. This gives the inward field everywhere on the boundary. Negating it gives the outward field. When the boundary is empty the conditions are vacuous.
+
+\problem{8-5}{Completing independent fields to a local frame}{200}
+\textbf{(a)} At \(p\) extend the values of \(X_1,\ldots,X_k\) to a basis by choosing \(n-k\) members of a coordinate basis. Use the corresponding coordinate fields on the chart as the remaining fields. The determinant of the resulting coordinate matrix is nonzero at \(p\), and remains nonzero after shrinking inside \(U\). The fields form the required frame there.
+
+\textbf{(b)} First complete \(v_1,\ldots,v_k\) to a basis of \(T_pM\), including the case \(k=n\). Write its vectors as columns in a coordinate basis at \(p\). Use those same constant columns as the coefficients of fields throughout the chart. Their determinant is constant and nonzero, and the prescribed values hold at \(p\).
+
+\textbf{(c)} Extend all \(n\) smooth fields along the closed set \(A\) to smooth global fields by Problem~8-1. Their locus of pointwise independence is open by the local determinant test and contains \(A\). The restrictions to that neighborhood form the desired frame.
+
+\problem{8-6}{A quaternionic frame on the three-sphere}{200}
+\textbf{(a)} Identify the unit quaternions with \(S^3\subset\mathbb H\) with its Euclidean norm. At \(1\), the tangent space is \(1^\perp=\operatorname{span}_{\R}\{i,j,k\}\), the imaginary quaternions. For \(|q|=1\), left multiplication \(L_q\) is a linear isometry by multiplicativity of the quaternion norm. It carries this tangent space to \(q^\perp=T_q S^3\), proving the assertion for \(qp\).
+
+\textbf{(b)} Thus \(qi,qj,qk\) form an orthonormal tangent basis at \(q\). These fields are smooth as restrictions of linear maps on \(\mathbb H\). For any unit \(g\), associativity gives \(d(L_g)_q(qp)=g(qp)=(gq)p\). Hence each field is left-invariant.
+
+\textbf{(c)} If \(q=a+bi+cj+dk\), the quaternion multiplication rules give, in the basis \((1,i,j,k)\),
+\[
+ qi=(-b,a,d,-c),\qquad qj=(-c,-d,a,b),\qquad qk=(-d,c,-b,a).
+\]
+These are the coefficient tuples in the coordinate frame
+\((\partial_a,\partial_b,\partial_c,\partial_d)\), with \((a,b,c,d)=(x^1,x^2,x^3,x^4)\).
+
+\problem{8-7}{A global frame from octonion multiplication}{200}
+Use the book's product on \(\mathbb O=\mathbb H\oplus\mathbb H\). It is real-bilinear because quaternion conjugation is real-linear and quaternion multiplication is bilinear. The element \((1,0)\) is its identity. The first summand is a quaternion subalgebra, so the multiplication is noncommutative. For nonassociativity, put \(I=(i,0)\), \(J=(j,0)\) and \(L=(0,1)\). Direct substitution gives \((IJ)L=(0,-k)\) and \(I(JL)=(0,k)\).
+
+For \(P=(p,q)\), use \(|P|^2=|p|^2+|q|^2\). Expanding
+\[
+ |(p,q)(r,s)|^2=|pr-s\bar q|^2+|\bar p s+rq|^2
+\]
+produces cross terms \(-2\operatorname{Re}(prq\bar s)\) and \(2\operatorname{Re}(\bar p s\bar q\bar r)\). They cancel: conjugating the latter argument and cyclically permuting its factors gives the former argument's real part. Cyclicity here follows from associativity in \(\mathbb H\) and \(\operatorname{Re}(ab)=\operatorname{Re}(ba)\). The four square terms sum to \((|p|^2+|q|^2)(|r|^2+|s|^2)\). Hence left multiplication by any unit octonion \(Q\) is orthogonal, by polarization. Choose an orthonormal basis \(1,e_1,\ldots,e_7\) of \(\mathbb O\). Its image \(Q,Qe_1,\ldots,Qe_7\) is orthonormal, so the last seven vectors form a basis of \(Q^\perp=T_QS^7\). Each \(Q\mapsto Qe_i\) is real-linear in ambient coordinates, giving smooth fields globally.
+
+\problem{8-8}{Zero divisors obstruct the sedenion construction}{200}
+Use the quaternion basis \(e_0=1,e_1=i,e_2=j,e_3=k\). At each doubling from dimension \(d\) to \(2d\), write \(e_j=(e_j,0)\), \(e_{d+j}=(0,e_j)\) for \(0\le j<d\). Applying (8.20) at the two doublings gives
+\[
+ e_1e_4=-e_5,\qquad e_1e_{15}=-e_{14},\qquad
+ e_{10}e_4=e_{14},\qquad e_{10}e_{15}=e_5 .
+\]
+For instance, in the last product both factors have zero first octonion component, so the first component of their product is \(-e_7\overline{e_2}=e_7e_2=e_5\), and the second is zero. Consequently \((e_1+e_{10})(e_4+e_{15})=0\). At the unit sedenion \(Q=(e_1+e_{10})/\sqrt2\), two proposed frame vectors are dependent, since \(Qe_4=-Qe_{15}\). In fact the restriction of left multiplication by \(Q\) to the full imaginary subspace has nontrivial kernel, so changing its basis cannot repair the construction.
+
+\problem{8-9}{A bijection with no smooth related field}{201}
+Take \(F:\R\to\R\), \(F(t)=t^3\), and \(X=\partial_t\). The map is a smooth bijection. If \(Y=b(u)\partial_u\) were \(F\)-related to \(X\), then \(b(t^3)=3t^2\) for all \(t\). Thus \(b(u)=3|u|^{2/3}\), which is not differentiable at zero. There is no smooth field on the target with the required property.
+
+\problem{8-10}{Pushing two fields through a quadrant diffeomorphism}{201}
+Use target coordinates \(u=xy,\ v=y/x\). The smooth inverse on the positive quadrant is \((u,v)\mapsto(\sqrt{u/v},\sqrt{uv})\). For \(X=x\partial_x+y\partial_y\) one has \(Xu=2xy=2u\) and \(Xv=0\). For \(Y=y\partial_x\) one has \(Yu=y^2=uv\) and \(Yv=-y^2/x^2=-v^2\). Thus
+\[
+ F_*X=2u\partial_u,\qquad F_*Y=uv\partial_u-v^2\partial_v.
+\]
+
+\problem{8-11}{Three plane fields in polar coordinates}{201}
+Use \(r=\sqrt{x^2+y^2}\), \(\theta=\arctan(y/x)\) on \(x>0\). Differentiation yields
+\[
+ \partial_x=\cos\theta\,\partial_r-\tfrac{\sin\theta}{r}\partial_\theta,
+ \qquad
+ \partial_y=\sin\theta\,\partial_r+\tfrac{\cos\theta}{r}\partial_\theta.
+\]
+\textbf{(a)} Substitution in \(x\partial_x+y\partial_y\) gives \(r\partial_r\).
+\textbf{(b)} In \(x\partial_y-y\partial_x\) the radial coefficient vanishes and the angular coefficient is \(1\), giving \(\partial_\theta\).
+\textbf{(c)} Since \(x^2+y^2=r^2\), the third field is \(r^2\cos\theta\,\partial_r-r\sin\theta\,\partial_\theta\).
+
+\problem{8-12}{A rotation field on the projective plane}{201}
+Rotate the first two homogeneous coordinates of \([a:b:c]\) through angle \(t\), fixing \(c\). Rotation commutes with simultaneous real rescaling and therefore defines a smooth projective action, as can also be seen by dividing by any nonzero coordinate locally. Let \(Y\) be its velocity at \(t=0\). The representative has velocity \((\dot a,\dot b,\dot c)=(-b,a,0)\), so differentiating the ratios in each projective chart gives
+\[
+\begin{array}{c|c|l}
+ \text{chart}&(u,v)&Y\\ \hline
+ a\ne0&(b/a,c/a)&(1+u^2)\partial_u+uv\partial_v\\
+ b\ne0&(a/b,c/b)&-(1+u^2)\partial_u-uv\partial_v\\
+ c\ne0&(a/c,b/c)&-v\partial_u+u\partial_v .
+\end{array}
+\]
+For example, in the first chart the ratio derivatives are \((a^2+b^2)/a^2\) and \(bc/a^2\). The displayed formulas are smooth in all three charts, and arise from the same projective curves. In the last chart \(F(x,y)=[x:y:1]\) is the identity in coordinates, so its differential sends \(-y\partial_x+x\partial_y\) to \(Y\) there.
+
+
+\problem{8-13}{A sphere field with a single zero}{201}
+For \(p=(x,y,z)\in S^2\), define
+\[
+ X_p=(1-z-x^2,\,-xy,\,x(1-z)).
+\]
+These polynomial components are smooth, and \(p\cdot X_p=x(1-z)(1+z)-x(x^2+y^2)=0\). Thus \(X\) takes values in \(TS^2\) and is smooth in the sphere's local frames. It vanishes at the north pole. If \(z\ne1\), its third component can vanish only if \(x=0\), in which case the first component is \(1-z\ne0\).
+
+\problem{8-14}{A field related along a graph}{201}
+Identify \(T_{(p,q)}(M\times N)=T_pM\oplus T_qN\). For \(F(p)=(p,f(p))\) the prescribed value along the graph is \((X_p,df_pX_p)\). To extend the second component, cover \(M\) by open sets \(U_i\) for which \(f(U_i)\) lies in a smaller ball inside a coordinate chart of \(N\). Multiply the coordinate fields by a smooth cutoff equal to one on the smaller ball and supported in the chart, then extend by zero. This produces global fields \(E_{ij}\) on \(N\) which form the coordinate frame at all \(f(p)\) for \(p\in U_i\). Write \(df_pX_p=\sum_j a_{ij}(p)E_{ij}(f(p))\) there. The coefficients are smooth by the chain rule. Choose a locally finite smooth partition of unity \(\rho_i\) on \(M\) subordinate to the cover. The field
+\[
+ Y_{(p,q)}=\left(X_p,\sum_{i,j}(\rho_i a_{ij})(p)E_{ij}(q)\right)
+\]
+is smooth, with each coefficient extended by zero off \(U_i\). On the graph it equals \(dF_pX_p\). This construction also works in boundary charts of \(M\).
+
+\problem{8-15}{Extending a tangent field off a submanifold}{201}
+Identify \(X\in\mathfrak X(S)\) along \(S\) with its image under the differential of inclusion. In a slice or half-slice chart, \(S\) is locally a coordinate plane or half-plane. The tangential components of \(X\) are smooth functions of the slice variables. At a boundary point of \(S\) they extend locally across the bounding hyperplane by the definition of smoothness. Extend the resulting functions constantly in the normal coordinates, shrinking the chart as necessary, and take all normal components to be zero. This gives smooth ambient fields \(Y_i\) on open sets \(U_i\) covering \(S\), each agreeing with \(X\) on \(S\cap U_i\). A subordinate partition of unity on \(U=\bigcup U_i\) patches the fields into an extension. If \(S\) is properly embedded, it is closed. Adjoin \(M\setminus S\) to the cover with local field zero and perform the same construction on all of \(M\).
+
+For the converse assume \(\dim S>0\), as in Lee's errata. If \(S\) is not closed, choose \(q\in\overline S\setminus S\) and distinct \(p_i\in S\) converging to \(q\) in one ambient chart. Pass to a subsequence whose successive distances to \(q\) in that chart decrease by a factor of at least four. Choose disjoint chart balls about the \(p_i\), each of radius less than a quarter of its distance to \(q\). Their intersections with \(S\) are locally finite in \(S\), since their only possible accumulation point is \(q\). In each intersection take a smooth tangent field with bump support there, having ambient coordinate norm \(i\) at \(p_i\). Such a field is obtained by scaling a local frame vector and a bump equal to one at \(p_i\). The locally finite sum is smooth on \(S\); no continuous ambient field near \(q\) can have these unbounded values. Thus extension of every intrinsic field to \(M\) forces closedness, hence proper embeddedness. If \(\dim S=0\), its only tangent field is zero. The embedded submanifold \(\{1/j:j\ge1\}\subset\R\) therefore has the extension property despite failing to be closed.
+
+\problem{8-16}{Three coordinate brackets}{201}
+In coordinates \([X,Y]^j=X(Y^j)-Y(X^j)\).
+\textbf{(a)} For the constant field \(Y=\partial_y\) this gives
+\([X,Y]=-\partial_y X=4xy\,\partial_y-\partial_z\), where the derivative on the middle expression acts on coefficients.
+\textbf{(b)} Here the coefficient triples of \(X,Y\) are \((-y,x,0)\), \((0,-z,y)\). Differentiating the second triple along \(X\) gives \((0,0,x)\), while differentiating the first along \(Y\) gives \((z,0,0)\). Thus \([X,Y]=-z\partial_x+x\partial_z\).
+\textbf{(c)} For the triples \((-y,x,0)\), \((y,x,0)\), these derivatives are \((x,-y,0)\) and \((-x,y,0)\), respectively. Hence \([X,Y]=2x\partial_x-2y\partial_y\).
+
+\problem{8-17}{Brackets of product fields}{202}
+In product coordinates \((x,y)\) the coefficients of \(X\oplus Y\) are \((X^i(x),Y^a(y))\). They are smooth if the factors are smooth. When taking a bracket of two such fields every derivative of an \(x\)-coefficient in a \(y\)-direction vanishes and conversely. The remaining two blocks in the coordinate bracket formula are the coefficients of \([X_1,X_2]\) and \([Y_1,Y_2]\). This yields the asserted direct sum globally.
+
+\problem{8-18}{Lifts under submersions}{202}
+\textbf{(a)} For equal dimensions, \(dF_p\) is invertible. Necessarily \(X_p=(dF_p)^{-1}Y_{F(p)}\). It is smooth in local diffeomorphism charts of \(F\), and this formula gives uniqueness without assuming \(F\) is onto.
+
+\textbf{(b)} For a nonempty source, if the dimensions differ then \(m=\dim M>n=\dim N\). In submersion coordinates \(F(u,z)=u\), lift \(Y\) by using coefficients \((Y^1(u),\ldots,Y^n(u),0,\ldots,0)\). A locally finite partition of unity on \(M\) patches these local lifts: applying \(dF_p\) to the sum gives \((\sum_i\rho_i(p))Y_{F(p)}\). In a nonempty submersion chart, multiply \(\partial_{z^1}\) by a nonzero compactly supported bump and extend by zero. Adding this vertical field gives a different lift. If the empty manifold is admitted as a positive-dimensional source (the convention on p.~3), nonuniqueness requires the qualification \(M\ne\varnothing\): the empty submersion to \(\R\) admits only the empty field as a lift of any given field.
+
+\textbf{(c)} If \(X\) lifts \(Y\), then \(dF_pX_p=Y_{F(p)}\) is constant on each fiber. Conversely, under the fiberwise condition and surjectivity define \(Y_q\) by this common value. A local smooth section \(s\) of \(F\) near \(q\) gives \(Y_{q'}=dF_{s(q')}X_{s(q')}\), which is smooth. These local sections exist by the submersion theorem, and surjectivity also ensures uniqueness.
+
+\textbf{(d)} A vertical \(V\) is \(F\)-related to zero. If \(X\) lifts \(Y\), naturality of the bracket makes \([V,X]\) related to \([0,Y]=0\), so it is vertical. Conversely assume that all these brackets are vertical. In submersion coordinates write the first \(n\) coefficients of \(X\) as \(a^i(u,z)\). At any chosen point use a bump equal to one nearby to extend each local \(\partial_{z^j}\) to a global vertical field. The first components of its bracket with \(X\) at that point are \(\partial_{z^j}a^i\); all vanish. Thus \(p\mapsto dF_pX_p\) is locally constant on every fiber as a map into the fixed vector space \(T_{F(p)}N\). The fibers are connected, so it is constant on each entire fiber. Part (c) now applies.
+
+\problem{8-19}{The cross product bracket}{202}
+The cross product is real bilinear and alternating. The triple-product identity gives
+\(a\times(b\times c)=b(a\cdot c)-c(a\cdot b)\). In the cyclic sum every term is cancelled by its negative because the dot product is symmetric. This is the Jacobi identity.
+
+\problem{8-20}{The infinitesimal rotation fields}{202}
+For \(a\in\R^3\), put \(C_a(p)=a\times p\). The specified fields are \(C_{e_1},C_{e_2},C_{e_3}\). These are linearly independent as vector fields because a vector whose cross product with every \(p\) is zero must itself vanish. The coordinate bracket is
+\[
+ [C_a,C_b](p)=b\times(a\times p)-a\times(b\times p)=-(a\times b)\times p.
+\]
+The span is therefore closed under the bracket. The linear bijection \(a\mapsto-C_a\) from \(\R^3\) to this span respects the brackets, giving the required isomorphism.
+
+\problem{8-21}{Lie algebras in dimensions one and two}{202}
+Alternation forces a one-dimensional algebra to be abelian, and forces the bracket on a two-dimensional space with basis \(u,v\) to be determined by \(b=[u,v]\). If \(b=0\) the algebra is abelian. If \(b=\alpha u+\beta v\ne0\), then \([su+tv,b]=(s\beta-t\alpha)b\). Choose \(s,t\) so the coefficient is one and put \(a=su+tv\). The vectors \(a,b\) are independent, and their single bracket relation is \([a,b]=b\). This gives at most one nonabelian isomorphism type in dimension two, distinct from the abelian one. All three types occur in the matrix commutator algebra. Scalar matrices supply the one-dimensional algebra and diagonal matrices the two-dimensional abelian algebra. For the third use the span of the matrix units \(E_{11},E_{12}\), since \([E_{11},E_{12}]=E_{12}\).
+
+\problem{8-22}{The derivation algebra}{202}
+The derivations form a real vector subspace of \(\operatorname{End}_{\R}(A)\) by linearity of the product rule. Expanding twice gives
+\[
+ D_1D_2(xy)=(D_1D_2x)y+(D_2x)(D_1y)+(D_1x)(D_2y)+x(D_1D_2y).
+\]
+Subtract the same equation with indices exchanged. The two mixed terms cancel, giving precisely the product rule for the commutator. Composition in the endomorphism algebra is associative, so its commutator is bilinear, alternating and satisfies Jacobi (the twelve terms of the cyclic expansion cancel in pairs). The closed subspace of derivations inherits this Lie algebra structure even if the multiplication in \(A\) itself is nonassociative.
+
+\problem{8-23}{Direct products of Lie groups}{203}
+\textbf{(a)} Define the bracket on \(\mathfrak g\oplus\mathfrak h\) componentwise. Bilinearity, alternation and the three terms of Jacobi are checked separately in \(\mathfrak g\) and \(\mathfrak h\), giving all the axioms.
+
+\textbf{(b)} The map \((X,Y)\mapsto X\oplus Y\) sends left-invariant fields to left-invariant fields, since left translation in \(G\times H\) translates each coordinate separately. Evaluation at the identity identifies this map with \(T_eG\oplus T_eH\to T_{(e,e)}(G\times H)\), a linear isomorphism, and evaluation at the identity is a bijection on left-invariant fields. The map preserves brackets by Problem~8-17.
+
+\problem{8-24}{Inversion exchanges invariant fields}{203}
+\textbf{(a)} Right-invariant fields form a vector subspace. For every right translation \(R_g\), naturality yields \((R_g)_*[X,Y]=[(R_g)_*X,(R_g)_*Y]=[X,Y]\) for such fields. Hence the subspace is a Lie subalgebra.
+
+\textbf{(b)} Inversion \(i\) satisfies \(i\circ L_g=R_{g^{-1}}\circ i\). Pushing forward a left-invariant field by \(i\) therefore gives a field invariant under every right translation. As \(i^2=\mathrm{id}\), the same argument in reverse shows that \(i_*\) bijects the two spaces. It is linear and preserves brackets by naturality of the bracket under a diffeomorphism.
+
+\problem{8-25}{The Lie algebra of an abelian group}{203}
+In an abelian group inversion \(i\) is a homomorphism. Its induced Lie algebra map is \(-\mathrm{id}\), since under evaluation at the identity it acts by \(di_e=-I\) (Problem~7-2). Bracket preservation gives \(-[X,Y]=[-X,-Y]=[X,Y]\). Over \(\R\) this forces \([X,Y]=0\).
+
+\problem{8-26}{The Lie algebra of a kernel}{203}
+A Lie group homomorphism \(F:G\to H\) has constant rank: \(F\circ L_g=L_{F(g)}\circ F\) transports its differential at the identity to every other point. Its identity fiber \(K=\ker F\) is an embedded Lie subgroup with \(T_eK=\ker dF_e\) by the constant-rank level set theorem. Under evaluation at the respective identities, the induced map on Lie algebras is \(dF_e\), and the inclusion of \(\operatorname{Lie}(K)\) in \(\operatorname{Lie}(G)\) corresponds to \(T_eK\subset T_eG\). The stated equality follows.
+
+\problem{8-27}{A locally diffeomorphic homomorphism}{203}
+Under evaluation at the group identities the induced map of Lie algebras identifies with \(dF_e\). The local diffeomorphism hypothesis makes this linear map invertible. The induced map preserves brackets, so it is a Lie algebra isomorphism.
+
+\problem{8-28}{Differentiating the determinant}{203}
+Identify the two Lie algebras with their tangent spaces at the identities, \(M_n(\R)\) at \(I\) and \(\R\) at \(1\). By multilinearity in the columns, the coefficient of \(t\) in \(\det(I+tA)\) is the sum of the determinants obtained by replacing just column \(j\) of \(I\) by column \(j\) of \(A\). That determinant is \(A_{jj}\). Thus the induced homomorphism takes \(A\) to \(\operatorname{tr}A\).
+
+\problem{8-29}{The five matrix Lie algebras}{203}
+For a matrix subgroup the canonical identification is evaluation at the identity, with bracket the matrix commutator. Differentiating \(\det Q(t)=1\) at \(Q(0)=I\) gives \(\operatorname{tr}A=0\) for \(A=Q'(0)\), over \(\R\) or \(\C\), by the column calculation in Problem~8-28. Differentiating \(Q^{T}Q=I\) gives \(A^{T}+A=0\); differentiating \(Q^*Q=I\) gives \(A^*+A=0\).
+
+To see that all the allowed tangents occur, use \(Q(t)=\exp(tA)=\sum_{k\ge0}t^kA^k/k!\), whose derivative at zero is \(A\). The series gives \(Q(t+s)=Q(t)Q(s)\) and \(Q(-t)=Q(t)^{-1}\). For \(d(t)=\det Q(t)\), multiplicativity gives \(d'(t)=d(t)d'(0)=d(t)\operatorname{tr}A\). Hence \(d(t)=\exp(t\operatorname{tr}A)\). A trace-free matrix gives a special linear curve. A real skew-symmetric matrix has \(Q(t)^T=Q(-t)\), and its trace is zero, giving a curve in \(SO(n)\). A complex skew-Hermitian matrix has \(Q(t)^*=Q(-t)\), giving a unitary curve. Imposing zero trace gives a special unitary curve. Thus the two special linear algebras consist of the trace-free matrices over their respective fields, the special orthogonal algebra is \(\mathfrak o(n)\), the unitary algebra is \(\mathfrak u(n)\), and the special unitary algebra is \(\mathfrak u(n)\cap\mathfrak{sl}(n,\C)\). The complex matrix groups here may all be viewed as real Lie groups.
+
+\problem{8-30}{Three realizations of the rotation algebra}{204}
+Send \(a=(a_1,a_2,a_3)\) to the matrix of \(p\mapsto a\times p\),
+\[
+ K_a=\begin{pmatrix}0&-a_3&a_2\\a_3&0&-a_1\\-a_2&a_1&0\end{pmatrix}.
+\]
+This gives a real-linear bijection onto \(\mathfrak o(3)\), and the triple-product identity yields \([K_a,K_b]=K_{a\times b}\).
+
+For \(\mathfrak{su}(2)\), put
+\[
+ T_1=-\tfrac i2\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ T_2=-\tfrac i2\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad
+ T_3=-\tfrac i2\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+These form a real basis: a trace-free skew-Hermitian matrix has one purely imaginary diagonal entry determining the other, and one arbitrary complex upper off-diagonal entry determining the lower one. The displayed matrices independently span those three real directions. Multiplication gives \([T_1,T_2]=T_3\), \([T_2,T_3]=T_1\), \([T_3,T_1]=T_2\). Thus \(a\mapsto\sum_j a_j T_j\) is a Lie isomorphism from the cross-product algebra. Explicitly \(\sum_j a_jT_j\mapsto K_a\) identifies the two matrix algebras.
+
+\problem{8-31}{Ideals and quotients}{204}
+\textbf{(a)} For an ideal \(\mathfrak h\subset\mathfrak g\) put \([x+\mathfrak h,y+\mathfrak h]=[x,y]+\mathfrak h\). Replacing \(x,y\) by \(x+u,y+v\) for \(u,v\in\mathfrak h\) changes the bracket by \([u,y]+[x,v]+[u,v]\), all in \(\mathfrak h\) by the ideal property and antisymmetry. The operation is therefore well defined and is bilinear, alternating and Jacobi by passage from \(\mathfrak g\). It makes projection a homomorphism, and surjectivity forces this formula for any bracket having that property.
+
+\textbf{(b)} Each ideal is the kernel of its quotient projection by (a). Conversely if \(u\in\ker\phi\) for a Lie homomorphism \(\phi\) and \(x\in\mathfrak g\), then \(\phi([u,x])=[0,\phi(x)]=0\). Thus the kernel is an ideal.
+
+
+\unit{9}{Chapter 9. Integral Curves and Flows}
+
+\collection{In-text exercises}
+
+\exercise{9.5}{Translating an integral curve}{208}
+Let \(\gamma:J\to M\) be an integral curve of \(V\). Translation by \(b\) identifies \(J-b=\{t:t+b\in J\}\) with \(J\) and has derivative one. Consequently \(\widehat\gamma(t)=\gamma(t+b)\) satisfies
+\[
+ \widehat\gamma'(t)=\gamma'(t+b)=V_{\gamma(t+b)}=V_{\widehat\gamma(t)}
+ \qquad (t\in J-b).
+\]
+This proves Lemma~9.4.
+
+\exercise{9.30}{Gluing selected boundary components}{225}
+Let \(X=(M\sqcup N)/{\sim}\), where \(b\sim h(b)\) for \(b\in B\), and write \(q\) for the quotient map. Since boundary components of a manifold are open in the boundary, both \(A\) and its complement are relatively open there. Thus \(A\) is closed in \(M\), and likewise \(B\) is closed in \(N\). The quotient map is closed: to saturate a closed subset \(K\subset M\sqcup N\), adjoin the closed sets \(h(K\cap B)\) and \(h^{-1}(K\cap A)\). For distinct fibers of \(q\), choose disjoint open neighborhoods of those two finite sets in \(M\sqcup N\). Given such a neighborhood \(U\) of a fiber, \(X\setminus q((M\sqcup N)\setminus U)\) is an open neighborhood of its quotient point with inverse image in \(U\). Hence \(X\) is Hausdorff.
+
+Restrict collars \(c_M,c_N\) to \([0,1)\times A\) and \([0,1)\times B\). These restrictions have open images because the selected components are relatively open. Their union after gluing is open in \(X\) and is identified with \((-1,1)\times A\) by
+\[
+ q(c_M(s,a))\longmapsto(-s,a),\qquad
+ q(c_N(s,b))\longmapsto(s,h(b)).
+\]
+These formulas agree on the seam. They descend continuously by the quotient topology, and the inverse is continuous by pasting the two closed half-strips in the product. The other two open sets \(q(M\setminus A)\) and \(q(N\setminus B)\) retain their original manifold-with-boundary charts. These three second-countable open sets cover \(X\), making it second-countable. On either side of the seam the transitions in the resulting atlas are compositions of collar charts, changes of sign in the normal coordinate, and \(h\) or \(h^{-1}\). They are smooth. The points on the seam are interior points, and the boundary consists precisely of the unused components.
+
+Each summand maps homeomorphically to its closed image, since \(q\) is closed and injective on each summand. At the seam the inclusions are half-space inclusions in the displayed chart, and elsewhere they are locally the original charts. Thus both are smooth embeddings of codimension zero, proper because their images are closed. They identify the summands diffeomorphically with regular domains in \(X\).
+
+\exercise{9.37}{Constant fields and ordinary directional derivatives}{229}
+In Euclidean coordinates the local flow of \(V\equiv v\) is \(\theta_t(p)=p+tv\). For \(|t|\) sufficiently small this lies in the given open domain, and \(d(\theta_{-t})_{p+tv}\) is the identity under the usual identifications of Euclidean tangent spaces. Therefore
+\[
+ (\mathcal L_V W)_p=\left.\frac{d}{dt}\right|_{0}W(p+tv)
+ =\sum_{i,j}v^j\,\partial_jW^i(p)\,\left.\frac{\partial}{\partial x^i}\right|_p
+ =D_vW(p).
+\]
+
+\exercise{9.40}{Identities for the Lie derivative}{230}
+Use Theorem~9.38, \(\mathcal L_VW=[V,W]\), also used to define the boundary values.
+\textbf{(a)} Antisymmetry gives \(\mathcal L_VW=-\mathcal L_WV\).
+\textbf{(b)} The Jacobi identity gives
+\(
+ [V,[W,X]]=[[V,W],X]+[W,[V,X]],
+\)
+which is the derivation formula for \(\mathcal L_V\) on brackets.
+\textbf{(c)} Rearranging the same identity gives
+\(\mathcal L_{[V,W]}X=\mathcal L_V\mathcal L_WX-\mathcal L_W\mathcal L_VX\).
+\textbf{(d)} For any smooth function \(f\), expand
+\(
+ [V,gW]f=V(gWf)-gW(Vf)=(Vg)Wf+g[V,W]f.
+\)
+Thus \(\mathcal L_V(gW)=(Vg)W+g\mathcal L_VW\).
+\textbf{(e)} The naturality of the Lie bracket under a diffeomorphism \(F\) gives \(F_*(\mathcal L_V X)=F_*[V,X]=[F_*V,F_*X]=\mathcal L_{F_*V}(F_*X)\).
+
+\exercise{9.49}{Two-time flow of an autonomous field}{238}
+Write \(D^{(p)}=\{s:(s,p)\in D\}\) for the maximal time interval of \(X\) from \(p\). Given initial time \(t_0\), the curve \(c(t)=\theta(t-t_0,p)\) satisfies \(c(t_0)=p\) and \(c'(t)=X_{c(t)}=V(t,c(t))\) throughout \(t_0+D^{(p)}\). Any extension past this interval translates back to an extension of the maximal autonomous curve from \(p\). Thus uniqueness and maximality give \(\psi(t,t_0,p)=\theta(t-t_0,p)\) on exactly \(E=\{(t,t_0,p):(t-t_0,p)\in D\}\).
+
+
+\clearpage\collection{End-of-chapter problems}
+
+\problem{9-1}{The possible orbits of an autonomous field}{245}
+\textbf{(a)} Let \(J\) be the open domain of a maximal integral curve \(\gamma\). If it meets a zero of \(X\), uniqueness identifies it with the constant curve, defined on all of \(\R\). Otherwise \(\gamma'(t)\ne0\) everywhere. If the curve takes the same value at \(t_1<t_2\), put \(a=t_2-t_1\). The curves \(t\mapsto\gamma(t+a)\) and \(t\mapsto\gamma(t)\) are both maximal (an extension could be translated back), and take the same value at \(t_1\). Uniqueness of maximal solutions gives \(J-a=J\) and equality of the curves. A nonempty interval invariant under translation by \(a>0\) is all of \(\R\). Thus any nonconstant noninjective maximal curve is periodic, and the three cases are mutually exclusive.
+
+\textbf{(b)} In the nonconstant periodic case the period group \(P\) equals \(\{s:\gamma(s)=\gamma(0)\}\), by uniqueness after translation. It is a closed subgroup of \(\R\). Since \(\gamma'(0)\ne0\), some coordinate component is strictly monotone near zero, so \(P\) has no nonzero elements in a neighborhood of zero. The nonempty set of positive periods therefore has a positive infimum \(T\); closedness makes \(T\) itself a period. For \(s\in P\), subtract \(\lfloor s/T\rfloor T\); the remainder lies in \(P\cap[0,T)\), so it vanishes. This gives \(P=T\Z\). Again by translation of maximal curves, \(\gamma(t)=\gamma(t')\) precisely when \(t-t'\in P\), and \(T\) is uniquely determined as the least positive period.
+
+\textbf{(c)} A constant orbit is a point. In the injective case \(\gamma:J\to M\) is an injective immersion; transport the smooth structure of the open interval \(J\cong\R\) to its image. In the periodic case the quotient \(\R/T\Z\cong S^1\) maps injectively onto the orbit by (b). The induced map is a smooth immersion because the quotient is a local diffeomorphism and \(\gamma'\ne0\). In fact it is an embedding by compactness. These give all three asserted immersed structures.
+
+\problem{9-2}{Invariance of a submanifold tangent to a field}{245}
+\textbf{(a)} By Proposition~8.23, \(V\) induces a smooth field \(V_S\) on the immersed manifold \(S\), related to \(V\) by inclusion. Through \(\gamma(t_0)\) take a local integral curve of \(V_S\) with initial time \(t_0\). Its inclusion is an integral curve of \(V\), so uniqueness makes it agree with \(\gamma\) on a neighborhood of \(t_0\) in its time interval. Thus the nearby points of \(\gamma\) stay in \(S\).
+
+\textbf{(b)} Proper embeddedness implies that \(S\) is closed. The set \(\gamma^{-1}(S)\) is then closed in the parameter interval and is relatively open by (a). If it is nonempty, connectedness of the interval makes it the whole interval.
+
+\textbf{(c)} In \(M=\R\), take the open submanifold \(S=(0,1)\) and \(V=\partial_x\). The field is tangent to \(S\), yet the maximal integral curve \(t\mapsto t\) meets and leaves \(S\).
+
+\problem{9-3}{Four explicit plane flows}{245}
+Use \((a,b)\) for the initial point at time zero. All four solutions exist for every \(t\in\R\).
+\textbf{(a)} For \(V=y\partial_x+\partial_y\), first integrate \(y'=1\), then \(x'=b+t\). This gives \(\theta^V_t(a,b)=(a+bt+t^2/2,b+t)\).
+\textbf{(b)} For \(W=x\partial_x+2y\partial_y\), the scalar equations separate and give \(\theta^W_t(a,b)=(a e^t,b e^{2t})\).
+\textbf{(c)} For \(X=x\partial_x-y\partial_y\) the same calculation gives \(\theta^X_t(a,b)=(a e^t,b e^{-t})\).
+\textbf{(d)} For \(Y=y\partial_x+x\partial_y\), the sum \(x+y\) grows by a factor \(e^t\), while the difference \(x-y\) grows by \(e^{-t}\). Taking their half-sum and half-difference gives
+\[
+  \theta^Y_t(a,b)=\big(a\cosh t+b\sinh t,\ a\sinh t+b\cosh t\big).
+\]
+
+\problem{9-4}{A nowhere vanishing field on each odd sphere}{246}
+Complex scalar multiplication by \(e^{it}\) preserves \(\sum_j|z_j|^2\) and gives a smooth action of \((\R,+)\) on the sphere. Its infinitesimal generator is
+\[
+    X_z=\left.\frac{d}{dt}\right|_{0} e^{it}z=iz.
+\]
+In real coordinates this is the restriction of the linear field \((x_j,y_j)_j\mapsto(-y_j,x_j)_j\). Its Euclidean inner product with \(z\) is zero, so it is tangent to the sphere; its norm on the sphere is one. It is smooth and nowhere vanishing.
+
+\problem{9-5}{A fixed-point-free map homotopic to the identity}{246}
+Let \(X\) be the given nowhere vanishing field and \(\theta\) its flow. It is complete by compactness. At each point choose a flow-box chart in which \(X=\partial_{x^1}\). Continuity of the flow gives an open neighborhood \(U_p\) of that point and \(\tau_p>0\) such that \(\theta_s(U_p)\) stays in the chart for \(|s|<\tau_p\). There the first coordinate increases by \(s\), so \(\theta_s(q)\ne q\) for \(q\in U_p\), \(0<|s|<\tau_p\). Take a finite such cover and choose a positive \(t\) smaller than the minimum of its times. Then \(F=\theta_t\) has no fixed point anywhere. The smooth homotopy \((q,u)\mapsto\theta_{ut}(q)\), \(0\le u\le1\), joins the identity to \(F\).
+
+\problem{9-6}{Escape from compact sets in finite time}{246}
+Suppose the upper endpoint \(b\) of the maximal interval is finite, and suppose \(\gamma([t_0,b))\subset K\) for compact \(K\). The flow domain is open and contains \(\{0\}\times K\), so a finite product-neighborhood cover gives \(\eta>0\) for which \((-\eta,\eta)\times K\) is contained in the flow domain. Choose \(s\in[t_0,b)\) with \(b-s<\eta\). The solution \(t\mapsto\theta_{t-s}(\gamma(s))\) then exists for \(|t-s|<\eta\), including times beyond \(b\). It agrees with \(\gamma\) on the common interval by uniqueness. Pasting extends the original curve, contradicting maximality.
+
+\problem{9-7}{Transitivity of the diffeomorphism group}{246}
+For \(a,b\) in the open unit ball in \(\R^n\), choose a smooth cutoff with compact support in the ball, equal to one on the segment \([a,b]\). Multiply the constant field \(b-a\) by that cutoff. Its complete flow sends \(a\) to \(b\) at time one, since \(a+t(b-a)\) solves the equation for \(0\le t\le1\). In a coordinate ball of \(M\) transfer this field by the chart and extend it by zero, possible smoothly because its support is compactly contained in the ball. Its time-one map is a global diffeomorphism realizing the same displacement. Hence every orbit of the diffeomorphism group contains a neighborhood of each of its points and is open. The complement is a union of other open orbits, so connectedness gives just one orbit.
+
+\problem{9-8}{A uniform embedded flowout for a compact source}{246}
+By the flowout theorem, the flow map \(\Phi(t,p)=\theta_t(p)\) is an immersion near \(\{0\}\times S\), injective on an open neighborhood of that zero section obtained by restricting to \(|t|<\delta(p)\). Compactness of \(S\) gives \(\varepsilon>0\) such that the closed slab \([-\varepsilon,\varepsilon]\times S\) is contained in this neighborhood. The restriction to that slab is continuous and injective. Its source is compact and its target Hausdorff, so it is a homeomorphism onto its image. Restricting to the open slab gives a homeomorphism onto the corresponding subspace. Together with immersion, this is the required smooth embedding.
+
+\problem{9-9}{A product neighborhood of a transverse hypersurface}{246}
+Apply the flowout theorem to the open neighborhood where \(V\) is defined. Since \(S\) has codimension one, the flow is a diffeomorphism from a variable-width strip around its zero section onto an open neighborhood of \(S\). More explicitly, on the open set \(O_\delta\) supplied by Theorem~9.20(d) it is injective and a local diffeomorphism. Choose a smooth positive \(a\) on \(S\) with \(\{(t,p):|t|<a(p)\}\subset O_\delta\). To see existence, cover \(S\) by open \(U_i\) with \((-r_i,r_i)\times U_i\subset O_\delta\), take a subordinate partition of unity \(\rho_i\), and set \(a(p)=\sum_i\rho_i(p)r_i\). At each point this is at most the largest active radius, whose product neighborhood contains \(p\). The rescaling \((s,p)\mapsto(sa(p),p)\) identifies \((-1,1)\times S\) diffeomorphically with this strip, with inverse \((t,p)\mapsto(t/a(p),p)\). Composing with the flow gives the desired diffeomorphism onto its open image and sends \((0,p)\) to \(p\).
+
+\problem{9-10}{Explicit coordinates straightening four vector fields}{246}
+For each field \(Z\) of Problem~9-3, choose \(u,v\) with \(Zu=1\) and \(Zv=0\). Then \(Z=\partial_u\) wherever \((u,v)\) are coordinates. The following choices are centered at \((1,0)\):
+\[
+\begin{array}{c|c|c|c}
+ Z&u&v&\det D(u,v)|_{(1,0)}\\\hline
+ V&y&x-1-y^2/2&-1\\
+ W&\log x&y/x^2&1\\
+ X&\log x&xy&1\\
+ Y&\log(x+y)&x^2-y^2-1&-2
+\end{array}
+\]
+The determinants give coordinate neighborhoods by the inverse function theorem. For \(V\) one has \(Vx=y\) and \(Vy=1\). Under \(W\), both \(y\) and \(x^2\) have derivative twice themselves. Under \(X\), the contributions to the derivative of \(xy\) cancel. Finally \(Y(x+y)=x+y\) and \(Y(x^2-y^2)=2xy-2yx=0\). These computations give the asserted values of \(Zu\) and \(Zv\) in every row.
+
+
+\problem{9-11}{Flowing inward from the boundary}{246}
+Write \(B=\partial M\). In a boundary chart at \(p\in B\), with coordinates \((u,r)\) and \(r\geq0\), extend the coefficients of \(N\) smoothly to an open Euclidean neighborhood. Let \(E(t,u)\) be the local flow of the extension starting at \((u,0)\). At \((0,u(p))\) the tangential derivatives of \(E\) are the coordinate tangent vectors to \(B\), and the time derivative is \(N_p\), with strictly positive last component. The inverse function theorem gives a diffeomorphism on a neighborhood of \((0,u(p))\). After shrinking to \((-a_p,a_p)\times U_p\), with \(U_p\) open in \(B\), we have \(\partial_t(r\circ E)>0\) throughout. Since \(r(E(0,u))=0\), the sign of \(r(E(t,u))\) is the sign of \(t\). Thus the restriction to \([0,a_p)\times U_p\) maps diffeomorphically onto a relatively open subset of \(M\), and positive times map into its interior.
+
+For an initial point belonging to two such neighborhoods, the local solutions agree on the common nonnegative time interval by uniqueness of the initial value problem in boundary coordinates and continuation in the interior. They define a smooth map \(\Phi\) on the union of these half-products. Choose a locally finite smooth partition of unity \(\{\rho_i\}\) on \(B\) subordinate to the neighborhoods and write \(a_i\) for the corresponding positive times. Put \(\delta(q)=\sum_i a_i\rho_i(q)\). This is positive and smooth. At each \(q\), one of the finitely many active \(a_i\) is at least \(\delta(q)\). Thus \(P_\delta=\{(t,q):0\leq t<\delta(q)\}\) lies in the domain already constructed. Its restriction is everywhere a local diffeomorphism in the respective manifold or boundary charts.
+
+If \(\Phi(t,p)=\Phi(s,q)\) with \(t\geq s\), uniqueness followed backwards for time \(s\) gives \(\Phi(t-s,p)=q\). Since \(q\in B\), the positive-time interior property forces \(t=s\), hence \(p=q\). The resulting injective local diffeomorphism is an embedding onto an open set containing \(B\); its time curves are the required integral curves. This argument also explains Lee's correction to the hint: an inward-pointing field cannot have a positive-time first return to the boundary. At such a return a nonnegative boundary coordinate would have nonpositive left derivative, contrary to inward-pointingness.
+
+\problem{9-12}{Two overlapping punctured pieces of a connected sum}{246}
+In each chosen regular coordinate ball use polar coordinates \((r_i,\omega_i)\) centered at \(p_i\), with the removed ball given by \(r_i<1\). By rescaling and shrinking radial collars we may take the coordinate domain to include \(r_i\leq 1+\epsilon\), for a common \(\epsilon>0\). Choose the radial coordinates near the excision sphere so that the annulus of interest is written \(1\leq r_i<2\). Explicitly one may reparametrize the radii on the original chart by a smooth increasing function fixing 1, linear near zero, and mapping \(1+\epsilon\) to 2. Let \(h:S^{n-1}\to S^{n-1}\) be the gluing diffeomorphism from the first boundary sphere to the second. In the attachment construction of Theorem~9.29 use these radial collars. A neighborhood \(C\) of the seam then has product coordinates \((u,\omega)\in(-1,1)\times S^{n-1}\), given in the two pieces by
+\[
+ (u,\omega)=(1-r_1,\omega_1),\qquad
+ (u,\omega)=(r_2-1,h^{-1}(\omega_2)).
+\]
+Let \(U_i\) be the union of \(C\) and the interior of the \(i\)th excised piece. These open sets cover the sum and intersect exactly in \(C\). A diffeomorphism \(M_1\setminus\{p_1\}\to U_1\) is the identity on the portion \(r_1\geq1\) (and outside the chart), and on the punctured ball uses the seam coordinates \((u,\omega)=(1-r_1,\omega_1)\). The formulas agree in an annulus at \(r_1=1\) and the inverse there recovers \(r_1=1-u\). On the second side the analogous formula is \((u,\omega)=(r_2-1,h^{-1}(\omega_2))\), with inverse \(r_2=1+u\). These radial prescriptions give the asserted diffeomorphisms globally.
+
+\problem{9-13}{Restricting the target inside a manifold with boundary}{246}
+Identify \(M\) with a regular domain in its double \(D(M)\); write \(j:M\hookrightarrow D(M)\) for its embedding. Suppose \(S\subset M\) is an immersed submanifold as in Theorem~5.29. Its given inclusion composed with \(j\) is still an injective immersion, so it supplies the same intrinsic smooth structure on \(S\) viewed in the boundaryless double. For a smooth \(F:N\to M\) with image in \(S\) and continuous corestriction to \(S\), apply Theorem~5.29 to \(j\circ F:N\to D(M)\). Its corestriction to \(S\) is exactly the desired smooth map. If \(S\) is embedded with boundary, its composite inclusion into the double is likewise an embedding with boundary. Apply Theorem~5.53(b) with ambient manifold \(D(M)\) to the same composite. Here the subspace topology makes continuity into \(S\) automatic.
+
+\problem{9-14}{Whitney immersion for a source with boundary}{246}
+The double \(D(M)\) is a smooth boundaryless manifold of dimension \(n\). The case of the Whitney immersion theorem proved in Problem~6-2 gives an immersion \(I:D(M)\to\R^{2n}\). The inclusion of either copy \(j:M\hookrightarrow D(M)\) is a smooth embedding, with injective differential also on the seam (in collar coordinates it is the inclusion of a half-space). Consequently \(I\circ j\) is the desired smooth immersion by the chain rule.
+
+\problem{9-15}{Straightening a field tangent to the boundary}{247}
+At a regular boundary point \(p\), use double coordinates \((x^1,\ldots,x^n)\) centered at \(p\) in which \(M\) corresponds to \(x^n\geq0\). Tangency and regularity allow a permutation of the first \(n-1\) coordinates such that \(V^1(p)\ne0\). Extend the coefficients of \(V\) smoothly across the boundary in these coordinates and denote the resulting local flow by \(\theta\). Its last coefficient vanishes on \(x^n=0\), so on a small box it equals \(x^n b(x)\) for a smooth \(b\), by integration of its last partial derivative along the normal segment. Along a short flow line the last coordinate is therefore its initial value times \(\exp(\int_0^t b(\theta_\tau(x))\,d\tau)\). Its sign is preserved in either time direction.
+
+Use the transverse hypersurface \(x^1=0\) and set
+\[
+ \Psi(t,u^2,\ldots,u^n)=\theta_t(0,u^2,\ldots,u^n).
+\]
+At the origin its differential has columns \(V_p,\partial_{x^2},\ldots,\partial_{x^n}\), and hence is invertible. Thus \(\Psi\) is locally a diffeomorphism; the sign calculation shows it restricts to a diffeomorphism of half-neighborhoods \(u^n\geq0\) and \(x^n\geq0\). Its time derivative is \(V\). In the inverse boundary coordinates \((s^1,\ldots,s^n)=(t,u^2,\ldots,u^n)\), we have \(V=\partial_{s^1}\).
+
+\problem{9-16}{Dependence of the Lie derivative on transverse derivatives}{247}
+Let \(V=\partial_x\), \(\widetilde V=\partial_x+y\partial_y\), and \(W=\partial_y\). The first two fields agree with \(\partial_x\) along the entire \(x\)-axis, including the integral curve through the origin. The Lie bracket formula gives
+\[
+ \mathcal L_V W=[\partial_x,\partial_y]=0,\qquad
+ \mathcal L_{\widetilde V} W=-\partial_y .
+\]
+The difference comes from differentiating the coefficient \(y\) in the direction of \(W\).
+
+\problem{9-17}{Simultaneous coordinate vector fields}{247}
+\textbf{(a)} Take \(s^1=x-y,\ s^2=y,\ s^3=z\). The inverse is \((x,y,z)=(s^1+s^2,s^2,s^3)\). Its first two coordinate derivatives are \(\partial_x\) and \(\partial_x+\partial_y\), respectively.
+
+\textbf{(b)} On \(x>-1,\ y>-1\), put \(a=\log(x+1)\), \(b=\log(y+1)\). These give coordinates with \(\partial_a=(x+1)\partial_x\) and \(\partial_b=(y+1)\partial_y\). Then
+\[
+ s^1=(a-b)/2,\qquad s^2=(a+b)/2,\qquad s^3=z
+\]
+give \(\partial_{s^1}=\partial_a-\partial_b=V_1\) and \(\partial_{s^2}=\partial_a+\partial_b=V_2\).
+
+\textbf{(c)} At \((1,0,0)\) the second field \(V_2=y\partial_z-z\partial_y\) is zero. The differential of an inverse coordinate chart maps a standard basis to a basis, so none of its coordinate vectors can vanish. The requested system is impossible.
+
+\problem{9-18}{Explicit noncommuting flows on the plane}{247}
+The integral curves of \(X\) satisfy \(x'=x,\ y'=-y\), giving \(\theta_s(x,y)=(e^s x,e^{-s}y)\). For \(Y\) the equations are \(x'=y,\ y'=x\); the sum and difference of the components solve scalar equations with rates \(1,-1\). Hence
+\[
+ \psi_t(x,y)=(x\cosh t+y\sinh t,\;x\sinh t+y\cosh t).
+\]
+Both flows exist everywhere for every real time, so take \(J=K=(-2,2)\). At \((1,0)\), the second components of \(\theta_s\psi_t\) and \(\psi_t\theta_s\) are \(e^{-s}\sinh t\) and \(e^s\sinh t\). They differ, for instance, at \(s=t=1\).
+
+\problem{9-19}{Commuting fields around a missing axis}{247}
+Put \(r^2=x^2+y^2\). For the fields in the problem the only possible component of \([V,W]\) is the vertical one, with coefficient
+\[
+ \partial_x(x/r^2)-\partial_y(-y/r^2)
+ =\frac{y^2-x^2}{r^4}+\frac{x^2-y^2}{r^4}=0 .
+\]
+Under the \(V\)-flow the base point moves horizontally in the \(xy\)-plane with speed 1, and \(dz=(-y/r^2)\,dx\). Under the \(W\)-flow it moves vertically with speed 1, and \(dz=(x/r^2)\,dy\). Starting at \(p=(-1,-1,0)\), run each flow for time 2, first \(V\) then \(W\). The bottom and right edges of the square from \((-1,-1)\) to \((1,1)\) each contribute \(\int_{-1}^1(1+u^2)^{-1}du=\pi/2\) to \(z\). Running \(W\) then \(V\) along the left and top edges gives \(-\pi/2\) twice. All four edges miss the deleted axis, so both compositions exist, but
+\[
+           \psi_2\theta_2(p)=(1,1,\pi),\qquad
+           \theta_2\psi_2(p)=(1,1,-\pi).
+\]
+The obstruction to applying local commutation to the entire time rectangle is the missing point at its center in the base plane.
+
+\problem{9-20}{Global time-dependent flow on a compact manifold}{247}
+Given a maximal solution \(x(t)\) with data \((t_0,p)\), its graph is an integral curve of \(\partial_t+V(t,\cdot)\) on \(J\times M\), parametrized by \(t\) (or by \(t-t_0\) for an initial parameter of zero). If its forward endpoint \(b\) were in the interior of \(J\), its forward graph would stay in the compact set \([t_0,b]\times M\), contrary to the escape lemma for the autonomous lifted field. Reversing time rules out a backward endpoint in the interior of \(J\). Hence every solution is defined on all of the open time interval \(J\) of Theorem~9.48, giving domain \(J\times J\times M\). If included endpoints are allowed with smooth one-sided coefficients, the same conclusion holds there: along times tending to an included endpoint, compactness gives a convergent subsequence of states, and a local Euclidean extension of the coefficients about its limit gives a uniform short-time existence interval for nearby data. Uniqueness then extends the original trajectory to the endpoint. Initial data at an endpoint are treated by the same local extension.
+
+\problem{9-21}{Isotopies and time-dependent vector fields}{247}
+\textbf{(a)} Write \(H_t(p)=H(p,t)\). The printed expression \(\partial_t H_t(p)\) is based at \(H_t(p)\). For example, for the translation \(H_t(p)=p+t\) on \(\R\), this is a tangent vector at \(p+t\), so for \(t\ne0\) it does not belong to the fiber at \(p\). The corrected generator (Lee's errata, p.~248) is
+\[
+ V(t,q)=\left.\frac{d}{ds}\right|_{s=t} H_s\big(H_t^{-1}(q)\big)
+          \in T_qM .
+\]
+To verify smooth dependence of the inverse, \((t,p)\mapsto(t,H_t(p))\) is a smooth bijection of \(J\times M\) whose derivative is block triangular with invertible diagonal blocks \(1,d(H_t)_p\). It is a local diffeomorphism and thus a global diffeomorphism. Its inverse shows that \((t,q)\mapsto H_t^{-1}(q)\) is smooth. The time derivative of the original smooth family is smooth in local tangent coordinates, so composition gives a smooth \(V\). For any \((t_0,p)\), the curve \(t\mapsto H_t(H_{t_0}^{-1}(p))\) begins at \(p\) at time \(t_0\), and its velocity is \(V\) evaluated at its current time and position. ODE uniqueness identifies it with the time-dependent flow for every \(t\in J\).
+
+\textbf{(b)} Conversely let \(\psi(t,t_0,p)\) be defined on \(J\times J\times M\). For fixed \(t_0\) set \(H(p,t)=\psi(t,t_0,p)\). This family is jointly smooth by Theorem~9.48. The composition law makes \(q\mapsto\psi(t_0,t,q)\) the smooth two-sided inverse of each \(H_t\). Hence \(H\) is a smooth isotopy with \(H_{t_0}=\mathrm{id}_M\).
+
+
+\problem{9-22}{Three Cauchy problems by characteristics}{248}
+\textbf{(a)} Parametrize the initial line by \((a,0)\). Along a characteristic put \(z=u(x,y)\), so that \(\dot y=1\), \(\dot x=y\), and \(\dot z=x\). Integrating with \(z(0)=\sin a\) gives
+\[
+ y=t,\qquad x=a+t^2/2,\qquad z=\sin a+at+t^3/6.
+\]
+Since \(a=x-y^2/2\), elimination yields
+\[
+ u(x,y)=\sin(x-y^2/2)+xy-y^3/3 .
+\]
+The characteristic projection is a diffeomorphism of the whole plane, so the formula applies everywhere.
+
+\textbf{(b)} Starting at \((a,1)\) gives \(x=a+t\), \(y=e^t\), and \(z=e^{-a}\), since the transport derivative of \(u\) is zero. The characteristics cover \(y>0\), where \(a=x-\log y\). Thus \(u(x,y)=ye^{-x}\), a formula that in fact extends smoothly to the whole plane.
+
+\textbf{(c) Printed sign.} In the supplied edition the right-hand side of \(u_x+u u_y\) is \(+y\). Using \(x=t\) and starting with \((y,z)=(a,0)\), the characteristic equations are \(\dot y=z\), \(\dot z=y\). Hence \(y=a\cosh t\), \(z=a\sinh t\). Eliminating \(a\) gives \(u=y\tanh x\) on all of \(\R^2\). Direct substitution gives \(u_x+u u_y=y(\operatorname{sech}^2x+\tanh^2x)=y\).
+
+\textbf{(c) Corrected sign.} Lee's errata change the right-hand side to \(-y\), retaining \(u(0,y)=0\). Now \(\dot y=z\), \(\dot z=-y\), hence \(y=a\cos t\), \(z=-a\sin t\). Near the initial line this yields
+\[
+                   u(x,y)=-y\tan x,\qquad |x|<\pi/2 .
+\]
+Indeed \(u_x+u u_y=-y\sec^2 x+y\tan^2 x=-y\). The first singularity of the characteristic projection occurs at \(x=\pm\pi/2\).
+
+\begin{center}
+\begin{minipage}{.96\linewidth}
+\centering\setlength{\unitlength}{1mm}
+\begin{picture}(66,50)
+\put(27,47){\makebox(0,0){\small $y=a\cosh x$}}
+{\color{meta}\thinlines\put(9,2){\vector(0,1){42}}\put(5,43){\makebox(0,0){\scriptsize $y$}}\put(7,23){\vector(1,0){53}}\put(62,23){\makebox(0,0){\scriptsize $x$}}}
+\multiput(46.699,4)(0,1.5){26}{\color{meta}\circle*{.16}}
+\put(46.699,1){\makebox(0,0){\scriptsize $\pi/2$}}\put(5.8,28.5){\makebox(0,0){\scriptsize $1$}}\put(5.8,17.5){\makebox(0,0){\scriptsize $-1$}}
+{\color{accent}\linethickness{.58pt}
+\qbezier(9.000,17.500)(12.840,17.501)(16.680,17.216)
+\qbezier(16.680,17.216)(20.520,16.933)(24.360,16.335)
+\qbezier(24.360,16.335)(28.200,15.738)(32.040,14.765)
+\qbezier(32.040,14.765)(35.880,13.794)(39.720,12.345)
+\qbezier(39.720,12.345)(43.210,11.028)(46.699,9.200)
+\qbezier(46.699,9.200)(50.650,7.138)(54.600,4.202)
+\qbezier(9.000,20.250)(12.840,20.250)(16.680,20.108)
+\qbezier(16.680,20.108)(20.520,19.966)(24.360,19.667)
+\qbezier(24.360,19.667)(28.200,19.369)(32.040,18.882)
+\qbezier(32.040,18.882)(35.880,18.397)(39.720,17.672)
+\qbezier(39.720,17.672)(43.210,17.014)(46.699,16.100)
+\qbezier(46.699,16.100)(50.650,15.069)(54.600,13.601)
+\qbezier(9.000,23.000)(12.840,23.000)(16.680,23.000)
+\qbezier(16.680,23.000)(20.520,23.000)(24.360,23.000)
+\qbezier(24.360,23.000)(28.200,23.000)(32.040,23.000)
+\qbezier(32.040,23.000)(35.880,23.000)(39.720,23.000)
+\qbezier(39.720,23.000)(43.210,23.000)(46.699,23.000)
+\qbezier(46.699,23.000)(50.650,23.000)(54.600,23.000)
+\qbezier(9.000,25.750)(12.840,25.750)(16.680,25.892)
+\qbezier(16.680,25.892)(20.520,26.034)(24.360,26.333)
+\qbezier(24.360,26.333)(28.200,26.631)(32.040,27.118)
+\qbezier(32.040,27.118)(35.880,27.603)(39.720,28.328)
+\qbezier(39.720,28.328)(43.210,28.986)(46.699,29.900)
+\qbezier(46.699,29.900)(50.650,30.931)(54.600,32.399)
+\qbezier(9.000,28.500)(12.840,28.499)(16.680,28.784)
+\qbezier(16.680,28.784)(20.520,29.067)(24.360,29.665)
+\qbezier(24.360,29.665)(28.200,30.262)(32.040,31.235)
+\qbezier(32.040,31.235)(35.880,32.206)(39.720,33.655)
+\qbezier(39.720,33.655)(43.210,34.972)(46.699,36.800)
+\qbezier(46.699,36.800)(50.650,38.862)(54.600,41.798)
+}\end{picture}\hfil\begin{picture}(66,50)
+\put(27,47){\makebox(0,0){\small $y=a\cos x$}}
+{\color{meta}\thinlines\put(9,2){\vector(0,1){42}}\put(5,43){\makebox(0,0){\scriptsize $y$}}\put(7,23){\vector(1,0){53}}\put(62,23){\makebox(0,0){\scriptsize $x$}}}
+\multiput(46.699,4)(0,1.5){26}{\color{meta}\circle*{.16}}
+\put(46.699,1){\makebox(0,0){\scriptsize $\pi/2$}}\put(5.8,28.5){\makebox(0,0){\scriptsize $1$}}\put(5.8,17.5){\makebox(0,0){\scriptsize $-1$}}
+{\color{accent}\linethickness{.58pt}
+\qbezier(9.000,17.500)(12.840,17.501)(16.680,17.779)
+\qbezier(16.680,17.779)(20.520,18.059)(24.360,18.588)
+\qbezier(24.360,18.588)(28.200,19.119)(32.040,19.846)
+\qbezier(32.040,19.846)(35.880,20.573)(39.720,21.423)
+\qbezier(39.720,21.423)(43.210,22.195)(46.699,23.000)
+\qbezier(46.699,23.000)(50.650,23.913)(54.600,24.778)
+\qbezier(9.000,20.250)(12.840,20.250)(16.680,20.390)
+\qbezier(16.680,20.390)(20.520,20.530)(24.360,20.794)
+\qbezier(24.360,20.794)(28.200,21.060)(32.040,21.423)
+\qbezier(32.040,21.423)(35.880,21.787)(39.720,22.212)
+\qbezier(39.720,22.212)(43.210,22.597)(46.699,23.000)
+\qbezier(46.699,23.000)(50.650,23.457)(54.600,23.889)
+\qbezier(9.000,23.000)(12.840,23.000)(16.680,23.000)
+\qbezier(16.680,23.000)(20.520,23.000)(24.360,23.000)
+\qbezier(24.360,23.000)(28.200,23.000)(32.040,23.000)
+\qbezier(32.040,23.000)(35.880,23.000)(39.720,23.000)
+\qbezier(39.720,23.000)(43.210,23.000)(46.699,23.000)
+\qbezier(46.699,23.000)(50.650,23.000)(54.600,23.000)
+\qbezier(9.000,25.750)(12.840,25.750)(16.680,25.610)
+\qbezier(16.680,25.610)(20.520,25.470)(24.360,25.206)
+\qbezier(24.360,25.206)(28.200,24.940)(32.040,24.577)
+\qbezier(32.040,24.577)(35.880,24.213)(39.720,23.788)
+\qbezier(39.720,23.788)(43.210,23.403)(46.699,23.000)
+\qbezier(46.699,23.000)(50.650,22.543)(54.600,22.111)
+\qbezier(9.000,28.500)(12.840,28.499)(16.680,28.221)
+\qbezier(16.680,28.221)(20.520,27.941)(24.360,27.412)
+\qbezier(24.360,27.412)(28.200,26.881)(32.040,26.154)
+\qbezier(32.040,26.154)(35.880,25.427)(39.720,24.577)
+\qbezier(39.720,24.577)(43.210,23.805)(46.699,23.000)
+\qbezier(46.699,23.000)(50.650,22.087)(54.600,21.222)
+\put(46.699,23){\circle*{1.1}}
+}\end{picture}
+\par\smallskip\small Projected characteristics from \(a=-1,-\tfrac12,0,\tfrac12,1\).
+The dotted line marks \(x=\pi/2\). For the corrected sign (right), all five initial points arrive at \(y=0\) there.
+\end{minipage}
+\end{center}
+
+\problem{9-23}{Global existence and uniqueness for the Cauchy data}{248}
+\textbf{(a)} Every \((x,y)\in\R^2\) lies on exactly one of the characteristics in Problem~9-22(a): take \(t=y\), \(a=x-y^2/2\). On that characteristic the PDE forces the derivative of \(u\) to be \(x(t)\) and fixes its initial value. The formula there is therefore the unique global solution.
+
+\textbf{(b)} The quantity \(r=ye^{-x}\) is constant along the transport field \(\partial_x+y\partial_y\). In the global coordinates \((x,r)\), the field is \(\partial_x\) with \(r\) fixed, so every global smooth solution is \(u(x,y)=h(ye^{-x})\) for some smooth \(h:\R\to\R\). The initial line requires \(h(e^{-x})=e^{-x}\) for every \(x\), fixing \(h(r)=r\) only for \(r>0\) (and its smooth jet at zero). Taking \(h(r)=r\) and \(h(r)=r+\eta(r)\) with a nonzero smooth bump supported in \((-2,-1)\) gives two distinct global solutions.
+
+\textbf{(c)} The printed equation has the global solution \(y\tanh x\), so the claimed nonexistence fails with that sign. For the corrected equation, suppose a global \(C^1\) solution exists. Along the explicit projected ray \(y=a\cos x\) put \(w(x)=u(x,a\cos x)+a\sin x\). The chain rule and the corrected PDE give
+\[
+ w'(x)=-u_y(x,a\cos x)\,w(x),\qquad w(0)=0.
+\]
+It follows that \(u(x,a\cos x)=-a\sin x\) up to and including \(x=\pi/2\). At that time every ray reaches the same point \((\pi/2,0)\) but prescribes the value \(-a\). Varying \(a\) is a contradiction. Thus the corrected Cauchy problem has no global classical solution.
+
+\problem{9-24}{The differential criterion for positive homogeneity}{248}
+Fix \(p\in\R^n\setminus\{0\}\) and set \(g(s)=f(e^sp)\). The derivative of \(e^sp\) is the Euler vector field at that point. Therefore \(g'(s)=(Vf)(e^sp)=cg(s)\) for every \(s\in\R\), and \(g(s)=e^{cs}f(p)\). For \(\lambda>0\), substituting \(s=\log\lambda\) gives \(f(\lambda p)=\lambda^c f(p)\), as required.
+
+
+\unit{D}{Appendix D. Review of Differential Equations}
+
+\collection{In-text exercises}
+
+\exercise{D.7}{Seven initial value problems and their maximal intervals}{674}
+In each part the vector field is smooth on its natural state space. Thus a solution satisfying the data is unique on its maximal interval containing \(0\).
+
+\textbf{(a)} If \(x_0=0\), the solution of \(x'=x^2\) is identically zero on \(\R\). For \(x_0\ne0\), differentiation gives \((1/x)'=-1\), so
+\[
+ x(t)=\frac{x_0}{1-x_0t}.
+\]
+For \(x_0>0\) its maximal interval is \((-\infty,1/x_0)\), and for \(x_0<0\) it is \((1/x_0,\infty)\). The solution has a pole at the finite endpoint.
+
+\textbf{(b)} The equation \(x'=1/x\) and the data \(x_0>0\) give \((x^2)'=2\). The required positive branch is \(x(t)=\sqrt{x_0^2+2t}\) on \((-x_0^2/2,\infty)\). At the finite endpoint the solution reaches the boundary of the state space \(x>0\).
+
+\textbf{(c)} Integrating \(y'=1\) gives \(y=y_0+t\). Integrating \(x'=y\) then gives \(x=x_0+y_0t+t^2/2\).
+
+\textbf{(d)} The two equations decouple. Multiplication by the integrating factors \(e^{-t}\) and \(e^{-2t}\), respectively, gives \(x=x_0e^t\), \(y=y_0e^{2t}\).
+
+\textbf{(e)} Put \(z=x+iy\). From \(x'=-y,\ y'=x\) we obtain \(z'=iz\), hence \(z=e^{it}(x_0+iy_0)\). Its real and imaginary parts are \(x=x_0\cos t-y_0\sin t\), \(y=x_0\sin t+y_0\cos t\).
+
+\textbf{(f)} With the same convention, \(x'=-x+y,\ y'=-x-y\) give \(z'=(-1-i)z\). Thus
+\[
+ x=e^{-t}(x_0\cos t+y_0\sin t),\qquad
+ y=e^{-t}(y_0\cos t-x_0\sin t).
+\]
+
+\textbf{(g)} First \(x=x_0+t\), since \(x'=1\). Substituting into \(y'=1/(1+x^2)\) and integrating yields \(y=y_0+\arctan(x_0+t)-\arctan(x_0)\). All solutions in (c)--(g) are defined on \(\R\).
+
+
+\end{document}

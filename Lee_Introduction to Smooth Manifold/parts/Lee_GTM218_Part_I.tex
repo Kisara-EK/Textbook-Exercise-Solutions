@@ -1,0 +1,1455 @@
+\documentclass[11pt,a4paper,oneside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,geometry,microtype,needspace,fancyhdr}
+\geometry{left=26mm,right=26mm,top=25mm,bottom=23mm,headheight=14pt}
+\definecolor{ink}{HTML}{172D38}\definecolor{accent}{HTML}{175853}
+\definecolor{meta}{HTML}{4C6066}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksnumbered=false,
+pdftitle={Introduction to Smooth Manifolds: Solutions, Part I},pdfauthor={Independent study companion to John M. Lee}]{hyperref}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\N}{\mathbb N}
+\newcommand{\RP}{\mathbb{RP}}\newcommand{\CP}{\mathbb{CP}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{meta}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{meta}GTM 218\enspace /\enspace Part I}
+\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus .6pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\unit}[2]{\clearpage\phantomsection\label{unit:#1}\addcontentsline{toc}{section}{#2}%
+\markboth{#2}{}{\sffamily\Large\bfseries\color{ink}#2\par}\medskip}
+\newcommand{\collection}[1]{\Needspace{9\baselineskip}\phantomsection\addcontentsline{toc}{subsection}{#1}%
+{\sffamily\large\bfseries\color{accent}#1\par}}
+\newcommand{\entry}[4]{\Needspace{6\baselineskip}\medskip\phantomsection\label{item:#2}%
+\addcontentsline{toc}{subsubsection}{#1 #2. #3}%
+{\small\sffamily\bfseries\color{accent}#1 #2}\hfill{\footnotesize\color{meta}Lee, p.~#4}\par\nopagebreak
+{\large\bfseries\color{ink}#3\par}\nopagebreak}
+\newcommand{\exercise}[3]{\entry{Exercise}{#1}{#2}{#3}}
+\newcommand{\problem}[3]{\entry{Problem}{#1}{#2}{#3}}
+\begin{document}
+\thispagestyle{empty}\pdfbookmark[0]{Coverage and contents}{cover}
+{\small\sffamily\color{accent}GRADUATE TEXTS IN MATHEMATICS\enspace 218\par}
+\vspace{7mm}
+{\Huge\bfseries\color{ink}Introduction to Smooth Manifolds\par}
+\vspace{1mm}{\Large Exercises and Problems\par}
+\medskip
+{\large Part I\enspace\textcolor{meta}{/}\enspace Chapters 1--3 and Appendix A\par}
+\vspace{3mm}
+An independent solution companion to John M. Lee's second edition (Springer, 2013).
+Numbers and page references refer to the supplied edition. Exercises follow the
+numbering of the results in the text. End-of-chapter problems have hyphenated numbers.
+
+\bigskip
+{\sffamily\large\bfseries\color{ink}Contents\par}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule & Exercises & Problems & Starts on\\\midrule
+\hyperref[unit:1]{1\quad Smooth Manifolds}&11&12&\pageref*{unit:1}\\
+\hyperref[unit:2]{2\quad Smooth Maps}&10&14&\pageref*{unit:2}\\
+\hyperref[unit:3]{3\quad Tangent Vectors}&5&8&\pageref*{unit:3}\\
+\hyperref[unit:A]{A\quad Review of Topology}&42&0&\pageref*{unit:A}\\\midrule
+Total&68&34&\\\bottomrule
+\end{tabular*}
+
+\bigskip
+{\sffamily\large\bfseries\color{ink}Seven-part plan\par}
+\begin{tabular*}{\linewidth}{@{}cl@{\extracolsep{\fill}}lr@{}}
+\toprule Part & Chapters & Appendix exercises & Items\\\midrule
+I&1--3&A, all&102\\
+II&4--6&B.1--B.23&97\\
+III&7--9&D, all&97\\
+IV&10--12&B.27--B.56&101\\
+V&13--15&C, all&88\\
+VI&16--19& &82\\
+VII&20--22& &87\\\bottomrule
+\end{tabular*}
+\smallskip
+
+The 22 chapters contain 172 in-text exercises and 397 end-of-chapter problems.
+The four review appendices contribute 85 exercises, giving 654 numbered items.
+The appendix ranges above use the original labels, which are not consecutive.
+
+\medskip
+The PDF bookmarks lead to individual solutions. Corrections relevant to this part
+include the scope of the stereographic chart in Problem~1-11, the endpoint
+convention in Problem~3-8, and the path-component assertion in Exercise~A.42.
+See \href{https://sites.math.washington.edu/~lee/Books/ISM/errata.pdf}{Lee's corrections to the second edition}.
+
+
+\unit{1}{Chapter 1. Smooth Manifolds}
+
+\collection{In-text exercises}
+
+\exercise{1.1}{Equivalent local models}{3}
+Let $\phi:U\to V\subset\mathbb R^n$ be a chart about $p$. Choose an open ball $B_r(a)\subset V$ with $a=\phi(p)$. Its preimage gives a ball chart about $p$. Moreover
+\[
+ B_r(a)\longrightarrow\mathbb R^n,\qquad
+ x\longmapsto \frac{x-a}{r-\lVert x-a\rVert}
+\]
+is a homeomorphism with inverse $y\mapsto a+ry/(1+\lVert y\rVert)$. Composing gives a chart onto all of $\mathbb R^n$. Conversely, a ball or all of $\mathbb R^n$ is an open Euclidean set. These arguments also apply to $\mathbb R^0=\{0\}$.
+
+\exercise{1.6}{The separation and countability axioms for real projective space}{7}
+Let $\pi:\mathbb R^{n+1}\setminus\{0\}\to\mathbb{RP}^n$ be the quotient map. The map
+\[
+ F([x])=\frac{xx^{\mathsf T}}{x^{\mathsf T}x}
+\]
+is well defined and continuous because $F\circ\pi$ is continuous. Its value is the orthogonal projection onto the line $[x]$, so distinct lines have distinct images. Disjoint open neighborhoods of the two image matrices pull back to disjoint neighborhoods of the lines. Thus $\mathbb{RP}^n$ is Hausdorff. The $n+1$ open affine charts $U_i=\{[x]:x^i\ne0\}$ cover it. Pulling a countable Euclidean basis back to each $U_i$ and taking their finite union gives a countable basis for the whole space. Each chart has image $\mathbb R^n$, proving the manifold assertion.
+
+\exercise{1.7}{Compactness of real projective space}{7}
+Each line contains a unit vector, so the restriction of the quotient map $\pi$ to $S^n$ is a continuous surjection onto $\mathbb{RP}^n$. The sphere is compact, hence so is its image.
+
+\exercise{1.14}{Closure and locally finite families}{9}
+Let $\mathcal F$ be a locally finite family of subsets of a space $M$.
+
+\textbf{(a)} For $p\in M$, take an open neighborhood $V$ of $p$ meeting only finitely many members of $\mathcal F$. If $V$ meets $\overline{A}$, the open set $V$ is a neighborhood of a point of $\overline A$, so it meets $A$. Thus the same $V$ meets only finitely many closures.
+
+\textbf{(b)} Each $\overline A$ is contained in $\overline{\bigcup_{B\in\mathcal F}B}$. For the reverse inclusion take $p$ outside every $\overline A$, and choose $V$ as in (a). Delete from $V$ the finitely many closures that meet it. An open neighborhood of $p$ remains, disjoint from every member of $\mathcal F$. Thus $p$ lies outside the closure of their union, as required.
+
+\exercise{1.18}{When two atlases determine the same structure}{14}
+If two smooth atlases lie in the same maximal atlas, all their charts are pairwise compatible, so their union is a smooth atlas. Conversely, if their union is smooth, Proposition~1.17(a) gives its unique maximal extension. This extension contains each of the original atlases and by the same uniqueness is the maximal extension of both.
+
+\exercise{1.20}{A countable basis of regular coordinate balls}{15}
+By second countability, the cover by smooth chart domains has a countable subcover $(U_j,\phi_j)$. In each chart take all balls $B_r(a)$ of rational center and positive rational radius whose closed ball lies in $\phi_j(U_j)$. These form a countable basis there. Compactness of $\overline B_r(a)$ inside the chart image lets us choose $r'>r$ with $B_{r'}(a)\subset\phi_j(U_j)$. The inverse image of the closed ball is compact and hence closed in the Hausdorff manifold, and the open ball is dense in it. Consequently the closure in $M$ of $\phi_j^{-1}(B_r(a))$ is exactly this inverse image. Translating the coordinates by $-a$ on the larger ball verifies all three conditions for regularity. Taking the union of these chart bases gives a countable basis of $M$.
+
+\exercise{1.39}{Interior and boundary of a topological manifold}{27}
+\textbf{(a)} The union of the open domains of all interior charts is $\operatorname{Int}M$ by definition. These charts furnish Euclidean neighborhoods for its points. The subspace inherits Hausdorffness and second countability and is an $n$-manifold.
+
+\textbf{(b)} Suppose $n\ge1$. Invariance of the boundary gives $\partial M=M\setminus\operatorname{Int}M$, so $\partial M$ is closed. In any boundary chart $\phi:U\to V\subset\mathbb H^n$, the same theorem gives
+\[
+ \phi(U\cap\partial M)=V\cap\{x^n=0\}.
+\]
+Indeed points with positive last coordinate admit an interior chart, while those with last coordinate zero are boundary points by definition. Dropping the last coordinate gives a chart of $\partial M$ onto an open subset of $\mathbb R^{n-1}$. These charts cover the boundary. As a subspace it is Hausdorff and second-countable. The zero-dimensional case is described in (d).
+
+\textbf{(c)} If $\partial M$ is empty, every point admits an interior chart, since a half-space chart whose marked point has positive last coordinate can be restricted to an interior chart. Thus $M$ is a topological manifold. Conversely, if $M$ has interior charts around every point, then $\operatorname{Int}M=M$ and invariance of the boundary gives $\partial M=\varnothing$.
+
+\textbf{(d)} In dimension zero the only local model is $\mathbb H^0=\mathbb R^0=\{0\}$, whose boundary is empty. Every point has a singleton interior chart. Invariance of the boundary enters (b) and the implication from Euclidean neighborhoods to empty boundary in (c). Parts (a), (d), and the other implication in (c) follow from the definitions.
+
+\exercise{1.41}{Topology of manifolds with boundary}{27}
+\textbf{(a)} Take a countable cover by charts using second countability. In an interior chart use rational balls with closure inside the chart image. In a half-space chart, use such balls in the open half-space, supplemented by relative half-balls centered at rational points of the boundary hyperplane, with rational radii and relative closures inside the chart image. They form a basis: at a boundary point every relative neighborhood contains a small half-ball about the point, whose center and radius can be approximated by rational ones while still containing it. The inverse image of each chosen closed ball or closed half-ball is compact, hence closed in $M$, and is the closure of the corresponding basis element. This proves precompactness.
+
+\textbf{(b)} The compact closure of a basis neighborhood from (a) is a compact neighborhood of its center. This proves local compactness.
+
+\textbf{(c)} A locally compact second-countable Hausdorff space admits a compact exhaustion $K_j\subset\operatorname{Int}K_{j+1}$ (Proposition~A.60). Put $K_j=\varnothing$ for $j\le0$. Given an open cover, cover each compact shell $K_j\setminus\operatorname{Int}K_{j-1}$ by finitely many open sets, each contained in a member of the given cover and in $\operatorname{Int}K_{j+1}\setminus K_{j-2}$. Such sets exist because this open region contains the shell. Together they cover $M$. Any $\operatorname{Int}K_m$ misses the sets selected for $j\ge m+2$, so the refinement is locally finite.
+
+\textbf{(d)} Balls and half-balls are convex in their coordinates and therefore path-connected. The basis in (a) gives local path connectivity.
+
+\textbf{(e)} Each path component is open by (d) and is also closed since its complement is a union of open path components. Thus the path components coincide with the connected components. Distinct components contain distinct elements of a countable basis, so there are at most countably many. Restricting charts to each open component gives it the structure of a connected topological manifold with boundary.
+
+\textbf{(f)} Fix a base point $p$. Let $\mathcal B$ be the countable basis in (a), whose members are contractible. Every path component of an intersection $B\cap C$ with $B,C\in\mathcal B$ is open, so there are at most countably many such components. Take one point of each, for every $B,C$, and adjoin $p$ to obtain a countable set $D$. For every $B\in\mathcal B$ and ordered pair in $D\cap B$ choose a path in $B$ joining that pair. Only countably many paths are chosen.
+
+Subdivide any loop at $p$ into segments lying in successive basis sets $B_1,\ldots,B_k$, using a Lebesgue number for the inverse-image cover of $[0,1]$. At each joint join its value to the representative of its path component in $B_i\cap B_{i+1}$. Insert this path followed by its reverse. The resulting loop is homotopic to the original and has a subdivision with vertices in $D$ and each segment still inside the corresponding $B_i$. Because each $B_i$ is contractible, each segment is homotopic relative to its endpoints to the chosen path between its vertices. Finite words in countably many paths thus represent all classes of $\pi_1(M,p)$, proving countability.
+
+\exercise{1.42}{Regular coordinate balls and half-balls}{28}
+Choose a countable cover by smooth charts. Use rational balls at interior points and rational boundary-centered half-balls at boundary points as in Exercise~1.41(a), with their relative closed balls compactly contained in the image. For each chosen radius $r$ there is a larger concentric ball of radius $r'>r$ still inside the image, intersected with $\mathbb H^n$ in the boundary case. Indeed the closed radius-$r$ model is compact in an open subset of its model space. The inverse image of the closed model is compact and closed in $M$, and is exactly the closure of the smaller open model. Translating the common center to zero is a smooth change of coordinates preserving $\mathbb H^n$ for a boundary center. These concentric pairs establish regularity for every element of the countable basis.
+
+\exercise{1.43}{Constructing an atlas with half-space charts}{28}
+Let the model of each proposed chart be $E_\alpha=\mathbb R^n$ or $\mathbb H^n$, and interpret openness in each model relatively. Define $W\subset M$ to be open precisely when every $\phi_\alpha(W\cap U_\alpha)$ is open in $E_\alpha$. This is a topology since the injective charts preserve intersections and unions. Condition (ii) makes each $U_\alpha$ open. More generally, for $O\subset\phi_\alpha(U_\alpha)$ relatively open, the image of $\phi_\alpha^{-1}(O)\cap U_\beta$ in the $\beta$-chart is open. It is the inverse image of $O$ under the continuous transition map $\phi_\alpha\circ\phi_\beta^{-1}$ on the open overlap. Thus each chart is a homeomorphism onto its prescribed image.
+
+The countable chart subcover in (iv) supplies a countable basis, since each model has one. By (v), two distinct points either have disjoint chart domains or lie in one chart, where disjoint model neighborhoods separate them. This gives Hausdorffness. The charts therefore give a topological manifold with boundary. By (iii), transitions in both directions have smooth local extensions in Euclidean space. The charts constitute a smooth atlas. Its maximal extension is unique by the argument of Proposition~1.17(a): around each common point between two additional compatible charts, factor their transition through a given chart. Smooth local extensions compose after shrinking the neighborhoods if necessary. Finally any topology realizing all the proposed charts as charts has the displayed test for openness because their domains are an open cover. This proves uniqueness of both topology and smooth structure.
+
+\exercise{1.44}{Smooth structures on open subsets}{28}
+\textbf{(a)} For $U$ open in $M$, smooth charts for $M$ restrict on their intersections with $U$ to charts into open subsets of $\mathbb R^n$ or $\mathbb H^n$. Their domains cover $U$, which inherits Hausdorffness and second countability. The family of all smooth $M$-charts with domain contained in $U$ has smooth transitions. It is already maximal on $U$: any chart there compatible with this family is compatible with every $M$-chart by first restricting that chart to $U$. Its domain is open in $M$ and thus it belongs to the maximal atlas of $M$.
+
+\textbf{(b)} If $U\subset\operatorname{Int}M$, every point of $U$ has an interior chart. Every smooth half-space chart restricted to $U$ takes values in the open half-space by boundary invariance, so its image there is open in $\mathbb R^n$. The structure in (a) thus defines a smooth manifold without boundary.
+
+\textbf{(c)} By Exercise~1.39(a), $\operatorname{Int}M$ is open. Apply (b) with $U=\operatorname{Int}M$.
+
+
+\clearpage\collection{End-of-chapter problems}
+
+\problem{1-1}{The line with two origins}{29}
+Let $q:X\to M$ be the quotient and write $o_+,o_-$ for the two images above $x=0$. For each sign, $U_\pm=M\setminus\{o_\mp\}$ is open: its preimage is the entire corresponding line together with the other line minus its origin. The first coordinate descends to a continuous map $M\to\R$. On $U_\pm$ it has continuous inverse $t\mapsto q(t,\pm1)$, so these two open sets are charts. Their rational-interval bases together form a countable basis of $M$. Given neighborhoods of $o_+$ and $o_-$, their intersections with the respective chart lines contain intervals about zero. Every sufficiently small nonzero $t$ represents the same point in both lines and belongs to both neighborhoods. Thus the two origins cannot be separated.
+
+\problem{1-2}{Uncountably many open components}{30}
+Give the union the disjoint-union topology. Each copy is an open coordinate neighborhood. Points in different copies can be separated by their copies, and points in a single copy by disjoint open intervals. Any basis must supply for the origin of each copy a basis element lying in that copy. Distinct copies require distinct elements, so such a basis is uncountable.
+
+\problem{1-3}{Countability and compact exhaustion}{30}
+Every point has a coordinate ball whose closure is compact: choose a Euclidean ball with its closed ball inside a chart image and pull it back. The pulled-back closed ball is compact, and hence closed in the Hausdorff space. If the space is second-countable, it is Lindel\"of, so countably many such open balls cover it. Their compact closures give $\sigma$-compactness. Conversely, if $M=\bigcup_{j\ge1}K_j$ with $K_j$ compact, cover each $K_j$ by finitely many charts. The resulting countably many open chart domains cover $M$, and the union of their countable local bases is a basis for $M$.
+
+\problem{1-4}{Local finiteness and finite intersections}{30}
+\textbf{(a)} For $p\in M$ take a cover member $U$ containing it. This open neighborhood meets only $U$ and the finitely many other members meeting $U$.
+
+\textbf{(b)} On $\R$ take the cover consisting of $\R$ and the intervals $(j,j+1/2)$ for positive integers $j$. It is locally finite because bounded intervals meet only finitely many of the displayed intervals. The member $\R$ meets them all.
+
+\textbf{(c)} For $U$ in the cover, every point of $\overline U$ has a neighborhood meeting finitely many cover members. Compactness gives a finite collection of these neighborhoods covering $\overline U$. Every member meeting $U$ meets one of this finite collection, which gives the claim.
+
+\problem{1-5}{A countability criterion using paracompactness}{30}
+A second-countable locally Euclidean Hausdorff space is a topological manifold, hence paracompact by Theorem~1.15. Connected components are open by local path connectedness. Disjoint nonempty open sets in a second-countable space have distinct basis elements contained in them, so the components are countable in number.
+
+For the converse, cover the space by precompact coordinate balls and choose a locally finite open refinement $\mathcal V$ by paracompactness. Each $V\in\mathcal V$ lies in a coordinate ball and has compact closure, since the latter ball has compact closure and the space is Hausdorff. The refinement meets each connected component in an open cover of it. In fact each nonempty $V$ already lies in one component because the coordinate ball containing it is connected. Fix a nonempty component $C$ and form the graph of nonempty $V$ in it, joining two vertices when they meet. This graph is connected: a graph component and its complement would otherwise give a separation of $C$ by the two unions of their open sets. Every vertex has finite degree by the compact-closure argument of Problem~1-4(c). Starting at one vertex, the set reachable in at most $m$ edges is finite for every $m$. Hence the graph is countable. Each $V$ has a countable basis, being open in a coordinate ball. Combining these bases over the vertices and then over the countably many components gives a countable basis for the whole space.
+
+\problem{1-6}{Distinct smooth structures on a fixed underlying manifold}{30}
+On the closed unit ball let $F_s(0)=0$ and $F_s(x)=|x|^{s-1}x$ elsewhere, $s>0$. The separate value at zero is the author's correction to the hint for $s\le1$. The map preserves directions and sends the radius $r$ to $r^s$, so it is a homeomorphism with inverse $F_{1/s}$, and fixes the unit sphere pointwise. For $0<s<1$ the difference quotient along the first positive coordinate axis has norm $r^{s-1}\to\infty$ at the origin. For $s>1$ the same argument applies to the inverse, whereas $F_1$ is the identity.
+
+Choose a chart for the given structure $\mathcal A$ containing a closed coordinate ball, rescaled to radius one and centered at a point of $M$. Conjugate $F_s$ by this chart on the closed ball and use the identity outside its interior. The maps agree on the sphere. The pasting lemma, applied also to the inverse, gives a global homeomorphism $h_s$. Give $M$ the pullback atlas $\mathcal A_s=h_s^*\mathcal A$ (a chart $\phi$ becomes $\phi\circ h_s$ on its pulled-back domain). The transition between the central coordinates for $\mathcal A_s$ and $\mathcal A_t$ is $F_t\circ F_s^{-1}=F_{t/s}$ near zero. If $s\ne t$ this transition or its inverse fails to be differentiable. The maximal atlases are therefore pairwise distinct. They are all diffeomorphic as abstract smooth manifolds via their defining homeomorphisms.
+
+\problem{1-7}{Stereographic coordinates and the graph atlas}{30}
+Write $x=(x',t)\in S^n$. The two maps are $\phi(x)=x'/(1-t)$ and $\widetilde\phi(x)=x'/(1+t)$ on their respective domains.
+
+\textbf{(a)} A point on the line from $N$ to $x$ has last coordinate $1+s(t-1)$ and first coordinates $sx'$. At height zero this gives $s=1/(1-t)$ and the intersection $(\phi(x),0)$. Starting instead at $S$ gives $s=1/(1+t)$ and $(\widetilde\phi(x),0)$.
+
+\textbf{(b)} Given $u=\phi(x)$, write $x'=(1-t)u$ and substitute in $|x'|^2+t^2=1$. Since $t\ne1$, this gives $(1-t)|u|^2=1+t$, and hence
+\[
+ \phi^{-1}(u)=\left(\frac{2u}{1+|u|^2},\frac{|u|^2-1}{1+|u|^2}\right).
+\]
+For each $u\in\R^n$ this point lies on $S^n\setminus\{N\}$ and maps to $u$. Thus the formula proves bijectivity and continuity of the inverse. Reflection through the origin gives the corresponding facts for $\widetilde\phi$.
+
+\textbf{(c)} Substitution gives $\widetilde\phi\circ\phi^{-1}(u)=u/|u|^2$ for $u\ne0$. This smooth map is its own inverse. The two domains are open, cover the sphere, and have homeomorphic coordinates by (b). They give a smooth atlas.
+
+\textbf{(d)} In the graph charts of Example~1.31 the coordinate function $\pi_j$ drops the $j$th component. Its inverse inserts $\pm\sqrt{1-|v|^2}$ in that position for $|v|<1$. Thus $\phi\circ\pi_j^{-1}$ is smooth on its overlap by the formula in (a), where $1-t\ne0$; the reverse transition $\pi_j\circ\phi^{-1}$ is smooth by (b). The same argument with $1+t$ works for $\widetilde\phi$. The atlases are mutually compatible and have the same maximal extension.
+
+\problem{1-8}{Continuous arguments are smooth coordinates}{31}
+Write $E(t)=e^{it}$. If an angle function $\theta$ existed on all of $S^1$, then $\theta(E(t))-t$ would be continuous on $[0,2\pi]$ and take values in $2\pi\Z$. It would be constant, although its endpoint values differ by $2\pi$. Conversely, if $U$ is proper, choose $E(a)\notin U$. The restriction of $E$ to $(a,a+2\pi)$ maps bijectively onto the punctured circle. Around each parameter at least one of the coordinate derivatives $-\sin t,\cos t$ is nonzero; dropping the complementary coordinate is a graph chart there. The one-variable inverse function theorem makes $E$ a local diffeomorphism in these charts. Its inverse on the punctured circle is consequently smooth, and restricts to an angle function on $U$.
+
+Every continuous angle function on $U$ differs locally from this branch by a constant in $2\pi\Z$. It is therefore a local diffeomorphism with open image. It is injective because $E\circ\theta=\operatorname{id}_U$, and its inverse on its image is $E$. Hence it is a smooth coordinate chart, also when $U$ has several components.
+
+\problem{1-9}{The smooth structure on complex projective space}{31}
+Let $\pi:\C^{n+1}\setminus\{0\}\to\CP^n$ send a vector to its line. The unit sphere $S^{2n+1}$ maps onto $\CP^n$, so the quotient is compact. It is Hausdorff: the continuous map $z\mapsto zz^*/|z|^2$ is invariant under nonzero complex scaling and hence descends continuously to the quotient. The resulting matrices are the orthogonal projections onto the corresponding lines. They distinguish distinct lines, which can therefore be separated using disjoint neighborhoods in matrix space.
+
+For $0\le j\le n$ the lines represented by $z_j\ne0$ form an open set $U_j$ because its preimage is open. Dividing by $z_j$ and omitting coordinate $j$ gives a bijection $\phi_j:U_j\to\C^n$. The quotient property on the open saturated preimage gives continuity, and inserting $1$ in position $j$ and applying $\pi$ gives a continuous inverse. These finitely many charts yield second countability and real dimension $2n$. On changing from chart $j$ to chart $k$, insert $1$ at position $j$, divide every component by the nonzero $k$th component, and omit position $k$. These operations are holomorphic on the overlap, hence smooth in real coordinates. The atlas generates the desired smooth structure.
+
+\problem{1-10}{Matrix coordinates on the Grassmannian}{31}
+With $\R^n=P\oplus Q$, let $\pi_P,\pi_Q$ be the coordinate projections. The restriction $\pi_P|_S$ is injective by $S\cap Q=\{0\}$ and is surjective because $\dim S=\dim P$. The graph map of Example~1.36 is $A=\pi_Q\circ(\pi_P|_S)^{-1}:P\to Q$. For the standard basis of $P$, the vectors $(e_j,Ae_j)$ form a basis of $S$. Their stacked matrix is $\binom{I_k}{B}$, where the columns of $B$ are precisely the coordinates of $Ae_j$ in $Q$. Conversely, the column with upper entries $e_j$ must be the unique vector of $S$ projecting to $e_j$. This determines every column of $B$, proving uniqueness and the identification with the designated coordinates.
+
+\problem{1-11}{Boundary charts for the closed ball}{31}
+In the corrected stereographic hint the domain of $\phi$ is $S^n\setminus\{N\}$, as in Problem~1-7. To construct boundary charts directly, first note that the ball $\overline B^n$ is Hausdorff and second-countable as a subspace of $\R^n$. On $B^n$ use the identity chart. For any $p\in S^{n-1}$ choose an orthogonal change of coordinates carrying $p$ to $e_n$. In the rotated coordinates $(v,t)\in\R^{n-1}\times\R$, the relatively open set $t>0$ in the closed ball has coordinates
+\[
+  (v,t)\longmapsto(v,s),\qquad s=\sqrt{1-|v|^2}-t .
+\]
+Its image $\{|v|<1,\ 0\le s<\sqrt{1-|v|^2}\}$ is relatively open in the upper half-space. The inverse is $t=\sqrt{1-|v|^2}-s$. The sphere maps to $s=0$, the interior to $s>0$. Both coordinate formulas extend smoothly to ambient open sets wherever $|v|<1$. Thus transition maps and their inverses, including those involving a rotation or the interior identity, are smooth up to the boundary. These charts give the asserted topological and smooth structures. Invariance of boundary gives exactly the stated interior and boundary points. Every smooth interior chart in the maximal atlas has smooth transitions in both directions with the identity on $B^n$, so it belongs to the standard smooth atlas there. For $n=0$ the ball is a singleton with empty boundary.
+
+\problem{1-12}{A finite product with one boundary factor}{31}
+Let $m$ be the sum of the dimensions of the factors $M_1,\ldots,M_k$ without boundary, and write $d=\dim N$ for the final factor with boundary. The product topology is Hausdorff and second-countable: products of members of countable bases form a countable basis. Product charts map to open subsets of $\R^{m+d}$ over interior charts of $N$, and to relatively open subsets of $\R^m\times\mathbb H^d=\mathbb H^{m+d}$ over boundary charts when $d\ge1$. The product coordinate changes are smooth, since their factors are smooth and the last factor locally admits a smooth extension across its boundary. The same holds for inverse changes. Thus the charts yield a smooth manifold with boundary. Its boundary points are exactly the tuples whose last coordinate belongs to $\partial N$, by these charts and invariance of boundary. Hence the boundary is $M_1\times\cdots\times M_k\times\partial N$. For $d=0$ all charts of $N$ are interior and the same conclusion holds with empty boundary.
+
+
+\unit{2}{Chapter 2. Smooth Maps}
+
+\collection{In-text exercises}
+
+\exercise{2.1}{The algebra of smooth functions}{33}
+For \(f,g\in C^\infty(M)\) and \(a,b\in\R\), define \(af+bg\) and \(fg\) pointwise. Fix \(p\) and take charts witnessing the smoothness of \(f\) and \(g\) there. After changing to either chart on the overlap, both coordinate functions are smooth, because the transition map is smooth. Sums and products in this chart are the ordinary sums and products of the coordinate functions. At a boundary point one uses the sum or product of their smooth local extensions on a common Euclidean neighborhood. This proves closure. The zero and unit are the constant functions \(0\) and \(1\), and the additive inverse of \(f\) is \(-f\). Evaluation at each point reduces associativity, commutativity, distributivity, and bilinearity over \(\R\) to the corresponding identities of real numbers. Thus pointwise multiplication makes \(C^\infty(M)\) a commutative associative real algebra with unit.
+
+\exercise{2.2}{Comparison with smoothness in Euclidean domains}{33}
+Let \(U\) be open in \(\R^n\) or relatively open in the closed half-space \(\mathbb H^n\). In either case the inclusion of \(U\) in its model space, with coordinate map the identity on \(U\), is a global smooth chart. A function smooth in the model space therefore satisfies the manifold definition using this chart. Conversely, if \(f:U\to\R^k\) is smooth in the manifold sense, choose a witnessing chart \((V,\phi)\) about each point. The map \(\phi\) is smooth in the original coordinates by compatibility with the identity chart. On \(V\), write \(f=(f\circ\phi^{-1})\circ\phi\). This gives ordinary smoothness on an open Euclidean domain. On a half-space it gives a local Euclidean extension: compose smooth extensions of the two factors, shrinking the first extension's domain so that its values lie in the domain of the second. This is precisely smoothness on the relatively open half-space domain.
+
+\exercise{2.3}{Smooth functions in every chart}{33}
+Let \((U,\phi)\) be any smooth chart, and take \(p\in U\). If \((V,\theta)\) witnesses smoothness of \(f\) at \(p\), then on \(\phi(U\cap V)\),
+\[
+ f\circ\phi^{-1}=(f\circ\theta^{-1})\circ(\theta\circ\phi^{-1}).
+\]
+The right-hand factors are smooth by the choice of \(\theta\) and smooth compatibility of charts. At a boundary point their local extensions can be composed after shrinking neighborhoods. As these overlaps cover \(\phi(U)\), the coordinate function is smooth throughout its domain.
+
+\exercise{2.7}{Coordinate tests and locality of smooth maps}{35}
+\textit{Proposition 2.5(a).} If \(F:M\to N\) is smooth, its defining charts \((U,\phi),(V,\psi)\) about \(p,F(p)\) satisfy \(F(U)\subset V\), so \(U\cap F^{-1}(V)=U\) is open and the coordinate formula is smooth there. Conversely, under the stated test let \(W=U\cap F^{-1}(V)\). This is an open neighborhood of \(p\). The chart \((W,\phi|_W)\) now satisfies both parts of the defining condition, including \(F(W)\subset V\).
+
+\textit{Proposition 2.5(b).} A smooth map is continuous by Proposition~2.4. In arbitrary smooth charts \((U,\phi),(V,\psi)\), its coordinate domain is therefore open in the model space. For any \(p\in U\cap F^{-1}(V)\) take defining charts \((U_0,\phi_0),(V_0,\psi_0)\) at \(p,F(p)\). On the open neighborhood \(U\cap U_0\cap F^{-1}(V\cap V_0)\) the coordinate formula becomes
+\[
+ \psi\circ F\circ\phi^{-1}
+ =(\psi\circ\psi_0^{-1})\circ(\psi_0\circ F\circ\phi_0^{-1})
+           \circ(\phi_0\circ\phi^{-1}).
+\]
+The outer maps are smooth transition maps and the middle map is smooth by hypothesis. Thus one may use any pair of smooth atlases. Conversely, given continuity and a pair of atlases passing the test, choose charts from them at \(p,F(p)\). Continuity makes \(U\cap F^{-1}(V)\) open, and (a) applies.
+
+\textit{Proposition 2.6(a).} If \(F\) is smooth on an open neighborhood \(O\) of each \(p\), the defining source charts for \(F|_O\) are charts of \(M\) by the induced smooth structure. They witness smoothness of \(F\) at \(p\).
+
+\textit{Proposition 2.6(b).} Conversely, for an open set \(O\subset M\) and \(p\in O\), restrict a defining source chart of \(F\) to \(O\cap U\) and keep its target chart. The restricted coordinate formula is smooth and its image remains in the target chart. Hence \(F|_O\) is smooth.
+
+\exercise{2.9}{Smooth maps in arbitrary source and target charts}{35}
+Fix \((U,\phi),(V,\psi)\). Their coordinate domain is \(\phi(U\cap F^{-1}(V))\), relatively open by continuity of \(F\). The chart-change identity proved in Exercise~2.7 expresses the coordinate representation near each of its points as the composition of a defining smooth representative of \(F\) and two smooth transitions. This proves the assertion for this pair of charts, including at half-space boundary points.
+
+\exercise{2.11}{Constant maps, identities, and open inclusions}{36}
+\textbf{(a)} For a constant map with value \(q\), choose any target chart at \(q\) and any source chart at the point under consideration. The coordinate expression is constant and extends to a constant map on the surrounding Euclidean space.
+
+\textbf{(b)} For the identity use the same chart on both sides. The representative is the Euclidean identity restricted to the chart image.
+
+\textbf{(c)} For the inclusion \(O\hookrightarrow M\) of an open submanifold, take a chart \((U,\phi)\) on \(M\) and its restriction to \(U\cap O\) on \(O\). The representative is the restriction of the Euclidean identity, hence smooth.
+
+\exercise{2.16}{Operations on diffeomorphisms}{39}
+\textbf{(a)} If \(F\) and \(G\) are composable diffeomorphisms, \(G\circ F\) has inverse \(F^{-1}\circ G^{-1}\). Each composite is smooth by Proposition~2.10(d).
+
+\textbf{(b)} For a finite collection \(F_i:M_i\to N_i\), the product map \(F=\prod_i F_i\) has inverse \(\prod_i F_i^{-1}\). In product charts its coordinate blocks are the representatives of \(F_i\) applied to the respective input blocks. All blocks are smooth, and the same argument applies to the inverse. This uses the ordinary product smooth structures in the proposition.
+
+\textbf{(c)} Smoothness gives continuity for \(F\) and \(F^{-1}\), so \(F\) is a homeomorphism. For open \(O\subset M\), \(F(O)=(F^{-1})^{-1}(O)\) is open.
+
+\textbf{(d)} The open sets \(O\) and \(F(O)\) carry the induced smooth structures. The inverse of \(F|_O:O\to F(O)\) is \(F^{-1}|_{F(O)}\). Restricting the defining charts of the two maps to these open sets gives smooth coordinate formulas in both directions.
+
+\textbf{(e)} The identity gives reflexivity, passage to the smooth inverse gives symmetry, and (a) gives transitivity.
+
+\exercise{2.19}{Diffeomorphisms preserve boundary and interior}{39}
+Let \(F:M\to N\) be a diffeomorphism of manifolds with boundary. For nonempty \(M\), the dimensions agree also in the half-space case. Indeed in coordinates for \(F\) and \(F^{-1}\) take local Euclidean extensions at corresponding points. Their two composites restrict to the identity on relatively open coordinate neighborhoods. Their derivatives there are the identity: this holds first at points in the Euclidean interiors, then at boundary points by continuity of the derivative. The chain rule now makes the two differentials inverse linear maps.
+
+For any chart \((V,\psi)\) on \(N\), \((F^{-1}(V),\psi\circ F)\) is a smooth chart on \(M\). It is a homeomorphism onto the same coordinate image, and both transitions with existing charts are coordinate representatives of \(F\) or \(F^{-1}\). If \(F(p)\in\partial N\), choose \(\psi\) taking \(F(p)\) to the boundary hyperplane. The pulled-back chart takes \(p\) to the same hyperplane, so \(p\in\partial M\) by smooth invariance of the boundary (Theorem~1.46). Applying this argument to \(F^{-1}\) proves \(F(\partial M)=\partial N\). The complementary interiors are open, and Exercise~2.16(d) makes the restriction between them a diffeomorphism. For the empty manifold both conclusions are immediate.
+
+\exercise{2.24}{A partition of unity at boundary points}{44}
+Given an indexed open cover \((X_\alpha)\), use regular coordinate balls in the interior and regular coordinate half-balls along the boundary (Exercise~1.42). They can be chosen small enough that their larger coordinate neighborhoods are still in a single \(X_\alpha\). As in the compact-exhaustion proof of Theorem~1.15, choose a countable locally finite cover \(B_i\) by such sets: cover each compact shell \(K_{j+1}\setminus\operatorname{Int}K_j\) by finitely many of them inside \(\operatorname{Int}K_{j+2}\setminus K_{j-1}\), starting with \(K_0=\varnothing\) and an exhaustion \(K_j\subset\operatorname{Int}K_{j+1}\). The initial compact set \(K_1\) is covered in the same way. Denote the corresponding larger coordinate neighborhoods by \(B_i'\subset X_{\alpha(i)}\), with \(\overline{B_i}\subset B_i'\).
+
+In the coordinates on \(B_i'\), write \(B_i\) as a ball of radius \(r_i\), or that ball intersected with \(\mathbb H^n\). Use the Euclidean bump
+\[
+ b_i(x)=
+ \begin{cases}\exp\!\big(-1/(r_i^2-|x|^2)\big),& |x|<r_i,\\
+ 0,& |x|\ge r_i .
+ \end{cases}
+\]
+Lemma~2.20 gives smoothness on all of \(\R^n\). Restricting to the half-space therefore retains smoothness and positivity up to the flat face inside \(B_i\). Pull this bump back to \(B_i'\) and extend it by zero on \(M\setminus\overline{B_i}\). The definitions agree on their open overlap. The resulting \(f_i\) has support \(\overline{B_i}\) and is positive on \(B_i\).
+
+The closures of a locally finite family remain locally finite. Thus \(s=\sum_i f_i\) is smooth, and it is everywhere positive because the \(B_i\) cover \(M\). Set
+\[
+ \rho_\alpha=\sum_{\alpha(i)=\alpha} f_i/s .
+\]
+These nonnegative smooth functions sum to one. Each support lies in the locally finite union of the corresponding closed sets \(\overline{B_i}\), which is closed and contained in \(X_\alpha\). Their supports are locally finite since any neighborhood meeting only finitely many \(\overline{B_i}\) meets contributions from only finitely many indices \(\alpha\).
+
+\exercise{2.27}{An obstruction to extending from a nonclosed set}{45}
+Take \(M=\R\), \(A=(0,\infty)\), and the open neighborhood \(U=\R\). The function \(f(x)=1/x\) is smooth on \(A\), including in the local-extension sense because \(A\) is open. If a smooth function \(g:\R\to\R\) agreed with \(f\) on \(A\), continuity would give \(g(1/j)\to g(0)\). In fact \(g(1/j)=j\). Thus even without imposing any support restriction there is no continuous extension.
+
+
+\clearpage\collection{End-of-chapter problems}
+
+\problem{2-1}{A chart test that misses a discontinuity}{48}
+Use the identity chart on the whole source. For a given $x$, use the restricted identity on the target interval $V=(f(x)-1/3,f(x)+1/3)$. Exactly one of the two values $0,1$ belongs to $V$. The coordinate expression on $f^{-1}(V)$ is therefore constant and extends smoothly to $\R$. At $x=0$ its domain is $[0,\infty)$, which contains no open neighborhood of $0$. In fact $f(-1/j)=0$ while $f(0)=1$. Thus $f$ is discontinuous and cannot be smooth.
+
+\problem{2-2}{Testing smoothness by the components of a map}{48}
+Let $F=(F_1,\ldots,F_k):N\to\prod_{i=1}^kM_i$, where at most one factor has boundary. In product charts the factor projections are ordinary linear coordinate projections, so if $F$ is smooth then each $F_i$ is smooth. Conversely, suppose all the $F_i$ are smooth. Around $F_i(p)$ choose a factor chart $(V_i,\psi_i)$. The intersection of the $F_i^{-1}(V_i)$ is an open neighborhood of $p$ by continuity. Choose a single source chart $(U,\varphi)$ inside it. In the product chart the coordinate expression is the concatenation of the $k$ smooth maps $\psi_i F_i\varphi^{-1}$. At a boundary point of $N$ their local smooth extensions can all be restricted to the same Euclidean neighborhood, since $k$ is finite. This proves smoothness of $F$, including when a target coordinate takes values in a half-space.
+
+\problem{2-3}{Coordinate expressions for three sphere maps}{48}
+\textbf{(a)} Given $z_0=e^{i\theta_0}$, use signed angle $s$ near $z_0$, so that $z=e^{i(\theta_0+s)}$, and use signed angle about $z_0^n$ on the target. These are smooth circle charts: after rotation, the inverse is $(\cos s,\sin s)$ and the angle is $\arcsin y$ near $(1,0)$. If $|s|<\pi/(4(1+|n|))$, the target angle of $z^n$ is $ns$. This formula also covers $n=0$ and negative $n$.
+
+\textbf{(b)} On the hemisphere where the $j$th coordinate has sign $\epsilon$, take the chart dropping that coordinate. The antipodal map sends it to the hemisphere with sign $-\epsilon$ at the same index. The two charts give the expression $u\mapsto-u$. These domains cover the sphere.
+
+\textbf{(c)} Write $w=a+ib$, $z=c+id$. The three real components, in the order in the question, are
+\[
+ X=2(ac+bd),\qquad Y=2(ad-bc),\qquad Z=c^2+d^2-a^2-b^2 .
+\]
+Indeed $Y=2\operatorname{Im}(z\bar w)$. These satisfy $X^2+Y^2+Z^2=(|z|^2+|w|^2)^2=1$. Here is a single formula for all hemisphere coordinate expressions. Given an index $j\in\{1,2,3,4\}$ and a sign $\epsilon$, form $s_j^\epsilon(u)$ by inserting $\epsilon\sqrt{1-|u|^2}$ into position $j$ of $u\in B^3$. For a target hemisphere with nonzero coordinate $\ell\in\{1,2,3\}$ of the chosen sign, the expression is
+\[
+ u\longmapsto \pi_\ell\big((X,Y,Z)(s_j^\epsilon(u))\big),
+\]
+where $\pi_\ell$ deletes coordinate $\ell$. For instance, on $a>0$ and $Z>0$, put $u=(b,c,d)$ and $A=\sqrt{1-b^2-c^2-d^2}$. The formula becomes $(2(Ac+bd),\,2(Ad-bc))$. Every entry in the general formula is smooth on its open domain in $B^3$, and every source point lies in such a chart with a valid target hemisphere.
+
+\problem{2-4}{The closed ball as a smooth subset of Euclidean space}{48}
+Use ordinary coordinates in the interior. At a boundary point rotate the point to the north pole and write the rotated coordinates as $(u,v)\in\R^{n-1}\times\R$. Near that pole the ball is given by $v\le h(u)$, with $h(u)=\sqrt{1-|u|^2}$. The boundary coordinates $(u,t)=(u,h(u)-v)$ take values in $t\ge0$. Their inverse in the rotated coordinates is $(u,t)\mapsto(u,h(u)-t)$, which extends smoothly across $t=0$. These charts give the usual closed-ball structure: their transitions extend locally by the same ambient coordinate changes. Undoing the rotation in the inverse yields the coordinate expression of the inclusion, hence the claimed smoothness. The same description works for $n=1$ with $u$ absent.
+
+\problem{2-5}{Changing the smooth structure by a cubic chart}{48}
+Write $\psi(x)=x^3$ for the global chart on $\widetilde{\R}$.
+
+\textbf{(a)} From $\R$ to $\widetilde{\R}$ the coordinate expression is $\psi(f(x))=f(x)^3$, a smooth function of $x$.
+
+\textbf{(b)} From $\widetilde{\R}$ to $\R$ the expression is $g(y)=f(\sqrt[3]{y})$. If $g$ is smooth, then $f(x)=g(x^3)$. Taylor's formula for $g$ at zero, to arbitrarily high finite order, shows that only multiples of $3$ occur in the Taylor coefficients of $f$.
+
+For sufficiency, let $h$ be any smooth function whose derivatives at zero vanish in orders not divisible by $3$. Since $h'(0)=h''(0)=0$, Taylor's formula with integral remainder gives a smooth extension through $0$ of
+\[
+ Dh(x)=\frac{h'(x)}{3x^2}
+       =\frac13\int_0^1(1-t)h'''(tx)\,dt .
+\]
+In particular $(Dh)^{(j)}(0)=h^{(j+3)}(0)/(3(j+1)(j+2))$, so $Dh$ satisfies the same vanishing condition. Inductively $D^m f$ is smooth for every $m\ge0$. The functions $g_m(y)=(D^m f)(\sqrt[3]{y})$ are continuous everywhere, and $g_m'=g_{m+1}$ off zero by the chain rule. The mean value theorem on the interval from $0$ to $y$, followed by continuity of $g_{m+1}$, gives $g_m'(0)=g_{m+1}(0)$. Thus $g=g_0$ is smooth to every order.
+
+\problem{2-6}{Descending a homogeneous map to projective space}{48}
+The assumptions $P(x)\ne0$ and $P(\lambda x)=\lambda^dP(x)$ guarantee that replacing a representative $x$ by any $\lambda x$, $\lambda\ne0$, gives the same target line. In a domain chart $x_i\ne0$, normalize the representative by $x_i=1$ and denote the resulting vector by $s_i(u)$, obtained by inserting $1$ in position $i$. Choose $j$ with $P_j(s_i(u))\ne0$. This remains true on an open neighborhood, and the coordinate expression there is
+\[
+ u\longmapsto
+ \left(\frac{P_\ell(s_i(u))}{P_j(s_i(u))}\right)_{\ell\ne j}.
+\]
+The denominator stays nonzero and all the numerators are smooth. The chosen neighborhoods cover the source.
+
+\problem{2-7}{Infinitely many independent smooth functions}{48}
+A nonempty $n$-manifold, $n\ge1$, contains an interior coordinate ball: the image of any half-space chart contains points of strictly positive last coordinate. Inside one interior chart choose a smooth bump function $\chi$ with compact support in the chart and equal to $1$ on a smaller ball. If $x^1$ denotes the first coordinate, set $f_j(q)=\chi(q)\,(x^1(q))^j$ there, extended by zero beyond the chart, for $j=0,1,\ldots$. The compact support makes these extensions smooth. On the smaller ball a finite linear relation gives a real polynomial in $x^1$ that vanishes on an interval. All its coefficients vanish, so the $f_j$ are linearly independent.
+
+\problem{2-8}{Dense affine charts over the real and complex fields}{48}
+For $\mathbb K=\R$ or $\C$ consider lines $[u:t]$ in $\mathbb K^{n+1}$. Those with $t\ne0$ form an open set $U$ since its inverse image under the quotient map is open. The standard projective chart on $U$ is $[u:t]\mapsto u/t$, with inverse $v\mapsto[v:1]$. In the chart both maps have identity coordinate expressions. Any line $[u:0]$ is the limit of $[u:1/j]$ by continuity of the quotient map, so $U$ is dense. This proves both assertions, using real coordinates on $\C^n$ if desired.
+
+\problem{2-9}{Extending a polynomial over the point at infinity}{48}
+Write $p(z)=\sum_{j=0}^d a_jz^j$ with $a_d\ne0$. For $d\ge1$ put
+\[
+ \widetilde p([u:v])=
+ \left[\sum_{j=0}^d a_j u^j v^{d-j}:v^d\right].
+\]
+The two entries are homogeneous of the same degree. They never vanish together, since at $v=0$ the first is $a_du^d\ne0$. On the affine chart $v\ne0$ this gives $[p(u/v):1]$, which is the required commutative diagram. At $[1:0]$ use the coordinate $t=v/u$ in both source and target. The resulting expression is $t^d/(a_d+a_{d-1}t+\cdots+a_0t^d)$, smooth near $0$. For $d=0$ the constant map to $[a_0:1]$ is the required extension. Uniqueness in both cases follows because continuous maps into a Hausdorff space agreeing on the dense affine chart agree everywhere.
+
+\problem{2-10}{Smooth maps detected by pullbacks of functions}{49}
+\textbf{(a)} For $f,g\in C(N)$ and $a,b\in\R$, evaluation at any point of $M$ gives $(af+bg)\circ F=a(f\circ F)+b(g\circ F)$. The pullbacks are continuous by composition.
+
+\textbf{(b)} A smooth $F$ pulls smooth functions back to smooth functions. Conversely, suppose all these pullbacks are smooth. Fix $p\in M$, choose a chart $(V,y)$ about $F(p)$, and take a smooth bump $\rho$ supported in $V$ that equals $1$ on a neighborhood $W$ of $F(p)$. Each function $\rho y^j$ extends by zero to a smooth function $h_j$ on $N$. On the open set $F^{-1}(W)$, continuity of $F$ being given, the coordinates $y^j\circ F$ equal $h_j\circ F$ and hence are smooth. In source coordinates this proves smoothness near $p$.
+
+\textbf{(c)} A diffeomorphism gives inverse pullbacks $F^*$ and $(F^{-1})^*$ on smooth functions. The author's corrected criterion asks only that $F^*$ restrict to a bijection between the two spaces of smooth functions. Such a restriction automatically preserves addition, multiplication, constants and scalar multiplication, by pointwise composition, and hence a bijective restriction is also an algebra isomorphism. Conversely, if this restriction is bijective, (b) makes $F$ smooth. For $g\in C^\infty(M)$ choose $h\in C^\infty(N)$ with $g=h\circ F$. Then $g\circ F^{-1}=h$ is smooth. Applying (b) to the continuous inverse makes it smooth as well.
+
+\problem{2-11}{The smooth structure on a real projective vector space}{49}
+A basis $E$ of $V$ gives an isomorphism $L_E:\R^n\to V$ and an induced bijection $\overline L_E:\RP^{n-1}\to P(V)$. Both $L_E$ and $L_E^{-1}$ are continuous, so their induced maps are continuous by the quotient topologies. Consequently $P(V)$ is a topological $(n-1)$-manifold. Transport the usual smooth structure on $\RP^{n-1}$ by $\overline L_E$. For any other basis $D$ the transition $\overline L_E^{-1}\overline L_D$ is induced by the invertible linear map $L_E^{-1}L_D$. Both that linear map and its inverse give smooth projective maps by Problem~2-6, since they are homogeneous of degree one. Thus every prescribed basis map is a diffeomorphism. Any smooth structure making even the fixed $\overline L_E$ a diffeomorphism must be the transported one, proving uniqueness. For $n=1$ the projectivization consists of one point.
+
+\problem{2-12}{The complex projectivization of a vector space}{49}
+If $V$ has complex dimension $n\ge1$, the space $P_{\C}(V)$ of complex lines with its quotient topology is a smooth real $2(n-1)$-manifold. It has a unique smooth structure in which every complex basis induces a diffeomorphism from $\CP^{n-1}$. Indeed each basis isomorphism and its inverse descend to continuous inverse maps by the complex-line quotient. Transfer the usual affine charts of $\CP^{n-1}$ by one such homeomorphism. For a change of basis $A\in\mathrm{GL}(n,\C)$, write $s_i(u)$ for the representative with $i$th coordinate $1$. In a target chart indexed by $j$ the change is
+\[
+ u\longmapsto\left(\frac{(As_i(u))_\ell}{(As_i(u))_j}\right)_{\ell\ne j}.
+\]
+These functions are holomorphic where the denominator is nonzero, and the same holds for $A^{-1}$. Thus the charts even define a complex manifold of dimension $n-1$. The fixed basis map forces the transported structure, proving uniqueness as in the real case.
+
+\problem{2-13}{Partitions of unity and paracompactness}{49}
+For any indexed open cover $(U_\alpha)$ take a subordinate partition $(\rho_\alpha)$ and discard empty members of $V_\alpha=\{x:\rho_\alpha(x)>0\}$. The $V_\alpha$ are open, and they cover since the nonnegative functions sum to one. Each $V_\alpha\subset\operatorname{supp}\rho_\alpha\subset U_\alpha$. A neighborhood meeting only finitely many supports meets only finitely many $V_\alpha$. Thus every open cover admits a locally finite open refinement, as required.
+
+\problem{2-14}{A smooth separator with two prescribed level sets}{49}
+By Theorem~2.29 there are smooth nonnegative functions $a,b$ having zero sets precisely $A,B$, respectively. Disjointness gives $a+b>0$. Set $f=a/(a+b)$. Its values lie in $[0,1]$, and $f=0$ exactly on $A$ while $1-f=b/(a+b)$ vanishes exactly on $B$. This construction also covers empty closed sets.
+
+
+\unit{3}{Chapter 3. Tangent Vectors}
+
+\collection{In-text exercises}
+
+\exercise{3.5}{Two consequences of the derivation rule}{54}
+Let \(v\in T_pM\). \textbf{(a)} Applying the product rule to \(1\cdot1\) gives \(v(1)=2v(1)\), hence \(v(1)=0\). A constant function is a scalar multiple of \(1\), so linearity gives \(v(c)=0\) for every \(c\in\R\).
+
+\textbf{(b)} If \(f(p)=g(p)=0\), then \(v(fg)=f(p)v(g)+g(p)v(f)=0\). These arguments apply unchanged to derivations at a boundary point.
+
+\exercise{3.7}{Linearity, composition, identities and inverses}{56}
+Write \(dF_p(v)(f)=v(f\circ F)\) for \(f\in C^\infty(N)\). Indeed \(f\mapsto v(f\circ F)\) is linear and its product rule has coefficients \(f(F(p))\), so it is a tangent vector at \(F(p)\).
+
+\textbf{(a)} Testing \(dF_p(av+bw)\) on \(f\) gives \(a v(f\circ F)+b w(f\circ F)\). This is the value of \(a\,dF_p(v)+b\,dF_p(w)\) on every \(f\).
+
+\textbf{(b)} For \(G:N\to P\) smooth and \(h\in C^\infty(P)\), the two vectors \(d(G\circ F)_p(v)\) and \(dG_{F(p)}(dF_p(v))\) both send \(h\) to \(v((h\circ G)\circ F)\). This proves the chain rule.
+
+\textbf{(c)} For the identity map the pullback \(f\circ\operatorname{Id}_M\) is \(f\), so \(d(\operatorname{Id}_M)_p(v)=v\).
+
+\textbf{(d)} If \(F\) is a diffeomorphism, apply (b) and (c) to both \(F^{-1}\circ F\) at \(p\) and \(F\circ F^{-1}\) at \(F(p)\). The results give \(d(F^{-1})_{F(p)}\) as the two-sided inverse of \(dF_p\).
+
+\exercise{3.17}{A coordinate vector depends on the entire chart}{65}
+The change of coordinates \((x,y)\mapsto(\widetilde x,\widetilde y)=(x,y+x^3)\) has polynomial inverse \((u,v)\mapsto(u,v-u^3)\). It is therefore a global smooth chart. Holding \(\widetilde y\) fixed and varying \(\widetilde x\), the inverse chart has velocity \((1,-3\widetilde x^2)\). At \(p=(1,0)\) this yields
+\[
+ \left.\frac{\partial}{\partial\widetilde x}\right|_p
+   =\left.\frac{\partial}{\partial x}\right|_p
+       -3\left.\frac{\partial}{\partial y}\right|_p .
+\]
+In particular the two derivations in the question take different values on \(y\), namely \(-3\) and \(0\), even though \(\widetilde x=x\) as functions.
+
+\exercise{3.19}{Boundary charts on the tangent bundle}{67}
+Let \(\pi:TM\to M\) be the bundle projection. For a smooth chart \(x:U\to V\) into \(\R^n\) or \(\mathbb H^n=\{u^n\ge0\}\), write \(u=x(p)\) and write \(v=\sum_i b^i\,\partial_{x^i}|_p\). The map
+\[
+ \Phi_x:\pi^{-1}(U)\longrightarrow\R^n\times V,\qquad
+ (p,v)\longmapsto(b,u)
+\]
+is a bijection because the coordinate vectors form a basis also at a boundary point. Its image for a boundary chart is relatively open in \(\mathbb H^{2n}\): the last coordinate is \(u^n\). On an overlap put \(h=y\circ x^{-1}\). The transition map is
+\[
+             (b,u)\longmapsto(Dh(u)b,h(u)).
+\]
+At a boundary point take a smooth local extension of \(h\). Its derivative on the half-space is independent of the extension by continuity from the interior, and the displayed formula extends smoothly. Using \(h^{-1}\) proves smoothness of the inverse transition.
+
+Give \(TM\) the topology defined by these charts. The overlap domains are \(\R^n\times x(U\cap U')\) in these coordinates, hence relatively open. A countable cover of \(M\) by chart domains gives a countable cover of \(TM\) by second-countable open sets, so \(TM\) is second-countable. Points above distinct base points are separated by inverse images of disjoint base neighborhoods, since \(\pi\) is coordinate projection. Distinct vectors over the same point can be separated inside one open bundle chart. Thus the topology is Hausdorff and the charts give a smooth \(2n\)-manifold with boundary. They also show \(\partial(TM)=\pi^{-1}(\partial M)\). The transition formula applies to arbitrary smooth base charts, giving the claimed natural structure.
+
+\exercise{3.27}{Functors preserve isomorphisms}{74}
+Let \(f:X\to Y\) have inverse \(g:Y\to X\). For a covariant functor \(F\), the identities \(g\circ f=\operatorname{Id}_X\) and \(f\circ g=\operatorname{Id}_Y\) give
+\(F(g)\circ F(f)=\operatorname{Id}_{F(X)}\) and
+\(F(f)\circ F(g)=\operatorname{Id}_{F(Y)}\).
+For a contravariant functor the same compositions give
+\(F(f)\circ F(g)=\operatorname{Id}_{F(X)}\) and
+\(F(g)\circ F(f)=\operatorname{Id}_{F(Y)}\).
+In either case \(F(g)\) is the two-sided inverse of \(F(f)\).
+
+
+\clearpage\collection{End-of-chapter problems}
+
+\problem{3-1}{Vanishing differential and constancy on components}{75}
+Suppose $dF_p=0$ for every $p\in M$. Around each $p$, shrink a coordinate neighborhood so its image is a ball or a relatively open half-ball and its $F$-image lies in a single target chart. In these coordinates all first derivatives of each component of $F$ vanish. The straight segment between any two points of the coordinate neighborhood stays in it. Integrating the derivative of each component along the segment proves that the two values coincide. At a boundary point the chain rule follows from a local smooth extension of the coordinate representative. Thus $F$ is locally constant. Each fiber is open and its complement is a union of open fibers, so a connected component meeting a fiber lies entirely in it. Conversely, components are open since $M$ is locally connected. If $F$ is constant on every component it is locally constant, and differentiation in charts gives $dF_p=0$.
+
+\problem{3-2}{Tangent space of a finite product}{75}
+Let $p=(p_1,\ldots,p_k)$, let $\pi_j$ denote projection to $M_j$, and consider
+\[
+ A(v)=\bigl(d(\pi_1)_p v,\ldots,d(\pi_k)_p v\bigr).
+\]
+Choose a chart at each $p_j$. In the product chart write $x_j^a$ for coordinate $a$ in block $j$. Since $\pi_j$ is the coordinate block projection, $d(\pi_j)_p$ sends $\partial/\partial x_i^a|_p$ to zero for $i\ne j$ and to $\partial/\partial x_j^a|_{p_j}$ for $i=j$. Thus $A$ takes a basis to the concatenated bases of the direct sum $\bigoplus_j T_{p_j}M_j$ and is a linear isomorphism. If one factor has boundary, move its last coordinate to the end of the product chart. The same calculation is valid in that half-space chart, including its normal coordinate. This proves all of Proposition~3.14.
+
+\problem{3-3}{The tangent bundle of a product}{75}
+Define $\Phi:T(M\times N)\to TM\times TN$ by
+\[
+ \Phi(v)=\bigl(d(\pi_M)_{(p,q)}v,\ d(\pi_N)_{(p,q)}v\bigr),
+ \qquad v\in T_{(p,q)}(M\times N).
+\]
+Problem 3-2 proves that this is bijective over each base point $(p,q)$, hence bijective globally. For coordinates $x$ on $M$ and $y$ on $N$, write $u,w$ for the respective blocks of tangent coefficients. On the corresponding natural bundle charts, $\Phi$ sends $(x,y,u,w)$ to $(x,u,y,w)$. This permutation and its inverse are smooth, so $\Phi$ is a diffeomorphism.
+
+\problem{3-4}{An angular trivialization of the tangent bundle of the circle}{75}
+For $p\in S^1\subset\C$, let $E(p)$ be the velocity at $t=0$ of $t\mapsto e^{it}p$. On any arc admitting an angular coordinate $\theta$, this curve has coordinate $\theta(p)+t$ for small $t$, so $E(p)=\partial/\partial\theta|_p$. In particular it spans $T_pS^1$. The map
+\[
+ S^1\times\R\longrightarrow TS^1,\qquad (p,a)\longmapsto aE(p)
+\]
+is therefore bijective. In angular coordinates on the base and the associated tangent coordinates on $TS^1$ it has expression $(\theta,a)\mapsto(\theta,a)$. These arcs cover $S^1$, which proves smoothness in both directions.
+
+\problem{3-5}{Taking the circle onto the boundary of a square}{75}
+Write $\|\,\cdot\,\|_2$ and $\|\,\cdot\,\|_\infty$ for the Euclidean and maximum norms. Set $F(0)=0$ and, for $x\ne0$, set
+\[
+ F(x)=\frac{\|x\|_2}{\|x\|_\infty}x.
+\]
+This radial map has inverse $G(y)=\|y\|_\infty y/\|y\|_2$ away from $0$, with $G(0)=0$. The inequalities $\|x\|_\infty\le\|x\|_2\le\sqrt 2\,\|x\|_\infty$ imply continuity of both maps at $0$. Since $\|F(x)\|_\infty=\|x\|_2$, it sends the unit circle onto the boundary $K$ of the indicated square.
+
+Suppose an ambient diffeomorphism $H$ had $H(S^1)=K$. Choose $p\in S^1$ mapping to the corner $(1,1)$ and let $\gamma(t)=e^{it}p$, viewed as a regular plane curve. Each coordinate of $H\circ\gamma$ is bounded above by $1$ and equals $1$ at $t=0$. Both derivatives at $0$ therefore vanish. The chain rule gives $dH_p(\gamma'(0))=0$, contradicting invertibility of $dH_p$ because $\gamma'(0)=ip\ne0$.
+
+\problem{3-6}{The common phase rotation on the three-sphere}{75}
+For $z=(z^1,z^2)\in S^3\subset\C^2$, multiplication of both coordinates by $e^{it}$ preserves $|z^1|^2+|z^2|^2=1$. The four real components of $\gamma_z(t)=e^{it}z$ are smooth functions of $t$. On any of the sphere's coordinate hemispheres a chart is obtained by dropping one real coordinate, so these formulas prove smoothness as a curve in $S^3$. For the inclusion $\iota:S^3\hookrightarrow\R^4$, which in those charts restores the missing coordinate by a signed square root, the chain rule gives
+\[
+ d\iota_{\gamma_z(t)}(\gamma_z'(t))=(\iota\circ\gamma_z)'(t)=i e^{it}z.
+\]
+The vector on the right has Euclidean norm $1$, hence the velocity on $S^3$ never vanishes.
+
+\problem{3-7}{Global derivations and derivations on germs}{76}
+Let $j_p:C^\infty(M)\to C^\infty_p(M)$ send $f$ to its germ. This algebra homomorphism is surjective. Indeed, if $h$ represents a germ on $U\ni p$, choose a smooth bump supported in $U$ and equal to $1$ near $p$. Multiply $h$ by the bump and extend by zero outside $U$ to obtain a global representative. The bump function construction also applies to boundary charts.
+
+A derivation $v$ on germs pulls back to the derivation $\Phi(v)=v\circ j_p$ on global functions because $j_p$ preserves evaluation at $p$. This map is linear and injective by surjectivity of $j_p$. Conversely, let $w\in T_pM$. If $f$ vanishes near $p$, take a bump $b$ supported where $f=0$, with $b(p)=1$. Then $bf=0$ and the Leibniz rule gives $0=w(bf)=w(f)$. Thus $w$ depends only on the germ. Define $\bar w([h]_p)=w(\widetilde h)$ for any global representative $\widetilde h$. The preceding observation gives independence of the representative. Sums and products of representatives represent the corresponding operations on germs, so $\bar w$ is a derivation and $\Phi(\bar w)=w$. This proves the asserted isomorphism.
+
+\problem{3-8}{Tangent vectors as velocities of curve classes}{76}
+Curves here have $\gamma(0)=p$ and their parameter interval may contain $0$ as either endpoint. For a global smooth function $f$ the chain rule gives $\gamma'(0)f=(f\circ\gamma)'(0)$, interpreted one-sidedly at an endpoint. Hence equivalent curves give equal tangent vectors. Conversely, suppose $\gamma_1'(0)=\gamma_2'(0)$ as global derivations and let $h$ be smooth on any neighborhood of $p$. Multiplication by a bump as in Problem 3-7 gives a global smooth $\widetilde h$ agreeing with $h$ near $p$. For both curves, continuity gives agreement of $h\circ\gamma_i$ and $\widetilde h\circ\gamma_i$ near parameter $0$. The two derivatives of $h$ along the curves are therefore equal. This proves injectivity on classes.
+
+For surjectivity, take a chart $x$ centered at $p$ and let $v=(v^1,\ldots,v^n)$ be the components of the prescribed vector. At an interior point use $\gamma(t)=x^{-1}(tv)$ on a sufficiently short interval about $0$. At a boundary point take a boundary chart with $x^n\ge0$. Use the same formula on $[0,\varepsilon)$ for $v^n>0$, on $(-\varepsilon,0]$ for $v^n<0$, and on $(-\varepsilon,\varepsilon)$ for $v^n=0$. In every case the coordinate curve is smooth with derivative $v$ at $0$. Thus the map from curve classes to $T_pM$ is surjective.
+
+The distinction between the two kinds of endpoint is necessary. At $p=0$ in $M=[0,\infty)$ a curve on a two-sided interval has a local minimum at $0$ and zero derivative there. A curve on $[0,\varepsilon)$ can have only a nonnegative derivative at $0$. In particular, $-\partial/\partial x|_0$ requires allowing a parameter interval ending at $0$. This is the convention specified in Lee's correction to Problem~3-8.
+
+
+\unit{A}{Appendix A. Review of Topology}
+
+\collection{In-text exercises}
+
+\exercise{A.1}{Continuity tested by closures or interiors}{597}
+\textbf{(a)} If $F:X\to Y$ is continuous and $x\in\overline A$, the preimage of every open neighborhood of $F(x)$ is a neighborhood of $x$ meeting $A$. Thus $F(x)\in\overline{F(A)}$. Conversely, assume $F(\overline A)\subset\overline{F(A)}$ for all $A$. For closed $C\subset Y$ take $A=F^{-1}(C)$. Then $F(\overline A)\subset\overline{F(A)}\subset C$, so $\overline A\subset A$. Preimages of closed sets are closed, which gives continuity by taking complements.
+
+\textbf{(b)} If $F$ is continuous, $F^{-1}(\operatorname{Int}B)$ is an open subset of $F^{-1}(B)$ and therefore lies in its interior. Conversely, applying the assumed inclusion to an open $B$ gives $F^{-1}(B)\subset\operatorname{Int}(F^{-1}(B))$. Hence $F^{-1}(B)$ is open.
+
+\exercise{A.2}{Three elementary continuous maps}{597}
+\textbf{(a)} The preimage under $\operatorname{Id}_X$ of any open $U\subset X$ is $U$ itself.
+\textbf{(b)} The preimage of an open set under a constant map is either its whole domain or the empty set, both open.
+\textbf{(c)} For an open $W\subset Z$, the set $G^{-1}(W)$ is open in $Y$, so $(G\circ F)^{-1}(W)=F^{-1}(G^{-1}(W))$ is open in $X$.
+
+\exercise{A.3}{Continuous maps preserve sequential limits}{597}
+Suppose $p_i\to p$ and $V$ is an open neighborhood of $F(p)$. By continuity $F^{-1}(V)$ is an open neighborhood of $p$, so it contains every $p_i$ with sufficiently large $i$. Thus $F(p_i)$ eventually lies in $V$, which gives $F(p_i)\to F(p)$.
+
+\exercise{A.9}{The trivial topology}{600}
+The family $\{\varnothing,X\}$ contains the required two sets and is closed under arbitrary unions and finite intersections. For each $x\in X$, the only open neighborhood of $x$ is $X$ itself, so every sequence in $X$ is eventually in each neighborhood of $x$. For any map into $X$, the preimages of $\varnothing$ and $X$ are respectively the empty set and the whole domain. Such a map is continuous.
+
+\exercise{A.10}{Metric separation}{600}
+For distinct points $x,y$ let $r=d(x,y)/2>0$. The open balls $B_r(x)$ and $B_r(y)$ are disjoint: a point in their intersection would give $d(x,y)<2r$ by the triangle inequality. Thus the metric topology is Hausdorff.
+
+\exercise{A.11}{Closed finite sets and unique sequential limits}{600}
+Fix $x\in X$. Each $y\ne x$ has an open neighborhood missing $x$ by Hausdorff separation. Their union is $X\setminus\{x\}$, so each singleton is closed. Finite unions of these singletons are closed. If a sequence had distinct limits, select disjoint open neighborhoods of them. A tail of the sequence would have to lie in their empty intersection. Every convergent sequence therefore has a unique limit.
+
+\exercise{A.13}{The sequence lemma in first-countable spaces}{601}
+At any $x$ choose a countable neighborhood basis $U_1,U_2,\ldots$ (repeat sets if it is finite). The neighborhoods $V_j=U_1\cap\cdots\cap U_j$ form a decreasing basis.
+
+\textbf{(a)} If $x\in\overline A$, choose $a_j\in A\cap V_j$. Given an open neighborhood $O$ of $x$, some $V_m$ lies in $O$ and so $a_j\in O$ for $j\ge m$. Conversely, if $a_j\in A$ converge to $x$, every neighborhood of $x$ contains a term and hence meets $A$.
+
+\textbf{(b)} If $x\in\operatorname{Int}A$, some neighborhood of $x$ is contained in $A$, so sequences converging to $x$ are eventually in $A$. If $x\notin\operatorname{Int}A$, it lies in the closure of $X\setminus A$. Part (a) gives an entire sequence in $X\setminus A$ tending to $x$.
+
+\textbf{(c)} Closedness means $\overline A\subset A$, and (a) identifies $\overline A$ with the collection of all limits of sequences in $A$. This proves both implications, including when a sequence has several limits.
+
+\textbf{(d)} Openness means that every $x\in A$ belongs to $\operatorname{Int}A$. Apply the equivalence in (b) at each such point.
+
+\exercise{A.14}{Countable neighborhood bases in a metric space}{601}
+At each point $x$ take the countable family $B_{1/j}(x)$ for $j\ge1$. Any open neighborhood of $x$ contains $B_r(x)$ for some $r>0$, and then contains $B_{1/j}(x)$ for any $j>1/r$.
+
+\exercise{A.15}{Rational Euclidean balls}{601}
+There are countably many choices of $(a,r)\in\mathbb Q^n\times\mathbb Q_{>0}$. Given $x$ in an open set $U$, choose $\delta>0$ so $B_\delta(x)\subset U$ and $a\in\mathbb Q^n$ with $|a-x|<\delta/3$. There is a positive rational $r$ strictly between $|a-x|$ and $\delta-|a-x|$. The triangle inequality yields $x\in B_r(a)\subset B_\delta(x)$. Thus the indicated balls form a countable basis.
+
+\exercise{A.18}{Subspace topology}{602}
+Let $S\subset X$ have the subspace topology, and let $\iota:S\hookrightarrow X$ be inclusion.
+
+\textbf{(a)} For a map $F:Y\to S$ and open $V\subset X$ we have $(\iota F)^{-1}(V)=F^{-1}(V\cap S)$. The sets $V\cap S$ are precisely all open subsets of $S$, giving both implications.
+
+\textbf{(b)} For any topology on $S$ satisfying (a), inclusion is continuous by applying the property to the identity of that space. If two topologies satisfy it, the identity map from either to the other is continuous by applying the target's property to the source's inclusion. The topologies therefore coincide.
+
+\textbf{(c)} Taking relative complements in $S$ gives $S\setminus(V\cap S)=(X\setminus V)\cap S$. Thus the relatively closed sets are exactly intersections with closed subsets of $X$.
+
+\textbf{(d)} The inclusion is continuous, and with its codomain restricted to its image it is the identity between identical subspace topologies. This is a topological embedding.
+
+\textbf{(e)} For continuous $F:X\to Y$, the restriction $F|_S=F\circ\iota$ is a composition of continuous maps.
+
+\textbf{(f)} If $\mathcal B$ is a basis of $X$, writing each $V$ open in $X$ as a union of basis sets expresses $V\cap S$ as the corresponding union of $B\cap S$.
+
+\textbf{(g)} For distinct points of $S$, disjoint open neighborhoods in a Hausdorff $X$ intersect $S$ in disjoint relative neighborhoods.
+
+\textbf{(h)} For $s\in S$, intersect a countable neighborhood basis of $s$ in $X$ with $S$. Every relative neighborhood of $s$ contains one of the resulting sets.
+
+\textbf{(i)} If $\mathcal B$ is countable, the basis from (f) is countable.
+
+\exercise{A.21}{Local continuity and the gluing lemma}{602}
+For Lemma~A.19, let $\{U_i\}$ consist of open neighborhoods covering $X$ on which $F|_{U_i}$ is continuous. If $V\subset Y$ is open then $F^{-1}(V)=\bigcup_i (F|_{U_i})^{-1}(V)$. Each term is open in $U_i$ and hence in $X$, so $F$ is continuous.
+
+For Lemma~A.20, agreement on overlaps gives a well-defined map $F$ by choosing any covering set $B_i$ containing $x$ and setting $F(x)=F_i(x)$. The same prescription forces uniqueness.
+
+\textbf{(a)} For a finite closed cover and closed $C\subset Y$, the set $F_i^{-1}(C)$ is closed in the closed subset $B_i$, hence closed in $X$. Their finite union $F^{-1}(C)$ is closed.
+
+\textbf{(b)} For an arbitrary open cover use Lemma~A.19 with the open neighborhoods $B_i$ to obtain continuity.
+
+\exercise{A.22}{Countability from an open cover}{602}
+For each member $U_i$ of the countable cover choose a countable subspace basis $\mathcal B_i$. Since $U_i$ is open, all those basis elements are open in $X$. For open $W\subset X$ and $x\in W$, take $i$ with $x\in U_i$ and choose $B\in\mathcal B_i$ with $x\in B\subset W\cap U_i$. Thus $\bigcup_i\mathcal B_i$ is a countable basis of $X$.
+
+\exercise{A.24}{Finite product topology}{603}
+Write $P=\prod_{i=1}^k X_i$ and let $\pi_i$ denote its projections.
+
+\textbf{(a)} If $F:B\to P$ is continuous, $F_i=\pi_iF$ is continuous because the preimage of $U_i$ under $\pi_i$ is an open rectangle whenever $U_i$ is open. Conversely, the inverse image of a basic rectangle under $F$ is $\bigcap_{i=1}^k F_i^{-1}(U_i)$, open if every $F_i$ is continuous. Preimages preserve arbitrary unions, proving continuity on all open sets.
+
+\textbf{(b)} Any topology with the property in (a) makes every projection continuous by testing its identity map. Between two such topologies, the identity is continuous in each direction because all its components are the source projections.
+
+\textbf{(c)} Explicitly, $\pi_i^{-1}(U)=X_1\times\cdots\times U\times\cdots\times X_k$ for open $U\subset X_i$, which proves continuity.
+
+\textbf{(d)} The $i$th component of $\prod_i F_i:\prod_i X_i\to\prod_i Y_i$ equals $F_i\pi_i$, a continuous composition. Part (a) applies.
+
+\textbf{(e)} The intersection of $\prod_i U_i$ with $\prod_i S_i$ equals $\prod_i(U_i\cap S_i)$. These intersections form both the subspace basis and the product basis for the subspaces.
+
+\textbf{(f)} The coordinate insertion $j_i$ fixing all the other coordinates is continuous by (a), since its components are constant or the identity. It is injective and $\pi_i$ restricted to its image is its continuous inverse; hence it is an embedding.
+
+\textbf{(g)} Given $x\in\prod_i U_i$ with $U_i$ open, take $x_i\in B_i\subset U_i$ from the indicated factor basis. The resulting basis rectangle contains $x$ and lies inside $\prod_i U_i$, as required.
+
+\textbf{(h)} Distinct tuples differ at some index $i$. Pulling disjoint neighborhoods of the two $i$th coordinates back by $\pi_i$ yields disjoint neighborhoods in $P$.
+
+\textbf{(i)} At $x$, form products of elements of countable neighborhood bases at its coordinates. There are countably many such finite products, and every rectangle about $x$ contains one.
+
+\textbf{(j)} The finite product of countable factor bases is countable and is a basis by (g).
+
+\exercise{A.26}{Disjoint union topology}{604}
+Let $D=\coprod_\alpha X_\alpha$, write $i_\alpha$ for the injections, and identify each summand with its tagged copy.
+
+\textbf{(a)} For an open $V\subset Y$, $F^{-1}(V)$ is open in $D$ exactly when its intersection with each summand is relatively open. These intersections correspond to $(Fi_\alpha)^{-1}(V)$, giving the characteristic property.
+
+\textbf{(b)} Applying this property to the identity map shows that every injection is continuous for any candidate topology. Given two candidates, apply the property of the source topology to the identity into the target topology. Its composites with the injections are continuous by the previous observation. Interchange the topologies to get continuity both ways.
+
+\textbf{(c)} The complement of a set $C$ meets $X_\alpha$ in $X_\alpha\setminus(C\cap X_\alpha)$, so $C$ is closed exactly when each $C\cap X_\alpha$ is closed there.
+
+\textbf{(d)} Each summand is open, and every open subset of it is open in $D$ by the defining criterion. Conversely intersections with open sets of $D$ are open in the summand. Its injection is a homeomorphism onto that subspace, hence an embedding.
+
+\textbf{(e)} Points in different summands have the summands as disjoint open neighborhoods. Points in the same Hausdorff summand are separated by disjoint neighborhoods there, which are also open in $D$.
+
+\textbf{(f)} A countable neighborhood basis of a point in its summand is a neighborhood basis in $D$, since that summand is open.
+
+\textbf{(g)} For countably many second-countable summands, the union of their countable bases is countable. Intersecting an arbitrary open set with each summand shows that this union is a basis.
+
+\exercise{A.28}{Quotient maps}{605}
+Let $\pi:X\to Y$ be a surjective quotient map.
+
+\textbf{(a)} For an open $O\subset B$, the set $F^{-1}(O)$ is open in $Y$ exactly when $\pi^{-1}(F^{-1}(O))=(F\pi)^{-1}(O)$ is open in $X$. Requiring this for every $O$ proves the characteristic property.
+
+\textbf{(b)} Any topology on $Y$ with property (a) makes $\pi$ continuous by applying that property to the identity map. Given two such topologies, the identity map from the first to the second is continuous by the characteristic property for the first, because its composite with $\pi$ is continuous into the second. Exchanging the roles gives equality.
+
+\textbf{(c)} Taking complements in the quotient-topology definition shows that $K\subset Y$ is closed exactly when $\pi^{-1}(K)$ is closed in $X$.
+
+\textbf{(d)} An injective quotient map is bijective. If $O\subset X$ is open, $\pi^{-1}(\pi(O))=O$ by injectivity, so $\pi(O)$ is open by the quotient property. This proves continuity of the inverse.
+
+\textbf{(e)} Let $U=\pi^{-1}(\pi(U))$ be saturated. The restriction $\pi_U:U\to\pi(U)$ is continuous and onto. If $U$ is open and $\pi_U^{-1}(W)$ is open in $U$ for $W\subset\pi(U)$, this preimage is open in $X$. By saturation it equals $\pi^{-1}(W)$, so $W$ is open in $Y$ and thus in $\pi(U)$. This proves the quotient property. When $U$ is closed, the identical argument with a relatively closed preimage gives closedness of $W$ in $Y$ by (c), and hence in $\pi(U)$. Relative complements give the required open-set criterion.
+
+\textbf{(f)} If $\rho:Y\to Z$ is another quotient map, $\rho\pi$ is onto. A subset $W\subset Z$ is open exactly when $\rho^{-1}(W)$ is open in $Y$, which holds exactly when $(\rho\pi)^{-1}(W)$ is open in $X$. This makes the composite a quotient map.
+
+
+\exercise{A.29}{Three criteria for a quotient map}{605}
+Let $F:X\to Y$ be the given continuous surjection. Surjectivity gives an exact correspondence between subsets $D\subset Y$ and saturated subsets $S\subset X$, by $S=F^{-1}(D)$ and $D=F(S)$.
+
+\textbf{(a)} The quotient condition says precisely that $D$ is open if and only if $F^{-1}(D)$ is open. Continuity already gives the forward implication.
+
+\textbf{(b)} The reverse implication says, under the correspondence above, exactly that $F(S)$ is open for every saturated open $S$. This proves the equivalence of (a) and (b).
+
+\textbf{(c)} If $S$ is saturated, then $X\setminus S$ is saturated and $F(X\setminus S)=Y\setminus F(S)$. Passing to complements therefore interchanges the open-set condition (b) and the closed-set condition (c).
+
+\exercise{A.32}{Coordinate projections are open}{606}
+A basic open rectangle $U_1\times\cdots\times U_k$ has image $U_i$ under $\pi_i$ if all factors are nonempty, and has empty image otherwise. Both images are open. Every open set is a union of these rectangles and images commute with unions.
+
+\exercise{A.33}{Inclusions into a disjoint union}{606}
+Write $\iota_\alpha:X_\alpha\to\bigsqcup_\beta X_\beta$ for the canonical injection. For $A\subset X_\alpha$, the preimage of $\iota_\alpha(A)$ under $\iota_\beta$ is $A$ when $\beta=\alpha$ and is empty otherwise. By the disjoint-union topology and its closed-set criterion obtained by complementation, $\iota_\alpha(A)$ is open whenever $A$ is open and closed whenever $A$ is closed.
+
+\exercise{A.34}{Openness of a local homeomorphism}{606}
+Let $F:X\to Y$ be a local homeomorphism and $O\subset X$ open. Cover $O$ by sets $O\cap U$ for which $F|_U$ is a homeomorphism onto an open subset of $Y$. Then $F(O\cap U)$ is open in that open subset, hence in $Y$. Their union is $F(O)$.
+
+\exercise{A.35}{A bijective local homeomorphism}{606}
+A local homeomorphism is continuous because its restrictions to an open cover are continuous. It is open by Exercise~A.34. For a bijection $F$, the preimage of an open set $O\subset X$ under its inverse is $F(O)$, so the inverse is continuous as well.
+
+\exercise{A.36}{Separating points in an open quotient}{606}
+Write $R=\{(x,x'):q(x)=q(x')\}$. If $Y$ is Hausdorff, its diagonal is closed, since two distinct points have disjoint neighborhoods. Continuity of $q\times q$ then makes $R=(q\times q)^{-1}(\operatorname{diag}Y)$ closed. Conversely, take distinct $y,y'\in Y$ and lift them to $x,x'\in X$. If $R$ is closed, a product neighborhood $U\times V$ of $(x,x')$ misses $R$. Thus $q(U)$ and $q(V)$ are disjoint. The openness of $q$ makes them open neighborhoods of $y$ and $y'$, as required.
+
+\exercise{A.37}{Testing open and closed maps against closure and interior}{606}
+\textbf{(a)} If $F$ is closed, $F(\overline A)$ is a closed superset of $F(A)$, so $\overline{F(A)}\subset F(\overline A)$. Conversely, applying this inclusion to a closed $A$ yields $\overline{F(A)}\subset F(A)$, proving $F(A)$ closed.
+
+\textbf{(b)} Suppose $F$ is open. If $x\in\operatorname{Int}(F^{-1}(B))$, it has an open neighborhood $U\subset F^{-1}(B)$. Then $F(U)$ is an open neighborhood of $F(x)$ contained in $B$, so $x\in F^{-1}(\operatorname{Int}B)$. Conversely, suppose the resulting inclusion holds for every $B$. Given open $U\subset X$, take $B=F(U)$. Since $U\subset\operatorname{Int}(F^{-1}(B))$, one has $F(U)\subset\operatorname{Int}B$. Thus $F(U)=\operatorname{Int}B$ is open.
+
+\exercise{A.40}{Connected sets, components, and products}{608}
+\textbf{(a)} A separation of $F(X)$ would pull back under the continuous surjection $X\to F(X)$ to a separation of $X$.
+
+\textbf{(b)} For $x\in X$, the union $C_x$ of all connected subsets containing $x$ is connected by (c) below. By construction it is the unique maximal connected subset containing $x$. Each nonempty connected set lies in $C_x$ for any $x$ it contains. If the empty set is admitted among the connected subsets, it is contained in every component, so the uniqueness statement concerns nonempty subsets.
+
+\textbf{(c)} Consider connected subspaces with common point $x$. In any proposed separation of their union, each must be wholly contained in the side containing $x$. The opposite side would be empty.
+
+\textbf{(d)} If $C_x$ and $C_y$ meet, their union is connected by (c), and maximality gives equality. Each point belongs to its component. The closure of any connected subset $A$ is connected: both nonempty relatively open sets in any separation of $\overline A$ would meet its dense subset $A$, inducing a separation there. Maximality now gives $\overline{C_x}=C_x$. This proves the partition assertion and closedness.
+
+\textbf{(e)} A clopen set and its complement partition a component into two relatively open sets. Connectedness forces one to be empty, so the clopen set is the union of the components it meets.
+
+\textbf{(f)} For nonempty connected $X,Y$, fix $y_0\in Y$. The horizontal copy $X\times\{y_0\}$ is connected and meets every connected vertical copy $\{x\}\times Y$. The union of the horizontal copy with any one vertical copy is connected by (c). These unions have the horizontal copy in common and cover the product, proving it connected. Induction proves the finite product statement. A product with an empty factor is empty and hence connected.
+
+\textbf{(g)} A quotient map is a continuous surjection, so (a) proves the claim.
+
+\exercise{A.42}{Path components and a failure of closedness}{608}
+\textbf{(a)} Two points are related if there is a path between them. Constant paths, reversal, and concatenation prove that this is an equivalence relation. Its classes are precisely the maximal path-connected subsets, so they are nonempty and partition the space. A nonempty path-connected subspace lies in one class. A union of path-connected sets sharing a point is path-connected by concatenating two paths at that point. A continuous image of a path-connected set is path-connected by composing paths, which also treats quotient spaces. In a finite product, coordinatewise paths assemble into a path joining any given pair of points. A path cannot connect a clopen set to its complement because their inverse images would separate $[0,1]$. Thus every clopen set is a union of path components.
+
+The assertion of closedness in Proposition~A.39(d) does not carry over here, as recorded in Lee's errata to Proposition~A.41(a). In $\R^2$ let
+\[
+ G=\{(x,\sin(1/x)):0<x\le1\},\qquad
+ Z=G\cup(\{0\}\times[-1,1]).
+\]
+The graph $G$ is path-connected, and its closure in $Z$ includes the vertical segment. No path in $Z$ joins that segment to $G$. Indeed, if $\gamma(t)=(x(t),y(t))$ did, let $a$ be the last parameter with $x(a)=0$ before its endpoint in $G$. Then $x(t)>0$ for $t>a$. For every sufficiently small $\delta>0$, $x([a,a+\delta])$ contains $[0,x(a+\delta)]$. In that interval there are positive numbers at which $\sin(1/x)$ equals $1$ and $-1$. Thus $y$ takes both values arbitrarily close to $a$, contrary to continuity. Hence $G$ is a path component that is not closed. For locally path-connected spaces all path components are closed, by Exercise~A.44.
+
+\textbf{(b)} In any separation of a path-connected space, a path joining points on opposite sides would pull back the two sides to a separation of $[0,1]$. Thus every path-connected space is connected.
+
+\exercise{A.44}{Components in locally path-connected spaces}{608}
+\textbf{(a)} The path-connected open neighborhoods of $x$ are connected by Exercise~A.42(b) and lie in its connected component. Thus every component is open.
+
+\textbf{(b)} The path component of $x$ is itself open, since a path-connected open neighborhood of each of its points lies in that path component. Its complement, a union of other open path components, is open as well. A connected component cannot meet both a path component and its complement. Conversely, each path component is a connected subset, so the two components through any point coincide.
+
+\textbf{(c)} A nonempty connected space has one connected component, hence by (b) just one path component. The converse is A.42(b), and the empty space satisfies both definitions vacuously.
+
+\textbf{(d)} If $U\subset X$ is open, the path-connected members of an open basis of $X$ that lie in $U$ form a basis of $U$.
+
+\exercise{A.46}{Compact spaces and separation of compact sets}{609}
+\textbf{(a)} Pull back any open cover of $F(X)$ to a cover of $X$. The indices of a finite subcover of $X$ then select a finite subcover of $F(X)$.
+
+\textbf{(b)} By (a), $f(X)$ is compact in $\R$, hence closed and bounded. If $X$ is nonempty, $\inf f(X)$ and $\sup f(X)$ belong to this closed set and so are attained. Nonemptiness is necessary for the attainment clause: the unique map from the empty compact space to $\R$ has no maximizing or minimizing point.
+
+\textbf{(c)} An open cover of a finite union of compact sets has a finite subcover on each one. The combined finite families cover their union.
+
+\textbf{(d)} First separate a point $a$ from a compact set $L$ not containing it. Choose disjoint open neighborhoods $U_b$ of $a$ and $V_b$ of $b$ for every $b\in L$. Finitely many $V_b$ cover $L$. The intersection of these finitely many $U_b$ and the union of the corresponding $V_b$ are disjoint open neighborhoods of $a$ and $L$. Now apply this result at each $a$ in the disjoint compact set $K$, obtaining $U_a\supset\{a\}$ and $V_a\supset L$ disjoint. Finitely many $U_a$ cover $K$. Their union and the intersection of their matching $V_a$ separate $K$ and $L$. An empty set can itself be used as its open neighborhood.
+
+\textbf{(e)} A cover of the closed subset $K$ by relative opens comes by restriction of open sets of $X$. Adjoin $X\setminus K$ to the ambient sets, use compactness of $X$, and restrict the resulting finite subcover to $K$.
+
+\textbf{(f)} Part (d), applied to each point outside a compact set and that set, shows that its complement is open.
+
+\textbf{(g)} For a nonempty compact $K$ in a metric space, choose $p\in K$. The open balls $B(p,j)$, $j=1,2,\ldots$, cover $K$, so a finite subcover and nestedness imply $K\subset B(p,J)$ for some $J$. The empty set is bounded as well.
+
+\textbf{(h)} For compact $X,Y$ take any open cover of $X\times Y$. For fixed $x$ choose product neighborhoods about the points $(x,y)$, each lying in some member of the cover. By compactness of $Y$, finitely many of their second factors cover $Y$. Intersect their first factors to obtain a neighborhood $U_x$ of $x$ such that $U_x\times Y$ is covered by the corresponding finite family of original cover members. Finitely many $U_x$ cover $X$. Combining the finitely many selected families proves compactness. Induction gives the finite product case, including empty factors, whose product is compact.
+
+\textbf{(i)} A quotient is the image of a continuous surjection, so apply (a).
+
+\exercise{A.47}{Implications between continuity conditions}{609}
+If $F$ has Lipschitz constant $C\ge0$, then for any $\varepsilon>0$ the choice $\delta=\varepsilon/(1+C)$ works simultaneously at all points, giving uniform continuity. A uniform $\delta$ also works at each fixed point, giving continuity. Restricting a global Lipschitz bound to any neighborhood yields local Lipschitz continuity. Conversely, the latter property implies continuity at $x$: shrink the chosen neighborhood to a ball about $x$ and use its Lipschitz constant for the preceding estimate on that ball.
+
+\exercise{A.49}{Square roots and squares on the nonnegative half-line}{610}
+For $x,y\ge0$, $|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$, since when $x\ge y$ one has $(\sqrt x-\sqrt y)^2\le(\sqrt x-\sqrt y)(\sqrt x+\sqrt y)=x-y$. Thus $\delta=\varepsilon^2$ proves uniform continuity. Comparing $x>0$ with $0$ gives the Lipschitz quotient $1/\sqrt x$, unbounded in every neighborhood of $0$. Local and global Lipschitz continuity therefore both fail.
+
+For $x,y\in[0,R]$, $|x^2-y^2|\le 2R|x-y|$, giving a Lipschitz bound near each point of the half-line. For $x_j=j$ and $y_j=j+1/j$, however, $|x_j-y_j|\to0$ while $y_j^2-x_j^2=2+j^{-2}$. This rules out uniform continuity, and Exercise~A.47 also rules out a global Lipschitz constant.
+
+
+\exercise{A.51}{Compact metric spaces are complete}{610}
+Let \((x_j)\) be a Cauchy sequence. Compactness in a metric space gives a convergent subsequence \(x_{j_k}\to x\) (Proposition~A.50). For \(\varepsilon>0\) choose \(N\) such that \(d(x_i,x_j)<\varepsilon/2\) for \(i,j\ge N\). Choose one \(j_k\ge N\) with \(d(x_{j_k},x)<\varepsilon/2\). The triangle inequality gives \(d(x_i,x)<\varepsilon\) for every \(i\ge N\). Thus every Cauchy sequence converges in the space.
+
+\exercise{A.54}{Five criteria for properness}{611}
+Let \(F:X\to Y\) be continuous. We test properness on compact subsets \(K\subset Y\).
+
+\textbf{(a)} If \(X\) is compact and \(Y\) is Hausdorff, \(K\) is closed in \(Y\). Thus \(F^{-1}(K)\) is closed in the compact space \(X\), hence compact.
+
+\textbf{(b)} Suppose \(F\) is closed and each fiber is compact. Start with an open cover of \(F^{-1}(K)\), represented by open subsets of \(X\) intersected with \(F^{-1}(K)\). For each \(y\in K\), finitely many of the ambient open sets cover the fiber \(F^{-1}(y)\). Call their union \(U_y\), allowing the empty union for an empty fiber. The open set \(V_y=Y\setminus F(X\setminus U_y)\) contains \(y\), and \(F^{-1}(V_y)\subset U_y\). A finite subfamily of the \(V_y\) covers \(K\). The corresponding finite collections from the original cover therefore cover \(F^{-1}(K)\).
+
+\textbf{(c)} If \(F\) is an embedding with closed image, \(K\cap F(X)\) is closed in \(K\), hence compact. Its image under the continuous inverse \(F(X)\to X\) is \(F^{-1}(K)\).
+
+\textbf{(d)} Suppose \(Y\) is Hausdorff and \(G:Y\to X\) is continuous with \(G\circ F=\operatorname{Id}_X\). Then \(F\) is an embedding, with inverse \(G|_{F(X)}\). Its image is the equalizer of \(F\circ G\) and \(\operatorname{Id}_Y\): every image point is fixed, and every fixed point lies in \(F(X)\). This equalizer is closed since the diagonal of \(Y\times Y\) is closed. Apply (c).
+
+\textbf{(e)} If \(F\) is proper and \(A=F^{-1}(F(A))\), take \(K\) compact in \(F(A)\). The inclusion into \(Y\) is continuous, so \(K\) is compact in \(Y\). Saturation gives \((F|_A)^{-1}(K)=F^{-1}(K)\), which is compact in \(X\). The induced topology on this subset is the same from \(A\), proving properness of the restriction.
+
+\exercise{A.55}{Neighborhood bases in a locally compact Hausdorff space}{611}
+\textbf{(a) implies (b).} Given \(x\), take an open neighborhood \(U\) of \(x\) contained in a compact subset \(K\). In a Hausdorff space \(K\) is closed, so \(\overline U\) is a closed subset of \(K\) and is compact.
+
+\textbf{(b) implies (c).} If \(V\) is a precompact neighborhood of \(x\), choose an open \(U\) with \(x\in U\subset V\). For each prescribed open \(O\ni x\), \(U\cap O\) has closure contained in the compact set \(\overline V\), hence is precompact. These open neighborhoods give the desired basis.
+
+\textbf{(c) implies (a).} A precompact open neighborhood is contained in its own compact closure.
+
+\exercise{A.56}{Open and closed locally compact subspaces}{611}
+The subspace Hausdorff property is inherited in both cases. If \(A\subset X\) is closed and \(x\in A\), choose an open \(V\ni x\) with compact closure in \(X\). The relative neighborhood \(A\cap V\) is contained in \(A\cap\overline V\), a closed subset of a compact space.
+
+Now suppose \(A\) is open and take such a \(V\) at \(x\in A\). The set \(D=\overline V\setminus A\) is compact. Separate \(x\) from each point of \(D\) by disjoint open neighborhoods in \(X\). Finitely many of the neighborhoods on the \(D\)-side cover \(D\). Their union \(Q\) and the intersection \(P\) of the corresponding neighborhoods of \(x\) are disjoint open sets. If \(D\) is empty take \(Q=\varnothing\), \(P=X\). Then \(\overline{P\cap V}\subset\overline V\setminus Q\subset A\), and this closure is compact. It contains the relative neighborhood \(P\cap V\) of \(x\), proving local compactness in \(A\).
+
+\exercise{A.61}{Simple connectivity and paths with prescribed endpoints}{613}
+Assume first that \(X\ne\varnothing\). Write \(\bar\beta(s)=\beta(1-s)\), and use \( * \) for concatenation. Suppose \(X\) is simply connected and \(\alpha,\beta\) go from \(p\) to \(q\). The loop \(\alpha*\bar\beta\) based at \(p\) is homotopic relative endpoints to the constant loop \(c_p\). Concatenate on the right with \(\beta\). Associativity up to path homotopy and the contraction of \(\bar\beta*\beta\) to \(c_q\) give \([\alpha]=[\beta]\) as endpoint-fixed path classes. The contraction just shortens a segment traversed first backwards and then forwards. Conversely, if paths with the same endpoints are path-homotopic, take any loop at \(p\) and compare it to \(c_p\). Thus the fundamental group is trivial, and path-connectedness is assumed. The nonempty hypothesis matters with the book's definition of simple connectivity, which requires a basepoint: on \(X=\varnothing\) the assertion about pairs of paths is vacuous and no basepoint exists.
+
+\exercise{A.63}{Composition of homotopies}{613}
+Choose homotopies \(H:X\times[0,1]\to Y\) from \(F_0\) to \(F_1\), and \(K:Y\times[0,1]\to Z\) from \(G_0\) to \(G_1\). The continuous map \((x,t)\mapsto K(H(x,t),t)\) gives the required homotopy from \(G_0\circ F_0\) to \(G_1\circ F_1\). For paths, if \(L(s,t)\) is an endpoint-fixed homotopy from \(f_0\) to \(f_1\), then \(F(L(s,t))\) is a homotopy of the composed paths. Its two endpoint values are fixed because \(L(0,t)\) and \(L(1,t)\) are fixed.
+
+\exercise{A.66}{Induced homomorphisms on fundamental groups}{614}
+For a continuous \(F:X\to Y\), Exercise~A.63 shows that \(F_*[\alpha]=[F\circ\alpha]\) depends only on the based loop class. The two halves of a concatenation give the identity \(F\circ(\alpha*\beta)=(F\circ\alpha)*(F\circ\beta)\); constant loops are carried to constant loops. This proves Proposition~A.64, including the correct target basepoint \(F(q)\).
+
+For Proposition~A.65, \textbf{(a)} evaluating on a loop based at \(q\) gives \((G\circ F)_*[\alpha]=[G\circ F\circ\alpha]=G_*(F_*[\alpha])\), where \(G_*\) has basepoint \(F(q)\). \textbf{(b)} Composing a loop with the identity leaves its class unchanged. \textbf{(c)} For a homeomorphism \(F\), (a) and (b) give \((F^{-1})_*F_*=\operatorname{Id}\) and \(F_*(F^{-1})_*=\operatorname{Id}\) at the respective basepoints. The two induced maps are inverse isomorphisms.
+
+\exercise{A.67}{A star-shaped subset is simply connected}{614}
+Let \(c\) be a star center of \(U\). Every \(x\) is joined to \(c\) by the segment in \(U\), so \(U\) is path-connected. For any loop \(\alpha\) at \(c\), \(H(s,t)=(1-t)\alpha(s)+tc\) stays in \(U\). The endpoints remain \(c\) for all \(t\), and \(H(\cdot,1)\) is constant. Thus \(\pi_1(U,c)\) is trivial.
+
+\exercise{A.70}{Fundamental groups of spheres and products}{614}
+\textit{Proposition A.68(a).} Identify \(S^1\) with the unit complex numbers and write \(e(t)=\exp(2\pi it)\). Every loop \(\gamma\) at \(1\) has a unique continuous lift \(u:[0,1]\to\R\) with \(u(0)=0\) and \(e(u(s))=\gamma(s)\). Indeed, by compactness and the Lebesgue number lemma subdivide the parameter interval so that each piece maps into an arc carrying a continuous argument. On successive pieces choose the lift differing from that argument divided by \(2\pi\) by the integer needed to match the previous endpoint. Any two lifts differ by a continuous integer-valued function, so their equality at zero forces equality throughout.
+
+Then \(w(\gamma)=u(1)\) is an integer. To verify homotopy invariance, if two based loops \(\gamma,\delta\) satisfy \(|\gamma(s)-\delta(s)|<2\) for all \(s\), their quotient \(\delta/\gamma\) avoids \(-1\) and admits a continuous principal argument that vanishes at both endpoints. Adding this argument divided by \(2\pi\) to the lift of \(\gamma\) gives the lift of \(\delta\), with the same endpoint. Uniform continuity of a homotopy on the parameter square gives this inequality for every pair of sufficiently close time slices. Hence the winding integer stays constant. Under concatenation, lift the second path starting at the first lift's endpoint to see that the integers add. Conversely, if lifts \(u,v\) have the same endpoint, \(e((1-t)u(s)+tv(s))\) is an endpoint-fixed homotopy. Thus winding gives an injective homomorphism \(\pi_1(S^1,1)\to\Z\), and the loop \(e(s)\) has winding \(1\), proving both surjectivity and the generator claim.
+
+\textit{Proposition A.68(b).} For \(n>1\), choose opposite poles \(N,S\) and let \(U=S^n\setminus\{N\}\), \(V=S^n\setminus\{S\}\). Stereographic projection identifies each with the contractible space \(\R^n\), and \(U\cap V\) is path-connected: projection onto the normalized horizontal direction and the last coordinate identifies it with \(S^{n-1}\times(-1,1)\). Choose a basepoint \(q\) in the overlap. A loop at \(q\) has a finite subdivision into pieces contained wholly in \(U\) or wholly in \(V\), by the Lebesgue number lemma. Merge consecutive pieces carrying the same choice. At every change the breakpoint lies in \(U\cap V\); join \(q\) to it by a path in that overlap. Attaching these paths and their reverses at the ends of the pieces gives finitely many loops based at \(q\), each entirely in \(U\) or entirely in \(V\). Their product represents the original loop because adjacent added paths cancel up to path homotopy. Each factor is null-homotopic, so the loop is null-homotopic. The sphere is path-connected, proving simple connectivity.
+
+\textit{Proposition A.69.} Project a loop in \(\prod_i X_i\) onto each coordinate. This gives a homomorphism into \(\prod_i\pi_1(X_i,q_i)\) by Proposition~A.64. In the other direction, choose representative loops \(\alpha_i\) and use \(s\mapsto(\alpha_1(s),\ldots,\alpha_k(s))\). Coordinate homotopies combine continuously into an endpoint-fixed homotopy in the product, so this construction is independent of the representatives. Projecting this product loop recovers every factor, and combining the projections of a given loop gives that loop pointwise. The two maps are inverse.
+
+\exercise{A.72}{Coverings as local homeomorphisms, open maps, and quotients}{615}
+Under Lee's conventions the total space \(E\) and base \(X\) are connected and locally path-connected, and the covering \(\pi:E\to X\) is a continuous surjection. Over an evenly covered open \(U\subset X\) each sheet is open: it is a component of the open locally path-connected set \(\pi^{-1}(U)\). Restriction to the sheet is a homeomorphism onto \(U\), giving a local homeomorphism at every point of \(E\). For open \(O\subset E\), each \(O\) intersected with such a sheet has open image in \(U\), and their images cover \(\pi(O)\). Thus \(\pi\) is open. If \(\pi^{-1}(A)\) is open, then \(A=\pi(\pi^{-1}(A))\) is open by surjectivity and openness. Together with continuity this is the quotient property.
+
+\exercise{A.73}{Injective coverings}{615}
+An injective covering is a continuous bijection by the covering surjectivity axiom. It is open by Exercise~A.72, so its inverse is continuous.
+
+\exercise{A.74}{Number of points in a fiber}{615}
+For \(x\) in an evenly covered open set \(U\), each sheet contains exactly one preimage of \(x\). Thus the fibers over every two points of \(U\) have equal cardinality, finite or infinite. Fix a basepoint \(x_0\). The locus of fibers equinumerous with \(\pi^{-1}(x_0)\) is open by this local comparison, and its complement is open for the same reason. Connectedness of \(X\) shows that the locus is all of \(X\).
+
+\exercise{A.75}{Proper coverings and finite sheet number}{615}
+A fiber of a covering is discrete as a subspace, because the open sheet around any of its points meets it only there. If the covering is proper, the preimage of each compact singleton is compact. A compact discrete space is finite by its singleton cover.
+
+Conversely, a finite-sheeted covering is a closed map. Indeed, if \(C\subset E\) is closed and \(x\notin\pi(C)\), take an evenly covered open \(U\ni x\) with sheets \(V_1,\ldots,V_d\). For each \(j\), the open set \(\pi(V_j\setminus C)\subset U\) contains \(x\). Their finite intersection is an open neighborhood of \(x\) disjoint from \(\pi(C)\), because every preimage of each point of \(U\) lies in one of these sheets. Thus \(\pi(C)\) is closed. Its fibers are finite, hence compact, and Exercise~A.54(b) gives properness. This argument also applies when no Hausdorff hypothesis is imposed on the base.
+
+\exercise{A.76}{Finite products of covering maps}{615}
+Let \(\pi_j:E_j\to X_j\) be coverings, \(1\le j\le k\). Their product is a continuous surjection. The finite products of the total and base spaces are path-connected and locally path-connected, by taking products of paths and of path-connected open neighborhoods. At \(x=(x_j)\), take evenly covered open sets \(U_j\ni x_j\) and put \(U=\prod_j U_j\). Then
+\[
+ (\textstyle\prod_j\pi_j)^{-1}(U)
+   =\coprod_{(V_1,\ldots,V_k)} V_1\times\cdots\times V_k,
+\]
+indexed by choices of one sheet over each \(U_j\). Each product of sheets is open and path-connected and is mapped homeomorphically onto \(U\) by the product of their sheet maps. Its complement in the preimage is the union of the other open products, so these products are precisely the components. Hence \(U\) is evenly covered.
+
+
+\end{document}
+
+% Coverage of the supplied edition. The table records printed and PDF start pages.
+
+% chapter,kind,id,printed_page,pdf_page,parts_or_referenced_statements
+% 1,Exercise,1.1,3,18,
+% 1,Exercise,1.6,7,22,
+% 1,Exercise,1.7,7,22,
+% 1,Exercise,1.14,9,24,"Lemma 1.13(a,b)"
+% 1,Exercise,1.18,14,29,Proposition 1.17(b)
+% 1,Exercise,1.20,15,30,Proposition 1.19
+% 1,Exercise,1.39,27,42,"Proposition 1.38(a-d), identify uses of invariance of the boundary"
+% 1,Exercise,1.41,27,42,Proposition 1.40(a-f)
+% 1,Exercise,1.42,28,43,
+% 1,Exercise,1.43,28,43,"Lemma 1.35(i-v), mixed Euclidean and half-space chart models"
+% 1,Exercise,1.44,28,43,(a-c)
+% 1,Problem,1-1,29,44,
+% 1,Problem,1-2,30,45,
+% 1,Problem,1-3,30,45,
+% 1,Problem,1-4,30,45,(a-c)
+% 1,Problem,1-5,30,45,
+% 1,Problem,1-6,30,45,
+% 1,Problem,1-7,30,45,(a-d)
+% 1,Problem,1-8,31,46,
+% 1,Problem,1-9,31,46,
+% 1,Problem,1-10,31,46,
+% 1,Problem,1-11,31,46,
+% 1,Problem,1-12,31,46,"Proposition 1.45, product boundary formula"
+% 2,Exercise,2.1,33,48,
+% 2,Exercise,2.2,33,48,
+% 2,Exercise,2.3,33,48,
+% 2,Exercise,2.7,35,50,"Proposition 2.5(a,b) and Proposition 2.6(a,b)"
+% 2,Exercise,2.9,35,50,
+% 2,Exercise,2.11,36,51,Proposition 2.10(a-c)
+% 2,Exercise,2.16,39,54,Proposition 2.15(a-e)
+% 2,Exercise,2.19,39,54,"Theorem 2.18, both the boundary and interior conclusions"
+% 2,Exercise,2.24,44,59,Theorem 2.23 for nonempty boundary
+% 2,Exercise,2.27,45,60,
+% 2,Problem,2-1,48,63,
+% 2,Problem,2-2,48,63,"Proposition 2.12, both implications"
+% 2,Problem,2-3,48,63,(a-c)
+% 2,Problem,2-4,48,63,
+% 2,Problem,2-5,48,63,"(a,b)"
+% 2,Problem,2-6,48,63,
+% 2,Problem,2-7,48,63,
+% 2,Problem,2-8,48,63,
+% 2,Problem,2-9,48,63,
+% 2,Problem,2-10,49,64,(a-c)
+% 2,Problem,2-11,49,64,
+% 2,Problem,2-12,49,64,
+% 2,Problem,2-13,49,64,
+% 2,Problem,2-14,49,64,
+% 3,Exercise,3.5,54,69,"Lemma 3.4(a,b)"
+% 3,Exercise,3.7,56,71,Proposition 3.6(a-d)
+% 3,Exercise,3.17,65,80,"global chart and comparison of two coordinate tangent vectors at (1,0)"
+% 3,Exercise,3.19,67,82,"Tangent boundary chart, topology and smooth structure"
+% 3,Exercise,3.27,74,89,covariant and contravariant
+% 3,Problem,3-1,75,90,
+% 3,Problem,3-2,75,90,"Proposition 3.14, tangent space of a product"
+% 3,Problem,3-3,75,90,
+% 3,Problem,3-4,75,90,
+% 3,Problem,3-5,75,90,
+% 3,Problem,3-6,75,90,
+% 3,Problem,3-7,76,91,
+% 3,Problem,3-8,76,91,
+% 4,Exercise,4.3,79,94,
+% 4,Exercise,4.4,79,94,
+% 4,Exercise,4.7,80,95,
+% 4,Exercise,4.9,80,95,
+% 4,Exercise,4.10,80,95,
+% 4,Exercise,4.16,85,100,
+% 4,Exercise,4.24,87,102,
+% 4,Exercise,4.27,89,104,
+% 4,Exercise,4.32,91,106,
+% 4,Exercise,4.34,91,106,
+% 4,Exercise,4.37,92,107,
+% 4,Exercise,4.38,92,107,
+% 4,Exercise,4.39,92,107,
+% 4,Exercise,4.42,94,109,
+% 4,Exercise,4.44,94,109,
+% 4,Exercise,4.45,94,109,
+% 4,Problem,4-1,95,110,
+% 4,Problem,4-2,96,111,
+% 4,Problem,4-3,96,111,
+% 4,Problem,4-4,96,111,
+% 4,Problem,4-5,96,111,
+% 4,Problem,4-6,96,111,
+% 4,Problem,4-7,96,111,
+% 4,Problem,4-8,96,111,
+% 4,Problem,4-9,96,111,
+% 4,Problem,4-10,96,111,
+% 4,Problem,4-11,96,111,
+% 4,Problem,4-12,97,112,
+% 4,Problem,4-13,97,112,
+% 5,Exercise,5.10,104,119,
+% 5,Exercise,5.20,110,125,
+% 5,Exercise,5.24,111,126,
+% 5,Exercise,5.36,116,131,
+% 5,Exercise,5.40,118,133,
+% 5,Exercise,5.42,118,133,
+% 5,Exercise,5.44,119,134,
+% 5,Exercise,5.50,122,137,
+% 5,Exercise,5.52,122,137,
+% 5,Exercise,5.54,122,137,
+% 5,Problem,5-1,123,138,
+% 5,Problem,5-2,123,138,
+% 5,Problem,5-3,123,138,
+% 5,Problem,5-4,123,138,
+% 5,Problem,5-5,123,138,
+% 5,Problem,5-6,123,138,
+% 5,Problem,5-7,123,138,
+% 5,Problem,5-8,123,138,
+% 5,Problem,5-9,123,138,
+% 5,Problem,5-10,123,138,
+% 5,Problem,5-11,123,138,
+% 5,Problem,5-12,124,139,
+% 5,Problem,5-13,124,139,
+% 5,Problem,5-14,124,139,
+% 5,Problem,5-15,124,139,
+% 5,Problem,5-16,124,139,
+% 5,Problem,5-17,124,139,
+% 5,Problem,5-18,124,139,
+% 5,Problem,5-19,124,139,
+% 5,Problem,5-20,124,139,
+% 5,Problem,5-21,124,139,
+% 5,Problem,5-22,124,139,
+% 5,Problem,5-23,124,139,
+% 6,Exercise,6.1,126,141,
+% 6,Exercise,6.7,128,143,
+% 6,Problem,6-1,147,162,
+% 6,Problem,6-2,147,162,
+% 6,Problem,6-3,147,162,
+% 6,Problem,6-4,147,162,
+% 6,Problem,6-5,147,162,
+% 6,Problem,6-6,148,163,
+% 6,Problem,6-7,148,163,
+% 6,Problem,6-8,148,163,
+% 6,Problem,6-9,148,163,
+% 6,Problem,6-10,148,163,
+% 6,Problem,6-11,148,163,
+% 6,Problem,6-12,148,163,
+% 6,Problem,6-13,148,163,
+% 6,Problem,6-14,148,163,
+% 6,Problem,6-15,149,164,
+% 6,Problem,6-16,149,164,
+% 6,Problem,6-17,149,164,
+% 7,Exercise,7.2,151,166,
+% 7,Exercise,7.8,155,170,
+% 7,Exercise,7.13,156,171,
+% 7,Exercise,7.20,158,173,
+% 7,Exercise,7.31,168,183,
+% 7,Exercise,7.34,169,184,
+% 7,Problem,7-1,171,186,
+% 7,Problem,7-2,171,186,
+% 7,Problem,7-3,171,186,
+% 7,Problem,7-4,171,186,
+% 7,Problem,7-5,172,187,
+% 7,Problem,7-6,172,187,
+% 7,Problem,7-7,172,187,
+% 7,Problem,7-8,172,187,
+% 7,Problem,7-9,172,187,
+% 7,Problem,7-10,172,187,
+% 7,Problem,7-11,172,187,
+% 7,Problem,7-12,172,187,
+% 7,Problem,7-13,172,187,
+% 7,Problem,7-14,172,187,
+% 7,Problem,7-15,172,187,
+% 7,Problem,7-16,172,187,
+% 7,Problem,7-17,172,187,
+% 7,Problem,7-18,172,187,
+% 7,Problem,7-19,172,187,
+% 7,Problem,7-20,172,187,
+% 7,Problem,7-21,173,188,
+% 7,Problem,7-22,173,188,
+% 7,Problem,7-23,173,188,
+% 7,Problem,7-24,173,188,
+% 8,Exercise,8.9,177,192,
+% 8,Exercise,8.18,182,197,
+% 8,Exercise,8.29,188,203,
+% 8,Exercise,8.34,190,205,
+% 8,Exercise,8.35,190,205,
+% 8,Exercise,8.43,195,210,
+% 8,Problem,8-1,199,214,
+% 8,Problem,8-2,199,214,
+% 8,Problem,8-3,199,214,
+% 8,Problem,8-4,200,215,
+% 8,Problem,8-5,200,215,
+% 8,Problem,8-6,200,215,
+% 8,Problem,8-7,200,215,
+% 8,Problem,8-8,200,215,
+% 8,Problem,8-9,201,216,
+% 8,Problem,8-10,201,216,
+% 8,Problem,8-11,201,216,
+% 8,Problem,8-12,201,216,
+% 8,Problem,8-13,201,216,
+% 8,Problem,8-14,201,216,
+% 8,Problem,8-15,201,216,
+% 8,Problem,8-16,201,216,
+% 8,Problem,8-17,202,217,
+% 8,Problem,8-18,202,217,
+% 8,Problem,8-19,202,217,
+% 8,Problem,8-20,202,217,
+% 8,Problem,8-21,202,217,
+% 8,Problem,8-22,202,217,
+% 8,Problem,8-23,203,218,
+% 8,Problem,8-24,203,218,
+% 8,Problem,8-25,203,218,
+% 8,Problem,8-26,203,218,
+% 8,Problem,8-27,203,218,
+% 8,Problem,8-28,203,218,
+% 8,Problem,8-29,203,218,
+% 8,Problem,8-30,204,219,
+% 8,Problem,8-31,204,219,
+% 9,Exercise,9.5,208,223,
+% 9,Exercise,9.30,225,240,
+% 9,Exercise,9.37,229,244,
+% 9,Exercise,9.40,230,245,
+% 9,Exercise,9.49,238,253,
+% 9,Problem,9-1,245,260,
+% 9,Problem,9-2,245,260,
+% 9,Problem,9-3,245,260,
+% 9,Problem,9-4,246,261,
+% 9,Problem,9-5,246,261,
+% 9,Problem,9-6,246,261,
+% 9,Problem,9-7,246,261,
+% 9,Problem,9-8,246,261,
+% 9,Problem,9-9,246,261,
+% 9,Problem,9-10,246,261,
+% 9,Problem,9-11,246,261,
+% 9,Problem,9-12,246,261,
+% 9,Problem,9-13,246,261,
+% 9,Problem,9-14,246,261,
+% 9,Problem,9-15,247,262,
+% 9,Problem,9-16,247,262,
+% 9,Problem,9-17,247,262,
+% 9,Problem,9-18,247,262,
+% 9,Problem,9-19,247,262,
+% 9,Problem,9-20,247,262,
+% 9,Problem,9-21,247,262,
+% 9,Problem,9-22,248,263,
+% 9,Problem,9-23,248,263,
+% 9,Problem,9-24,248,263,
+% 10,Exercise,10.1,250,265,
+% 10,Exercise,10.9,256,271,
+% 10,Exercise,10.11,257,272,
+% 10,Exercise,10.13,257,272,
+% 10,Exercise,10.14,257,272,
+% 10,Exercise,10.16,258,273,
+% 10,Exercise,10.23,260,275,
+% 10,Exercise,10.27,262,277,
+% 10,Exercise,10.31,265,280,
+% 10,Problem,10-1,268,283,
+% 10,Problem,10-2,269,284,
+% 10,Problem,10-3,269,284,
+% 10,Problem,10-4,269,284,
+% 10,Problem,10-5,269,284,
+% 10,Problem,10-6,269,284,
+% 10,Problem,10-7,269,284,
+% 10,Problem,10-8,269,284,
+% 10,Problem,10-9,270,285,
+% 10,Problem,10-10,270,285,
+% 10,Problem,10-11,270,285,
+% 10,Problem,10-12,270,285,
+% 10,Problem,10-13,270,285,
+% 10,Problem,10-14,270,285,
+% 10,Problem,10-15,270,285,
+% 10,Problem,10-16,271,286,
+% 10,Problem,10-17,271,286,
+% 10,Problem,10-18,271,286,
+% 10,Problem,10-19,271,286,
+% 11,Exercise,11.2,273,288,
+% 11,Exercise,11.3,273,288,
+% 11,Exercise,11.5,274,289,
+% 11,Exercise,11.7,274,289,
+% 11,Exercise,11.10,277,292,
+% 11,Exercise,11.12,278,293,
+% 11,Exercise,11.16,279,294,
+% 11,Exercise,11.17,280,295,
+% 11,Exercise,11.21,282,297,
+% 11,Exercise,11.24,283,298,
+% 11,Exercise,11.30,287,302,
+% 11,Exercise,11.32,288,303,
+% 11,Exercise,11.35,290,305,
+% 11,Exercise,11.41,292,307,
+% 11,Problem,11-1,299,314,
+% 11,Problem,11-2,299,314,
+% 11,Problem,11-3,299,314,
+% 11,Problem,11-4,299,314,
+% 11,Problem,11-5,300,315,
+% 11,Problem,11-6,300,315,
+% 11,Problem,11-7,300,315,
+% 11,Problem,11-8,300,315,
+% 11,Problem,11-9,301,316,
+% 11,Problem,11-10,301,316,
+% 11,Problem,11-11,301,316,
+% 11,Problem,11-12,301,316,
+% 11,Problem,11-13,301,316,
+% 11,Problem,11-14,301,316,
+% 11,Problem,11-15,302,317,
+% 11,Problem,11-16,302,317,
+% 11,Problem,11-17,302,317,
+% 11,Problem,11-18,302,317,
+% 12,Exercise,12.3,306,321,
+% 12,Exercise,12.6,308,323,
+% 12,Exercise,12.13,314,329,
+% 12,Exercise,12.16,315,330,
+% 12,Exercise,12.17,316,331,
+% 12,Exercise,12.18,317,332,
+% 12,Exercise,12.20,318,333,
+% 12,Exercise,12.21,318,333,
+% 12,Exercise,12.23,318,333,
+% 12,Exercise,12.26,320,335,
+% 12,Exercise,12.27,320,335,
+% 12,Exercise,12.31,321,336,
+% 12,Exercise,12.38,324,339,
+% 12,Problem,12-1,324,339,
+% 12,Problem,12-2,324,339,
+% 12,Problem,12-3,324,339,
+% 12,Problem,12-4,325,340,
+% 12,Problem,12-5,325,340,
+% 12,Problem,12-6,325,340,
+% 12,Problem,12-7,325,340,
+% 12,Problem,12-8,326,341,
+% 12,Problem,12-9,326,341,
+% 12,Problem,12-10,326,341,
+% 12,Problem,12-11,326,341,
+% 12,Problem,12-12,326,341,
+% 13,Exercise,13.7,330,345,
+% 13,Exercise,13.10,331,346,
+% 13,Exercise,13.13,332,347,
+% 13,Exercise,13.15,333,348,
+% 13,Exercise,13.22,337,352,
+% 13,Exercise,13.23,337,352,
+% 13,Exercise,13.24,337,352,
+% 13,Exercise,13.27,338,353,
+% 13,Problem,13-1,344,359,
+% 13,Problem,13-2,344,359,
+% 13,Problem,13-3,344,359,
+% 13,Problem,13-4,345,360,
+% 13,Problem,13-5,345,360,
+% 13,Problem,13-6,345,360,
+% 13,Problem,13-7,345,360,
+% 13,Problem,13-8,345,360,
+% 13,Problem,13-9,345,360,
+% 13,Problem,13-10,345,360,
+% 13,Problem,13-11,345,360,
+% 13,Problem,13-12,345,360,
+% 13,Problem,13-13,345,360,
+% 13,Problem,13-14,346,361,
+% 13,Problem,13-15,346,361,
+% 13,Problem,13-16,346,361,
+% 13,Problem,13-17,346,361,
+% 13,Problem,13-18,346,361,
+% 13,Problem,13-19,347,362,
+% 13,Problem,13-20,347,362,
+% 13,Problem,13-21,347,362,
+% 13,Problem,13-22,347,362,
+% 13,Problem,13-23,347,362,
+% 13,Problem,13-24,347,362,
+% 13,Problem,13-25,348,363,
+% 14,Exercise,14.4,351,366,
+% 14,Exercise,14.6,352,367,
+% 14,Exercise,14.12,357,372,
+% 14,Exercise,14.14,359,374,
+% 14,Exercise,14.17,361,376,
+% 14,Exercise,14.22,362,377,
+% 14,Exercise,14.25,366,381,
+% 14,Exercise,14.28,368,383,
+% 14,Exercise,14.31,369,384,
+% 14,Exercise,14.34,372,387,
+% 14,Problem,14-1,373,388,
+% 14,Problem,14-2,374,389,
+% 14,Problem,14-3,374,389,
+% 14,Problem,14-4,374,389,
+% 14,Problem,14-5,375,390,
+% 14,Problem,14-6,375,390,
+% 14,Problem,14-7,375,390,
+% 14,Problem,14-8,376,391,
+% 14,Problem,14-9,376,391,
+% 15,Exercise,15.1,379,394,
+% 15,Exercise,15.4,381,396,
+% 15,Exercise,15.8,382,397,
+% 15,Exercise,15.10,382,397,
+% 15,Exercise,15.12,382,397,
+% 15,Exercise,15.13,383,398,
+% 15,Exercise,15.14,383,398,
+% 15,Exercise,15.16,383,398,
+% 15,Exercise,15.20,384,399,
+% 15,Exercise,15.30,389,404,
+% 15,Problem,15-1,397,412,
+% 15,Problem,15-2,397,412,
+% 15,Problem,15-3,397,412,
+% 15,Problem,15-4,397,412,
+% 15,Problem,15-5,397,412,
+% 15,Problem,15-6,397,412,
+% 15,Problem,15-7,397,412,
+% 15,Problem,15-8,398,413,
+% 15,Problem,15-9,398,413,
+% 15,Problem,15-10,398,413,
+% 15,Problem,15-11,398,413,
+% 15,Problem,15-12,398,413,
+% 15,Problem,15-13,398,413,
+% 15,Problem,15-14,398,413,
+% 15,Problem,15-15,399,414,
+% 15,Problem,15-16,399,414,
+% 16,Exercise,16.7,408,423,
+% 16,Exercise,16.18,415,430,
+% 16,Exercise,16.22,418,433,
+% 16,Exercise,16.24,418,433,
+% 16,Exercise,16.29,422,437,
+% 16,Exercise,16.31,423,438,
+% 16,Exercise,16.39,431,446,
+% 16,Exercise,16.43,432,447,
+% 16,Exercise,16.44,432,447,
+% 16,Exercise,16.46,433,448,
+% 16,Exercise,16.47,433,448,
+% 16,Problem,16-1,434,449,
+% 16,Problem,16-2,434,449,
+% 16,Problem,16-3,434,449,
+% 16,Problem,16-4,435,450,
+% 16,Problem,16-5,435,450,
+% 16,Problem,16-6,435,450,
+% 16,Problem,16-7,435,450,
+% 16,Problem,16-8,435,450,
+% 16,Problem,16-9,435,450,
+% 16,Problem,16-10,435,450,
+% 16,Problem,16-11,436,451,
+% 16,Problem,16-12,436,451,
+% 16,Problem,16-13,436,451,
+% 16,Problem,16-14,436,451,
+% 16,Problem,16-15,437,452,
+% 16,Problem,16-16,437,452,
+% 16,Problem,16-17,437,452,
+% 16,Problem,16-18,437,452,
+% 16,Problem,16-19,438,453,
+% 16,Problem,16-20,438,453,
+% 16,Problem,16-21,438,453,
+% 16,Problem,16-22,438,453,
+% 16,Problem,16-23,439,454,
+% 17,Exercise,17.19,448,463,
+% 17,Exercise,17.22,450,465,
+% 17,Exercise,17.24,451,466,
+% 17,Exercise,17.29,453,468,
+% 17,Exercise,17.37,459,474,
+% 17,Exercise,17.41,462,477,
+% 17,Problem,17-1,464,479,
+% 17,Problem,17-2,464,479,
+% 17,Problem,17-3,465,480,
+% 17,Problem,17-4,465,480,
+% 17,Problem,17-5,465,480,
+% 17,Problem,17-6,465,480,
+% 17,Problem,17-7,465,480,
+% 17,Problem,17-8,465,480,
+% 17,Problem,17-9,465,480,
+% 17,Problem,17-10,465,480,
+% 17,Problem,17-11,465,480,
+% 17,Problem,17-12,466,481,
+% 17,Problem,17-13,466,481,
+% 18,Exercise,18.1,468,483,
+% 18,Exercise,18.11,481,496,
+% 18,Problem,18-1,487,502,
+% 18,Problem,18-2,487,502,
+% 18,Problem,18-3,487,502,
+% 18,Problem,18-4,488,503,
+% 18,Problem,18-5,488,503,
+% 18,Problem,18-6,488,503,
+% 18,Problem,18-7,489,504,
+% 18,Problem,18-8,489,504,
+% 18,Problem,18-9,489,504,
+% 19,Exercise,19.9,495,510,
+% 19,Exercise,19.10,495,510,
+% 19,Exercise,19.15,499,514,
+% 19,Exercise,19.20,502,517,
+% 19,Exercise,19.30,512,527,
+% 19,Problem,19-1,512,527,
+% 19,Problem,19-2,512,527,
+% 19,Problem,19-3,512,527,
+% 19,Problem,19-4,512,527,
+% 19,Problem,19-5,513,528,
+% 19,Problem,19-6,513,528,
+% 19,Problem,19-7,513,528,
+% 19,Problem,19-8,513,528,
+% 19,Problem,19-9,513,528,
+% 19,Problem,19-10,513,528,
+% 19,Problem,19-11,513,528,
+% 19,Problem,19-12,513,528,
+% 19,Problem,19-13,514,529,
+% 20,Exercise,20.17,529,544,
+% 20,Exercise,20.26,534,549,
+% 20,Problem,20-1,536,551,
+% 20,Problem,20-2,536,551,
+% 20,Problem,20-3,536,551,
+% 20,Problem,20-4,536,551,
+% 20,Problem,20-5,536,551,
+% 20,Problem,20-6,537,552,
+% 20,Problem,20-7,537,552,
+% 20,Problem,20-8,537,552,
+% 20,Problem,20-9,537,552,
+% 20,Problem,20-10,537,552,
+% 20,Problem,20-11,537,552,
+% 20,Problem,20-12,538,553,
+% 20,Problem,20-13,538,553,
+% 20,Problem,20-14,538,553,
+% 20,Problem,20-15,538,553,
+% 20,Problem,20-16,538,553,
+% 20,Problem,20-17,538,553,
+% 20,Problem,20-18,538,553,
+% 20,Problem,20-19,539,554,
+% 20,Problem,20-20,539,554,
+% 20,Problem,20-21,539,554,
+% 20,Problem,20-22,539,554,
+% 21,Exercise,21.16,551,566,
+% 21,Exercise,21.25,555,570,
+% 21,Problem,21-1,560,575,
+% 21,Problem,21-2,560,575,
+% 21,Problem,21-3,560,575,
+% 21,Problem,21-4,560,575,
+% 21,Problem,21-5,560,575,
+% 21,Problem,21-6,560,575,
+% 21,Problem,21-7,560,575,
+% 21,Problem,21-8,560,575,
+% 21,Problem,21-9,561,576,
+% 21,Problem,21-10,561,576,
+% 21,Problem,21-11,561,576,
+% 21,Problem,21-12,561,576,
+% 21,Problem,21-13,561,576,
+% 21,Problem,21-14,561,576,
+% 21,Problem,21-15,562,577,
+% 21,Problem,21-16,562,577,
+% 21,Problem,21-17,562,577,
+% 21,Problem,21-18,562,577,
+% 21,Problem,21-19,562,577,
+% 21,Problem,21-20,562,577,
+% 21,Problem,21-21,562,577,
+% 21,Problem,21-22,562,577,
+% 21,Problem,21-23,563,578,
+% 21,Problem,21-24,563,578,
+% 21,Problem,21-25,563,578,
+% 21,Problem,21-26,563,578,
+% 22,Exercise,22.1,565,580,
+% 22,Exercise,22.4,566,581,
+% 22,Exercise,22.6,566,581,
+% 22,Exercise,22.10,568,583,
+% 22,Exercise,22.25,582,597,
+% 22,Exercise,22.26,582,597,
+% 22,Exercise,22.29,584,599,
+% 22,Exercise,22.30,584,599,
+% 22,Exercise,22.38,590,605,
+% 22,Problem,22-1,590,605,
+% 22,Problem,22-2,591,606,
+% 22,Problem,22-3,591,606,
+% 22,Problem,22-4,591,606,
+% 22,Problem,22-5,591,606,
+% 22,Problem,22-6,591,606,
+% 22,Problem,22-7,591,606,
+% 22,Problem,22-8,591,606,
+% 22,Problem,22-9,592,607,
+% 22,Problem,22-10,592,607,
+% 22,Problem,22-11,592,607,
+% 22,Problem,22-12,592,607,
+% 22,Problem,22-13,592,607,
+% 22,Problem,22-14,592,607,
+% 22,Problem,22-15,592,607,
+% 22,Problem,22-16,593,608,
+% 22,Problem,22-17,593,608,
+% 22,Problem,22-18,593,608,
+% 22,Problem,22-19,594,609,
+% 22,Problem,22-20,594,609,
+% 22,Problem,22-21,594,609,
+% 22,Problem,22-22,594,609,
+% 22,Problem,22-23,594,609,
+% 22,Problem,22-24,594,609,
+% 22,Problem,22-25,595,610,
+% 22,Problem,22-26,595,610,
+% A,Exercise,A.1,597,612,"(a,b)"
+% A,Exercise,A.2,597,612,(a-c)
+% A,Exercise,A.3,597,612,
+% A,Exercise,A.9,600,615,"topology, limits of all sequences, continuity of every map into X"
+% A,Exercise,A.10,600,615,
+% A,Exercise,A.11,600,615,closed finite subsets and uniqueness of sequential limits
+% A,Exercise,A.13,601,616,Lemma A.12(a-d)
+% A,Exercise,A.14,601,616,
+% A,Exercise,A.15,601,616,
+% A,Exercise,A.18,602,617,Proposition A.17(a-i)
+% A,Exercise,A.21,602,617,"Lemmas A.19 and A.20(a,b)"
+% A,Exercise,A.22,602,617,
+% A,Exercise,A.24,603,618,Proposition A.23(a-j)
+% A,Exercise,A.26,604,619,Proposition A.25(a-g)
+% A,Exercise,A.28,605,620,Theorem A.27(a-f)
+% A,Exercise,A.29,605,620,(a-c)
+% A,Exercise,A.32,606,621,
+% A,Exercise,A.33,606,621,open and closed injections
+% A,Exercise,A.34,606,621,
+% A,Exercise,A.35,606,621,
+% A,Exercise,A.36,606,621,
+% A,Exercise,A.37,606,621,"(a,b)"
+% A,Exercise,A.40,608,623,Proposition A.39(a-g)
+% A,Exercise,A.42,608,623,"Proposition A.41(a,b), including A.39(a-g) for path components and correction to (d)"
+% A,Exercise,A.44,608,623,Proposition A.43(a-d)
+% A,Exercise,A.46,609,624,Proposition A.45(a-i)
+% A,Exercise,A.47,609,624,both chains of implications
+% A,Exercise,A.49,610,625,"both functions, all three continuity properties"
+% A,Exercise,A.51,610,625,
+% A,Exercise,A.54,611,626,Proposition A.53(a-e)
+% A,Exercise,A.55,611,626,(a-c)
+% A,Exercise,A.56,611,626,open and closed subspaces
+% A,Exercise,A.61,613,628,
+% A,Exercise,A.63,613,628,"Proposition A.62, unrestricted and endpoint-preserving homotopies"
+% A,Exercise,A.66,614,629,Proposition A.64 and Proposition A.65(a-c)
+% A,Exercise,A.67,614,629,
+% A,Exercise,A.70,614,629,"Proposition A.68(a,b) and Proposition A.69"
+% A,Exercise,A.72,615,630,"local homeomorphism, open map, quotient map"
+% A,Exercise,A.73,615,630,
+% A,Exercise,A.74,615,630,
+% A,Exercise,A.75,615,630,
+% A,Exercise,A.76,615,630,
+% B,Exercise,B.1,619,634,
+% B,Exercise,B.4,620,635,
+% B,Exercise,B.5,620,635,
+% B,Exercise,B.8,621,636,
+% B,Exercise,B.9,621,636,
+% B,Exercise,B.10,621,636,
+% B,Exercise,B.11,622,637,
+% B,Exercise,B.13,623,638,
+% B,Exercise,B.14,623,638,
+% B,Exercise,B.15,623,638,
+% B,Exercise,B.16,623,638,
+% B,Exercise,B.17,623,638,
+% B,Exercise,B.18,625,640,
+% B,Exercise,B.19,625,640,
+% B,Exercise,B.22,627,642,
+% B,Exercise,B.23,627,642,
+% B,Exercise,B.27,629,644,
+% B,Exercise,B.29,632,647,
+% B,Exercise,B.30,632,647,
+% B,Exercise,B.39,636,651,
+% B,Exercise,B.41,636,651,
+% B,Exercise,B.42,637,652,
+% B,Exercise,B.43,637,652,
+% B,Exercise,B.44,637,652,
+% B,Exercise,B.45,637,652,
+% B,Exercise,B.48,638,653,
+% B,Exercise,B.49,638,653,
+% B,Exercise,B.50,638,653,
+% B,Exercise,B.51,638,653,
+% B,Exercise,B.52,638,653,
+% B,Exercise,B.54,639,654,
+% B,Exercise,B.56,640,655,
+% C,Exercise,C.1,642,657,
+% C,Exercise,C.2,642,657,
+% C,Exercise,C.5,645,660,
+% C,Exercise,C.9,646,661,
+% C,Exercise,C.12,647,662,
+% C,Exercise,C.13,647,662,
+% C,Exercise,C.19,651,666,
+% C,Exercise,C.24,654,669,
+% C,Exercise,C.33,657,672,
+% C,Exercise,C.39,661,676,
+% D,Exercise,D.7,674,689,
+% 

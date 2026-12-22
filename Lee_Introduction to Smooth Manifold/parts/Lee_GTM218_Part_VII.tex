@@ -1,0 +1,623 @@
+\documentclass[11pt,a4paper,oneside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,geometry,microtype,needspace,fancyhdr}
+\geometry{left=26mm,right=26mm,top=25mm,bottom=23mm,headheight=14pt}
+\definecolor{ink}{HTML}{172D38}\definecolor{accent}{HTML}{175853}
+\definecolor{meta}{HTML}{4C6066}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksnumbered=false,
+pdftitle={Introduction to Smooth Manifolds: Solutions, Part VII},pdfauthor={Independent study companion to John M. Lee}]{hyperref}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\N}{\mathbb N}
+\newcommand{\RP}{\mathbb{RP}}\newcommand{\CP}{\mathbb{CP}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{meta}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{meta}GTM 218\enspace /\enspace Part VII}
+\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus .6pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\unit}[2]{\clearpage\phantomsection\label{unit:#1}\addcontentsline{toc}{section}{#2}%
+\markboth{#2}{}{\sffamily\Large\bfseries\color{ink}#2\par}\medskip}
+\newcommand{\collection}[1]{\Needspace{9\baselineskip}\phantomsection\addcontentsline{toc}{subsection}{#1}%
+{\sffamily\large\bfseries\color{accent}#1\par}}
+\newcommand{\entry}[4]{\Needspace{6\baselineskip}\medskip\phantomsection\label{item:#2}%
+\addcontentsline{toc}{subsubsection}{#1 #2. #3}%
+{\small\sffamily\bfseries\color{accent}#1 #2}\hfill{\footnotesize\color{meta}Lee, p.~#4}\par\nopagebreak
+{\large\bfseries\color{ink}#3\par}\nopagebreak}
+\newcommand{\exercise}[3]{\entry{Exercise}{#1}{#2}{#3}}
+\newcommand{\problem}[3]{\entry{Problem}{#1}{#2}{#3}}
+
+
+\begin{document}
+\thispagestyle{empty}\pdfbookmark[0]{Coverage and contents}{cover}
+{\small\sffamily\color{accent}GRADUATE TEXTS IN MATHEMATICS\enspace 218\par}
+\vspace{7mm}
+{\Huge\bfseries\color{ink}Introduction to Smooth Manifolds\par}
+\vspace{1mm}{\Large Solutions to the Exercises and Problems\par}
+\medskip
+
+
+{\large Part VII\enspace\textcolor{meta}{/}\enspace Chapters 20--22\par}
+\vspace{3mm}
+An independent solution companion to John M. Lee's second edition (Springer, 2013).
+Each entry gives the original number and printed page. PDF bookmarks lead to individual solutions.
+
+\bigskip
+{\sffamily\large\bfseries\color{ink}Contents\par}
+
+
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule & Exercises & Problems & Page\\\midrule
+
+\hyperref[unit:20]{20\quad The Exponential Map}&2&22&\pageref*{unit:20}\\
+
+\hyperref[unit:21]{21\quad Quotient Manifolds}&2&26&\pageref*{unit:21}\\
+
+\hyperref[unit:22]{22\quad Symplectic Manifolds}&9&26&\pageref*{unit:22}\\
+
+\midrule Total&13&74&\\\bottomrule\end{tabular*}
+
+\bigskip
+{\sffamily\large\bfseries\color{ink}Notes on the statements\par}
+\hyperref[item:20-19]{Problem 20-19} explains what can be recovered from the image of an infinitesimal action, with a counterexample and a precise local correspondence.
+
+\hyperref[item:21-22]{Problem 21-22} identifies the kernel and quotient in the exact sequence of components of a Lie group.
+
+\hyperref[item:22-5]{Problems 22-5} and \hyperref[item:22-6]{22-6} treat the zero-dimensional exception to the assertions about spheres and compact symplectic submanifolds.
+
+\hyperref[item:22-15]{Problem 22-15} gives a disconnected counterexample and the componentwise version of Moser's theorem for volume forms.
+
+\medskip
+\href{https://sites.math.washington.edu/~lee/Books/ISM/errata.pdf}{John M. Lee, Corrections to the second edition.}
+
+\unit{20}{Chapter 20. The Exponential Map}
+
+\collection{In-text exercises}
+
+\exercise{20.17}{Uniqueness of the integrated action}{529}
+Write \(\widehat X\) for the prescribed vector field associated to \(X\in\mathfrak g\). Under any smooth right action with this generator, \(c(t)=p\cdot\exp(tX)\) satisfies
+\[
+ c'(t)=\left.\frac{d}{ds}\right|_{0}
+ (p\cdot\exp(tX))\cdot\exp(sX)=\widehat X_{c(t)},\qquad c(0)=p.
+\]
+Thus the action of \(\exp(tX)\) is forced by uniqueness for integral curves. The exponentials contain a neighborhood of the identity. The subgroup they generate is open, and its other cosets are also open, so it is all of the connected group \(G\). The action law now determines \(p\cdot g\) on every finite product of exponentials, proving uniqueness.
+
+\exercise{20.26}{The adjoint representation of a Lie algebra}{534}
+Bilinearity of the bracket makes \(\operatorname{ad}(X)\colon Z\mapsto[X,Z]\) an endomorphism and makes \(X\mapsto\operatorname{ad}(X)\) linear. The bracket on endomorphisms is the commutator. For every \(Z\), the Jacobi identity gives
+\[
+ [\operatorname{ad}(X),\operatorname{ad}(Y)]Z
+ =[X,[Y,Z]]-[Y,[X,Z]]=[[X,Y],Z].
+\]
+This is precisely preservation of brackets, proving the representation property.
+
+\bigskip\collection{End-of-chapter problems}
+
+\problem{20-1}{Images and periods of one-parameter subgroups}{536}
+\textbf{(a)} Write \(\gamma(t)=\exp(tX)\). If \(X=0\), its image is the singleton identity. Otherwise \(\gamma'(t)=d(L_{\gamma(t)})_eX\ne0\). Its kernel \(K\) is closed and, by local injectivity at zero, discrete. A discrete subgroup of \(\R\) is zero or \(a\Z\) with \(a>0\): in the nonzero case discreteness at zero bounds positive elements away from zero, and closedness puts their positive infimum in \(K\). Division with remainder proves the claim. The induced injection \(\R/K\to G\) is an immersion because the quotient map is locally a diffeomorphism. Transporting the quotient Lie group structure to the image gives a connected one-dimensional Lie subgroup.
+
+Conversely, a connected zero-dimensional subgroup is trivial. In a connected one-dimensional Lie subgroup \(H\), choose a nonzero tangent vector \(Y\) at the identity. The map \(t\mapsto\exp_H(tY)\) is a local diffeomorphism at zero, hence its image is an open subgroup of \(H\). Connectedness forces that image to be \(H\). Composing with inclusion in \(G\) gives the desired one-parameter subgroup. \textbf{(b)} The possibilities above give the trivial group, \(\R\), and \(\R/a\Z\). The last is isomorphic to \(S^1\) via \([t]\mapsto e^{2\pi i t/a}\). These identifications use the intrinsic Lie subgroup structure, including when the image is dense in a larger subgroup.
+
+\problem{20-2}{Exponentials in Euclidean space and on a torus}{536}
+In the additive group \(\R^n\), the one-parameter subgroup with velocity \(v\) is \(t\mapsto tv\), so \(\exp(v)=v\). For \(T^n=(S^1)^n\subset\C^n\), identify the tangent space at the identity with \(i\R^n\). The curve \(t\mapsto (e^{itv_1},\ldots,e^{itv_n})\) has initial velocity \(iv\) and is a homomorphism. Thus
+\[
+ \exp_{T^n}(iv)=(e^{iv_1},\ldots,e^{iv_n}).
+\]
+In the alternative model \(T^n=\R^n/\Z^n\) with its quotient tangent coordinates, the formula is \(v\mapsto[v]\).
+
+\problem{20-3}{Exponential multiplication in complementary directions}{536}
+For \(m(g,h)=gh\), its differential at \((e,e)\) restricts to the identity on each factor, and hence sends \((U,V)\) to \(U+V\). As \(d\exp_0\) is the identity, the derivative of \((X,Y)\mapsto\exp X\exp Y\) at zero is the addition map \(A\times B\to\mathfrak g\). Complementarity makes this an isomorphism. The inverse function theorem supplies the two neighborhoods and a smooth inverse.
+
+\problem{20-4}{The determinant of an exponential}{536}
+The differential of determinant at the identity is \(A\mapsto\operatorname{tr} A\), by multilinearity in the columns. Composing \(t\mapsto e^{tA}\) with determinant gives a one-parameter subgroup of \(\R^\times\) with this initial velocity. Uniqueness identifies it with \(t\mapsto e^{t\operatorname{tr}A}\). Evaluate at \(t=1\).
+
+\problem{20-5}{Three matrix one-parameter subgroups}{536}
+For the diagonal matrix, the strictly upper triangular matrix, and the infinitesimal rotation, respectively, the answers are
+\[
+ e^{tA}=\operatorname{diag}(e^{ta},e^{tb},e^{tc}),\qquad
+ e^{tB}=\begin{pmatrix}1&ta&tb+\tfrac12 t^2ac\\0&1&tc\\0&0&1\end{pmatrix},
+ \qquad
+ e^{tC}=\begin{pmatrix}\cos t&\sin t&0\\-\sin t&\cos t&0\\0&0&1\end{pmatrix}.
+\]
+Indeed the first matrix acts independently on its three coordinate lines. The only potentially nonzero entry of \(B^2\) is \((B^2)_{13}=ac\), and \(B^3=0\). On the first two coordinates \(C^2=-I\), giving the cosine and sine series, and on the third coordinate \(C=0\).
+
+\problem{20-6}{A matrix in the special linear group with no real square root}{537}
+\textbf{(a)} Let \(A=e^B\in\operatorname{SL}(n,\R)\). Problem~20-4 gives \(e^{\operatorname{tr}B}=1\), hence \(\operatorname{tr} B=0\) since the trace is real. Thus the trace-zero assumption in the author's corrected formulation already follows from the printed hypotheses. The matrix \(C=e^{B/2}\) satisfies \(C^2=A\) and \(\det C=e^{\operatorname{tr} B/2}=1\).
+
+\textbf{(b)} If \(C^2=A=\operatorname{diag}(-1/2,-2)\), then \(C\) commutes with \(A\) and preserves both of its distinct real eigenlines. The restriction of \(C\) to the first eigenline would be a real scalar with square \(-1/2\), which is impossible. Since \(\det A=1\), part (a) exhibits an element of \(\operatorname{SL}(2,\R)\) outside the exponential image.
+
+\problem{20-7}{Commuting exponentials and the Lie bracket}{537}
+\textbf{(a)} Regard \(X,Y\) as left-invariant fields. Their complete flows are the right translations by \(\exp(tX)\) and \(\exp(sY)\). Two complete fields have zero bracket exactly when their flows commute for every pair of times. Commutation of the right translations is equivalent to commutation of the translating elements, as one sees by evaluation at \(e\).
+
+\textbf{(b)} If the group is abelian, part (a) makes its algebra abelian. Conversely, if the algebra is abelian then all exponentials commute pairwise. They generate the connected group, since they contain an identity neighborhood, so all elements commute. \textbf{(c)} The discrete group \(S_3\) is nonabelian and has zero Lie algebra.
+
+\problem{20-8}{When the exponential map respects addition}{537}
+Suppose the identity component \(G^0\) is abelian. The curves \(\exp(tX)\) and \(\exp(tY)\) lie in \(G^0\), so \(t\mapsto\exp(tX)\exp(tY)\) is a one-parameter subgroup. Its velocity at zero is \(X+Y\). Uniqueness and evaluation at \(t=1\) give the formula. Conversely, if the asserted formula holds for all pairs then
+\[
+ \exp U\exp V=\exp(U+V)=\exp(V+U)=\exp V\exp U.
+\]
+The exponentials generate \(G^0\) because they lie in it and contain an identity neighborhood. Thus \(G^0\) is abelian.
+
+\problem{20-9}{The quadratic term in exponential coordinates}{537}
+Use the local inverse \(\log\) of \(\exp\) to write multiplication near the identity as \(m(u,v)=\log(\exp u\exp v)\). Set \(B=D_1D_2m(0,0)\), a bilinear map. Since \(m(u,0)=u\) and \(m(0,v)=v\), the pure second derivatives vanish and the linear part is \(u+v\). The relation \(m(tu,tu)=2tu\) therefore implies \(B(u,u)=0\), so \(B\) is alternating.
+
+In this chart the left-invariant field with value \(Y\) at the identity is \(u\mapsto D_2m(u,0)Y\). Its derivative at zero in direction \(X\) is \(B(X,Y)\). The coordinate formula for the bracket now gives
+\[
+ [X,Y]=B(X,Y)-B(Y,X)=2B(X,Y).
+\]
+Applying the one-variable Taylor formula with smooth integral remainder to \(t\mapsto m(tX,tY)\) yields
+\[
+ m(tX,tY)=t(X+Y)+\tfrac12t^2[X,Y]+t^3\widehat Z(t)
+\]
+for a smooth \(\widehat Z\) on a neighborhood of zero. Exponentiating gives the required product identity.
+
+\problem{20-10}{The closure of an immersed subgroup}{537}
+For \(x,y\in\overline S\), choose sequences \(s_j,t_j\in S\) converging to \(x,y\), respectively. Then \(s_jt_j^{-1}\to xy^{-1}\), so \(\overline S\) is a subgroup. The closed subgroup theorem makes it an embedded Lie subgroup. Its inclusion is proper since its intersection with any compact set is closed in that compact set. If \(S\) is closed, its given Lie subgroup structure is the embedded structure by Theorem~7.21. Otherwise \(S\) is a proper dense subset of the properly embedded subgroup \(\overline S\).
+
+\problem{20-11}{Continuity of a homomorphism implies smoothness}{537}
+\textbf{(a)} For a continuous homomorphism \(\gamma\colon\R\to H\), take a ball \(V\) about zero in \(\mathfrak h\) so small that \(\exp_H\) is injective on \(2V\) and gives exponential coordinates there. Choose \(a>0\) with \(\gamma([-a,a])\subset\exp_H V\), and put \(Y_n=\log\gamma(a/2^n)\) for \(n\ge0\). Since
+\[
+ \exp_H(2Y_{n+1})=\gamma(a/2^{n+1})^2=\gamma(a/2^n)=\exp_H Y_n,
+\]
+injectivity on \(2V\) gives \(Y_n=2^{-n}Y_0\). Taking integer powers proves \(\gamma(qa)=\exp_H(qY_0)\) for every dyadic rational \(q\), including negative ones. Continuity extends this equality to every real \(q\), so \(\gamma\) is smooth.
+
+\textbf{(b)} Take a basis \(E_1,\ldots,E_d\) of \(\mathfrak g\). The map \((t_1,\ldots,t_d)\mapsto\exp_G(t_1E_1)\cdots\exp_G(t_dE_d)\) gives a chart inverse around the identity: its derivative at zero maps the standard basis to \(E_1,\ldots,E_d\). In these coordinates the continuous homomorphism \(F\colon G\to H\) is the product of the curves \(t_j\mapsto F(\exp_G(t_jE_j))\), each smooth by (a). This proves smoothness at the identity, and \(F\circ L_g=L_{F(g)}\circ F\) gives smoothness everywhere.
+
+\textbf{(c)} Between two Lie group structures on the same topological group, the identity map in either direction is a continuous homomorphism. By (b) it is a diffeomorphism, so the two maximal smooth atlases coincide.
+
+\problem{20-12}{Right translations recover the left-invariant field}{538}
+Identify \(\operatorname{Lie}(G)\) with the left-invariant vector fields. The orbit map through \(p\) for the right action is \(g\mapsto pg=L_p(g)\). The generator associated to \(X\) therefore takes the value \((dL_p)_eX_e=X_p\) at each \(p\). As a map into all smooth vector fields, the generator is exactly the inclusion.
+
+\problem{20-13}{Transitivity from the tangent spaces to orbits}{538}
+Write \(f_p(g)=p\cdot g\) and \(r_g(q)=q\cdot g\). Since \(f_p\circ R_g=r_g\circ f_p\) and both translations are diffeomorphisms, \(f_p\) has constant rank, equal to the rank of \((df_p)_e\). The latter map has image precisely the values of the infinitesimal generators at \(p\). If the group action is transitive, \(f_p\) is surjective, so the global rank theorem makes it a submersion. Conversely, if the generators span at every \(p\), each \(f_p\) maps a neighborhood of the identity onto a neighborhood of \(p\). Every orbit is therefore open. Its complement is the union of the other open orbits, so connectedness gives a single orbit when \(M\) is nonempty. The pairwise definition of transitivity also holds vacuously on the empty manifold.
+
+\problem{20-14}{Integrating complete vector fields and rotations}{538}
+Choose a simply connected Lie group \(G\) and an isomorphism \(j:\operatorname{Lie}(G)\to\mathfrak g\) by Theorem~20.21. Composing \(j\) with the given inclusion in \(\mathfrak X(M)\) gives a Lie algebra action whose fields are complete. Theorem~20.16 integrates it to a smooth right action with exactly the required image.
+
+For Problem~8-20 one may take \(G=\mathrm{SO}(3)\) and, using column vectors, set \(p\cdot A=A^{-1}p\). Indeed \((p\cdot A)\cdot B=(AB)^{-1}p\). For \(u\in\R^3\) let \(K_u v=u\times v\). Differentiating \(\exp(-tK_u)p\) gives the field \(p\mapsto-u\times p\). The three fields in Problem~8-20 are obtained by taking \(u=-e_1,-e_2,-e_3\), and every skew-symmetric \(3\times3\) matrix has the form \(K_u\). Thus the image is precisely their span.
+
+\problem{20-15}{The sign in the infinitesimal generator of a left action}{538}
+\textbf{(a)} Given the left action \(g\cdot p\), define a right action by \(p*g=g^{-1}\cdot p\). If \(A,B\) are the respective infinitesimal generators, differentiation along \(\exp(tX)\) shows \(B(X)=-A(X)\). By Theorem~20.15, \(B\) is a homomorphism. Consequently \(A\) is linear and \(A([X,Y])=-[A(X),A(Y)]\).
+
+\textbf{(b)} For a given antihomomorphism \(A\), the map \(-A\) is a homomorphism. Its fields are complete since reversing a field reverses the parameter in its flow. For simply connected \(G\), Theorem~20.16 gives a unique right action with generator \(-A\). The left action \(g\cdot p=p*g^{-1}\) then has generator \(A\). Any other left action with this generator would produce a second right action with generator \(-A\), proving uniqueness.
+
+\problem{20-16}{Integrating a representation}{538}
+Let \(a:\mathfrak g\to\mathfrak{gl}(V)\) be a representation on a finite-dimensional vector space. The standard identification \(\mathfrak{gl}(V)=\operatorname{Lie}(\mathrm{GL}(V))\) carries the commutator to the Lie bracket. Theorem~20.19 applied with target \(\mathrm{GL}(V)\) and simply connected source \(G\) gives a unique smooth group homomorphism \(\rho:G\to\mathrm{GL}(V)\) with \(\rho_*=a\). This homomorphism is the required representation.
+
+\problem{20-17}{A homomorphism is determined on exponentials}{538}
+For every \(X\in\operatorname{Lie}(G)\), naturality of the exponential gives
+\[
+ \Phi(\exp X)=\exp(\Phi_*X)=\exp(\Psi_*X)=\Psi(\exp X).
+\]
+The exponential image contains a neighborhood of the identity, by the inverse function theorem at zero. The subgroup generated by this neighborhood is open, as are all its cosets, so it is all of the connected group \(G\). The homomorphisms agree on generators and therefore everywhere.
+
+\problem{20-18}{Equivalence between simply connected groups and Lie algebras}{538}
+The chain rule at the identity gives preservation of identities and composition, and naturality of the bracket makes every induced map a Lie algebra homomorphism. Thus the assignment is a functor. Theorem~20.19 supplies precisely one group homomorphism \(G\to H\) for each homomorphism \(\operatorname{Lie}(G)\to\operatorname{Lie}(H)\) when \(G\) is simply connected. This is the required bijection on each hom-set. By Theorem~20.21 every finite-dimensional real Lie algebra is isomorphic to the algebra of a simply connected Lie group. These two properties give the asserted equivalence.
+
+\problem{20-19}{Local Lie theory and the kernel of an action}{539}
+Work with germs near the identity for local groups and near \(W\times\{e\}\) for right actions. Shrinking domains then preserves the objects under discussion.
+
+\textbf{(i)} For \(u\in T_eG\) the field \(u^L(g)=(dL_g)_eu\) is smooth and left-invariant by associativity. Every left-invariant field has this form, so evaluation at \(e\) identifies their space with \(T_eG\). Naturality of brackets under local left translations shows that their bracket is again invariant. In particular the resulting Lie algebra has dimension \(\dim G\).
+
+The restriction to germs matters if the local group axioms are imposed only near \(e\), while invariance is tested on all of a chosen representative. For example, take \(U=(-1,1)\cup(2,3)\subset\R\), \(e=0\), and \(i(x)=-x\). Define \(m(x,y)=x+y\) for \(x,y\in(-1,1)\), and set \(m=0\) on the three other pairs of components. These smooth operations obey the group axioms near zero. Every smooth field supported in \((2,3)\) satisfies the printed invariance identity whenever the product is in \(U\): addition on the first component never reaches the second, and on the other pairs both sides vanish since the product map is constant with value zero. Thus the space of fields on this entire representative is infinite-dimensional, although its local group germ is that of the additive line.
+
+Given an algebra isomorphism \(a:\mathfrak g\to\mathfrak h\), consider on \(G\times H\) the distribution spanned by \((X^L,(aX)^L)\) for \(X\in\mathfrak g\). Its rank is \(\dim G\), and the bracket of two such frame fields is the field associated to their bracket. Frobenius gives a local integral manifold through \((e,e')\). Both projections restrict to local diffeomorphisms there, so the integral manifold is the graph of a local diffeomorphism \(F\) with \(dF_e=a\). Left translation by \((g,F(g))\) takes this graph to an integral manifold through \((g,F(g))\), where uniqueness of integral plaques identifies the two as germs. Hence \(F(gh)=F(g)F(h)\) near the identities. Substitution of \(h=g^{-1}\) gives compatibility with inverses, so \(F\) is a local isomorphism. The graph argument also gives uniqueness as a germ for the specified differential.
+
+\textbf{(ii)} As printed, different local actions can have the same infinitesimal image. Both the point group and the additive real line act trivially on \(W=\R\); the image is zero for both, while the local groups even have different dimensions. The precise correspondence for a fixed local group \(G\) is between action germs and homomorphisms \(a:\mathfrak g\to\mathfrak X(W)\). To obtain a correspondence with just the image subalgebras, require \(a\) to be injective and identify actions by a local group isomorphism intertwining them over the identity of \(W\).
+
+To prove this, differentiation associates to an action its generator, which preserves brackets by the orbit-map argument of Theorem~20.15, applied locally. Conversely form the distribution on \(G\times W\) spanned by \((X^L,a(X))\). It is involutive by the homomorphism identity, and projection to \(G\) maps each distribution space isomorphically onto the tangent space of \(G\). The plaque through \((e,p)\) is consequently a graph \(g\mapsto p\cdot g\). These graphs depend smoothly on \((p,g)\): in product coordinates \(g=\exp(t_1X_1)\cdots\exp(t_dX_d)\) for a basis of \(\mathfrak g\), the second component is obtained by flowing \(p\) successively along \(a(X_1),\ldots,a(X_d)\) for times \(t_1,\ldots,t_d\). The common domain of these successive flows is open and contains \(W\times\{0\}\). Translation of the first coordinate by \(g\) preserves the distribution and takes \((e,p\cdot g)\) to \((g,p\cdot g)\). Uniqueness of plaques gives \((p\cdot g)\cdot h=p\cdot(gh)\) locally. The graph through \((e,p)\) has the prescribed tangent map at \(e\), and the orbit graph of any action with this generator is an integral plaque of the same distribution. This proves existence and uniqueness as germs, without a completeness assumption.
+
+For a given finite-dimensional subalgebra, apply (iii) to realize it as \(\mathfrak g\) and apply the construction to its inclusion in \(\mathfrak X(W)\). If two injective generators have the same image, composing one with the inverse of the other on that image gives an algebra isomorphism between their domains. Part (i) integrates it to a local group isomorphism, and uniqueness of the local action then intertwines the actions. This proves the corrected image formulation.
+
+\textbf{(iii)} Given a finite-dimensional real Lie algebra, take its simply connected integrating group by Theorem~20.21. Transfer the group operations near the identity to a coordinate neighborhood (shrinking so products and inverses lie in the ambient coordinate chart). Evaluation at the identity identifies the algebra of invariant field germs with that of the global group, by the formula for \(u^L\) in (i).
+
+\problem{20-20}{The kernel of the adjoint representation}{539}
+A central element \(g\) acts by the identity conjugation, so \(\operatorname{Ad}(g)=I\). Conversely, if \(\operatorname{Ad}(g)=I\), conjugation by \(g\) and the identity homomorphism have identical differentials at the identity. Since \(G\) is connected, Problem~20-17 shows they coincide everywhere. This says exactly that \(g\) belongs to \(Z(G)\).
+
+\problem{20-21}{Conjugation on the matrix algebra}{539}
+For \(A\in\mathrm{GL}(n,\R)\), the curve \(I+tY\) lies in the group for all sufficiently small \(t\). Differentiating \(A(I+tY)A^{-1}\) at zero gives \(\operatorname{Ad}(A)Y=AYA^{-1}\). In particular \(2I\ne I\) lies in the kernel for \(n\ge1\). In fact the kernel consists of the nonzero scalar matrices: commuting with all diagonal matrix units forces a matrix to be diagonal, and commuting with every \(E_{ij}\) forces its diagonal entries to be equal.
+
+\problem{20-22}{The Lie algebra of the center}{539}
+By Problem~20-20 the group center is \(\ker\operatorname{Ad}\) for connected \(G\), hence is a closed embedded Lie subgroup. For any Lie group homomorphism \(F\), a vector \(X\) belongs to \(\operatorname{Lie}(\ker F)\) exactly when the entire one-parameter subgroup \(\exp(tX)\) lies in the kernel. Indeed this follows in one direction by naturality for the subgroup inclusion, and in the other by differentiating the curve in the embedded kernel. Naturality for \(F\) now identifies this condition with \(F_*X=0\). Applying it to \(F=\operatorname{Ad}\) gives
+\[
+ \operatorname{Lie}(Z(G))=\ker(\operatorname{ad})
+ =\{X\in\mathfrak g:[X,Y]=0\text{ for every }Y\in\mathfrak g\},
+\]
+because \(\operatorname{ad}(X)Y=[X,Y]\). The last space is the Lie algebra center.
+
+\unit{21}{Chapter 21. Quotient Manifolds}
+
+\collection{In-text exercises}
+
+\exercise{21.16}{Unitary transitivity on the sphere}{551}
+For a unit vector \(v\in\C^n\), choose an orthonormal basis beginning with \(v\). Its column matrix \(A\) is unitary and sends \(e_1\) to \(v\), proving transitivity of \(U(n)\). If \(n\ge 2\), multiply the second column by \((\det A)^{-1}\). This scalar has modulus one, so the resulting matrix is still unitary, still sends \(e_1\) to \(v\), and has determinant one. This proves transitivity of \(SU(n)\) in the stated range.
+
+\exercise{21.25}{Quotient groups and the first isomorphism theorem}{555}
+Suppose \(K\mathrel{\trianglelefteq}G\). Replacing \(a,b\) by \(ak,b\ell\) with \(k,\ell\in K\) replaces their product by \(ab(b^{-1}kb)\ell\in abK\). Thus \((aK)(bK)=abK\) is well defined. Associativity follows from that of \(G\), the identity is \(K\), and the inverse of \(aK\) is \(a^{-1}K\). The projection is a surjective homomorphism, and \(aK=K\) exactly when \(a\in K\).
+
+For a homomorphism \(F:G\to H\), its kernel \(K\) is a subgroup that is stable under conjugation, since \(F(gkg^{-1})=F(g)eF(g)^{-1}=e\) for \(k\in K\). Its image contains the identity and is closed under products and inverses. Now \(F(a)=F(b)\) exactly when \(b^{-1}a\in K\), that is, when \(aK=bK\). Thus \(aK\mapsto F(a)\) defines a bijection onto the image, and the quotient multiplication makes it a homomorphism. For surjective \(F\) this identifies \(G/K\) with \(H\).
+
+\bigskip\collection{End-of-chapter problems}
+
+\problem{21-1}{Properness of the two action maps}{560}
+Write \(a(g,p)=g\cdot p\) and \(D(g,p)=(g\cdot p,p)\). If \(C\subset M\times M\) is compact, it is closed and its first projection \(K\) is compact. The set \(D^{-1}(C)\) is closed in \(a^{-1}(K)\), which is compact if \(a\) is proper. Hence \(D\) is proper. For the translation action of \(\R\) on itself, \(D(t,x)=(t+x,x)\) is a diffeomorphism, while \(a^{-1}(\{0\})=\{(t,-t):t\in\R\}\) is noncompact.
+
+\problem{21-2}{Positive rays and their common limit}{560}
+Let \(q:\R^n\to X\) denote the orbit map. The punctured space is saturated and open, so its image \(U\) is open and its restriction of \(q\) is a quotient map. Radial normalization \(x\mapsto x/\lVert x\rVert\) descends to a continuous inverse to \(q|_{S^{n-1}}:S^{n-1}\to U\). Every nonempty closed set \(C\subset X\) has nonempty closed saturated preimage. If it contains a nonzero vector \(v\), it also contains \(v/j\) for every positive integer \(j\), hence contains zero. In all cases \(q(0)\in C\).
+
+\problem{21-3}{The Hopf quotient}{560}
+The smooth action is scalar multiplication on complex unit vectors. A nonzero coordinate in \(z\) forces \(u=1\) if \(uz=z\), so the action is free. Compactness of \(S^1\) gives properness. The map \(h:S^{2n+1}\to\CP^n\), \(z\mapsto[z]\), is smooth in affine projective coordinates. Its fibers are precisely the circle orbits, since collinear vectors of norm one have a scalar ratio of modulus one. Hence \(h\) induces a smooth bijection from the smooth quotient, by the submersion property of its projection \(q\). On the chart \(z_j\ne0\), use the representative \(w\) with \(w_j=1\). The smooth map \([z]\mapsto q(w/\lVert w\rVert)\) gives the inverse on that chart, proving the diffeomorphism.
+
+\problem{21-4}{Quotient by periodic flow lines}{560}
+Let \(T>0\) be the common period in the sense of Problem~9-1(b), namely the least positive return time of each nonconstant maximal integral curve. These curves are defined for all time, so \(V\) has a global smooth flow \(\Phi\). The flow law and \(\Phi_T=\mathrm{id}\) give an action of \(\R/T\Z\) by \([t]\cdot p=\Phi_t(p)\), smooth because times can be lifted smoothly to \(\R\) locally. The return times at each point form exactly \(T\Z\), so the action is free. The group is compact, so the action is proper. Its orbits are precisely the specified curves. The quotient manifold theorem now gives the quotient topology, dimension \(n-1\), and uniqueness of the smooth structure making the projection a submersion.
+
+\problem{21-5}{Recovering properness from a smooth quotient}{560}
+Write \(B=M/G\). Each fiber of the submersion \(\pi\) is embedded and inherits a smooth free transitive action of \(G\). For any point \(p\) of the fiber, the orbit map \(g\mapsto gp\) onto that fiber is a diffeomorphism by Theorem~21.18, since the stabilizer is trivial. Take a smooth local section \(s:U\to M\). The map
+\[
+ T:G\times U\longrightarrow\pi^{-1}(U),\qquad T(g,b)=g s(b)
+\]
+is smooth and bijective. Its differential maps the group directions isomorphically to \(\ker d\pi\) by the fiberwise diffeomorphism just proved. On the remaining directions \(d\pi\,dT\) is the identity on \(T_bU\), since \(\pi T(g,b)=b\). Thus \(dT\) is an isomorphism and \(T\) is a diffeomorphism.
+
+The orbit relation \(R=\{(q,p):\pi(q)=\pi(p)\}\) is closed in \(M\times M\) because \(B\) is Hausdorff. The map \(D(g,p)=(gp,p)\) is a homeomorphism onto \(R\): for \(p=T(h,b)\) and \(q=T(k,b)\) its inverse is \((q,p)\mapsto(kh^{-1},p)\), continuous in each such trivialization. Therefore for compact \(C\subset M\times M\), \(D^{-1}(C)\) is homeomorphic to the compact set \(C\cap R\). This proves properness.
+
+\problem{21-6}{Local products and compactness}{560}
+The quotient theorem makes \(\pi:M\to B=M/G\) a smooth submersion. A local section exists about every point of \(B\); the diffeomorphisms \((g,b)\mapsto g s(b)\) of Problem~21-5 commute with projection to \(U\). They are smooth bundle trivializations with fiber \(G\). For nonempty \(M\), compactness of \(M\) implies compactness of its continuous image \(B\) and of each closed fiber, which is diffeomorphic to \(G\). Conversely, when \(B\) and \(G\) are compact, cover \(B\) by finitely many open sets whose compact closures lie in trivializing neighborhoods. Each inverse image of such a closure is a compact product with \(G\), and these finitely many inverse images cover \(M\). This is the compactness criterion of Problem~10-19.
+
+\problem{21-7}{Descent of an invariant metric}{560}
+Put \(B=M/\Gamma\). The projection \(q\) is a local diffeomorphism by Theorem~21.13. If \(g=q^*h\), then every group element \(\gamma\) preserves \(g\), since \(q\circ\gamma=q\). Conversely, assume invariance. For \(u,v\in T_bB\) choose \(p\in q^{-1}(b)\) and set
+\[
+ h_b(u,v)=g_p\bigl((dq_p)^{-1}u,(dq_p)^{-1}v\bigr).
+\]
+Another lift is \(\gamma p\); the corresponding tangent lifts are the images of the first ones under \(d\gamma_p\). Invariance therefore gives the same value. Local inverses of \(q\) exhibit \(h\) as smooth and positive definite. Its defining formula gives \(g=q^*h\) and also proves uniqueness.
+
+\problem{21-8}{Passing a vector bundle to a discrete quotient}{560}
+Denote the quotient maps by \(q_E,q_M\) and put \(B=M/\Gamma\). They are local diffeomorphisms for the smooth quotient structures, by the quotient theorem and discreteness. Equivariance gives a well-defined projection \(\bar\pi([v])=[\pi(v)]\) with \(\bar\pi q_E=q_M\pi\). Choose an open set \(W\subset M\) on which \(q_M\) is a diffeomorphism onto an open set \(U\subset B\), small enough that \(E|_W\) is trivial. Each orbit over \(U\) has exactly one representative based in \(W\): existence follows from the orbit description of the base fiber, and uniqueness from freeness on \(M\). Thus \(q_E:E|_W\to\bar\pi^{-1}(U)\) is a bijective local diffeomorphism onto an open set, hence a diffeomorphism.
+
+For \(b=[p]\), identify the quotient fiber with \(E_p\). Changing \(p\) to \(\gamma p\) changes this identification by the given linear isomorphism \(v\mapsto\gamma v\), whose inverse is supplied by \(\gamma^{-1}\). This defines independent vector space operations. Transporting the trivialization of \(E|_W\) by the two diffeomorphisms gives a smooth trivialization over \(U\), linear on every fiber for these operations. The resulting vector bundle has the original rank and its projection gives the required commuting diagram.
+
+\problem{21-9}{The integer action on the M\"obius line bundle}{561}
+Write \(T_n(x,y)=(x+n,(-1)^n y)\). These diffeomorphisms satisfy \(T_mT_n=T_{m+n}\); discreteness gives smoothness of the action. Its first coordinate gives freeness. For compact \(K\subset\R^2\), the bounded range of its first coordinates implies that only finitely many \(n\) satisfy \(T_nK\cap K\ne\varnothing\), proving properness. On the base \(\R\), integer translations are likewise smooth, free and proper. The first projection is equivariant and \(T_n\) acts linearly on its fibers. Problem~21-8 therefore produces a smooth line bundle over \(\R/\Z\cong S^1\). Its quotient relation is exactly the one defining the M\"obius bundle.
+
+A nowhere-zero section would have, over \(x\in\R\), the unique representative \((x,f(x))\) with \(f\) continuous by local triviality. Necessarily \(f(x+1)=-f(x)\), forcing a zero by the intermediate value theorem. This rules out a trivial line bundle. Since \(\R^2\) is connected, Theorem~21.13 gives a smooth normal covering onto the total quotient. The maps \(T_n\) are deck transformations acting transitively on each fiber. Any deck transformation agrees at any chosen point with some \(T_n\), so uniqueness of lifts on the connected domain makes it equal to that \(T_n\) everywhere.
+
+\problem{21-10}{Unitary homogeneity of projective space}{561}
+Define \(A\cdot[z]=[Az]\), well defined since \(A\) commutes with scalar multiplication. In a projective chart choose the representative \(w\) with \(w_j=1\). Near any \((A,[z])\), choose \(i\) with \((Aw)_i\ne 0\); the target coordinates \((Aw)_k/(Aw)_i\) depend smoothly on both arguments. Matrix multiplication gives the action law. Unitary maps take any unit vector to any other by Exercise~21.16, hence the action on lines is transitive. The stabilizer at \([e_1]\) preserves \(\C e_1\) and its orthogonal complement. In this splitting it consists precisely of the block diagonal matrices \(\operatorname{diag}(u,B)\), with \(u\in U(1)\) and \(B\in U(n)\).
+
+\problem{21-11}{Homogeneity on a disconnected manifold}{561}
+\textbf{(a)} Transitivity carries a chosen point of each component to a point of any other component by a diffeomorphism of \(M\); the corresponding components are therefore diffeomorphic. Use the identity component \(G_0\), an open subgroup since \(G\) is locally connected. The orbit map \(G\to M\) at any point is a submersion by Theorems~21.17--21.18, hence an open map. Its image on \(G_0\) is consequently both connected and open. These \(G_0\)-orbits partition \(M\), so each is also closed and equals its connected component. Thus the same subgroup works on every component.
+
+\textbf{(b)} The components are open, and second countability implies there are at most countably many. Identify their index set \(I\) with \(\Z\) when infinite, or with \(\Z/m\Z\) when there are \(m\) components. The given diffeomorphisms from one component \(M_0\) furnish a diffeomorphism \(M_0\times I\to M\). On this product define \((g,k)(p,i)=(g\cdot p,i+k)\). It is smooth because both index variables are discrete, satisfies the group law, and is transitive because each factor action is transitive. Transport it to \(M\).
+
+\problem{21-12}{Graph charts and the homogeneous Grassmannian}{561}
+It suffices by Theorem~21.20 to show that the natural general linear action is smooth in the graph charts of Example~1.36. Choose a source splitting \(P\oplus Q\) and a target splitting \(P'\oplus Q'\). Write an input plane as the graph of \(X:P\to Q\), and write the matrix of \(g\) between these splittings as \(\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\). The image of \((v,Xv)\) is \(((a+bX)v,(c+dX)v)\). Thus its image plane is in the target chart precisely when \(a+bX:P\to P'\) is invertible, an open condition. On this open set the action in coordinates is
+\[
+ (g,X)\longmapsto(c+dX)(a+bX)^{-1}.
+\]
+Matrix inversion and multiplication give joint smoothness. The uniqueness assertion of Theorem~21.20 now identifies the two smooth structures by the identity on planes.
+
+\problem{21-13}{Compactness of the real Grassmannian}{561}
+Choose an inner product on \(V\) and a reference \(k\)-plane \(P\). For any \(k\)-plane \(S\), extend orthonormal bases of \(P\) and \(S\) to orthonormal bases of \(V\). The orthogonal matrix between these bases sends \(P\) to \(S\). Thus the orbit map \(O(V)\to G_k(V)\), \(A\mapsto A(P)\), is onto. It is continuous by smoothness of the general linear action (Problem~21-12 in a choice of basis). The orthogonal group is compact since it is closed and bounded in orthonormal matrix coordinates. Its continuous image is therefore compact, including the singleton cases \(k=0\) and \(k=\dim V\).
+
+\problem{21-14}{The Pl\"ucker embedding}{561}
+A change of ordered basis multiplies its exterior product by the nonzero determinant of the change-of-basis matrix. The projective point is therefore intrinsic. Conversely, if \(w=v_1\wedge\cdots\wedge v_k\ne0\), then
+\[
+ \{v\in V:v\wedge w=0\}=\operatorname{span}(v_1,\ldots,v_k),
+\]
+as one sees by completing the \(v_i\) to a basis of \(V\). This recovers the plane, proving injectivity and identifying the image as all projective classes of nonzero decomposable vectors.
+
+To check the differential, choose a basis \(e_1,\ldots,e_n\) and use the Grassmann chart of graphs over the first \(k\) coordinates. A graph with matrix \(A=(a_{rj})_{r>k,\,j\le k}\) has basis \(e_j+\sum_{r>k}a_{rj}e_r\). Its exterior product has coefficient \(1\) at \(e_1\wedge\cdots\wedge e_k\). All remaining coefficients are polynomials in \(A\). In the corresponding projective affine chart the coefficient obtained by replacing \(e_j\) with \(e_r\) and reordering is exactly \((-1)^{k-j}a_{rj}\). Thus the map has a smooth coordinate left inverse there. Such charts cover the domain, so the map is a smooth injective immersion. By Problem~21-13 the Grassmannian is compact, and projective space is Hausdorff. The map is consequently a homeomorphism onto its image and hence a smooth embedding.
+
+\problem{21-15}{The complex Grassmannian}{562}
+Extending a complex basis of a plane to one of \(\C^n\) shows that \(GL(n,\C)\) acts transitively. At the coordinate \(k\)-plane its stabilizer consists of the invertible block upper triangular matrices with blocks of sizes \(k,n-k\). Vanishing of the lower left block is a closed condition in \(GL(n,\C)\). Theorem~21.20 gives the unique smooth structure with smooth transitive action. The stabilizer is open in the vector space of all such block upper triangular matrices, so its real codimension, and hence the real dimension of the Grassmannian, is \(2k(n-k)\). The graph charts have \(k(n-k)\) complex coordinates. Orthonormal bases of a plane and its Hermitian orthogonal complement give a unitary matrix taking the coordinate plane to it. The orbit map from the compact group \(U(n)\) is therefore a continuous surjection, proving compactness. The endpoint cases \(k=0,n\) each give one point.
+
+\problem{21-16}{Stabilizers and dimension of a flag manifold}{562}
+Set \(k_0=0\), \(k_{m+1}=n\), and \(d_i=k_i-k_{i-1}\) for \(1\le i\le m+1\). Choose a basis adapted to a flag by extending a basis successively along its subspaces and finally to \(V\). Matching two such bases sends one flag to the other. In an adapted basis the stabilizer is the invertible block upper triangular group with diagonal block sizes \(d_i\). The blocks below the diagonal vanish, so it is closed in \(GL(V)\). Theorem~21.20 gives existence and uniqueness of the smooth homogeneous structure. Counting the entries below the block diagonal gives the codimension of the stabilizer and hence
+\[
+ \dim F_K(V)=\sum_{1\le j<i\le m+1}d_i d_j
+              =\sum_{i=1}^m (k_i-k_{i-1})(n-k_i).
+\]
+After choosing an inner product, each flag admits an adapted orthonormal basis, by taking orthonormal bases of the successive orthogonal differences. Thus the compact orthogonal group acts transitively. Its continuous orbit map proves compactness for every allowed type \(K\).
+
+\problem{21-17}{Immersed and embedded orbits}{562}
+Fix \(p\in M\) and write \(f(g)=g\cdot p\). Its stabilizer \(H=f^{-1}(p)\) is closed. Translating in \(G\) and acting on \(M\) intertwine \(f\) with itself, so \(f\) has constant rank. Its level sets are the cosets \(gH\), with tangent space \(\ker df_g\) by the constant rank theorem. The projection \(q:G\to G/H\) is a submersion with the same fibers. Hence \(f=F\circ q\) for a smooth injective map \(F:G/H\to M\), and \(\ker dq_g=\ker df_g\) makes \(dF\) injective. Transport the smooth structure of \(G/H\) to the orbit to obtain an immersed submanifold.
+
+For a proper action, the inverse image of \(K\times\{p\}\) under \((g,x)\mapsto(g\cdot x,x)\) is compact for each compact \(K\subset M\). That inverse image is \(f^{-1}(K)\times\{p\}\). Thus \(F^{-1}(K)=q(f^{-1}(K))\) is compact. A proper injective immersion is a smooth embedding, as required.
+
+\problem{21-18}{Discrete normal subgroups are central}{562}
+For \(h\) in the discrete normal subgroup \(D\), the continuous map \(g\mapsto ghg^{-1}\) takes values in \(D\). Its image is connected because \(G\) is connected, so it consists of the single value taken at the identity, namely \(h\). This holds for every \(h\in D\), giving \(D\subset Z(G)\).
+
+\problem{21-19}{The fundamental group of a Lie group}{562}
+Every loop and every based loop homotopy at \(e\) lies in the identity component. Apply Theorem~7.7 to that component to give its universal cover \(p:\widetilde G\to G^\circ\) a connected Lie group structure for which \(p\) is a homomorphism. The kernel \(D=p^{-1}(e)\) is discrete and normal, hence central by Problem~21-18. Left translation by any \(d\in D\) is a deck transformation. Every deck transformation agrees with one of these translations at the identity, and equality there implies equality everywhere by uniqueness of lifts from a connected space. Thus the deck group is isomorphic to the abelian group \(D\). The universal covering identification of the deck group with the fundamental group gives the assertion. Translation gives the same conclusion at any other base point.
+
+\problem{21-20}{Classification of connected abelian Lie groups}{562}
+\textbf{(a)} For \(X,Y\) in the Lie algebra \(\mathfrak g\), commutativity makes \(t\mapsto\exp(tX)\exp(tY)\) a one-parameter subgroup with initial velocity \(X+Y\). Evaluating this unique subgroup at \(t=1\) gives \(\exp(X+Y)=\exp X\exp Y\). Its derivative at zero is the identity, so its image is a subgroup containing a neighborhood of \(e\). An open subgroup is also closed, since its other cosets are open. Connectedness makes the image all of \(G\).
+
+\textbf{(b)} The kernel \(D\) is closed and discrete because the exponential is locally invertible at zero. We record why \(D\) is generated over \(\Z\) by real-linearly independent vectors. If \(D\ne0\), endow \(\mathfrak g\) with an inner product and choose a shortest nonzero \(v\in D\). Such an element exists since \(D\) meets compact balls in finite sets. Subtracting integer multiples of \(v\) shows that \(D\cap\R v=\Z v\). The orthogonal projection of \(D\) to \(v^\perp\) also meets every bounded ball in a finite set. Indeed, each projected point has a representative whose component along \(v\) is \(t v\) for \(0\le t<1\), and these representatives lie in a compact ball. Induct on the ambient dimension to obtain real-linearly independent generators of the projected subgroup, starting with the zero subgroup. Lift its generators to \(D\) and adjoin \(v\). Projection proves real linear independence, and the kernel computation proves generation over \(\Z\).
+
+Extend the resulting \(\ell\) vectors to a real basis of \(\mathfrak g\), writing the remaining dimension as \(k\). The first isomorphism theorem for Lie groups and these linear coordinates give
+\[
+ G\cong\mathfrak g/D\cong\R^k\times(\R/\Z)^\ell\cong\R^k\times\mathbb T^\ell.
+\]
+
+\problem{21-21}{Unit quaternions and rotations}{562}
+\textbf{(a)} Write \(q^*=\bar q\). For \(|q|=1\), conjugation \(C_q(v)=qv\bar q\) is real-linear and \(\overline{C_q(v)}=C_q(\bar v)\). It sends the imaginary quaternions \(E=\{v:\bar v=-v\}\) to themselves. The multiplicative quaternion norm gives \(|C_q(v)|=|v|\), and polarization preserves the stated inner product \(\operatorname{Re}(\bar v w)\).
+
+\textbf{(b)} In the standard imaginary basis, \(C_q\) defines an orthogonal matrix depending smoothly on \(q\), and \(C_{qr}=C_qC_r\). Its determinant is \(+1\) by connectedness of the unit sphere \(S^3\) and its value at \(q=1\). A unit quaternion in the kernel commutes with \(i\) and \(j\). The first condition kills its \(j,k\) components and the second kills its \(i\) component, giving the kernel \(\{1,-1\}\). The differential of this homomorphism has kernel the Lie algebra of its kernel and is thus injective. Both Lie groups are three-dimensional, so the image is an open subgroup of the connected group \(SO(3)\). This proves surjectivity.
+
+\textbf{(c)} The unit quaternions identify as a Lie group with \(SU(2)\) (Problem~7-23), with \(\pm1\) corresponding to \(\pm I_2\). The first isomorphism theorem gives \(SO(3)\cong SU(2)/\{\pm I_2\}\). Its underlying smooth quotient is \(S^3\) by the antipodal map. The projection to \(\RP^3\) has exactly these fibers and is a smooth covering, so the induced bijection of quotient manifolds is a local diffeomorphism and hence a diffeomorphism.
+
+\problem{21-22}{The component exact sequence}{562}
+For any Lie group \(G\), the identity component \(G^\circ\) is open, closed, and normal. Its cosets are the components, and the quotient \(D=G/G^\circ\) is therefore a discrete Lie group. The inclusion identifies the tangent Lie algebras at the identity. Consequently the sequence describing a disconnected \(G\) with Lie algebra \(\mathfrak g\) is
+\[
+ 1\longrightarrow G^\circ\longrightarrow G\longrightarrow D\longrightarrow 1,
+ \qquad \operatorname{Lie}(G^\circ)\cong\mathfrak g,\quad D\ne1 .
+\]
+Conversely, given a surjective Lie group homomorphism to a nontrivial discrete group with connected kernel \(K\) of Lie algebra \(\mathfrak g\), the kernel is open and closed and contains \(G^\circ\). Its connectedness gives \(K=G^\circ\), so \(G\) has Lie algebra \(\mathfrak g\) and has more than one component. In the terminology of Lee's correction for p.~562, this is an extension of the discrete quotient by the connected kernel.
+
+\problem{21-23}{Real QR coordinates}{563}
+Apply Gram--Schmidt to the ordered columns \(a_j\) of \(A\in GL^+(n,\R)\). At step \(j\) subtract the orthogonal projection onto the earlier columns' span to obtain \(u_j\ne0\), and set \(q_j=u_j/\|u_j\|\). The columns \(q_j\) form \(Q\in O(n)\), and \(R=Q^t A\) is upper triangular with \(r_{jj}=\|u_j\|>0\). Thus \(A=QR\) and \(\det Q>0\), so \(Q\in SO(n)\). The algorithm depends smoothly on \(A\), since every denominator is positive. Its factors are unique: an upper triangular orthogonal matrix with positive diagonal must be the identity, by orthogonality of its successive columns. Hence matrix multiplication from \(SO(n)\times T^+(n,\R)\) has the smooth inverse just constructed. The strictly upper entries of \(R\) together with the logarithms of its diagonal entries range freely over \(\R^{n(n+1)/2}\), giving the required diffeomorphism.
+
+\problem{21-24}{Complex QR coordinates}{563}
+Hermitian Gram--Schmidt on the columns gives \(A=QR\) with \(Q\in U(n)\), \(R=Q^*A\) upper triangular, and strictly positive real diagonal entries equal to the lengths of the successive residual columns. All operations are real-smooth, including conjugation and division by these positive lengths. An upper triangular unitary matrix with positive diagonal is the identity by successive orthonormality of its columns. This proves uniqueness, so multiplication and the algorithm are inverse diffeomorphisms. There are \(n\) logarithms of positive diagonal entries and \(n(n-1)/2\) independent complex entries above the diagonal. The triangular factor therefore has \(n+n(n-1)=n^2\) free real coordinates. Thus \(GL(n,\C)\cong U(n)\times\R^{n^2}\) as manifolds and is connected by Proposition~21.34.
+
+\problem{21-25}{Determinant one in QR coordinates}{563}
+In each QR decomposition of Problems~21-23 and 21-24, \(\det R>0\) and \(|\det Q|=1\). Hence \(\det A=1\) is equivalent to \(\det Q=1\) and \(\det R=1\). The former restricts the compact factors to \(SO(n)\) and \(SU(n)\), respectively. The latter says exactly that the sum of the logarithmic diagonal coordinates is zero. Eliminating one of them in the global charts gives diffeomorphisms
+\[
+ SL(n,\R)\cong SO(n)\times\R^{n(n+1)/2-1},\qquad
+ SL(n,\C)\cong SU(n)\times\R^{n^2-1}.
+\]
+Proposition~21.34 makes both connected. At \(n=2\), Problem~7-16 identifies \(SU(2)\) with \(S^3\) as a manifold. Hence \(SL(2,\C)\) is diffeomorphic to \(S^3\times\R^3\) and is simply connected.
+
+\problem{21-26}{A universal covering group without a faithful representation}{563}
+Let \(p:\widetilde{SL(2,\R)}\to SL(2,\R)\) be the covering homomorphism and identify the two real Lie algebras using \(dp_e\). Write \(f\) for the differential of the given real representation \(\varphi\) under this identification.
+
+\textbf{(a)} The decomposition \(A+iB\) into real and imaginary parts is unique in \(\mathfrak{sl}(2,\C)\). The extension \(\psi(A+iB)=f(A)+if(B)\) is complex-linear. Matrix brackets satisfy
+\[
+ [A+iB,C+iD]=[A,C]-[B,D]+i([A,D]+[B,C]).
+\]
+Applying \(f\) to each real bracket gives precisely the bracket of the two images, since \(f\) is a real Lie algebra homomorphism.
+
+\textbf{(b)} Regard \(\psi\) as a real Lie algebra homomorphism. Problem~21-25 gives simple connectivity of \(SL(2,\C)\), so Theorem~20.19 integrates \(\psi\) to a Lie group homomorphism \(\Phi:SL(2,\C)\to GL(n,\C)\). Let \(i:SL(2,\R)\hookrightarrow SL(2,\C)\) and \(j:GL(n,\R)\hookrightarrow GL(n,\C)\) be the inclusions. The homomorphisms \(\Phi\circ i\circ p\) and \(j\circ\varphi\) have the same derivative at the identity, namely the inclusion of the real matrix \(f(X)\) into the complex matrices. Equality of homomorphisms on a connected Lie group follows from equality of their differentials, since exponentials from an identity neighborhood generate the group. This proves commutativity of the diagram.
+
+\textbf{(c)} For \(z\in\ker p\), commutativity gives \(j(\varphi(z))=I\), hence \(\varphi(z)=I\). The covering kernel is isomorphic to \(\pi_1(SL(2,\R))\cong\Z\), by Problem~21-25 and \(SO(2)\cong S^1\). It contains nonidentity elements, so every such finite-dimensional representation fails to be faithful.
+
+\unit{22}{Chapter 22. Symplectic Manifolds}
+
+\collection{In-text exercises}
+
+\exercise{22.1}{Three tests for nondegeneracy}{565}
+Let \(b_\omega:V\to V^*\) send \(v\) to \(\omega(v,\cdot)\). Its kernel consists of those \(v\) that pair to zero with every \(w\in V\). Thus the test in (b) is exactly injectivity, which is equivalent to invertibility because the domain and target have equal finite dimension. In a basis \((e_i)\) and its dual, the matrix of this map is the transpose of \((\omega(e_i,e_j))_{ij}\). Consequently (c) also tests invertibility, independently of the chosen basis.
+
+\exercise{22.4}{The double symplectic complement}{566}
+For \(s\in S\) and \(w\in S^\perp\), skew-symmetry gives \(\omega(s,w)=-\omega(w,s)=0\). Hence \(S\subseteq(S^\perp)^\perp\). By Lemma~22.3 the right-hand side has dimension \(\dim V-(\dim V-\dim S)=\dim S\), so the inclusion is equality.
+
+\exercise{22.6}{Coordinate subspaces in a symplectic basis}{566}
+Write \(v=\sum_i(a_i A_i+b_i B_i)\). The pairings with \(A_j,B_j\) are \(-b_j,a_j\), respectively.
+
+\textbf{(a)} The complement of the first \(k\) complete pairs is the span of the remaining pairs. Their intersection is zero. \textbf{(b)} The complement of \(\operatorname{span}(A_1,\ldots,A_k)\) is given by \(b_1=\cdots=b_k=0\), hence contains that span. \textbf{(c)} Orthogonality to every \(A_j\) and the first \(k\) vectors \(B_j\) leaves precisely \(\operatorname{span}(A_{k+1},\ldots,A_n)\), which is contained in the given subspace. \textbf{(d)} The span of all the \(A_j\) equals its complement. These calculations include \(k=0\) and \(k=n\).
+
+\textbf{(e)} For \(S=\operatorname{span}(A_1,A_2,B_1)\), \(A_2\in S\cap S^\perp\), whereas \(\omega(A_1,B_1)=1\). Moreover \(A_3\in S^\perp\setminus S\) when \(n\ge3\). Thus \(S\) satisfies none of the four conditions.
+
+\exercise{22.10}{Pullback tests for an immersion}{568}
+At \(p\in N\), put \(E=dF_p(T_pN)\). The linear isomorphism \(dF_p:T_pN\to E\) identifies \((F^*\omega)_p\) with \(\omega_{F(p)}|_E\). Their radicals correspond. Isotropy of all these image spaces therefore means precisely \(F^*\omega=0\), and symplecticity of all image spaces means pointwise nondegeneracy of \(F^*\omega\). The latter form is already closed since \(dF^*\omega=F^*d\omega=0\).
+
+\exercise{22.25}{The contact volume criterion}{582}
+At a point where \(\theta\ne0\), take \(Z\) with \(\theta(Z)=1\) and a basis \(e_1,\ldots,e_{2n}\) of \(H=\ker\theta\). Then
+\[
+ (\theta\wedge(d\theta)^n)(Z,e_1,\ldots,e_{2n})
+   =((d\theta|_H)^n)(e_1,\ldots,e_{2n}).
+\]
+By Proposition~22.8 the right side is nonzero exactly when \(d\theta|_H\) is nondegenerate. At a zero of \(\theta\) the wedge vanishes and the kernel is not a hyperplane. This proves both directions, including dimension one with \((d\theta)^0=1\).
+
+\exercise{22.26}{Comparing defining forms}{582}
+On the common domain the two nonzero forms span the same annihilator line at each point, so \(\theta_2=f\theta_1\) for a unique pointwise nonzero scalar \(f\). Near any point choose a smooth vector field \(Z\) with \(\theta_1(Z)\ne0\), for instance a coordinate field on a smaller chart. Then \(f=\theta_2(Z)/\theta_1(Z)\) there. Uniqueness identifies all these smooth local functions on overlaps.
+
+\exercise{22.29}{Three Reeb fields}{584}
+\textbf{(a)} For \(\theta=dz-\sum_i y^i dx^i\), we have \(\theta(\partial_z)=1\) and \(d\theta=\sum_i dx^i\wedge dy^i\) kills \(\partial_z\). \textbf{(b)} On \(\R\times T^*M\), \(\theta=dz-\lambda\), where \(\lambda\) denotes the pullback of the tautological form from the second factor. Both \(\lambda\) and \(d\lambda\) annihilate the first-factor direction, so again the Reeb field is \(\partial_z\). This uses the coordinate letter in Lee's errata for part (b).
+
+\textbf{(c)} In the ambient space set \(r^2=\sum_j((x^j)^2+(y^j)^2)\), \(\beta=\sum_j(x^jdy^j-y^jdx^j)\), and
+\[
+ T=\sum_j(x^j\partial_{y^j}-y^j\partial_{x^j}).
+\]
+We have \(T(r^2)=0\), \(\beta(T)=r^2\), and \(\iota_Td\beta=-d(r^2)\). On the unit sphere \(T\) is tangent, its contact form evaluates to one on \(T\), and the pullback of \(-d(r^2)\) vanishes. In each case uniqueness follows from the two defining equations for the Reeb field.
+
+\exercise{22.30}{Invariance under the Reeb flow}{584}
+Cartan's formula gives \(\mathcal L_T\theta=d(\theta(T))+\iota_Td\theta=d1+0=0\). Thus the local Reeb flow preserves the form throughout its domain.
+
+\exercise{22.38}{Legendrian sections and first jets}{590}
+Write a section over \(U\subseteq M\) as \(s(x)=(u(x),\alpha_x)\) with \(u\) smooth and \(\alpha\) a smooth one-form. From the definition of the tautological form, \(\alpha^*\lambda=\alpha\). Hence \(s^*(dz-\lambda)=du-\alpha\). The section is an embedding of dimension \(\dim M\), so its image is Legendrian exactly when this pullback vanishes. This says precisely \(s(x)=(u(x),du_x)=j^1u(x)\).
+
+\bigskip\collection{End-of-chapter problems}
+
+\problem{22-1}{Restrictions and symplectic complements}{590}
+\textbf{(a)} Since \((S^\perp)^\perp=S\), the intersections used to test symplecticity of \(S\) and \(S^\perp\) are identical. \textbf{(b)} The radical of \(\omega|_S\) is \(S\cap S^\perp\), proving the nondegeneracy criterion. \textbf{(c)} Vanishing of the restriction means that every \(s\in S\) annihilates \(S\) under \(\omega\), or \(S\subseteq S^\perp\). \textbf{(d)} Isotropy of \(S^\perp\) means \(S^\perp\subseteq(S^\perp)^\perp=S\), precisely coisotropy of \(S\). \textbf{(e)} If \(S=S^\perp\), then (c) gives vanishing and the complement dimension formula gives \(2\dim S=\dim V\). Conversely, these two conditions give an inclusion \(S\subseteq S^\perp\) of equal-dimensional spaces.
+
+\problem{22-2}{Symplectic bases adapted to a subspace}{591}
+\textbf{(a)} For symplectic \(S\) the sum \(S\oplus S^\perp=V\) is direct by nondegeneracy and exhaustive by dimension. Concatenating symplectic bases of the two summands gives the required basis because the cross pairings vanish.
+
+\textbf{(b)} Choose a basis \(A_1,\ldots,A_k\) of an isotropic \(S\). The map \(v\mapsto\omega(\cdot,v)|_S\) is onto \(S^*\), since every covector extends to \(V\) and the form on \(V\) is nondegenerate. If \(k>0\), choose \(B_1\) with \(\omega(A_j,B_1)=\delta_{j1}\). Then \(P=\operatorname{span}(A_1,B_1)\) is symplectic, and \(A_2,\ldots,A_k\) span an isotropic subspace of \(P^\perp\): they pair to zero with both generators of \(P\). Applying the same argument there completes the induction. At \(k=0\), any symplectic basis of the remaining space suffices.
+
+\textbf{(c)} If \(S\) is coisotropic, apply (b) to \(S^\perp\) and reorder whole pairs so that \(S^\perp=\operatorname{span}(A_{k+1},\ldots,A_n)\), with \(n-k=\dim S^\perp\). Taking the complement gives all the \(A_i\) and exactly \(B_1,\ldots,B_k\) as a basis of \(S\). \textbf{(d)} A Lagrangian is isotropic of dimension \(n\), so (b) applies with \(k=n\).
+
+\problem{22-3}{The real symplectic group}{591}
+\textbf{(a),(b)} Order the standard basis in pairs \((\partial_{x^1},\partial_{y^1},\ldots,\partial_{x^n},\partial_{y^n})\). The pairing matrix is then \(J=\operatorname{diag}(j,\ldots,j)\), with \(j=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\). The matrix of pairings of the columns of \(Z\) is \(Z^tJZ\). It equals \(J\) precisely when the columns are a symplectic basis, and, by bilinearity, precisely when \(Z\) preserves the form on all pairs of vectors. In particular the equation forces invertibility. If all the \(x\) coordinates precede all the \(y\) coordinates, the matrix for the same form is \(\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)\); reordering the basis gives the displayed block diagonal form.
+
+\textbf{(c),(d)} Consider \(F:\mathrm{GL}(2n,\R)\to\operatorname{Skew}(2n,\R)\), \(F(Z)=Z^tJZ\). At a point of \(F^{-1}(J)\), the derivative in direction \(ZX\) is \(X^tJ+JX\). Given a skew matrix \(K\), take \(JX=K/2\). Since \(X^tJ=-(JX)^t\), this yields \(dF_Z(ZX)=K\). The regular level set is therefore an embedded submanifold. Matrix multiplication and inversion preserve it and restrict smoothly. Its dimension is
+\[
+ (2n)^2-\tfrac12(2n)(2n-1)=n(2n+1).
+\]
+At the identity the tangent algebra is \(\{X:X^tJ+JX=0\}=\{X:JX\text{ is symmetric}\}\), with the matrix commutator.
+
+\textbf{(e)} For \(n\ge1\), the diagonal map scaling the first symplectic pair by \(t,t^{-1}\) and fixing the remaining coordinates belongs to the group for every \(t>0\). Its entries are unbounded, which rules out compactness. For \(n=0\) the group is trivial.
+
+\problem{22-4}{A symplectic pullback forces immersion}{591}
+If \(dF_p(v)=0\), then for every \(w\in T_pN\) we have \((F^*\omega)_p(v,w)=\omega_{F(p)}(0,dF_p w)=0\). Nondegeneracy of the pullback gives \(v=0\). Thus every differential of \(F\) is injective.
+
+\problem{22-5}{Cohomology forced by a compact symplectic form}{591}
+Use Lee's corrected hypothesis \(n>0\). As usual the manifold is nonempty and has no boundary. \textbf{(a)} Orient it by the nowhere-zero top form \(\omega^n\), giving \(\int_M\omega^n>0\). Stokes's theorem would make this integral zero if the form were exact.
+
+\textbf{(b)} For \(1\le p\le n\), \(\omega^p\) is closed. If \(\omega^p=d\eta\), then \(\omega^n=d(\eta\wedge\omega^{n-p})\) by closedness of \(\omega\), contradicting (a). Thus \([\omega^p]\ne0\) in degree \(2p\).
+
+\textbf{(c)} Odd-dimensional spheres cannot carry a nondegenerate alternating form. For an even sphere of dimension greater than two, \(H^2_{\mathrm{dR}}(S^{2n})=0\), contrary to (b) with \(p=1\). An area form on \(S^2\) is closed by dimension and nondegenerate. If zero-dimensional spheres are included in the uncorrected assertion, \(S^0\) with its zero two-form also qualifies: each tangent space is zero.
+
+\problem{22-6}{Compact symplectic submanifolds of Euclidean space}{591}
+The exclusion requires a submanifold of positive dimension. In the literal statement, a single point is compact and the restricted form is nondegenerate on its zero tangent space. Now let \(i:S\to\R^{2n}\) be the inclusion of a nonempty compact symplectic submanifold without boundary, of dimension \(2k>0\). Set \(\lambda=\sum_j x^jdy^j\), so \(d\lambda=\omega_{\mathrm{std}}\). With \(\sigma=i^*\omega_{\mathrm{std}}\), we get
+\[
+ \sigma^k=d\bigl(i^*\lambda\wedge\sigma^{k-1}\bigr).
+\]
+Its integral must vanish by Stokes and must be positive in the symplectic orientation. This contradiction proves the positive-dimensional assertion.
+
+\problem{22-7}{The product form and the graph of a symplectomorphism}{591}
+\textbf{(a)} The difference \(\Omega=\pi_1^*\omega-\pi_2^*\widetilde\omega\) is closed. A vector \((v,w)\) in its radical pairs to zero against every \((u,0)\) and every \((0,z)\). Nondegeneracy of the two factors gives \(v=w=0\).
+
+\textbf{(b)} Embed the graph by \(\gamma(x)=(x,F(x))\). It has half the dimension of the product since \(F\) is a diffeomorphism. Its pullback form is \(\gamma^*\Omega=\omega-F^*\widetilde\omega\), so the graph is Lagrangian exactly when \(F^*\widetilde\omega=\omega\).
+
+\problem{22-8}{The characteristic foliation}{591}
+Let \(i:S\hookrightarrow M\) be the inclusion and \(\beta=i^*\omega\). At \(p\) its radical is \(T_pS\cap(T_pS)^\perp=(T_pS)^\perp\) by coisotropy. This has dimension \(\operatorname{codim}_M S\), so the kernel of the smooth map \(TS\to T^*S,\ X\mapsto\iota_X\beta\), is a smooth constant-rank distribution. For local sections \(X,Y\) of that kernel, Cartan's formula gives \(\mathcal L_X\beta=0\), because \(d\beta=0\). Hence
+\[
+ \iota_{[X,Y]}\beta=\mathcal L_X(\iota_Y\beta)-\iota_Y\mathcal L_X\beta=0.
+\]
+The Frobenius theorem supplies a foliation whose maximal connected leaves have these kernels as tangent spaces. Each leaf has the asserted dimension.
+
+\problem{22-9}{The Lagrangian Grassmannian}{592}
+\textbf{(a)} Extend a basis of any Lagrangian plane \(L\) to a symplectic basis as in Problem~22-2(d). The symplectic transformation taking the standard basis to this one carries the standard Lagrangian \(L_0\) onto \(L\).
+
+\textbf{(b)} Its stabilizer \(H\) is closed in \(G=\mathrm{Sp}(2n,\R)\): requiring the images of a basis of \(L_0\) to lie in \(L_0\) gives closed linear conditions, and invertibility gives equality of the planes. The homogeneous-space construction and characterization theorems now identify the unique smooth structure making the action smooth with that of \(G/H\).
+
+Identify \(\R^{2n}\) with \(\C^n\) using \(z^j=x^j+iy^j\). The standard Hermitian inner product has real part the Euclidean inner product and imaginary part the symplectic form (using conjugate-linearity in the first argument). A real orthonormal basis of a Lagrangian is therefore Hermitian orthonormal, and its \(n\) vectors are a unitary basis. It follows that \(\mathrm U(n)\subset G\) acts transitively too. The stabilizer of \(L_0=\R^n\) in this group consists precisely of real orthogonal matrices. Its transitive action on the smooth space above is smooth, so the orbit map identifies it diffeomorphically with \(\mathrm U(n)/\mathrm O(n)\). The dimension is
+\[
+ n^2-\tfrac12n(n-1)=\tfrac12n(n+1),
+\]
+using the real dimensions of the skew-Hermitian and real skew-symmetric matrix spaces.
+
+\textbf{(c)} The orbit map is a continuous surjection from the compact unitary group, hence the Lagrangian Grassmannian is compact.
+
+\problem{22-10}{Naturality of the canonical cotangent form}{592}
+Let \(P=dF^*:T^*\widetilde Q\to T^*Q\). At \(\eta\in T^*_{F(q)}\widetilde Q\), this is \(P(\eta)=\eta\circ dF_q\); its smooth inverse is induced by \(F^{-1}\). Write \(\pi,\widetilde\pi\) for the bundle projections and \(\lambda,\widetilde\lambda\) for the tautological forms. From \(F\circ\pi\circ P=\widetilde\pi\), for \(v\in T_\eta(T^*\widetilde Q)\) one gets
+\[
+ (P^*\lambda)_\eta(v)=\eta\bigl(dF_q\,d\pi\,dP(v)\bigr)
+ =\eta\bigl(d\widetilde\pi(v)\bigr)=\widetilde\lambda_\eta(v).
+\]
+Taking minus the exterior derivative proves that \(P\) preserves the canonical symplectic forms.
+
+\problem{22-11}{Lagrangian submanifolds transverse to the fibers}{592}
+\textbf{(a)} Put \(n=\dim Q\), let \(\pi:T^*Q\to Q\) be projection, and let \(q\in S\). The vertical space is \(\ker d\pi_q\). Transversality means that \(d\pi_q(T_qS)=T_{\pi(q)}Q\). Both sides have dimension \(n\), so the inverse function theorem gives neighborhoods \(V\subset S\) and \(U\subset Q\) on which \(\pi|_V\) is a diffeomorphism. Its inverse \(s:U\to T^*Q\) is a section, hence a smooth one-form. For the tautological form \(\tau\) one has \(s^*\tau=s\), by evaluating on tangent vectors and using \(\pi\circ s=\mathrm{id}\). Consequently \(-ds=s^*\omega=0\), because \(V\) is Lagrangian.
+
+\textbf{(b)} Meeting every fiber transversely once makes \(\pi|_S\) a bijective local diffeomorphism. Its smooth inverse is globally defined and closed by (a). Conversely, the image of a section meets each fiber once, and \(d\pi_{s(x)}\circ d(s)_x=\mathrm{id}_{T_xQ}\) for its differential as a section. This gives transversality. Closedness ensures that the image is indeed Lagrangian by the pullback calculation in (a).
+
+\problem{22-12}{The tautological form varies along every fiber}{592}
+Suppose \(\tau=\pi^*\beta\). For \(x\in M\), \(\xi\in T_x^*M\) and \(w\in T_xM\), lift \(w\) to any \(v\in T_\xi(T^*M)\) with \(d\pi_\xi v=w\). Then \(\xi(w)=\tau_\xi(v)=\beta_x(w)\). This forces every \(\xi\in T_x^*M\) to equal \(\beta_x\), impossible when \(\dim M\ge1\).
+
+\problem{22-13}{The conormal bundle is Lagrangian}{592}
+Write \(k=\dim S\) and \(n=\dim M\). In a slice chart for \(S\), the last \(n-k\) coordinate functions vanish along \(S\). Their differentials form a local frame of the annihilator of \(TS\), proving that \(N^*S\) is a smooth rank-\((n-k)\) subbundle of \(T^*M|_S\). In the corresponding bundle coordinates \((x^i,p_i)\) its total space is cut out by \(x^{k+1}=\cdots=x^n=0\) and \(p_1=\cdots=p_k=0\). Thus it is an embedded \(n\)-manifold. If \(v\) is tangent to this total space at \(\xi\in N_x^*S\), then \(d\pi(v)\in T_xS\), hence \(\tau_\xi(v)=\xi(d\pi(v))=0\). The pullback of \(\omega=-d\tau\) therefore vanishes. Its half-dimensionality proves the claim.
+
+\problem{22-14}{A global symplectic isotopy}{592}
+Write \(\omega_t=\omega_0+d\alpha_t\), with \(\omega_0\) the form at \(t=0\). For each \(t\), solve
+\[
+                 \iota_{V_t}\omega_t=-\dot\alpha_t.
+\]
+The contraction map is a smoothly varying bundle isomorphism, so \(V_t\) is smooth in time and space. Compactness ensures that its evolution \(\Phi_t\) from time zero exists through time one on all of \(M\). The backward evolution gives its inverse. Differentiation along the flow and closedness give
+\[
+ \frac{d}{dt}\Phi_t^*\omega_t
+ =\Phi_t^*\bigl(\dot\omega_t+d\iota_{V_t}\omega_t\bigr)
+ =\Phi_t^*(d\dot\alpha_t-d\dot\alpha_t)=0.
+\]
+Thus \(\Phi_1^*\omega_1=\Phi_0^*\omega_0=\omega_0\).
+
+\problem{22-15}{Volume forms of equal total mass}{592}
+The corrected statement assumes that \(M\) is connected. On a compact connected oriented manifold without boundary, integration identifies \(H^n_{\rm dR}(M)\) with \(\R\). Hence \(\omega_1-\omega_0=d\beta\) for a smooth \((n-1)\)-form \(\beta\). Every \(\omega_t=(1-t)\omega_0+t\omega_1\) is positive in each oriented frame. Contraction with a nonzero top form identifies \(TM\) with \(\Lambda^{n-1}T^*M\): in an oriented basis the contractions with the basis vectors are nonzero multiples of the distinct omitted-factor basis forms. Consequently \(\iota_{V_t}\omega_t=-\beta\) defines a smooth time-dependent field. Compactness gives its evolution \(\Phi_t\) throughout \([0,1]\). Since top forms are closed,
+\[
+  \frac{d}{dt}\Phi_t^*\omega_t=\Phi_t^*(d\beta+d\iota_{V_t}\omega_t)=0.
+\]
+The time-one map has the desired pullback.
+
+For a counterexample to the uncorrected statement, take two disjoint oriented circles. Give \(\omega_0\) component integrals \((1,3)\) and \(\omega_1\) component integrals \((2,2)\), using positive multiples of the same normalized angular form. The totals agree. A diffeomorphism pulling one positive form to the other must preserve orientation and permute components, so it must preserve the multiset of component integrals. Here the multisets differ. Equality on each component suffices by applying the preceding proof componentwise.
+
+\problem{22-16}{Symplectic vector fields modulo Hamiltonian fields}{593}
+\textbf{(a)} The condition for \(X\) to be symplectic is \(\mathcal L_X\omega=d\iota_X\omega=0\), a linear condition, and the Hamiltonian fields are the inverse images of the exact forms under contraction. If \(X,Y\) are symplectic, the commutator identity for Lie derivatives and contractions gives
+\[
+ \iota_{[X,Y]}\omega
+ =\mathcal L_X(\iota_Y\omega)-\iota_Y\mathcal L_X\omega
+ =d\bigl(\omega(Y,X)\bigr),
+\]
+because \(d\iota_Y\omega=0\). Their bracket is even Hamiltonian. Both claimed subalgebra properties follow.
+
+\textbf{(b)} Contraction is a vector-space isomorphism from smooth vector fields to smooth one-forms. Its restriction identifies the symplectic fields with the closed one-forms and the Hamiltonian fields with the exact ones. Passing to quotients gives \([X]\mapsto[\iota_X\omega]\) onto \(H^1_{\rm dR}(M)\), with trivial kernel.
+
+\problem{22-17}{Linear and angular momentum for two bodies}{593}
+Write \(E=|p_1|^2/(2m_1)+|p_2|^2/(2m_2)+v(|q_1-q_2|)\), with \(q_1\ne q_2\). A function \(G\) is conserved if \(X_EG=0\). By antisymmetry this is equivalent to \(X_GE=0\), or invariance of \(E\) along the flow of \(X_G\).
+
+\textbf{(a)} For \(P=u\cdot(p_1+p_2)\), Hamilton's equations give \(\dot q_j=u\), \(\dot p_j=0\) for \(j=1,2\). The flow sends \(q_j\) to \(q_j+tu\) and fixes both momenta. It fixes \(q_1-q_2\) and both kinetic energies, proving conservation.
+
+\textbf{(b)} Let \(J(a,b,c)=(-b,a,0)\) and \(R_t=e^{tJ}\), rotation around the positive \(z\)-axis through angle \(t\). Then \(L=\sum_{j=1}^2 (Jq_j)\cdot p_j\). Since \(J^{\mathsf T}=-J\), Hamilton's equations read \(\dot q_j=Jq_j\), \(\dot p_j=Jp_j\). The flow acts by \(R_t\) simultaneously on both positions and both momenta. Orthogonality preserves each momentum norm and the distance between the particles. Thus rotational invariance of \(E\) yields the asserted angular momentum conservation.
+
+\problem{22-18}{Conservation and invariance of trajectories}{593}
+\textbf{(a)} The derivative of \(f\) along the integral curve of \(X_H\) starting at \(p\), at time zero, is \(X_H f(p)=\{f,H\}(p)\). Applying this at every point on every curve gives both directions.
+
+\textbf{(b)} Invariance of \(\omega\) under the local flow of \(V\) is precisely the symplectic condition. The derivative of \(H\) along that flow is \(VH\), so invariance of \(H\) adds exactly the equation \(VH=0\).
+
+\textbf{(c)} Let \(A=\Phi_s\) be any time map of the symmetry on its open domain. For \(p\) there and any \(w\in T_pM\),
+\[
+ \omega_{A(p)}(dA_p X_H(p),dA_p w)
+ =\omega_p(X_H(p),w)=dH_p w=dH_{A(p)}dA_p w.
+\]
+Here \(A^*\omega=\omega\) and \(H\circ A=H\). Invertibility of \(dA_p\) and nondegeneracy imply \(dA_pX_H(p)=X_H(A(p))\). The chain rule then gives the trajectory equation for \(A\circ\gamma\) wherever defined.
+
+\problem{22-19}{Darboux coordinates from commuting Hamiltonian fields}{594}
+\textbf{(a)} In local coordinates \(z=(x^1,\ldots,x^n,y^1,\ldots,y^n)\) let \(W_{ab}=\omega(\partial_a,\partial_b)\). The equation \(\iota_{X_f}\omega=df\) gives the component column \(X_f=-W^{-1}(\partial_a f)_a\). Thus \((\{z^a,z^b\})_{ab}=-W^{-1}\), by \(\{f,g\}=X_gf\). The canonical block matrix \(J=\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)\) satisfies \(J^{-1}=-J\). The required bracket identities therefore hold exactly when \(W=J\), which is the Darboux condition.
+
+\textbf{(b)} Start with the empty tuple. Suppose \(k<n\) pairs are defined, vanish at the center and have the indicated brackets. Their Hamiltonian fields span a rank-\(2k\) bundle \(D\), since their \(\omega\)-pairing matrix is \(J\) of order \(2k\). In particular \(D\) is symplectic. The fields commute, because the Hamiltonian field of each constant bracket is zero and \([X_f,X_g]=-X_{\{f,g\}}\). Simultaneously straighten these fields to the first \(2k\) coordinate directions. Take \(y^{k+1}\) to be the next coordinate, centered at the point. Its differential is nowhere zero and annihilates \(D\), so its brackets with all earlier functions vanish. Its Hamiltonian field is a nonzero section of \(D^\perp\), independent of the old fields since \(D\cap D^\perp=0\). The enlarged family still commutes.
+
+Straighten this enlarged family, and let \(x^{k+1}\) be the centered coordinate along \(X_{y^{k+1}}\). Its derivatives along the old fields are zero, and \(X_{y^{k+1}}x^{k+1}=1\). These equalities give exactly the new bracket relations. The full pairing matrix is now nonsingular of order \(2k+2\), proving independence of the Hamiltonian fields and hence of the corresponding differentials. At \(k=n\), the inverse function theorem and part (a) finish the construction.
+
+\problem{22-20}{Orientability of a contact manifold}{594}
+For a local defining form \(\alpha\) put \(\nu_\alpha=\alpha\wedge(d\alpha)^n\). This is a nonvanishing top form. If \(\beta=g\alpha\) on an overlap, then \(\nu_\beta=g^{n+1}\nu_\alpha\), since all terms involving \(dg\wedge\alpha\) vanish after wedging with \(\alpha\). If \(n\) is odd, the transition factors are positive, so all these local volume forms specify a single orientation.
+
+For even \(n\), a global defining form gives a global volume form. Conversely fix an orientation. Choose contact forms on small connected open sets and adjust each sign so that its associated volume form is positive. This is possible because \(n+1\) is odd. On overlaps the adjusted forms differ by a positive function, by the transformation law. Their locally finite partition-of-unity sum is therefore everywhere a positive multiple of a local defining form. It is a global contact form.
+
+\problem{22-21}{Infinitesimal preservation of a contact structure}{594}
+Fix a defining form \(\alpha\), write \(H=\ker\alpha\), and let \(T\) be its Reeb field. If the local flow \(\Phi_t\) of \(X\) preserves \(H\), then \(\Phi_t^*\alpha=a_t\alpha\) on its domain. The multiplier is smooth since \(a_t=(\Phi_t^*\alpha)(T)\). Differentiating at zero gives \(\mathcal L_X\alpha=h\alpha\). Conversely, if this last equation holds, then
+\[
+ \Phi_t^*\alpha
+ =\exp\!\left(\int_0^t h\circ\Phi_s\,ds\right)\alpha .
+\]
+This follows from the scalar evolution equation at each starting point and proves preservation of the kernel. Thus the contact condition is exactly \((\mathcal L_X\alpha)|_H=0\).
+
+Setting \(f=\alpha(X)\) and applying Cartan's formula, the last condition becomes \((\iota_X d\alpha)|_H=-df|_H\). Together with \(\alpha(X)=f\) this characterizes the contact Hamiltonian field \(X_f\) by Proposition~22.32. Moreover, evaluation on \(T\) gives \(h=Tf\), a formula used below.
+
+\problem{22-22}{Realizing a contact field as a Reeb field}{594}
+If \(X\) is the Reeb field of \(\alpha\), then \(\alpha(X)=1\) and Cartan's formula gives \(\mathcal L_X\alpha=0\). Thus its flow preserves \(H=\ker\alpha\), and \(X\) is everywhere transverse to \(H\).
+
+Conversely assume those two properties. The splitting \(TM=H\oplus\R X\) determines a global smooth one-form \(\alpha\) by \(\alpha(H)=0\) and \(\alpha(X)=1\). Locally it is a nonzero multiple of any defining contact form, hence it is contact. Its kernel is flow-invariant, so \(\mathcal L_X\alpha=h\alpha\) by the preceding proof. Evaluation on \(X\) gives \(h=X(\alpha(X))-\alpha([X,X])=0\). Cartan's formula now implies \(\iota_Xd\alpha=0\). These two normalizations identify \(X\) as the Reeb field.
+
+\problem{22-23}{Flowing out an isotropic contact submanifold}{594}
+Use the defining contact form \(\alpha\) for which \(X_F\) is taken, and let \(T\) be its Reeb field. By Problem~22-21, \(\mathcal L_{X_F}\alpha=(TF)\alpha\). Evaluating on \(X_F\) yields \(X_F F=(TF)F\). Along each characteristic, \(F\) therefore solves a homogeneous scalar linear ODE. Its initial value on the given submanifold \(\Gamma\) is zero, so the entire flowout lies in \(F^{-1}(0)\). This is the zero set intended in the last line of Theorem~22.34, as corrected in Lee's errata.
+
+Let \(\Phi_t\) denote the local flow. At \(\Phi_t(q)\), \(q\in\Gamma\), its flowout tangent space is spanned by \(X_F\) and \(d\Phi_t(T_q\Gamma)\). The first is annihilated by \(\alpha\) because \(\alpha(X_F)=F=0\) there. The second lies in \(H\) because \(T_q\Gamma\subset H_q\) and \(\Phi_t\) preserves \(H\). Thus all tangent spaces to the flowout lie in \(H\), which is the isotropy assertion.
+
+\problem{22-24}{A solution of the eikonal equation}{594}
+On \(U=\R^n\setminus\{0\}\), set \(u(x)=|x|-1\). Then \(u|_{S^{n-1}}=0\) and \(\partial_i u=x^i/|x|\). Consequently \(\sum_i(\partial_i u)^2=1\) throughout \(U\).
+
+\problem{22-25}{Uniqueness for a chosen initial covector}{595}
+Fix the admissible covector field \(\sigma\) along \(S\), and let \(\Gamma=\sigma(S)\subset T^*M\). The construction of Theorem~22.35 gives a solution whose differential agrees with \(\sigma\) on \(S\). More precisely, if \(\Phi_t\) is the flow of \(X_F\), then the graph of this differential near \(\sigma(p)\) is swept out by \(\Phi_t(\sigma(s))\). The map
+\[
+      (t,s)\longmapsto \pi\Phi_t(\sigma(s))
+\]
+has invertible derivative at \((0,p)\): on \(T_pS\) it is inclusion, and its time derivative is the transverse vector \(A_\sigma(p)\). Restrict to a small product \((-\epsilon,\epsilon)\times S_0\), with \(S_0\) connected, on which this map is a diffeomorphism onto \(U\). We may take it inside the constructed solution neighborhood.
+
+Let \(v\) be any other solution on \(U\) with the prescribed values and covectors. Its graph \(L_v=\{(x,dv_x):x\in U\}\) is Lagrangian and lies in \(F^{-1}(0)\). For \(w\in TL_v\), \(\omega(X_F,w)=dF(w)=0\), so \(X_F\) is tangent to \(L_v\) because \((TL_v)^\perp=TL_v\). The graph contains \(\sigma(S_0)\). For each \(s\in S_0\), the times for which \(\Phi_t(\sigma(s))\in L_v\) form a relatively open set by tangency and flow uniqueness. They form a relatively closed set as well: the projected segment stays in \(U\), and the graph of a continuous section is closed in \(T^*U\). This set contains zero and hence the entire interval. Projection covers \(U\), so \(dv=du\) there. Connectedness and equality at \(p\) give \(v=u\).
+
+\problem{22-26}{The general first-order Cauchy problem}{595}
+Use local jet coordinates \((x^i,z,p_i)\), with \(\alpha=dz-\sum_i p_i\,dx^i\) and projection \(\pi:J^1M\to M\). Choose the covector field \(\sigma\) in the noncharacteristic hypothesis and set
+\[
+       j_0(s)=(s,\varphi(s),\sigma(s)),\qquad \Gamma=j_0(S).
+\]
+This is an embedded graph. By (22.31), \(j_0^*\alpha=d\varphi-\sigma|_{TS}=0\), and (22.32) places it in \(F^{-1}(0)\).
+
+For the book's contact Hamiltonian convention, the field of \(-F\) satisfies
+\[
+ \alpha(X_{-F})=-F,\qquad
+ \iota_{X_{-F}}d\alpha=dF-F_z\alpha .
+\]
+The second identity follows on \(H\) by definition, and on the Reeb field \(\partial_z\) both sides vanish. Since \(d\alpha=\sum_i dx^i\wedge dp_i\), comparison of the \(dp_i\) coefficients gives \(d\pi(X_{-F})=\sum_iF_{p_i}\partial_{x^i}\). Along \(\Gamma\) this is precisely \(A_{\varphi,\sigma}\), transverse to \(S\). Thus \(X_{-F}\) is transverse to \(\Gamma\). The contact flowout theorem applied to \(-F\) gives a local isotropic \(n\)-manifold \(L\) containing \(\Gamma\) and lying in \(F^{-1}(0)\).
+
+At \(j_0(p)\), projection sends \(T\Gamma\) isomorphically onto \(T_pS\) and sends the additional flow direction to \(A_{\varphi,\sigma}(p)\). Thus \(\pi|_L\) has invertible derivative. Its local inverse over a neighborhood of \(p\) is a section \(x\mapsto(x,u(x),\eta(x))\). As \(L\) is isotropic, pulling back \(\alpha\) gives \(du-\eta=0\). The section is therefore \(j^1u\) and \(F(x,u(x),du_x)=0\). On the initial hypersurface, the inverse agrees locally with \(j_0\), giving \(u|_S=\varphi\) after shrinking the neighborhood.
+
+\end{document}

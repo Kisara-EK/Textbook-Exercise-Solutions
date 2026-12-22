@@ -1,0 +1,769 @@
+\documentclass[11pt,a4paper,oneside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,geometry,microtype,needspace,fancyhdr}
+\geometry{left=26mm,right=26mm,top=25mm,bottom=23mm,headheight=14pt}
+\definecolor{ink}{HTML}{172D38}\definecolor{accent}{HTML}{175853}
+\definecolor{meta}{HTML}{4C6066}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksnumbered=false,
+pdftitle={Introduction to Smooth Manifolds: Solutions, Part VI},pdfauthor={Independent study companion to John M. Lee}]{hyperref}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\N}{\mathbb N}
+\newcommand{\RP}{\mathbb{RP}}\newcommand{\CP}{\mathbb{CP}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{meta}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{meta}GTM 218\enspace /\enspace Part VI}
+\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus .6pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\unit}[2]{\clearpage\phantomsection\label{unit:#1}\addcontentsline{toc}{section}{#2}%
+\markboth{#2}{}{\sffamily\Large\bfseries\color{ink}#2\par}\medskip}
+\newcommand{\collection}[1]{\Needspace{9\baselineskip}\phantomsection\addcontentsline{toc}{subsection}{#1}%
+{\sffamily\large\bfseries\color{accent}#1\par}}
+\newcommand{\entry}[4]{\Needspace{6\baselineskip}\medskip\phantomsection\label{item:#2}%
+\addcontentsline{toc}{subsubsection}{#1 #2. #3}%
+{\small\sffamily\bfseries\color{accent}#1 #2}\hfill{\footnotesize\color{meta}Lee, p.~#4}\par\nopagebreak
+{\large\bfseries\color{ink}#3\par}\nopagebreak}
+\newcommand{\exercise}[3]{\entry{Exercise}{#1}{#2}{#3}}
+\newcommand{\problem}[3]{\entry{Problem}{#1}{#2}{#3}}
+
+
+\begin{document}
+\thispagestyle{empty}\pdfbookmark[0]{Coverage and contents}{cover}
+{\small\sffamily\color{accent}GRADUATE TEXTS IN MATHEMATICS\enspace 218\par}
+\vspace{7mm}
+{\Huge\bfseries\color{ink}Introduction to Smooth Manifolds\par}
+\vspace{1mm}{\Large Exercises and Problems\par}
+\medskip
+{\large Part VI\enspace\textcolor{meta}{/}\enspace Chapters 16--19\par}
+\vspace{3mm}
+An independent solution companion to John M. Lee's second edition (Springer, 2013).
+The numbers and printed page references identify each item in the supplied edition.
+The PDF bookmarks lead to the individual solutions.
+
+\bigskip
+{\sffamily\large\bfseries\color{ink}Contents\par}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule & Exercises & Problems & Starts on\\\midrule
+\hyperref[unit:16]{16\quad Integration on Manifolds}&11&23&\pageref*{unit:16}\\
+\hyperref[unit:17]{17\quad De Rham Cohomology}&6&13&\pageref*{unit:17}\\
+\hyperref[unit:18]{18\quad The de Rham Theorem}&2&9&\pageref*{unit:18}\\
+\hyperref[unit:19]{19\quad Distributions and Foliations}&5&13&\pageref*{unit:19}\\\midrule
+Total&24&58&\\\bottomrule
+\end{tabular*}
+
+\medskip
+The 82 solutions cover every numbered exercise and problem in these chapters. Forms and cohomology groups have real coefficients unless another choice is specified.
+
+\bigskip
+{\sffamily\large\bfseries\color{ink}Notes on the statements\par}
+\hyperref[item:16.39]{Exercise 16.39} exhibits a smooth map whose pullback of a smooth density loses differentiability. \hyperref[item:16-23]{Problem 16-23} computes disk areas for both the printed metric and the corrected metric.
+
+\hyperref[item:18-7]{Problem 18-7} proves Poincar\'e duality using compactly supported cohomology, with the signs in the Mayer--Vietoris argument made explicit.
+
+\hyperref[item:19-4]{Problem 19-4} gives global coordinates adapted to the distribution on both the printed and corrected domains.
+
+\medskip
+\href{https://sites.math.washington.edu/~lee/Books/ISM/errata.pdf}{John M. Lee, Corrections to the second edition.}
+
+
+\unit{16}{Chapter 16. Integration on Manifolds}
+
+\collection{In-text exercises}
+
+\exercise{16.7}{Linearity and reversal of orientation}{408}
+\textbf{(a)} Choose one locally finite partition of unity subordinate to connected coordinate charts and use it for both forms. In each chart the coefficient of the localized form \(a\omega+b\eta\) is the same linear combination of the two localized coefficients. Integration of functions is linear, and the orientation sign of the chart is common to all three integrals. Summing gives \(\int_M(a\omega+b\eta)=a\int_M\omega+b\int_M\eta\). Only finitely many terms meet the union of the two compact supports.
+
+\textbf{(b)} Keep these charts and partition functions fixed. Reversing the orientation reverses every chart sign, while its coordinate integral is unchanged. Thus \(\int_{-M}\omega=-\int_M\omega\). In dimension zero both arguments apply directly to the finite signed sum of values at points.
+
+\exercise{16.18}{A homeomorphism from the orthant to a half-space}{415}
+Let \(\mathbf1=(1,\ldots,1)\), \(H_0=\{y:\sum_i y_i=0\}\), and \(\bar x=n^{-1}\sum_i x_i\). Map the closed orthant to \(H_0\times[0,\infty)\) by
+\[
+ x\longmapsto (x-\bar x\mathbf1,\ \min_i x_i).
+\]
+Given \((y,t)\) in this product, set \(x=y+(t-\min_i y_i)\mathbf1\). Its minimum coordinate is \(t\), and subtracting its mean gives \(y\). These formulas are mutual inverses, and both are continuous because the minimum of finitely many coordinates is continuous. Identify \(H_0\) linearly with \(\R^{n-1}\) to obtain the required homeomorphism onto \(\mathbb H^n\).
+
+\exercise{16.22}{Parametrizing the boundary of a manifold with corners}{418}
+Give each open codimension-one face the outward-normal-first orientation. In a corner chart the points where two or more coordinate hyperplanes meet form a finite union of sets of dimension at most \(n-2\). They have \((n-1)\)-dimensional measure zero in each face. A partition of unity therefore reduces the boundary integral to ordinary signed coordinate integrals on the smooth parts of the individual faces. This agrees with the facewise definition even where several closed faces meet.
+
+Write \(F_i:\overline D_i\to\partial M\) for the given parametrizations and \(W_i=F_i(D_i)\) for their disjoint open pieces. As in Proposition~16.8, compactness of \(\overline D_i\) gives \(\partial W_i\subset F_i(\partial D_i)\), with relative boundary taken in \(\partial M\). These images are null in face coordinates: smooth local extensions followed by projection to the coordinates of the face are locally Lipschitz, and \(\partial D_i\) is null in \(\R^{n-1}\). The closures of the pieces cover the support, so the union of their interiors misses only null sets there. Apply ordinary change of variables on each regular face inside each \(W_i\), using orientation preservation. Summing the face integrals and the partition of unity gives \(\int_{\partial M}\omega=\sum_i\int_{D_i}F_i^*\omega\). In dimension one the boundary integral is simply the signed sum over its points.
+
+\exercise{16.24}{Orienting the four sides of a square}{418}
+For the square with orientation \(dx\wedge dy\), the four maps in (16.8) run along the bottom, right, top, and left sides in that order. Their velocities are respectively \((1,0),(0,1),(-1,0),(0,-1)\). On those sides the outward normals are \((0,-1),(1,0),(0,1),(-1,0)\). In each case the determinant of the ordered pair (outward normal, velocity) is \(+1\), so the parametrization preserves the induced boundary orientation. Each map is smooth on \([0,1]\) and maps \((0,1)\) diffeomorphically onto its open side. These sides are disjoint and their closures cover the boundary. Proposition~16.21 gives
+\[
+ \int_{\partial([0,1]^2)}\omega=\sum_{j=1}^{4}\int_0^1F_j^*\omega ,
+\]
+with the four oriented paths concatenating counterclockwise.
+
+\exercise{16.29}{The absolute value bound for integration}{422}
+Both \(|f|+f\) and \(|f|-f\) are nonnegative continuous functions of compact support. Their integrals against \(dV_g\) are nonnegative by Proposition~16.28. By linearity these two inequalities place \(\int_M f\,dV_g\) between \(-\int_M |f|\,dV_g\) and \(\int_M |f|\,dV_g\), giving the assertion.
+
+\exercise{16.31}{Defining divergence without a global orientation}{423}
+With an oriented metric volume form \(\mu\), the defining relation is \(d(\iota_X\mu)=(\operatorname{div}X)\mu\). On any common domain, changing orientation replaces \(\mu\) by \(s\mu\), where \(s\) is locally constant with values \(\pm1\). Both sides acquire the same factor since \(ds=0\). The resulting smooth scalar is therefore independent of orientation. On an arbitrary Riemannian manifold choose orientations on small coordinate neighborhoods. The local divergences agree on all overlaps by this calculation and glue to a smooth global function for every smooth \(X\).
+
+\exercise{16.39}{Pulling back densities}{431}
+For a smooth map \(F:M\to N\) of equidimensional manifolds, the pullback inserts \(dF_p\) into the density at \(F(p)\). In particular its evaluation on a coordinate frame, if \(\mu=u(y)|dy^1\wedge\cdots\wedge dy^n|\), gives
+\[
+ F^*\mu=(u\circ F)\,|\det DF|\,|dx^1\wedge\cdots\wedge dx^n|.
+\]
+This uses the absolute determinant transformation law of a density and holds also for singular \(dF_p\).
+
+\textbf{(a)} Multiplication of \(\mu\) by a continuous function \(f\) scales this evaluation by \(f(F(p))\), so \(F^*(f\mu)=(f\circ F)F^*\mu\), including the printed smooth case.
+
+\textbf{(b)} Evaluation of \(F^*|\omega|\) on a tuple is the absolute value of \(\omega\) evaluated on its image tuple. This is precisely \(|F^*\omega|\).
+
+\textbf{(c)} The displayed coefficient is continuous for continuous \(u\). If \(u\) is smooth and \(F\) is a local diffeomorphism, the determinant never vanishes and has locally constant sign, so its absolute value is smooth. These are the assertions in Lee's correction. Smooth pullback for arbitrary smooth \(F\), as in the original printing, fails on the real line: for \(F(x)=x^2\), one has \(F^*|dy|=2|x|\,|dx|\), which is not differentiable at zero.
+
+\textbf{(d)} For \(G:P\to M\), evaluating \(G^*F^*\mu\) applies \(dG\) and then \(dF\) to each input. The chain rule identifies the result with \((F\circ G)^*\mu\).
+
+\exercise{16.43}{Linearity, positivity, and invariance of density integrals}{432}
+\textbf{(a)} Localize both compactly supported densities by the same smooth partition of unity subordinate to charts. In each chart, the coefficient relative to \(|dx^1\wedge\cdots\wedge dx^n|\) of a linear combination is the corresponding combination of coefficients. Linearity of the Euclidean integral and the finite sum gives the claimed formula.
+
+\textbf{(b)} A positive density has positive coefficient in every chart. The partition functions are nonnegative. At any point of a nonempty manifold at least one partition function is positive, so that term has positive integrand on an open neighborhood. Such a neighborhood, including at a boundary point, has positive coordinate volume. Thus the total is strictly positive. On the empty manifold all integrals are zero, so strict positivity implicitly requires nonemptiness.
+
+\textbf{(c)} Pull the chosen charts and partition on \(M\) back by the diffeomorphism \(F:N\to M\). A localized density on \(M\) and its pullback on \(N\) have identical coefficients in the corresponding charts with the same coordinate images. Equivalently, change of variables uses the absolute Jacobian in either orientation. The equalities of the individual integrals sum to \(\int_N F^*\mu=\int_M\mu\).
+
+\exercise{16.44}{Computing a density integral by parametrizations}{432}
+Let \(\mu\) be a compactly supported continuous density on an \(n\)-manifold \(M\), possibly with boundary. Let \(D_i\subset\R^n\) be finitely many open domains of integration and let smooth maps \(F_i:\overline D_i\to M\) restrict to diffeomorphisms onto pairwise disjoint open sets \(W_i=F_i(D_i)\). Assume \(\operatorname{supp}\mu\subset\bigcup_i\overline W_i\). Then
+\[
+ \int_M\mu=\sum_i\int_{D_i}F_i^*\mu .
+\]
+Indeed \(\partial W_i\subset F_i(\partial D_i)\) by compactness of \(\overline D_i\) and openness of \(W_i\). The latter image is null in charts since \(\partial D_i\) is null and smooth local extensions are locally Lipschitz. Localize by a partition of unity. In each chart the ordinary integral of the density coefficient splits over its intersections with the disjoint \(W_i\), since the omitted portion of the support is null. Change variables on each intersection using \(F_i\). Its absolute Jacobian is exactly the factor in the density pullback formula of Exercise~16.39, irrespective of orientation. Summing yields the stated identity.
+
+\exercise{16.46}{Integrating a function against the metric density}{433}
+\textbf{(a)} The metric volume form \(\omega_g\) takes value \(+1\) on positive orthonormal frames and \(-1\) on negative ones. Its absolute density takes value one on every orthonormal frame. The uniqueness in Proposition~16.45 gives \(\mu_g=|\omega_g|\).
+
+\textbf{(b)} In a connected coordinate chart let \(s=\pm1\) indicate whether the chart preserves the orientation. The coefficient of \(\omega_g\) is \(s\sqrt{\det(g_{ij})}\). Oriented integration contributes another sign \(s\), whereas the density coefficient is simply \(\sqrt{\det(g_{ij})}\). The coordinate integrands for \(f\omega_g\) and \(f\mu_g\) therefore agree after the orientation sign is included, even for sign-changing \(f\). A common partition of unity gives \(\int_M f\omega_g=\int_M f\mu_g\).
+
+\exercise{16.47}{Local isometries preserve the Riemannian density}{433}
+At \(p\), choose any orthonormal frame for \(g_p\). A local isometry \(F\) takes this frame by \(dF_p\) to an orthonormal frame for \(\widetilde g_{F(p)}\). By normalization the pullback \(F^*\mu_{\widetilde g}\) takes value one on the original frame. So does \(\mu_g\), and a density is determined by its value on one basis. Equality follows at every point, independently of orientations.
+
+
+\bigskip\collection{End-of-chapter problems}
+
+\problem{16-1}{Volume of a parallelepiped}{434}
+Let \(A\) be the linear map with columns \(v_1,\ldots,v_n\). Independence makes \(A\) invertible, and it maps the unit cube onto \(P\). Euclidean change of variables gives
+\[
+ \operatorname{Vol}(P)=\int_{[0,1]^n}|\det A|\,dt=|\det(v_1,\ldots,v_n)|.
+\]
+The boundary of the cube and its linear image are null, so using the open or the closed cube gives the same volume.
+
+\problem{16-2}{A two-form on the product torus}{434}
+Use the product of the positive angle parametrizations,
+\[
+ F(s,t)=(\cos s,\sin s,\cos t,\sin t),\qquad 0<s,t<2\pi .
+\]
+The omitted coordinate circles are null and the map extends smoothly to the closed square. The form \(xyz\,dw\wedge dy\) therefore integrates to the integral of its pullback,
+\[
+ F^*\omega=\sin^2s\,\cos t\,\sin^2t\,ds\wedge dt.
+\]
+The integral in \(t\) equals \([\sin^3t/3]_0^{2\pi}=0\), so \(\int_{T^2}\omega=0\).
+
+\problem{16-3}{Integration over a finite-sheeted covering}{434}
+A compactly supported form or density on \(M\) splits by a partition of unity into finitely many summands, each supported on a compact subset of an evenly covered open set \(U\). Write \(\pi^{-1}(U)=\coprod_{j=1}^k U_j\), with \(\pi_j:U_j\to U\) a diffeomorphism. The pullback of each summand is compactly supported: its support is contained in the finite union of the images of its compact support under the inverse sheet maps.
+
+\textbf{(a)} For a localized form \(\eta\), each sheet map preserves the stated orientation. Therefore \(\int_{U_j}\pi_j^*\eta=\int_U\eta\). Adding the sheets and then the localized summands gives \(\int_E\pi^*\omega=k\int_M\omega\).
+
+\textbf{(b)} For a localized density the same identity on each sheet follows from Exercise~16.43(c), with either orientation and also on nonorientable manifolds. Summation gives \(\int_E\pi^*\mu=k\int_M\mu\). This argument uses only the local sheet description and applies equally to a generalized covering with \(k\) sheets.
+
+\problem{16-4}{A compact oriented manifold cannot retract onto its nonempty boundary}{435}
+Suppose \(r:M\to\partial M\) were a continuous retraction and let \(j:\partial M\hookrightarrow M\) be inclusion. Its restriction to the closed boundary is the identity, which extends locally as a smooth map to \(\partial M\) by projection in boundary charts. Relative Whitney approximation (Theorem~6.26) then gives a smooth \(R:M\to\partial M\) agreeing with \(r\) on \(\partial M\). Choose an orientation form \(\alpha\) on the boundary with its induced orientation. It is closed by degree and its integral is strictly positive, since the boundary is compact and nonempty. But \(Rj=\mathrm{id}_{\partial M}\), hence Stokes's theorem gives
+\[
+ 0<\int_{\partial M}\alpha
+ =\int_{\partial M}j^*R^*\alpha
+ =\int_M d(R^*\alpha)
+ =\int_M R^*d\alpha=0.
+\]
+In dimension one choose the signed orientation function on the boundary points, whose oriented integral counts those points. Lee's correction specifies nonempty boundary. If \(M\ne\varnothing\) has empty boundary there is no map to it, while for \(M=\varnothing\) the identity is a retraction.
+
+
+\problem{16-5}{Homotopic diffeomorphisms have the same orientation sign}{435}
+Choose a positive top form \(\mu\) on \(N\) and rescale it so that \(\int_N\mu=1\). It is closed by degree. The smooth homotopy theorem gives a smooth homotopy \(H:[0,1]\times M\to N\) from \(F\) to \(G\). Use the product orientation with the interval first. Since \(M\) has empty boundary, the time-one copy of \(M\) has its given orientation and the time-zero copy its opposite. Stokes's theorem gives
+\[
+ \int_M G^*\mu-\int_M F^*\mu
+ =\int_{[0,1]\times M}d(H^*\mu)
+ =\int_{[0,1]\times M}H^*(d\mu)=0.
+\]
+For each diffeomorphism the orientation sign is constant by connectedness. Change of variables identifies the corresponding integral with this sign times \(\int_N\mu\), so the signs of \(F\) and \(G\) agree.
+
+\problem{16-6}{The hairy ball theorem}{435}
+\textbf{(a) to (b).} Under the standard embedding, \(T_xS^n=x^\perp\). Dividing a continuous nowhere-zero tangent vector field by its Euclidean length gives a continuous map \(V:S^n\to S^n\) satisfying \(V(x)\perp x\).
+
+\textbf{(b) to (c).} The homotopy \(H(t,x)=\cos(\pi t)x+\sin(\pi t)V(x)\) stays on the sphere because the two unit vectors are perpendicular. It joins the identity to the antipodal map.
+
+\textbf{(c) to (d).} For \(n\ge1\), the sphere is compact, connected, and oriented. Problem~16-5 therefore gives both homotopic diffeomorphisms the orientation sign of the identity.
+
+\textbf{(d) to (e).} In the boundary orientation, place the outward normal \(x\) first in an ambient frame. The map \(-I\) takes this normal to the outward normal at \(-x\) and changes the ambient frame sign by \((-1)^{n+1}\). This is also its tangent orientation sign. It is positive precisely for odd \(n\).
+
+\textbf{(e) to (a).} For \(n=2m-1\), let \(J\) rotate each coordinate pair of \(\R^{2m}\) by \(\pi/2\). Then \(x\mapsto Jx\) on the sphere is a smooth unit vector field perpendicular to \(x\). This closes the implication cycle, also proving the smooth version. If \(n=0\), both tangent spaces are zero and no perpendicular unit vector exists. The antipodal map interchanges the two discrete points and cannot be homotopic to the identity. It exchanges the opposite boundary orientation signs of the two points, so all five conditions are false.
+
+\problem{16-7}{Products of manifolds with corners}{435}
+Take product charts from the given corner atlases. If the factor dimensions are \(n_i\), their images are relatively open in \(\prod_i[0,\infty)^{n_i}=[0,\infty)^{\sum_i n_i}\). Each transition map acts in separate blocks by the corresponding factor transitions. Taking products of their local smooth extensions gives smooth transitions, and the inverse transitions have the same property. The finite product is Hausdorff and second countable. Thus these charts define its smooth structure with corners.
+
+For the counterexample take the product of two copies of \([0,\infty)\). At its origin the velocities of smooth one-sided curves issuing from the point form the closed first quadrant: the coordinate derivatives must be nonnegative, and the ray in each such direction realizes its velocity. A smooth change of chart with smooth inverse must carry this cone by its invertible differential onto the corresponding velocity cone in the target. In a smooth surface with boundary the cone is a half-plane at a boundary point or the whole plane at an interior point. The dimension of the largest vector subspace contained in the cone is respectively \(1\) or \(2\), while for the quadrant it is \(0\). Thus the product smooth structure admits no compatible boundary chart at the origin.
+
+\problem{16-8}{Removing the corner locus}{435}
+In a corner chart, a corner point has at least two zero coordinates, by Proposition~16.20. The union of these coordinate intersections is relatively closed, so removing the corner locus gives an open subset of the manifold. Near a remaining point either every coordinate is positive or exactly one vanishes. In the first case shrink to a Euclidean open ball. In the second case shrink so that the remaining coordinates stay positive and permute the unique boundary coordinate into the last position. The chart image is then relatively open in the standard half-space. These charts cover the complement and inherit smooth transition functions with smooth inverses. Hence it is a smooth manifold with boundary.
+
+\problem{16-9}{The radial form on punctured Euclidean space}{435}
+\textbf{(a)} Write \(r=|x|\), \(E=\sum_i x^i\partial_i\), and \(\nu=dx^1\wedge\cdots\wedge dx^n\). Formula (16.22) is \(\omega=r^{-n}\iota_E\nu\). On the unit sphere, \(r=1\) and \(E=x\) is the outward unit normal. On any positive orthonormal tangent frame its restriction therefore takes the value of \(\nu\) on the positive orthonormal frame obtained by putting \(x\) first. This value is one, which characterizes the Riemannian volume form in the stated orientation.
+
+\textbf{(b)} Differentiating the coordinate terms gives
+\[
+ d\omega=\sum_i\partial_i(r^{-n}x^i)\,\nu
+ =\bigl(nr^{-n}-nr^{-n-2}\textstyle\sum_i(x^i)^2\bigr)\nu=0.
+\]
+For \(n\ge2\), its integral over the oriented unit sphere is the strictly positive area by (a). If \(\omega\) were exact on the punctured space, its restriction would also be exact and Stokes's theorem on the closed sphere would give integral zero. For \(n=1\), the form is the function \(x/|x|\), which gives the respective signs at the two boundary points of the unit interval \([-1,1]\). It is locally constant and nonzero, and the only exact form of degree zero is zero.
+
+\problem{16-10}{Three integrals on a torus of revolution}{435}
+Put \(a(v)=2+\cos v\) and parametrize the torus by
+\[
+ P(u,v)=(a(v)\cos u,a(v)\sin u,\sin v),\qquad (u,v)\in(\R/2\pi\Z)^2.
+\]
+The ordered parametrization is outward because
+\[
+ P_u\times P_v=a(v)(\cos v\cos u,\cos v\sin u,\sin v),
+\]
+where the unit vector in parentheses points radially from the center of the meridian circle. Consequently the area element is \(a(v)\,du\,dv\). Integrate over one period in each parameter.
+
+\textbf{(a)} The area is \(2\pi\int_0^{2\pi}(2+\cos v)\,dv=8\pi^2\).
+
+\textbf{(b)} Since \(z=\sin v\), the requested integral is
+\[
+ 2\pi\int_0^{2\pi}(1+\sin^2 v)(2+\cos v)\,dv=12\pi^2.
+\]
+Indeed \(\int_0^{2\pi}\sin^2 v\,dv=\pi\), while the factor \((1+\sin^2 v)\cos v\) integrates to zero over a period.
+
+\textbf{(c)} The determinant of the \((x,y)\)-components of \((P_u,P_v)\) is \(a(v)\sin v\). Thus \(P^*(z\,dx\wedge dy)=a(v)\sin^2 v\,du\wedge dv\), and its integral equals
+\[
+ 2\pi\int_0^{2\pi}(2+\cos v)\sin^2 v\,dv=4\pi^2.
+\]
+
+\problem{16-11}{The coordinate divergence formula}{436}
+Write \(G=\det(g_{ij})\), and orient the coordinate neighborhood by \(\nu=dx^1\wedge\cdots\wedge dx^n\). Its Riemannian volume form is \(\sqrt G\,\nu\). By the defining identity for divergence,
+\[
+ (\operatorname{div}X)\sqrt G\,\nu
+ =d\bigl(\iota_X(\sqrt G\,\nu)\bigr)
+ =\sum_i\partial_i(\sqrt G\,X^i)\,\nu.
+\]
+In fact the \(i\)-th term of the contraction omits \(dx^i\) with sign \((-1)^{i-1}\); only differentiation in \(x^i\) survives, and moving \(dx^i\) into order gives the same sign a second time. Division by \(\sqrt G\) gives \(\operatorname{div}X=G^{-1/2}\sum_i\partial_i(G^{1/2}X^i)\). Reversing the chosen local orientation changes both volume forms in the identity by a minus sign. The formula is thus independent of that choice and also extends to boundary points by continuity.
+
+\problem{16-12}{The divergence product rule and integration by parts}{436}
+\textbf{(a)} Apply Problem~16-11 and differentiate the product \(\sqrt G\, fX^i\). This gives
+\[
+ \operatorname{div}(fX)=f\operatorname{div}X+\sum_i X^i\partial_i f
+ =f\operatorname{div}X+\langle\operatorname{grad}f,X\rangle_g .
+\]
+
+\textbf{(b)} Integrate (a) and apply the Riemannian divergence theorem to \(fX\). Its boundary flux is \(f\langle X,N\rangle_g\), where \(N\) is the outward unit normal. Rearrangement yields
+\[
+ \int_M\langle\operatorname{grad}f,X\rangle_g\,dV_g
+ =\int_{\partial M} f\langle X,N\rangle_g\,dV_{\widetilde g}
+  -\int_M f\operatorname{div}X\,dV_g.
+\]
+The volume integrals use Riemannian densities, so orientability is unnecessary.
+
+\textbf{(c)} On the Euclidean interval \([a,b]\), take \(X=h(t)\partial_t\). Its divergence is \(h'\), and the outward unit normals are \(-\partial_t\) and \(+\partial_t\) at the two ends. The identity reads \(\int_a^b f'h= f(b)h(b)-f(a)h(a)-\int_a^b fh'\), the one-variable integration-by-parts formula.
+
+\problem{16-13}{The geometric Laplacian in coordinates}{436}
+Write \((g^{ij})=(g_{ij})^{-1}\) and \(G=\det(g_{ij})\). From \(g(\operatorname{grad}u,\partial_j)=\partial_j u\) we get \((\operatorname{grad}u)^i=\sum_j g^{ij}\partial_j u\). Substituting in Problem~16-11 with the sign \(\Delta u=-\operatorname{div}(\operatorname{grad}u)\) gives
+\[
+ \Delta u=-\frac1{\sqrt G}\sum_{i,j}\partial_i
+       \left(\sqrt G\,g^{ij}\partial_j u\right).
+\]
+In Euclidean Cartesian coordinates \(G=1\), \(g^{ij}=\delta^{ij}\), so \(\Delta u=-\sum_i\partial_i^2u\).
+
+\problem{16-14}{Green's identities and uniqueness of harmonic functions}{436}
+\textbf{(a)} In Problem~16-12(b) put \(f=u\), \(X=\operatorname{grad}v\), so \(\operatorname{div}X=-\Delta v\) and \(\langle X,N\rangle_g=Nv\). This gives Green's first identity. Interchanging \(u,v\) and subtracting cancels the symmetric gradient term, yielding the second:
+\begin{align*}
+ \int_M u\Delta v\,dV_g
+ &=\int_M\langle\operatorname{grad}u,\operatorname{grad}v\rangle_g\,dV_g
+    -\int_{\partial M}uNv\,dV_{\widetilde g},\\
+ \int_M(u\Delta v-v\Delta u)\,dV_g
+ &=\int_{\partial M}(vNu-uNv)\,dV_{\widetilde g}.
+\end{align*}
+
+\textbf{(b)} With \(v=u\), \(\Delta u=0\), and empty boundary, the first identity gives \(\int_M |\operatorname{grad}u|_g^2\,dV_g=0\). A nonnegative continuous function with zero integral against the positive Riemannian density vanishes identically. Thus \(du=0\), and \(u\) is constant by connectedness. Conversely, every constant is harmonic.
+
+\textbf{(c)} The difference \(w=u-v\) is harmonic and vanishes on the boundary. The first identity with both arguments \(w\) again gives \(\int_M |\operatorname{grad}w|_g^2\,dV_g=0\), since \(wNw=0\) on \(\partial M\). Therefore \(w\) is constant, and its value on the nonempty boundary makes that constant zero.
+
+
+\problem{16-15}{The spectrum of the geometric Laplacian}{437}
+\textbf{(a)} With the convention \(\Delta=-\operatorname{div}\operatorname{grad}\), the constant function \(1\) is an eigenfunction of eigenvalue zero. Here the connected manifold is understood to be nonempty. For any eigenfunction \(u\) of eigenvalue \(\lambda\), Green's first identity with empty boundary gives
+\[
+ \lambda\int_M u^2\,dV_g=\int_M u\Delta u\,dV_g=\int_M |\operatorname{grad}u|_g^2\,dV_g .
+\]
+Since \(u\) is nonzero somewhere, the integral of its square is positive. Thus \(\lambda\ge0\). Equality forces the gradient to vanish everywhere by continuity, so \(u\) is constant by connectedness. Every other eigenvalue is strictly positive.
+
+\textbf{(b)} If \(\Delta u=\lambda u\) and \(\Delta v=\mu v\), Green's second identity with empty boundary gives \(0=\int_M(u\Delta v-v\Delta u)\,dV_g=(\mu-\lambda)\int_M uv\,dV_g\). Distinct eigenvalues therefore give orthogonal functions. The identities use the Riemannian density and apply also on a nonorientable manifold.
+
+\problem{16-16}{Dirichlet and Neumann eigenvalues}{437}
+For either boundary condition, Green's first identity gives
+\[
+ \lambda\int_M u^2\,dV_g
+   =\int_M |\operatorname{grad}u|_g^2\,dV_g
+     -\int_{\partial M}u\,Nu\,dV_{\partial M}.
+\]
+\textbf{(a)} For Dirichlet data, \(u=0\) on the boundary, so the boundary term vanishes. The quotient of the energy by \(\int_M u^2\,dV_g>0\) is nonnegative. If the energy were zero, connectedness would make \(u\) constant, and its value on the nonempty boundary would make that constant zero. This contradicts the eigenfunction condition.
+
+\textbf{(b)} For Neumann data, \(Nu=0\) makes the same boundary term zero, so every eigenvalue is nonnegative. The zero-energy eigenfunctions are the nonzero constants, which satisfy both \(\Delta u=0\) and \(Nu=0\). This proves that zero occurs and that every remaining eigenvalue is positive.
+
+\problem{16-17}{Harmonic functions minimize Dirichlet energy}{437}
+Write \(E(u)=\int_M|\operatorname{grad}u|_g^2\,dV_g\). Any smooth competitor with the same trace has the form \(u+f\) with \(f|_{\partial M}=0\). Green's identity with this boundary condition gives the exact variation
+\[
+ E(u+tf)=E(u)+2t\int_M f\Delta u\,dV_g+t^2 E(f).
+\]
+If \(\Delta u=0\), taking \(t=1\) proves minimality. In fact equality forces \(E(f)=0\), and connectedness and the boundary values then force \(f=0\). Conversely, minimality makes the derivative in \(t\) vanish at zero for every such \(f\). Thus \(\int_M f\Delta u\,dV_g=0\) for every interior-supported smooth test function. A nonzero value of \(\Delta u\) in the interior would persist with constant strict sign on a neighborhood, contradicting the identity for a nonzero nonnegative bump there. Hence \(\Delta u=0\) in the interior and, by continuity, on its closure \(M\).
+
+\problem{16-18}{Inner products on forms and the Hodge star}{437}
+\textbf{(a)} Fix \(p\), choose a \(g\)-orthonormal coframe \(e^1,\dots,e^n\), and declare the increasing wedges \(e^I\) orthonormal. Write two lists of covectors in this coframe as the rows of \(k\times n\) matrices \(A,B\). The coefficients of their wedge products on \(e^I\) are \(\det A_I,\det B_I\), where the subscript selects columns. Their proposed inner product is therefore
+\[
+ \sum_{|I|=k}\det A_I\det B_I
+   =\det(AB^{\mathsf T})
+   =\det\bigl(g((\omega^i)^\sharp,(\eta^j)^\sharp)\bigr)_{i,j=1}^k
+\]
+by Cauchy--Binet. This intrinsic formula determines all pairings because decomposable wedges span. Hence the definition is independent of coframe and unique. A smooth local orthonormal coframe also shows smooth dependence on \(p\).
+
+\textbf{(b)} In a positively oriented orthonormal coframe, \(dV_g=e^1\wedge\cdots\wedge e^n\) has norm one by (a). Every positive top form is a positive multiple at each point of \(dV_g\), and that multiple equals the norm. Unit norm thus characterizes \(dV_g\).
+
+\textbf{(c)} If a form \(\gamma\) of degree \(n-k\) wedges to zero with every \(k\)-form, its coefficient on any basis wedge \(e^J\) is zero: wedge with \(e^{J^c}\) to isolate it. This proves fiberwise uniqueness for the required operator. Every test value at a point extends to a smooth form using a local frame and a cutoff. For existence in a positive orthonormal coframe, define on increasing \(I\)
+\[
+ * e^I=\varepsilon(I,I^c)e^{I^c},
+\]
+where \(I^c\) is in increasing order and \(\varepsilon(I,I^c)\) is the sign of the concatenated permutation. Indeed \(e^H\wedge *e^I=\delta_{HI}\,dV_g\) for \(|H|=|I|\). Bilinear extension gives \(\omega\wedge *\eta=\langle\omega,\eta\rangle_g\,dV_g\). Fiberwise uniqueness gives agreement on overlaps, and the local expression in smooth coframes makes the resulting bundle homomorphism smooth.
+
+\textbf{(d)} Taking the empty index set gives \(*1=dV_g\), hence \(*f=f\,dV_g\).
+
+\textbf{(e)} Applying the coframe formula twice multiplies \(e^I\) by \(\varepsilon(I,I^c)\varepsilon(I^c,I)\). Interchanging these two blocks requires \(k(n-k)\) transpositions, so \(*^2\omega=(-1)^{k(n-k)}\omega\). In particular \(*dV_g=1\).
+
+\problem{16-19}{Hodge stars of Euclidean coordinate forms}{438}
+\textbf{(a)} In the standard orientation, moving \(dx^i\) from position \(i\) to the front has sign \((-1)^{i-1}\). Thus
+\[
+ *dx^i=(-1)^{i-1}dx^1\wedge\cdots\wedge\widehat{dx^i}\wedge\cdots\wedge dx^n.
+\]
+\textbf{(b)} Put \(e^{ij}=dx^i\wedge dx^j\). Choosing the signs so that \(e^{ij}\wedge * e^{ij}=dV\) for \(i<j\) gives
+\[
+ \begin{array}{c|rrrrrr}
+ \alpha&e^{12}&e^{13}&e^{14}&e^{23}&e^{24}&e^{34}\\ \hline
+ *\alpha&e^{34}&-e^{24}&e^{23}&e^{14}&-e^{13}&e^{12}
+ \end{array}.
+\]
+Swapping \(i,j\) negates the answer, and repeated indices give zero.
+
+\problem{16-20}{Self-dual and anti-self-dual two-forms}{438}
+\textbf{(a)} In dimension four, \(*^2=1\) on two-forms. Thus \(\omega_+=(\omega+*\omega)/2\) and \(\omega_-=(\omega-*\omega)/2\) are smooth forms satisfying \(*\omega_\pm=\pm\omega_\pm\), and their sum is \(\omega\). A form in both eigenspaces equals its negative and vanishes. This proves uniqueness.
+
+\textbf{(b)} Using the notation of Problem~16-19 and the standard orientation, each row below lists a basis of the indicated pointwise eigenspace:
+\[
+ \begin{array}{c|lll}
+  +1 &e^{12}+e^{34}&e^{13}-e^{24}&e^{14}+e^{23}\\
+  -1 &e^{12}-e^{34}&e^{13}+e^{24}&e^{14}-e^{23}.
+ \end{array}
+\]
+The table of stars gives the displayed eigenvalues. Each of the three pairs of coordinate wedges contributes one direction of each sign, so the six combinations form a basis. The self-dual and anti-self-dual fields are exactly the combinations in the corresponding row with arbitrary smooth coefficient functions.
+
+\problem{16-21}{Divergence and curl in Hodge-star notation}{438}
+In a positive orthonormal coframe write \(X=\sum_i X^i E_i\). Inserting \(E_i\) into \(e^1\wedge\cdots\wedge e^n\) gives the omitted-factor wedge with sign \((-1)^{i-1}\), which is precisely \(*e^i\). Hence \(\iota_X dV_g=*X^\flat\). The defining identity \(d(\iota_X dV_g)=(\operatorname{div}X)dV_g\), together with \(*dV_g=1\), gives \(\operatorname{div}X=*d*X^\flat\). In dimension three, curl is characterized by \(\iota_{\operatorname{curl}X}dV_g=dX^\flat\). The first identity gives \(*(\operatorname{curl}X)^\flat=dX^\flat\). Since \(*^2=1\) on one- and two-forms here, \(\operatorname{curl}X=(*dX^\flat)^\sharp\).
+
+\problem{16-22}{The formal adjoint of exterior differentiation}{438}
+\textbf{(a)} For \(k\ge2\), substituting the definition of \(d^*\) twice gives, up to an overall sign, \(*d**d*\omega\). The middle pair of stars on degree \(n-k+1\) is a constant sign times the identity, by Problem~16-18(e). Thus the expression vanishes by \(d^2=0\). In degrees zero and one the claimed result follows from \(d^*=0\) on functions.
+
+\textbf{(b)} Compactness makes the integral of the smooth pointwise pairing finite. The pairing is real-bilinear and symmetric. If \(\omega\) is nonzero at some point, its squared norm has a positive lower bound on a smaller neighborhood of positive volume, so its integral is strictly positive. This proves the inner product axioms.
+
+\textbf{(c)} For \(\deg\omega=k\), use the sign in the definition and the square of the star on degree \(n-k+1\) to get
+\[
+ *d^*\omega=(-1)^{n(k+1)+1+(n-k+1)(k-1)}d*\omega=(-1)^k d*\omega .
+\]
+For \(\deg\eta=k-1\), the graded product rule therefore yields
+\[
+ d(\eta\wedge *\omega)=d\eta\wedge *\omega-\eta\wedge *d^*\omega .
+\]
+The integral on the left vanishes by Stokes' theorem on the compact manifold without boundary. Symmetry of the two inner products identifies the terms on the right with \((\omega,d\eta)\) and \((d^*\omega,\eta)\), giving the required adjointness.
+
+\problem{16-23}{The area of a metric ball in the disk}{439}
+\textbf{(a)} If the metric were flat, a neighborhood of the origin would be isometric to a Euclidean open set. Center the isometry at zero and choose \(R>0\) with the closed Euclidean \(R\)-disk in its image. A path from the origin that exits the inverse image of the open \(R\)-disk has length at least \(R\) up to its first exit, by its Euclidean coordinate length there. For \(0<r<R\), the closed metric \(r\)-ball thus corresponds exactly to the Euclidean closed \(r\)-disk: radial segments realize the Euclidean distances inside, and any path that exits the larger disk cannot shorten them below \(r\). Isometries preserve the volume density, giving area \(\pi r^2\).
+
+\textbf{(b)} In polar coordinates write \(s=|v|\). The author's correction uses
+\[
+ g=\frac{ds^2+s^2d\theta^2}{(1-s^2)^2}.
+\]
+The radial segment to \(v\) has length \(\int_0^s(1-t^2)^{-1}dt=\operatorname{arctanh}s\). This is also a lower bound for the length of any piecewise smooth competitor \(c\): its Euclidean speed dominates \(|(|c|)'|\) almost everywhere, so its \(g\)-speed dominates \(|(\operatorname{arctanh}|c|)'|\). Integrating gives the claim even for paths through the origin. The metric ball of radius \(r\) is therefore exactly \(\{s\le\tanh r\}\).
+
+\textbf{(c)} The area element is \(s(1-s^2)^{-2}\,ds\,d\theta\), so
+\[
+ \operatorname{Vol}_g(\overline B^g_r(0))
+ =2\pi\int_0^{\tanh r}\frac{s\,ds}{(1-s^2)^2}
+ =\pi\bigl((1-\tanh^2r)^{-1}-1\bigr)
+ =\pi\sinh^2 r>\pi r^2\qquad(r>0).
+\]
+This contradicts (a) for every small positive radius.
+
+\emph{The metric in the original printing.} With denominator \(1-s^2\) to the first power, the same radial speed argument gives \(d_g(0,v)=\arcsin s\). Part (b)'s upper bound still holds since \((1-t^2)^{-1/2}\le(1-t^2)^{-1}\). For \(0<r<\pi/2\), the ball is \(\{s\le\sin r\}\), of area
+\[
+ 2\pi\int_0^{\sin r}\frac{s\,ds}{1-s^2}
+ =-2\pi\log\cos r
+ =\pi\bigl(r^2+r^4/6+O(r^6)\bigr).
+\]
+By comparison \(\pi\sinh^2 r=\pi(r^2+r^4/3+O(r^6))\), so the printed lower bound in (c) fails at small radii. The actual area still exceeds \(\pi r^2\) there, hence the printed metric is also nonflat. For \(r\ge\pi/2\) its ball is the whole open disk and has infinite area.
+
+
+\unit{17}{Chapter 17. De Rham Cohomology}
+
+\collection{In-text exercises}
+
+\exercise{17.19}{Torsion and periods of closed one-forms}{448}
+Let \(h:\pi_1(M,p)\to(\R,+)\) be a homomorphism. For each \(g\) there is a positive integer \(m\) with \(g^m=1\), so \(m h(g)=0\) and hence \(h(g)=0\). The period homomorphism thus vanishes for every closed one-form. By the period criterion for exactness (equivalently, the injectivity in Theorem~17.17), every closed one-form on \(M\) is exact. Here the exponent in the torsion condition must be nonzero (equivalently it can be required positive). Allowing zero for every element would include \(\pi_1(S^1)=\Z\), although \(H^1_{\mathrm{dR}}(S^1)\ne0\).
+
+\exercise{17.22}{The integral test on the sphere}{450}
+Take \(n\ge1\), as in the preceding sphere theorem, and orient \(S^n\). By Stokes's theorem, integration vanishes on exact forms. On \(H^n_{\mathrm{dR}}(S^n)\) it therefore defines a linear functional. This space is one-dimensional by Theorem~17.21, and an oriented round volume form has positive integral. The functional is injective, proving the test. The dimension restriction matters: on \(S^0=\partial[-1,1]\) the function equal to one at both points has integral zero, yet no nonzero zero-form is exact.
+
+\exercise{17.24}{Cohomology of the exterior of a closed ball}{451}
+Let \(B=\overline B(x,r)\subset\R^n\), \(n\ge2\), and fix \(R>r\). In radial coordinates \(y=x+s u\), \(s>r\), \(|u|=1\), the map
+\[
+ (t,y)\longmapsto x+\big((1-t)s+tR\big)u
+\]
+is a smooth deformation retraction of \(\R^n\setminus B\) onto the sphere of radius \(R\). Consequently the only nonzero cohomology groups are one-dimensional in degrees zero and \(n-1\). For a closed \((n-1)\)-form, restriction to this sphere induces an isomorphism, so Exercise~17.22 makes exactness equivalent to vanishing of its integral over the sphere. The construction works for every \(R>r\); vanishing for any one radius therefore implies vanishing for all of them.
+
+\exercise{17.29}{Compactly supported cohomology of Euclidean space}{453}
+Assume \(n\ge1\). A closed zero-form on \(\R^n\) is constant, and a compactly supported constant is zero. For \(1\le p<n\), Lemma~17.27 supplies a compactly supported primitive of every closed compactly supported \(p\)-form. In top degree, Stokes's theorem kills the integral of every compactly supported exact form with a compactly supported primitive. Conversely, the same lemma gives such a primitive whenever a compactly supported top form has integral zero. Integration is onto \(\R\): multiply the standard volume form by a nonnegative bump of integral one and its scalar multiples. It follows that \(H_c^p(\R^n)=0\) for \(0\le p<n\) and \(H_c^n(\R^n)\cong\R\) by integration. Above degree \(n\) the complex is zero.
+
+\exercise{17.37}{Composition, sign, and homotopy invariance of degree}{459}
+\textbf{(a)} Choose a smooth top form \(\nu\) on \(P\) with integral one. Applying the integral characterization of degree twice gives
+\[
+ \deg(G\circ F)=\int_M F^*(G^*\nu)
+ =\deg F\int_N G^*\nu=\deg F\,\deg G .
+\]
+\textbf{(b)} Every value of a diffeomorphism has a single preimage, and the derivative is invertible there. The regular-value formula gives the sign of this derivative. That sign is constant on the connected source and is \(+1\) or \(-1\) according to the orientation behavior.
+\textbf{(c)} Homotopic smooth maps induce equal maps on de Rham cohomology. For a top form on the target of integral one, the two pullbacks therefore differ by an exact form. Its integral over the compact boundaryless source is zero by Stokes, giving equality of degrees.
+
+\exercise{17.41}{The connecting homomorphism and exactness}{462}
+Write the short exact sequence of cochain complexes as \(0\to A\xrightarrow{F} B\xrightarrow{G} C\to0\). For a cocycle \(c\in C^p\), choose \(b\in B^p\) with \(Gb=c\). Since \(Gdb=dc=0\), there is a unique \(a\in A^{p+1}\) with \(Fa=db\). Then \(Fda=d^2 b=0\), hence \(da=0\). Set \(\delta[c]=[a]\). Replacing \(b\) by \(b+Fx\) changes \(a\) by \(dx\). If the representative changes to \(c+du\), lift \(u\) to \(v\in B^{p-1}\) and use \(b+dv\) as the new lift; it gives the same \(a\). This proves independence of both choices. Linear combinations of chosen lifts are lifts of the linear combinations, giving linearity.
+
+At \(H^p(B)\), the composite \(G_*F_*\) vanishes. If \(db=0\) and \(Gb=du\), choose \(v\) lifting \(u\). Then \(b-dv=Fx\) for a unique \(x\); applying \(d\) shows \(dx=0\). Hence \([b]=F_*[x]\).
+
+At \(H^p(C)\), a cocycle admitting a closed lift has connecting class zero. Conversely, if the construction gives \(a=dx\), then \(b-Fx\) is a closed lift of \(c\), so \([c]\) is in the image of \(G_*\).
+
+At \(H^{p+1}(A)\), the construction gives \(Fa=db\), hence \(F_*\delta=0\). Conversely, if \(da=0\) and \(Fa=db\), then \(c=Gb\) is closed and its connecting class is \([a]\). These three checks in every degree prove exactness of the whole sequence.
+
+
+\bigskip\collection{End-of-chapter problems}
+
+\problem{17-1}{Multiplication of cohomology classes}{464}
+The graded Leibniz rule gives \(d(\omega\wedge\eta)=0\). If \(\omega' = \omega+d\alpha\) and \(\eta'=\eta+d\beta\), then
+\[
+ \omega'\wedge\eta'-\omega\wedge\eta
+ =d\bigl(\alpha\wedge\eta'+(-1)^p\omega\wedge\beta\bigr),
+\]
+because \(\eta'\) and \(\omega\) are closed. An exact perturbation in degree zero is zero, so its primitive term is omitted. Thus the proposed product is independent of both representatives. Bilinearity descends from the wedge product by linearity of the quotient maps. This proof is local algebra and applies without change at the boundary.
+
+\problem{17-2}{Harmonic forms as unique norm minimizers}{464}
+On the compact oriented manifold without boundary, the adjoint identity of Problem~16-22 gives
+\[
+ (\Delta\omega,\omega)=\|d^*\omega\|^2+\|d\omega\|^2 .
+\]
+Thus (a) implies (b) by positivity. Conversely (b) annihilates both summands in \(\Delta\omega\), giving (a). If (b) holds, then \((\omega,d\beta)=(d^*\omega,\beta)=0\). Every representative of the class is \(\omega+d\beta\), and its squared norm is \(\|\omega\|^2+\|d\beta\|^2\), with equality exactly when the representative equals \(\omega\). This proves (c). Conversely (c) includes closedness. For every \((p-1)\)-form \(\beta\), the derivative at zero of \(\|\omega+t d\beta\|^2\) is zero by minimality, hence \((d^*\omega,\beta)=0\). Taking \(\beta=d^*\omega\) proves (b). In degree zero \(d^*=0\) by definition and the exact subspace is zero, giving the same implications.
+
+\problem{17-3}{The two Laplacians on functions}{465}
+For \(u\in C^\infty(M)\), \(d^*u=0\) and the formula of Problem~16-22 in degree one is \(d^*=-\star d\star\). If \(\mu\) is the oriented Riemannian volume, then \(\star du=\iota_{\operatorname{grad}u}\mu\). This follows by evaluating in a positive orthonormal frame. Cartan's formula and the defining identity for divergence give
+\[
+ d\star du=d\iota_{\operatorname{grad}u}\mu
+ =\mathcal L_{\operatorname{grad}u}\mu
+ =(\operatorname{div}\operatorname{grad}u)\mu .
+\]
+As \(\star\mu=1\), this proves \(\Delta u=d^*du=-\operatorname{div}(\operatorname{grad}u)\). The assertion is pointwise and does not require compactness. In dimension zero both operators vanish.
+
+\problem{17-4}{The radial primitive}{465}
+Assume \(p\ge1\) and set \(H(t,x)=tx\). On \([0,1]\times U\) write \(H^*\omega=dt\wedge a_t+b_t\), where \(a_t,b_t\) have only spatial components. Since \(H^*\omega\) is closed, its \(dt\)-component gives \(\partial_t b_t=d_xa_t\). In the expansion of \(H^*(dx^{i_1}\wedge\cdots\wedge dx^{i_p})\), the contribution to \(a_t\) from the \(j\)-th slot comes from taking \(x^{i_j}dt\) in that slot and \(t\,dx^{i_r}\) in every other slot. Therefore
+\[
+ \int_0^1 a_t\,dt
+ =\sum_{i_1<\cdots<i_p}\sum_{j=1}^p(-1)^{j-1}
+ \left(\int_0^1 t^{p-1}\omega_{i_1\ldots i_p}(tx)\,dt\right)
+ x^{i_j}dx^{i_1}\wedge\cdots\wedge\widehat{dx^{i_j}}\wedge\cdots\wedge dx^{i_p}.
+\]
+This is the proposed smooth form. Its exterior derivative is \(b_1-b_0=\omega\), since \(H_1\) is the identity and \(H_0\) is constant. For \(p=1\) the formula becomes \(\int_0^1\omega_{tx}(x)\,dt\), exactly the integral along the segment from zero to \(x\) used in Theorem~11.49. The positive-degree assumption is necessary: the closed zero-form \(1\) has no primitive.
+
+\problem{17-5}{Two deleted points in Euclidean space}{465}
+For \(n=1\) the complement has three interval components. The component indicators form a basis for \(H^0\cong\R^3\), and all higher groups vanish by contractibility of each interval.
+
+For \(n\ge2\) write \(X=\R^n\setminus\{-e_1,e_1\}\). Cover it by the two open sets \(U=X\cap\{x^1<1/2\}\) and \(V=X\cap\{x^1>-1/2\}\). Each is a half-space minus one point, diffeomorphic to punctured Euclidean space, while their intersection is a contractible slab. The sets and their intersection are connected, so \(H^0(U)\oplus H^0(V)\to H^0(U\cap V)\), the difference of restrictions, is onto. The Mayer--Vietoris sequence therefore identifies \(H^j(X)\) with \(H^j(U)\oplus H^j(V)\) for every \(j>0\). Thus the nonzero groups are \(H^0(X)=\R[1]\) and \(H^{n-1}(X)\cong\R^2\), where \(H^j\) denotes de Rham cohomology.
+
+Let \(\sigma\) be the round volume form on the unit \((n-1)\)-sphere normalized to integral one, with its outward orientation. For each deleted point \(a\), the closed form
+\[
+ \alpha_a=\left(x\longmapsto\frac{x-a}{|x-a|}\right)^*\sigma
+\]
+has integral one on a small positively oriented sphere about \(a\). Its integral on a small sphere about the other point is zero by Stokes, since it extends as a closed form across that ball. Thus the two classes are independent by their periods, giving the requested basis.
+
+\problem{17-6}{Removing one point}{465}
+Write \(U=M\setminus\{x\}\), and let \(B\) be an open coordinate ball centered at \(x\). The punctured ball \(W=U\cap B\) retracts onto \(S^{n-1}\). Since \(W\) is connected and every component of \(U\) is open, \(U\) is connected: any component disjoint from \(W\) would be open and closed in \(M\). Thus restriction in degree zero is an isomorphism. In Mayer--Vietoris for \(U,B\), the difference map in degree zero onto \(H^0(W)\) is surjective. For \(1\le p\le n-2\), we have \(H^p(W)=H^p(B)=0\). The group \(H^{p-1}(W)\) is zero if \(p>1\), and if \(p=1\) its connecting map vanishes by the preceding surjectivity. Exactness now gives \(H^p(M)\cong H^p(U)\) by restriction.
+
+For \(p=n-1\) the same sequence still gives injectivity since \(H^{n-2}(W)=0\). Assume now that \(M\) is compact and oriented. For a closed \((n-1)\)-form \(\omega\) on \(U\), choose a smaller closed concentric ball \(D\subset B\). The complement of its interior in \(M\) is a compact manifold with boundary inside \(U\). Stokes gives \(\int_{\partial D}\omega=0\), the possible boundary orientation sign being immaterial for zero. Since \(W\) retracts onto \(\partial D\), Exercise~17.22 gives \([\omega|_W]=0\). Thus the next restriction-difference map vanishes and exactness gives surjectivity onto \(H^{n-1}(U)\).
+
+\problem{17-7}{Cohomology of a connected sum}{465}
+Use the cover \(U_1,U_2\) of the connected sum from Problem~9-12. Each \(U_i\) is diffeomorphic to \(M_i\setminus\{p_i\}\) and their intersection is a cylindrical neck with cross section \(S^{n-1}\). For \(1\le p\le n-2\), the outer intersection terms in Mayer--Vietoris vanish in degrees \(p-1,p\), except for \(H^0\) when \(p=1\). In that case the difference of constant functions maps onto \(H^0\) of the connected neck. Consequently restriction identifies \(H^p(M_1\mathbin\#M_2)\) with the direct sum of the punctured pieces' groups, which equal \(H^p(M_i)\) by Problem~17-6.
+
+For \(p=n-1\), the preceding intersection term still vanishes. When both manifolds are compact and orientable, every class on each punctured piece extends from \(M_i\) by Problem~17-6. A spherical cross section on that side of the neck corresponds to the boundary of a coordinate ball around \(p_i\). A closed form extending across the ball has zero integral over this sphere by Stokes. Restriction to the neck is therefore zero in degree \(n-1\), by Exercise~17.22. Exactness gives the same direct sum in this degree as well.
+
+\problem{17-8}{Orientations and top cohomology}{465}
+\textbf{(a)} For an orientation \(o\) on \(M\), integration gives an isomorphism \(I_o:H^n(M)\to\R\) (Theorem~17.30 and compactness). Declare \(u\) positive precisely when \(I_o(u)>0\). A smooth orientation form has strictly positive integral, hence its class is a positive basis of this line. Reversing \(o\) negates \(I_o\). There are two orientations of a nonempty connected orientable manifold and two orientations of the line, giving the claimed bijection.
+
+\textbf{(b)} With the compactness and connectedness of (a) for both oriented manifolds, change of variables gives \(I_M F^*=\varepsilon I_N\), where \(\varepsilon=1\) or \(-1\) according to the sign of \(dF\). Thus the sign of the induced map on the oriented cohomology lines is exactly the sign of \(F\). If (b) is read for arbitrary oriented manifolds, the criterion fails. On \(\R\) the maps \(x\mapsto x\) and \(x\mapsto -x\) act identically on \(H^1(\R)=0\) but have opposite orientation behavior.
+
+\problem{17-9}{The boundary is topologically invariant}{465}
+Suppose a point had both an interior chart and a boundary chart, in dimension \(n\ge1\). In the interior chart take an open ball \(B\) centered at the point. Inside it take a neighborhood \(D\) that is an open half-ball in the boundary chart, centered at the same point on its flat face. Inside \(D\) choose a smaller concentric interior-chart ball \(B'\). Write \(p\) for the point. The punctured half-ball \(D\setminus\{p\}\) is contractible: in its half-space coordinates, join points by straight segments to a fixed point strictly above the face. None of these segments passes through \(p\). Thus the inclusion \(B'\setminus\{p\}\hookrightarrow B\setminus\{p\}\), which factors through this punctured half-ball, is null-homotopic.
+
+On the other hand, embed a small concentric sphere in \(B'\setminus\{p\}\) and radially project \(B\setminus\{p\}\) back to it. The resulting composition on this sphere is the identity, so the identity of \(S^{n-1}\) would be null-homotopic. In dimension \(n>1\) this contradicts its nonzero positive-degree cohomology and homotopy invariance; for \(n=1\), the identity of a two-point set cannot be homotopic to a constant. This is a purely topological argument, since it uses chart changes only as homeomorphisms. Every half-space chart puts a point either on or off the flat face, and a point off the face has an interior chart after shrinking. This proves the asserted partition. Transporting the charts by a homeomorphism consequently preserves both the interior and the boundary. Dimension zero has only interior points under the usual convention.
+
+\problem{17-10}{The degree of a polynomial on the Riemann sphere}{465}
+Give both projective lines their complex orientation. For a nonconstant polynomial of degree \(d\), the extension of Problem~2-9 sends infinity to infinity, since \(|p(z)|\to\infty\) as \(|z|\to\infty\). Choose a finite value \(w\) outside the finite set of critical values \(p(\{p'=0\})\). By the fundamental theorem of algebra \(p(z)=w\) has exactly \(d\) distinct solutions. In the complex affine chart each derivative is multiplication by \(p'(z)\), of real determinant \(|p'(z)|^2>0\). Every preimage therefore contributes \(+1\) in the degree formula, giving degree \(d\). A nonzero constant polynomial extends to a constant map and has degree zero, as can be seen by counting the empty fiber over any other value.
+
+\problem{17-11}{Degree for proper maps}{465}
+\textbf{(a)} Properness carries compact supports to compact supports under pullback, in the sense that \(\operatorname{supp}F^*\eta\subset F^{-1}(\operatorname{supp}\eta)\). Pullback therefore induces \(H_c^n(N)\to H_c^n(M)\). Via the integration isomorphisms of Theorem~17.30 this linear map is multiplication by a unique real number \(k\). This proves the integral formula with a unique coefficient.
+
+At a regular value \(q\) the fiber is discrete and compact, hence finite. Choose disjoint neighborhoods \(U_i\) of its points on which \(F\) is a diffeomorphism to open neighborhoods of \(q\). There is a smaller neighborhood \(V\) of \(q\) contained in all these image neighborhoods, with \(F^{-1}(V)\subset\bigcup_i U_i\). Otherwise one could find \(q_j\to q\) and \(x_j\notin\bigcup_iU_i\) mapping to \(q_j\); the inverse image of the compact set \(\{q,q_1,q_2,\ldots\}\) is compact, giving a subsequential limit outside \(\bigcup_iU_i\) in the fiber, a contradiction. This argument also handles an empty fiber. Choose \(V\) to be a connected ball, and a smooth top form supported compactly there of integral one. Change of variables on the inverse sheets shows that \(k\) is the sum of their orientation signs, exactly \(\sum_{x\in F^{-1}(q)}\operatorname{sgn}(dF_x)\). Regular values exist by Sard's theorem, so \(k\) is an integer.
+
+\textbf{(b)} Both \(z\mapsto z\) and \(z\mapsto z^2\) are proper, and \((1-t)z+tz^2\) gives an ordinary smooth homotopy. Counting the preimages of \(1\) with their positive complex orientation signs gives degrees one and two. Hence ordinary homotopy between proper maps is insufficient for degree invariance.
+
+\problem{17-12}{Surjectivity and nonzero degree}{466}
+If \(F\) omits \(q\), that value is regular and the degree is the empty sum, zero. The integral identity for degree then forces \(\int_M F^*\eta=0\) for every top form, proving the implication. For the converse example, take \(F:S^1\to S^1\), \(F(e^{it})=e^{i\pi\sin t}\). Because \(\pi\sin t\) ranges over \([-\pi,\pi]\), the map is onto. It is null-homotopic via \(e^{is\pi\sin t}\), \(0\le s\le1\), hence has degree zero and all the stated integrals vanish.
+
+\problem{17-13}{Equal degrees and distinct actions on a torus}{466}
+Use angles \((s,t)\in\R^2/(2\pi\Z)^2\). The map \(f\) is the identity, while \(g(w,z)=(z,\overline w)\) is induced by \((s,t)\mapsto(t,-s)\). The latter is an invertible lattice map of determinant \(+1\), so both torus diffeomorphisms preserve orientation and have degree one. For the closed angular forms \(ds,dt\), the pullbacks satisfy \(f^*ds=ds\) and \(g^*ds=dt\). Their periods on the loop \(s\mapsto(e^{is},1)\), \(0\le s\le2\pi\), are \(2\pi\) and zero. The two pullbacks therefore have different cohomology classes, which rules out a homotopy between the maps.
+
+
+\unit{18}{Chapter 18. The de Rham Theorem}
+
+\collection{In-text exercises}
+
+\exercise{18.1}{Corner charts on a geometric simplex}{468}
+Let \(P\) be the affine span of the vertices. Affine independence gives \(\dim P=p\) and unique barycentric coordinates \(t_0,\ldots,t_p\) on \(P\), with \(\sum_i t_i=1\). The simplex is the set where all \(t_i\ge0\). At a point \(x\) choose \(j\) with \(t_j(x)>0\). The \(p\) coordinates \((t_i)_{i\ne j}\) are global affine coordinates on \(P\). Shrink the neighborhood so that every coordinate positive at \(x\), including \(t_j\), stays positive. If exactly \(r\) coordinates vanish at \(x\), the remaining inequalities in this neighborhood are precisely the \(r\) inequalities on those coordinates. Reordering them first exhibits a relatively open part of \([0,\infty)^r\times\R^{p-r}\). The transition maps extend to affine coordinate changes, so the charts are smoothly compatible. The inclusion has the subspace topology and is, in these coordinates, the restriction of an injective affine map of rank \(p\) into \(\R^n\). It is therefore a smooth embedding of a manifold with corners. For \(p=0\) this describes a single embedded point.
+
+\exercise{18.11}{The five lemma}{481}
+Denote the maps along the top and bottom rows of Lemma~18.10 by \(a_i:A_i\to A_{i+1}\) and \(b_i:B_i\to B_{i+1}\), and the vertical maps by \(f_i:A_i\to B_i\).
+
+For injectivity, let \(f_3x=0\). Then \(f_4a_3x=b_3f_3x=0\), so \(a_3x=0\) and exactness gives \(x=a_2u\). Now \(b_2 f_2u=0\), hence \(f_2u=b_1v\) for some \(v\in B_1\). Lift \(v=f_1w\); commutativity and injectivity of \(f_2\) give \(u=a_1w\). Thus \(x=a_2a_1w=0\).
+
+For surjectivity take \(y\in B_3\). Lift \(b_3y=f_4z\). As \(f_5a_4z=b_4b_3y=0\), we have \(a_4z=0\) and \(z=a_3x\) for some \(x\). Hence \(b_3(y-f_3x)=0\), so \(y-f_3x=b_2t\) for some \(t\in B_2\). Lift \(t=f_2u\) to obtain \(y=f_3(x+a_2u)\). This proves that \(f_3\) is an isomorphism.
+
+
+\bigskip\collection{End-of-chapter problems}
+
+\problem{18-1}{Detecting exactness by periods}{487}
+\textbf{(a)} If \(\omega=d\eta\) and \(c\) is a smooth cycle, Stokes's theorem for chains gives \(\int_c\omega=\int_{\partial c}\eta=0\). In degree zero the exact form is zero. Conversely, by smooth approximation of singular homology (Theorem~18.7), every integral homology class has a smooth cycle representative. The de Rham isomorphism of Theorem~18.14 sends \([\omega]\) to the homomorphism \(H_p(M;\Z)\to\R\) taking such a representative to \(\int_c\omega\). If all these integrals vanish, the homomorphism is zero, hence \([\omega]=0\). The proof uses the orientation of each parameter simplex; the ambient manifold may be nonorientable, as noted in Lee's correction.
+
+\textbf{(b)} A homomorphism out of an abelian group vanishes if it vanishes on a generating set. Its values on the specified classes are exactly \(P_i(\omega)\). Apply (a). No independence of the generators is required.
+
+\problem{18-2}{Periods on the fundamental group}{487}
+Let \(h:\pi_1(M,q)\to H_1(M;\Z)\) be the map sending a loop to its homology class. The given identification with the abelianization implies that precomposition with \(h\) bijects \(\operatorname{Hom}(H_1(M;\Z),\R)\) with \(\operatorname{Hom}(\pi_1(M,q),\R)\). Indeed any homomorphism to the additive group \(\R\) kills commutators and hence factors uniquely through \(h\). Both passage to this factor and precomposition are real-linear. By de Rham's theorem \([\omega]\mapsto([c]\mapsto\int_c\omega)\) identifies \(H^1_{\rm dR}(M)\) with the first Hom space. Their composite sends a loop class represented by a smooth or piecewise smooth loop \(\gamma\) to \(\int_\gamma\omega\), using the sum of the integrals on a subdivision in the latter case. This is precisely the map of Theorem~17.17.
+
+\problem{18-3}{Integration over a smooth triangulation}{487}
+\textbf{(a)} Each \(\sigma_i\) takes the interior of its simplex orientation-preservingly and diffeomorphically onto an open subset of \(S\), by the inverse function theorem. The union of the proper faces of these simplices has image of \(p\)-dimensional measure zero in \(S\): every proper face is the smooth image of a compact simplex of lower dimension, as one also sees in coordinates from local Lipschitz bounds. The finitely many open images of the interiors are disjoint and cover \(S\) off this null set. Thus change of variables on the interiors and additivity give
+\[
+ \int_S\omega=\sum_i\int_{\Delta^p}\sigma_i^*\omega=\int_c\omega .
+\]
+The zero-dimensional case is the corresponding sum of point evaluations with orientation signs.
+
+\textbf{(b)} If \(c-c'=\partial b\) with \(b\) smooth and \(d\omega=0\), the difference of the two integrals equals \(\int_{\partial b}\omega=\int_b d\omega=0\) by (a) and Stokes's theorem for chains.
+
+\problem{18-4}{Calibrations minimize volume}{488}
+Let \(\omega\) calibrate \(S\), and give a homologous \(S'\) its specified orientation. Write \(\iota_{S'}^*\omega=f\,dV_{S'}\). At a point, evaluation on a positive orthonormal tangent basis gives \(f\le1\) by the calibration bound. Integration and Problem~18-3(b) therefore give
+\[
+ \operatorname{Vol}(S)=\int_S\omega=\int_{S'}\omega
+          =\int_{S'}f\,dV_{S'}\le\operatorname{Vol}(S').
+\]
+Here closedness gives the middle homology invariance, and the equality on \(S\) uses its specified calibrated orientation.
+
+\problem{18-5}{Calibrating the inner equator of a torus}{488}
+On the torus the cylindrical radius \(r=(x^2+y^2)^{1/2}\) satisfies \(1\le r\le3\). The angular differential
+\[
+ \alpha=\frac{x\,dy-y\,dx}{x^2+y^2}
+\]
+is globally defined there and closed, because in any local angular chart it is \(d\theta\). The Euclidean norm of this ambient covector is \(1/r\). Restriction to the tangent plane can only decrease the norm, so \(\alpha\) has value at most one on every unit tangent vector. On the inner equator \(\gamma(t)=(\cos t,\sin t,0)\) its value on the positively oriented unit velocity is one. It thus restricts to the arclength form and calibrates this circle. Problem~18-4 gives length minimality. More generally every piecewise smooth homologous loop has length at least its integral of \(\alpha\), which is \(2\pi\) by homology invariance. The reversed orientation is calibrated by \(-\alpha\).
+
+\problem{18-6}{Mayer--Vietoris for compact supports and its dual}{488}
+\textbf{(a)} Let \(K\) be the compact support of \(\alpha\) in \(U\). Its image in \(M\) is compact, hence closed and contained in \(U\). The zero extension is smooth on \(U\) and identically zero on the open set \(M\setminus K\); its derivative is the zero extension of \(d\alpha\). It therefore induces the asserted map on cohomology.
+
+\textbf{(b)} Set \(W=U\cap V\). Using zero extensions, take the short sequence of cochain complexes
+\[
+ 0\longrightarrow\Omega_c^\bullet(W)
+ \xrightarrow{\,A\,}\Omega_c^\bullet(U)\oplus\Omega_c^\bullet(V)
+ \xrightarrow{\,B\,}\Omega_c^\bullet(M)\longrightarrow0,
+\quad
+ A\eta=(i_!\eta,-j_!\eta),\quad B(\alpha,\beta)=k_!\alpha+l_!\beta .
+\]
+The first arrow is injective. If \(B(\alpha,\beta)=0\), the extensions to \(M\) of \(\alpha\) and \(-\beta\) agree. Their common support is a compact subset of \(W\), so restriction to \(W\) gives a preimage under \(A\). Also \(BA=0\). For surjectivity fix a smooth partition \(\rho_U+\rho_V=1\) subordinate to \(U,V\) and split a compactly supported form \(\eta\) as \((\rho_U\eta,\rho_V\eta)\) on the two open sets. Each term has compact support in its own open set. By (a) the arrows commute with \(d\). The zigzag lemma gives the long exact sequence with arrows \(i_*\oplus(-j_*)\), \(k_*+l_*\), and the connecting map \(\delta_c:H_c^p(M)\to H_c^{p+1}(W)\). For a closed \(\eta\) the indicated splitting gives explicitly
+\[
+ \delta_c[\eta]=[d\rho_U\wedge\eta|_W],
+\]
+because the derivatives of the two parts are opposite zero extensions of this form. Its support is compact in \(W\), as follows also from exactness at the middle complex.
+
+\textbf{(c)} For any exact segment of real vector spaces \(E\xrightarrow{a}F\xrightarrow{b}G\), a functional on \(F\) in \(\ker a^*\) vanishes on \(\ker b\), so it factors through \(\operatorname{im}b\). The induced functional there extends linearly to \(G\) by extending a basis. Thus \(\ker a^*=\operatorname{im}b^*\), the reverse inclusion following from \(ba=0\). Apply this at each place of (b); the dual of a two-term direct sum is the sum of the two duals. Transposition gives exactly the arrows and signs of (18.16), without any finite-dimensionality assumption.
+
+\problem{18-7}{Poincar\'e duality by integration}{489}
+\textbf{(a)} Let \(q=n-p\), let \(\omega\) be closed of degree \(p\), and let \(\eta\) be compactly supported and closed of degree \(q\). Changing \(\omega\) by \(d\xi\) adds the integral of \(d(\xi\wedge\eta)\). Changing \(\eta\) by \(d\zeta\), with \(\zeta\) compactly supported, adds \((-1)^p\int_M d(\omega\wedge\zeta)\). Both vanish by compactly supported Stokes on the oriented manifold without boundary. Thus \(D_M[\omega]([\eta])=\int_M\omega\wedge\eta\) defines the desired linear map to the algebraic dual.
+
+\textbf{(b) Local computation.} Call an oriented open set dual if \(D\) is an isomorphism in all degrees. For \(\R^n\), \(n>0\), the ordinary Poincar\'e lemma gives only a copy of \(\R\) in degree zero. By Lemma~17.27 compactly supported cohomology vanishes in degrees \(1,\dots,n-1\), and integration identifies \(H_c^n\) with \(\R\): the kernel consists of compactly supported exact forms, and a normalized bump top form has integral one. In degree zero a compactly supported constant vanishes. Hence the sole nonzero pairing sends the constant one to integration and is an isomorphism. A point has the same conclusion from direct evaluation, with its orientation sign.
+
+For use with intersections of Euclidean balls, let \(U\subset\R^n\) be nonempty, bounded, open and convex, translated so that \(0\in U\). We give the diffeomorphism needed for the compact-support computation. Choose a smooth nonnegative \(h\) vanishing near zero and satisfying \(h(x)\ge 1/\operatorname{dist}(x,\partial U)\) outside a closed ball about zero contained in \(U\). Such a majorant is obtained by patching constant local upper bounds with a partition of unity and multiplying by a cutoff equal to one outside that ball. Set
+\[
+ g(x)=1+\int_0^1 h(tx)\,\frac{dt}{t},\qquad F(x)=g(x)x.
+\]
+Locally in \(x\) the integrand vanishes uniformly for small \(t\), so \(g\) is smooth. On a ray with endpoint \(Ru\), \(|u|=1\), one has \(g(ru)=1+\int_0^r h(su)\,ds/s\). Since \(\operatorname{dist}(su,\partial U)\le R-s\), this integral diverges as \(r\uparrow R\). The radial derivative of \(rg(ru)\) is \(g(ru)+h(ru)>0\). Thus \(F\) preserves directions and sends every radius bijectively and smoothly to \([0,\infty)\). It is the identity near zero and a local diffeomorphism elsewhere by its nonzero radial derivative in polar coordinates. Its local inverses give a global smooth inverse. Hence \(U\) is dual as well.
+
+\emph{Two-open-set gluing.} Suppose \(M=U\cup V\), \(W=U\cap V\), and \(U,V,W\) are dual. Compare the ordinary Mayer--Vietoris sequence with the dual compact-support sequence of Problem~18-6(c), pairing degrees whose sum is \(n\). Each restriction is adjoint to extension by zero under integration. Consequently the restriction, sum and difference squares commute. For the connecting square take closed \(\alpha\in\Omega^{p-1}(W)\) and \(\eta\in\Omega_c^{n-p}(M)\). Using \(\rho_U+\rho_V=1\) as in 18-6, lift \(\alpha\) in the ordinary sequence to \((\rho_V\alpha,-\rho_U\alpha)\), extending by zero in \(U,V\), respectively. Its two derivatives glue to \(\delta\alpha\), represented on \(W\) by \(d\rho_V\wedge\alpha\) and zero outside. Hence
+\[
+ \int_M(\delta\alpha)\wedge\eta
+ =(-1)^p\int_W\alpha\wedge(d\rho_U\wedge\eta)
+ =(-1)^p D_W[\alpha](\delta_c[\eta]).
+\]
+The connecting square therefore commutes up to the indicated sign. In a five-term diagram such a sign can be absorbed by multiplying consecutive vertical maps by signs, leaving their invertibility unchanged. The five lemma applied to the five terms centered at \(H^p(M)\) now gives duality on \(M\), taking out-of-range groups to be zero.
+
+\emph{Passage to all manifolds.} A disjoint union of dual open sets is dual: ordinary cohomology takes products, compactly supported cohomology takes direct sums because a compact set meets finitely many pieces, and the dual of a direct sum is a product. A finite union of open sets all of whose nonempty finite intersections are dual is dual by induction, applying the two-set step also to the intersection of the last set with the preceding union.
+
+Here is the exhaustion step needed for a possibly infinite basis. Suppose every nonempty finite intersection of basis elements is dual. Choose a smooth proper exhaustion \(f:M\to[0,\infty)\). Cover each compact band \(m\le f\le m+1\) by finitely many basis elements contained in \(m-\tfrac12<f<m+\tfrac32\), and let \(B_m\) be their union. Each \(B_m\) and \(B_m\cap B_{m+1}\) is dual by the finite-union result. Nonadjacent bands \(B_m\) are disjoint. The union of even bands, the union of odd bands, and their intersection (the disjoint union of the adjacent overlaps) are therefore dual. The two-set step gives duality for \(M\). Apply this basis argument first to an arbitrary Euclidean open set using bounded balls, whose finite intersections are convex. On a general manifold take coordinate domains: every nonempty finite intersection is diffeomorphic to a Euclidean open set, where either choice of orientation gives the isomorphism componentwise. Applying the basis argument again proves duality on every oriented smooth manifold.
+
+\problem{18-8}{Finiteness of the cohomology of compact manifolds}{489}
+\textbf{(a)} For compact orientable \(M\) fix an orientation. Compact supports impose no restriction on forms, so Problem~18-7 gives, for \(V=H^p_{\rm dR}(M)\) and \(W=H^{n-p}_{\rm dR}(M)\), isomorphisms \(V\simeq W^*\) and \(W\simeq V^*\). Dualizing the second and composing with the first yields an isomorphism \(V\simeq V^{**}\). By Problem~11-2 an infinite-dimensional real vector space is never linearly isomorphic to its algebraic double dual. Thus \(V\) is finite-dimensional. A compact manifold has finitely many components, since its components form an open cover. For each nonorientable connected component pass to its orientable double cover. The cover is compact because it is finite-sheeted over a compact base (use finitely many relatively compact neighborhoods inside evenly covered sets). Lemma~17.33 injects the component's cohomology into that of the cover. Each component thus has finite-dimensional cohomology, and their finite product does too.
+
+\textbf{(b)} When \(M\) is orientable, \(V\simeq W^*\) from (a) and finite-dimensionality give \(\dim H^p_{\rm dR}(M)=\dim H^{n-p}_{\rm dR}(M)\).
+
+\problem{18-9}{The Euler characteristic under homotopy and in odd dimension}{489}
+A homotopy equivalence induces isomorphisms on singular cohomology in each degree, and the de Rham theorem gives identical real Betti numbers for the two manifolds. Taking the finite alternating sum (with zero groups in degrees above the dimension) proves homotopy invariance, also when the dimensions differ. If \(M\) is compact, orientable and of odd dimension \(n\), the terms of degrees \(p\) and \(n-p\) have equal dimensions by 18-8(b) and opposite signs since \((-1)^{n-p}=-(-1)^p\). No degree is paired with itself, so the Euler characteristic is zero.
+
+
+\unit{19}{Chapter 19. Distributions and Foliations}
+
+\collection{In-text exercises}
+
+\exercise{19.9}{A coframe test for involutivity}{495}
+Write \(r=n-k\), so that \(D=\bigcap_{i=1}^r\ker\omega^i\) on \(U\). For any smooth local sections \(X,Y\) of \(D\),
+\[
+ d\omega^i(X,Y)=X(\omega^i(Y))-Y(\omega^i(X))-\omega^i([X,Y])
+                =-\omega^i([X,Y]).
+\]
+Thus every such bracket lies in \(D\) exactly when every \(d\omega^i\) annihilates \(D\). This proves the equivalence of (a) and (b) in Proposition~19.8. By Lemma~19.6 a two-form on \(U\) annihilates \(D\) exactly when it has the form \(\sum_{j=1}^r\omega^j\wedge\alpha_j\) for smooth one-forms \(\alpha_j\) on \(U\). Apply this separately to each \(d\omega^i\) to obtain (c), including the converse.
+
+\exercise{19.10}{The ideal of forms annihilating a distribution}{495}
+For \(p\in M\) let \(j_p:D_p\hookrightarrow T_pM\) be the linear inclusion. A form \(\eta\) annihilates \(D\) exactly when \(j_p^*\eta_p=0\) for every \(p\), since arbitrary vectors in \(D_p\) extend to smooth local sections using a local frame. In degree zero \(j_p^*\) is the identity on scalars, consistent with the convention that only the zero function annihilates \(D\). These kernels are linear, and
+\[
+ j_p^*(\beta_p\wedge\eta_p)=j_p^*\beta_p\wedge j_p^*\eta_p=0
+\]
+for every \(\beta\) if \(\eta\) annihilates \(D\). Applying this to all homogeneous components and using bilinearity shows that \(I(D)\) is a graded ideal.
+
+\exercise{19.15}{Two commuting flows and their common integral surfaces}{499}
+For \(V=\partial_x+y\partial_z\), the coordinate equations are \(x'=1\), \(y'=0\), \(z'=y\), so the solution starting at \((x,y,z)\) is \((x+t,y,z+ty)\). For \(W=\partial_y+x\partial_z\), the equations \(x'=0\), \(y'=1\), \(z'=x\) give \((x,y+t,z+tx)\). The initial conditions and uniqueness for the ODE identify these maps with (19.5) and (19.6) for every real \(t\). Let \(h=z-xy\). Since \(dh=dz-y\,dx-x\,dy\) is nowhere zero and kills both \(V\) and \(W\), its kernel is their rank-two span, which equals \(D\). Each level surface, the graph \(z=c+xy\), has this tangent space everywhere and is therefore an integral manifold.
+
+\exercise{19.20}{The tangent distribution of a foliation}{502}
+Set \(D_p=T_pL\) for the unique leaf \(L\) through \(p\), identifying tangent spaces by its immersion. In a flat foliation chart the transverse coordinates of the points of any one leaf form a countable subset of Euclidean space. On a small connected intrinsic neighborhood in the leaf that maps into the chart, each transverse coordinate is continuous with countable image in \(\R\), hence constant. The tangent space of the leaf therefore lies in the span of the first \(k\) coordinate directions. Both have dimension \(k\), so they agree. These coordinate fields give a smooth local frame of \(D\). Their pairwise brackets vanish, proving involutivity by the local frame criterion (Lemma~19.4).
+
+\exercise{19.30}{A compatible first-order system with several unknowns}{512}
+On \(W\subset\R^n_x\times\R^m_z\) introduce
+\[
+ X_j=\partial_{x^j}+\sum_{i=1}^m\alpha^i_j(x,z)\,\partial_{z^i}
+ \qquad (1\le j\le n).
+\]
+Projection to the \(x\)-space sends \(X_j\) to the \(j\)th coordinate vector, so they span a smooth distribution of rank \(n\). Their brackets have zero horizontal components. The \(i\)th vertical component of \([X_k,X_j]\) equals
+\[
+ \partial_{x^k}\alpha^i_j+\sum_\ell\alpha^\ell_k\partial_{z^\ell}\alpha^i_j
+ -\partial_{x^j}\alpha^i_k-\sum_\ell\alpha^\ell_j\partial_{z^\ell}\alpha^i_k,
+\]
+which vanishes by the assumed identities. Frobenius gives an integral manifold through \((x_0,z_0)\). Projection restricted to that manifold has invertible differential, so a neighborhood is the graph of a smooth map \(u\) on a ball about \(x_0\), with \(u(x_0)=z_0\). At each point the graph tangent vector projecting to \(\partial_{x^j}\) must be \(X_j\). Its vertical components give precisely \(\partial_{x^j}u^i=\alpha^i_j(x,u(x))\).
+
+For uniqueness on the chosen ball, fix any \(x\) in it and set \(x(t)=x_0+t(x-x_0)\). Along this segment every solution has \(z(t)=u(x(t))\) satisfying the same ordinary differential equation
+\[
+ (z^i)'(t)=\sum_j(x^j-x_0^j)\alpha^i_j(x(t),z(t)),\qquad z(0)=z_0 .
+\]
+The right side is smooth. Uniqueness throughout the common time interval gives the same value at \(t=1\), proving uniqueness at every \(x\).
+
+
+\bigskip\collection{End-of-chapter problems}
+
+\problem{19-1}{Involutivity and the differential ideal}{512}
+Suppose \(D\) is involutive. Near any point take smooth defining forms \(\omega^1,\ldots,\omega^r\). Exercise~19.9 gives \(d\omega^i\in I(D)\) locally. For a homogeneous form \(\eta\in I(D)\) of positive degree, Lemma~19.6 gives a local expression \(\eta=\sum_i\omega^i\wedge\beta_i\). Thus
+\[
+ d\eta=\sum_i\big(d\omega^i\wedge\beta_i-\omega^i\wedge d\beta_i\big)
+\]
+annihilates \(D\) by the ideal property. This holds on every such neighborhood, so it holds globally. Degree zero contributes only the zero function. Hence \(I(D)\) is a differential ideal.
+
+Conversely assume the global ideal is stable under \(d\). Around any \(p\) choose local defining forms and a smooth bump function \(\chi\) supported in their common domain and equal to one near \(p\). Each \(\chi\omega^i\) extends by zero to a global smooth one-form annihilating \(D\). Its derivative annihilates \(D\), and near \(p\) this derivative equals \(d\omega^i\). Exercise~19.9 therefore gives involutivity locally about every point, and thus on \(M\).
+
+\problem{19-2}{A wedge test for the defining forms}{512}
+Write \(r=n-k\) and locally extend \(\omega^1,\ldots,\omega^r\) to a coframe by adjoining \(\theta^1,\ldots,\theta^k\). The restrictions of the \(\theta^a\) give a basis of \(D^*\). For a two-form \(\eta\), its terms involving an \(\omega^j\) vanish on \(D\) and are killed by wedging with \(\Omega=\omega^1\wedge\cdots\wedge\omega^r\). The other terms are linear combinations of \(\theta^a\wedge\theta^b\) with \(a<b\). Their restrictions to \(D\) are independent, and the products \(\theta^a\wedge\theta^b\wedge\Omega\) are independent coframe wedges. Thus \(\eta|_{D\times D}=0\) if and only if \(\eta\wedge\Omega=0\). When \(k<2\) there are no such terms and both conditions are automatic. Apply the equivalence to all \(d\omega^i\) and use the local coframe criterion for involutivity.
+
+\problem{19-3}{Positive integrating factors}{512}
+\textbf{(a)} If \(\lambda\omega=df\) locally with \(\lambda>0\), then \(0=d(\lambda\omega)=d\lambda\wedge\omega+\lambda\,d\omega\). Wedging with \(\omega\) gives \(d\omega\wedge\omega=0\) there. If integrating factors exist around all points, this identity holds throughout \(M\).
+
+Conversely, if the identity holds and \(\omega\) never vanishes, Problem~19-2 makes \(D=\ker\omega\) involutive. Frobenius gives coordinates \((x^1,\ldots,x^{n-1},s)\) near each point with \(D=\ker ds\). Thus \(\omega=a\,ds\), where \(a=\omega(\partial_s)\) is smooth and nonzero. On a connected chart its sign is constant. Then \(\lambda=1/|a|\) is positive smooth, and \(\lambda\omega=d(\operatorname{sgn}(a)s)\).
+
+\textbf{(b)} In dimension two, \(d\omega\wedge\omega\) has degree three and hence vanishes identically. Part (a) applies.
+
+\problem{19-4}{Global flat coordinates on the octant and the upper half-space}{512}
+Put \(r=(x^2+y^2+z^2)^{1/2}\). The given fields are \(X=(0,-z,y)\), \(Y=(z,0,-x)\). Both annihilate \(r\); when \(z>0\), their projections to the \(xy\)-plane are independent. Hence \(D=\ker dr\). For the half-space in the author's correction the map
+\[
+ (x,y,z)\longmapsto (u,v,r)=(x/z,y/z,r)
+\]
+is a diffeomorphism onto \(\R^2\times(0,\infty)\). Its smooth inverse is \((u,v,r)\mapsto r(u,v,1)/\sqrt{1+u^2+v^2}\). On the positive octant of the original printing the image is \((0,\infty)^3\). In either domain \(D\) is spanned by the first two coordinate fields, since they are tangent to the \(r\)-levels and have rank two.
+
+One can also arrange that the chart image is literally a cube, as required by the book's definition of flatness. Set \(b(t)=t/(1+t)\) on \((0,\infty)\) and \(a(t)=\tfrac12+\pi^{-1}\arctan t\) on \(\R\). Use \((b(u),b(v),b(r))\) on the octant, and \((a(u),a(v),b(r))\) on the half-space. These separate coordinate changes map each domain diffeomorphically onto \((0,1)^3\) and preserve the span of the first two coordinate fields.
+
+\problem{19-5}{An integral plane for a noninvolutive distribution}{513}
+\textbf{(a)} On the plane \(z=0\) the given frame reduces to \(X=\partial_x\), \(Y=\partial_y\). Thus its tangent spaces are exactly \(D\), yielding an embedded integral manifold through the origin.
+
+\textbf{(b)} We have \([X,Y]=-\partial_y(yz)\partial_z=-z\partial_z\). At any point where \(z\ne0\) it lies outside the span of \(X,Y\), since vanishing of the \(x,y\) components of a linear combination forces both coefficients to be zero. Thus \(D\) is not involutive. Frobenius concerns the existence of integral manifolds through every point. In fact, any integral manifold through a point off the plane would force the bracket of the two tangent fields to be tangent at that point, which is impossible.
+
+\problem{19-6}{Curves tangent to a distribution}{513}
+\textbf{(a)} By Theorem~19.17 an integral manifold \(H\) of an involutive distribution is weakly embedded. Thus the smooth ambient curve with image in \(H\) factors as a smooth curve into \(H\) followed by inclusion. Applying the differential of that inclusion places \(\gamma'(t)\) in \(T_{\gamma(t)}H\).
+
+\textbf{(b)} Assume \(\gamma'(t)\in D_{\gamma(t)}\) for all \(t\). Around any \(\gamma(t_0)\), take a flat chart and restrict the parameter to a connected interval around \(t_0\) whose image lies in it. Every transverse coordinate of \(\gamma\) has derivative zero, so the curve stays in one slice there. The connected slice is an integral manifold, hence belongs to a single maximal leaf. Consequently the leaf containing \(\gamma(t)\) is locally constant in \(t\). The parameter interval \(J\) is connected, so there is just one such leaf.
+
+\problem{19-7}{A closed connected integral manifold is a leaf}{513}
+Assume \(N\) is nonempty and choose \(p\in N\). If one admits the empty set as a connected integral manifold, it is closed but is not a leaf of a foliation of a nonempty manifold. By global Frobenius the connected integral manifold \(N\) lies in the maximal connected integral manifold \(L\) through \(p\). The inclusion \(N\to L\) is smooth by weak embeddedness of \(L\), since its composite into \(M\) is smooth. Its differential at \(q\in N\) identifies equal tangent spaces \(T_qN=D_q=T_qL\), so it is a local diffeomorphism and \(N\) is open in \(L\). It is also closed in \(L\) because it is the inverse image of the closed subset \(N\subset M\) under the continuous inclusion \(L\to M\). Since \(L\) is connected and \(N\) nonempty, \(N=L\), with the same smooth structure by the local diffeomorphism just proved.
+
+\problem{19-8}{Fiber components of a submersion}{513}
+Each nonempty fiber is an embedded submanifold by the regular level set theorem, of dimension \(\dim M-\dim N\). Its components are open in the fiber and thus connected embedded submanifolds of that dimension. These components partition \(M\). Around each point choose submersion coordinates with cubical domain image and coordinates ordered so that \(F(u,v)=v\) in a target chart. Each fiber that meets this domain intersects it in exactly one whole slice \(v=\text{constant}\), which is connected. That slice belongs to just one component of the fiber, and every other component has empty intersection with the domain. The required flat charts for the partition follow.
+
+
+\problem{19-9}{Invariance of a distribution and of its leaves}{513}
+Let \(L_p\) be the maximal connected integral manifold of \(D\) through \(p\). If \(d\Phi_pD_p=D_{\Phi(p)}\) for every \(p\), the same identity holds for \(\Phi^{-1}\). The image \(\Phi(L_p)\), with its transported manifold structure, is a connected integral manifold through \(\Phi(p)\), hence is contained in \(L_{\Phi(p)}\). Applying this argument to \(\Phi^{-1}\) gives the reverse inclusion. Thus \(\Phi\) permutes the leaves. Conversely, suppose \(\Phi\) takes leaves to leaves. The image leaf containing \(\Phi(p)\) is \(L_{\Phi(p)}\). Leaves are weakly embedded by Theorem~19.17, so the restriction of \(\Phi\) is smooth into that leaf. Its differential sends \(T_pL_p=D_p\) into \(T_{\Phi(p)}L_{\Phi(p)}=D_{\Phi(p)}\). The subspaces have the same dimension and \(d\Phi_p\) is injective, giving equality.
+
+\problem{19-10}{Pulling back a foliation by a transverse map}{513}
+Let \(D\subset TM\) be the tangent distribution of the given foliation. At \(p\in N\) set
+\[
+ E_p=\{v\in T_pN:d\varphi_p(v)\in D_{\varphi(p)}\}.
+\]
+In a foliation chart \(U\) of \(M\), projection to the last \(k\) coordinates is a submersion \(h:U\to\R^k\) with kernel \(D\). Transversality to the leaf at \(\varphi(p)\) says precisely that \(d\varphi_p(T_pN)+D_{\varphi(p)}=T_{\varphi(p)}M\). Thus \(d(h\circ\varphi)_p\) is onto, and on \(\varphi^{-1}U\) we have \(E=\ker d(h\circ\varphi)\). The submersion theorem gives local slices there, so \(E\) is smooth, involutive, and of codimension \(k\). The global Frobenius theorem gives its foliation.
+
+Two points on any leaf of \(E\) can be joined there by a piecewise smooth path. Its image under \(\varphi\) is tangent to \(D\) on each smooth piece, so it stays in one leaf by Problem~19-6(b). Conversely, if another codimension-\(k\) foliation has the stated property, the restriction of \(\varphi\) to each of its leaves is smooth into the corresponding target leaf by weak embeddedness. Each source tangent space therefore lies in \(E_p\). Both have dimension \(\dim N-k\), so they coincide. The uniqueness assertion of the global Frobenius theorem identifies the two foliations.
+
+\problem{19-11}{Solving the system with data on the vertical axis}{513}
+Denote the two differential operators on the left by \(X=x\partial_x+\partial_y+x(y+1)\partial_z\) and \(Y=\partial_x+y\partial_z\). The function \(s=z-xy\) satisfies \(Xs=Ys=0\). Thus \((x,y,s)\) are global coordinates in which \(Y=\partial_x\) and \(X=x\partial_x+\partial_y\). Write \(u(x,y,z)=U(x,y,z-xy)\). The second equation gives \(U_x=y-1\), so the first gives \(U_y=xy-x(y-1)=x\). Integration at fixed \(s\) yields \(U=x(y-1)+h(s)\). The initial data give \(h(s)=s\), and hence
+\[
+ u(x,y,z)=z-x.
+\]
+Indeed its derivatives in \((x,y,z)\) are \((-1,0,1)\), producing \(xy\) and \(y-1\) in the two equations. The same computation shows uniqueness on \(\R^3\).
+
+\problem{19-12}{Independent first integrals of two vector fields}{513}
+\textbf{(a)} In the coordinates \((w,x,y,z)\), the equations require \(Xu=Yu=0\), where
+\[
+ X=\partial_w+x\partial_y+2(w+xy)\partial_z,\qquad
+ Y=\partial_x-w\partial_y+2(x-wy)\partial_z .
+\]
+Any solution satisfies \([X,Y]u=0\). Differentiating the coefficients gives \([X,Y]=-2\partial_y-4y\partial_z\). The fields \(X,Y,[X,Y]\) are pointwise independent: the first two project to the coordinate basis in the \((w,x)\)-plane and the third has nonzero \(y\)-component and zero projection. The differential of every solution lies in the annihilator of this three-plane in \(T\R^4\), which has dimension one. Two such differentials cannot be independent at any point.
+
+\textbf{(b)} A global solution is \(u=z-w^2-x^2-y^2\). Indeed \(X(w^2+x^2+y^2)=2(w+xy)=Xz\) and \(Y(w^2+x^2+y^2)=2(x-wy)=Yz\). Its differential has \(dz\)-coefficient one everywhere.
+
+\problem{19-13}{Testing and solving three first-order systems}{514}
+\textbf{(a)} Let \(a=z(0,0)>0\). Locally set \(v=\log z\). The equations become \(v_x=\cos y\), \(v_y=-v\tan y\). Write \(v=x\cos y+b(y)\) using the first equation; then \(b'=-b\tan y\), \(b(0)=\log a\). Hence
+\[
+ z(x,y)=\exp\big((x+\log a)\cos y\big)
+\]
+solves both equations near the origin for every \(a>0\).
+
+\textbf{(b)} If a solution existed, \(\partial_y(z_x)=x e^{xz}z_y\) would vanish at the origin. But \(\partial_x(z_y)=e^{yz}+xy e^{yz}z_x\) would equal one there. Equality of mixed partials fails for every initial value.
+
+\textbf{(c)} The \(x\)-equations give \(z=e^x Z(y)\) and \(w=e^x W(y)\). The remaining equations reduce to \(Z'=W\) and \(W'=Z\). For any prescribed positive \(a=z(0,0)\), \(b=w(0,0)\), their solutions give
+\[
+ z=e^x(a\cosh y+b\sinh y),\qquad
+ w=e^x(b\cosh y+a\sinh y).
+\]
+These are smooth and satisfy the equations on all of \(\R^2\).
+
+
+\end{document}

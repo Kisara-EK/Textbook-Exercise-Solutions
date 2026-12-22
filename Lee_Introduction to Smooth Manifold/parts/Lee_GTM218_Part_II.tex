@@ -1,0 +1,706 @@
+\documentclass[11pt,a4paper,oneside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,geometry,microtype,needspace,fancyhdr}
+\geometry{left=26mm,right=26mm,top=25mm,bottom=23mm,headheight=14pt}
+\definecolor{ink}{HTML}{172D38}\definecolor{accent}{HTML}{175853}
+\definecolor{meta}{HTML}{4C6066}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksnumbered=false,
+pdftitle={Introduction to Smooth Manifolds: Solutions, Part II},pdfauthor={Independent study companion to John M. Lee}]{hyperref}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\N}{\mathbb N}
+\newcommand{\RP}{\mathbb{RP}}\newcommand{\CP}{\mathbb{CP}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{meta}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{meta}GTM 218\enspace /\enspace Part II}
+\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus .6pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\unit}[2]{\clearpage\phantomsection\label{unit:#1}\addcontentsline{toc}{section}{#2}%
+\markboth{#2}{}{\sffamily\Large\bfseries\color{ink}#2\par}\medskip}
+\newcommand{\collection}[1]{\Needspace{9\baselineskip}\phantomsection\addcontentsline{toc}{subsection}{#1}%
+{\sffamily\large\bfseries\color{accent}#1\par}}
+\newcommand{\entry}[4]{\Needspace{6\baselineskip}\medskip\phantomsection\label{item:#2}%
+\addcontentsline{toc}{subsubsection}{#1 #2. #3}%
+{\small\sffamily\bfseries\color{accent}#1 #2}\hfill{\footnotesize\color{meta}Lee, p.~#4}\par\nopagebreak
+{\large\bfseries\color{ink}#3\par}\nopagebreak}
+\newcommand{\exercise}[3]{\entry{Exercise}{#1}{#2}{#3}}
+\newcommand{\problem}[3]{\entry{Problem}{#1}{#2}{#3}}
+
+
+\begin{document}
+\thispagestyle{empty}\pdfbookmark[0]{Coverage and contents}{cover}
+{\small\sffamily\color{accent}GRADUATE TEXTS IN MATHEMATICS\enspace 218\par}
+\vspace{7mm}
+{\Huge\bfseries\color{ink}Introduction to Smooth Manifolds\par}
+\vspace{1mm}{\Large Exercises and Problems\par}
+\medskip
+{\large Part II\enspace\textcolor{meta}{/}\enspace Chapters 4--6 and Appendix B (first part)\par}
+\vspace{3mm}
+An independent solution companion to John M. Lee's second edition
+(Springer, 2013). Each solution uses the exercise or problem number and
+printed page of the supplied edition. The chapter sections and individual
+solutions are linked in the PDF bookmarks.
+
+\bigskip
+{\sffamily\large\bfseries\color{ink}Contents\par}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule & Exercises & Problems & Starts on\\\midrule
+\hyperref[unit:4]{4\quad Submersions, Immersions, and Embeddings}&16&13&\pageref*{unit:4}\\
+\hyperref[unit:5]{5\quad Submanifolds}&10&23&\pageref*{unit:5}\\
+\hyperref[unit:6]{6\quad Sard's Theorem}&2&17&\pageref*{unit:6}\\
+\hyperref[unit:B]{B\quad Review of Linear Algebra, B.1--B.23}&16&0&\pageref*{unit:B}\\\midrule
+Printed items &44&53&\\\bottomrule
+\end{tabular*}
+
+\medskip
+The volume includes all 97 printed items in these sections and one additional
+solution, \hyperref[supp524]{Problem 5-24}, added by Lee in his errata.
+In-text exercises share their numbering with the surrounding results.
+
+\bigskip
+{\sffamily\large\bfseries\color{ink}Notes on the statements\par}
+\hyperref[item:4-3]{Problem 4-3} gives the two constant-rank normal forms at
+a boundary point and an example showing why the rank on the boundary matters.
+
+\hyperref[item:6-7]{Problem 6-7} explains which definition of smoothness on a
+closed subset makes the proposed half-plane example satisfy the hypotheses.
+\hyperref[item:6-13]{Problem 6-13(c)} distinguishes the fiber product of
+two transverse maps from the inverse image of the image of one map.
+
+\hyperref[item:B.16]{Exercise B.16} records the nonempty-fiber qualification
+under the book's definition of an affine subspace.
+
+\medskip
+\href{https://sites.math.washington.edu/~lee/Books/ISM/errata.pdf}{John M. Lee, Corrections to the second edition.}
+
+
+\unit{4}{Chapter 4. Submersions, Immersions, and Embeddings}
+
+\collection{In-text exercises}
+
+\exercise{4.3}{Four differentials of full rank}{79}
+\textbf{(a)} In product charts the component projection \(\pi_i\) deletes every block except the \(i\)th. Its differential acts by the same linear projection. Every tangent vector in the target lifts by inserting zero vectors in the other blocks. This includes the projection from \(\R^{n+k}\) to \(\R^n\).
+
+\textbf{(b)} The one-dimensional space \(T_tJ\) is spanned by \(\partial/\partial t\), and \(d\gamma_t(\partial/\partial t)=\gamma'(t)\). Thus \(d\gamma_t\) is injective exactly when \(\gamma'(t)\ne0\). The same argument applies at an included endpoint, using its one-sided velocity.
+
+\textbf{(c)} In natural tangent bundle coordinates the bundle projection has the form \((x,v)\mapsto x\). It is smooth and its differential \((a,b)\mapsto a\) is surjective.
+
+\textbf{(d)} Put \(a=2\pi u\), \(b=2\pi v\), and \(r=2+\cos a\). The two partial derivatives of the given parametrization, divided by \(2\pi\), are
+\[
+ (-\sin a\cos b,-\sin a\sin b,\cos a),\qquad
+ (-r\sin b,r\cos b,0).
+\]
+They are orthogonal and have lengths \(1\) and \(r\ge1\), respectively, so the differential has rank two everywhere. In cylindrical coordinates, its image satisfies
+\((\sqrt{x^2+y^2}-2)^2+z^2=1\). Conversely, every point satisfying this equation has positive radial coordinate, and its radial displacement and height give \((\cos a,\sin a)\). Its azimuth determines \(b\). This describes precisely the surface obtained by revolving the indicated circle around the \(z\)-axis.
+
+\exercise{4.4}{Composition and constant rank}{79}
+By the chain rule \(d(G\circ F)_p=dG_{F(p)}\circ dF_p\). Composing surjections preserves surjectivity, and composing injections preserves injectivity. For the last assertion take \(F(t)=(t,t^2)\) and \(G(x,y)=y\). The derivative of \(F\) has first component \(1\), and \(G\) is a coordinate projection, so both have constant rank one. Their composite \(t\mapsto t^2\) has rank zero at the origin and one elsewhere.
+
+\exercise{4.7}{Local diffeomorphisms under basic operations}{80}
+\textbf{(a)} Choose neighborhoods on which \(F:U\to V\) and \(G:W\to Z\) are diffeomorphisms, with \(p\in U\) and \(F(p)\in W\). On \((F|_U)^{-1}(V\cap W)\) their composite is a diffeomorphism onto \(G(V\cap W)\), which is open in \(Z\) and in the final target.
+
+\textbf{(b)} A product of diffeomorphism neighborhoods is an open neighborhood on which the product map has smooth inverse given by the product of the inverses.
+
+\textbf{(c)} Each local diffeomorphism chart gives a homeomorphism onto an open set. For any open set \(O\) in the domain, its image is the union of the open images of the intersections of \(O\) with these neighborhoods. Thus the map is a local homeomorphism and is open.
+
+\textbf{(d)} For an open submanifold \(A\), intersect a diffeomorphism neighborhood \(U\) with \(A\). Its image is open in \(F(U)\), hence in the target, and the two restricted maps are smooth inverses.
+
+\textbf{(e)} A diffeomorphism supplies the required neighborhood at every point by taking its entire domain.
+
+\textbf{(f)} A local diffeomorphism is smooth by locality. If it is bijective, its global inverse agrees on every diffeomorphism neighborhood in the target with the corresponding smooth local inverse. Those neighborhoods cover the target, proving smoothness of the inverse.
+
+\textbf{(g)} Coordinate maps are diffeomorphisms onto their open model domains (relatively open for half-space charts). After shrinking neighborhoods, composing a local diffeomorphism with the source and target chart maps gives a local diffeomorphism in coordinates by (a). Conversely the same composition with the inverse changes of chart transports the coordinate property back to the manifolds. These arguments apply to boundary charts as well.
+
+\exercise{4.9}{An asymmetric boundary condition}{80}
+Suppose \(M\) has empty boundary and \(F:M\to N\) is smooth. If \(q=F(p)\) belongs to \(\partial N\), the last coordinate function \(h\) in a boundary chart at \(q\) is nonnegative and vanishes at \(q\). Then \(h\circ F\) has an interior local minimum at \(p\), so \(dh_q\circ dF_p=0\). Since \(dh_q\ne0\), \(dF_p\) cannot be surjective. Consequently an everywhere invertible differential forces \(F(M)\subset\operatorname{Int}N\). The ordinary inverse function theorem applied with target \(\operatorname{Int}N\) now gives a local diffeomorphism into \(N\), as the interior is open. Conversely, a local smooth inverse implies that the differential is invertible by the chain rule. This proves (a). Under equal dimensions either injectivity or surjectivity implies invertibility, proving (b).
+
+If the source may have boundary, take \([0,\infty)\hookrightarrow\R\). Its differential is the identity in coordinates even at zero. The image of any neighborhood of zero contains zero but no negative point, so no such neighborhood maps onto an open subset of \(\R\). This single example disproves both proposed extensions.
+
+\exercise{4.10}{Testing smoothness through a local diffeomorphism}{80}
+\textbf{(a)} If \(G\) is smooth, so is \(F\circ G\). Conversely, fix \(z\in P\) and choose an open \(U\) about \(G(z)\) such that \(F|_U\) is a diffeomorphism onto an open \(V\). Continuity of \(G\) makes \(G^{-1}(U)\) an open neighborhood of \(z\). There \(G=(F|_U)^{-1}\circ(F\circ G)\), which is smooth.
+
+\textbf{(b)} Again composition gives one implication. If \(G\circ F\) is smooth and \(y\in N\), surjectivity supplies a preimage \(x\). Choose an inverse branch \(s:V\to M\) of \(F\) about \(y\) through \(x\). Then \(G|_V=(G\circ F)\circ s\) is smooth. No continuity assumption on \(G\) is needed in (b).
+
+\exercise{4.16}{Composing smooth embeddings}{85}
+Let \(F:M\to N\) and \(G:N\to P\) be smooth embeddings. The chain rule gives injectivity of \(d(G\circ F)\) everywhere. Further, \(G:N\to G(N)\) is a homeomorphism, so it restricts to a homeomorphism from \(F(M)\) to \(G(F(M))\). Subspace topologies are transitive, so the latter topology is the one induced from \(P\). Composing this restricted homeomorphism with \(F:M\to F(M)\) proves the topological embedding property.
+
+\exercise{4.24}{An embedding with image neither open nor closed}{87}
+Use \(i:(0,1)\to\R^2\), \(i(t)=(t,0)\). Projection onto the first coordinate inverts \(i\) continuously on its image, and \(di_t(1)=(1,0)\), so \(i\) is a smooth embedding. The whole domain is both open and closed in itself. Its image is neither open (it contains no planar ball) nor closed (it omits its limit point \((0,0)\)). This disproves both mapping properties.
+
+\exercise{4.27}{A continuous section through a critical point}{89}
+The smooth map \(F:\R\to\R\), \(F(t)=t^3\), has the global continuous section \(s(y)=\sqrt[3]{y}\). Its image contains every point of the domain, so \(F\) is a topological submersion. Since \(dF_0=0\), it is not a smooth submersion.
+
+\exercise{4.32}{Uniqueness of the smooth quotient}{91}
+Let \(\pi_i:M\to N_i\) be the given surjective smooth submersions. For \(y=\pi_1(x)\), define \(F(y)=\pi_2(x)\). Constancy on the fibers of \(\pi_1\) makes this independent of \(x\), and surjectivity gives uniqueness. Theorem 4.29 gives smoothness from \(F\circ\pi_1=\pi_2\). Interchanging the indices gives a smooth \(H:N_2\to N_1\) with \(H\circ\pi_2=\pi_1\). Now \(HF\circ\pi_1=\pi_1\) and \(FH\circ\pi_2=\pi_2\), where juxtaposition denotes composition. Cancelling the respective surjections gives both inverse identities.
+
+\exercise{4.34}{Smooth coverings and their local inverses}{91}
+\textbf{(a)} A sheet over an evenly covered open neighborhood is open, since open subsets of manifolds are locally connected. On it \(\pi\) is a diffeomorphism onto the neighborhood. Thus \(\pi\) is a local diffeomorphism, its differential is invertible everywhere, and it is open by Exercise~4.7(c). It is a quotient map because it is continuous, open, and surjective.
+
+\textbf{(b)} An injective covering is surjective by definition, so (a) and Exercise~4.7(f) give a diffeomorphism.
+
+\textbf{(c)} The forward implication follows from (a). Conversely suppose a topological covering is a local diffeomorphism. Choose a topologically evenly covered open neighborhood and any of its sheets. The restriction to that sheet is bijective and a local diffeomorphism, hence a diffeomorphism by Exercise~4.7(f). This proves the smooth covering property.
+
+\exercise{4.37}{Smoothness of a continuous local section}{92}
+Let \(s:U\to E\) be a local section, so it is continuous and \(\pi s=\mathrm{id}_U\). Given \(q\in U\), choose a diffeomorphism neighborhood \(V\) of \(s(q)\) for \(\pi\). On the open neighborhood \(s^{-1}(V)\) of \(q\) one has \(s=(\pi|_V)^{-1}\), restricted to this neighborhood. Smoothness follows at each point.
+
+\exercise{4.38}{Finite products of smooth coverings}{92}
+The product map is smooth and surjective. The products of the connected domain and target manifolds are connected manifolds. Given a point in the target, take a connected evenly covered neighborhood \(U_i\) in each factor. The preimage of \(\prod_i U_i\) is the disjoint union of products \(\prod_i S_i\) of sheets. Each product is open and connected and its complement in the preimage is open. Thus these products are exactly the components of that preimage. On each component, the map is the product of the individual sheet diffeomorphisms, with inverse the product of their inverses. This gives the required smooth evenly covered neighborhoods.
+
+\exercise{4.39}{Two meanings of an evenly covered neighborhood}{92}
+Assume \(U\) is topologically evenly covered. Each component \(S\) of \(\pi^{-1}(U)\) is open and \(\pi|_S:S\to U\) is a homeomorphism. Since \(\pi\) is a smooth covering, \(\pi|_S\) is a local diffeomorphism. Bijectivity makes its inverse smooth by Exercise~4.7(f). Conversely any diffeomorphism of a sheet is a homeomorphism, proving equality of the two notions.
+
+\exercise{4.42}{Lifting a smooth structure with boundary}{94}
+Let \(\pi:E\to M\) be the given topological covering. Choose a basis on \(M\) of connected, evenly covered chart domains that are coordinate balls or half-balls. On each sheet above such a domain \(U\), the homeomorphism to \(U\) makes \(E\) locally modeled on an open subset of \(\mathbb H^n\). Distinct points of \(E\) with different images are separated by the preimages of disjoint neighborhoods in \(M\). Distinct points with the same image belong to different sheets over an evenly covered neighborhood and are separated there.
+
+For second countability, choose a countable cover by the indicated chart domains. The proof of Proposition~1.16 applies to \(M\) with boundary: its countable ball and half-ball cover consists of simply connected sets, and pairwise overlaps have at most countably many path components because these components are open in a second-countable space. The countable-path argument of that proposition therefore gives countable \(\pi_1(M,q)\). Lifting loops from a fixed \(e\in\pi^{-1}(q)\) maps their homotopy classes onto \(\pi^{-1}(q)\): any other point in the fiber can be joined to \(e\) in the connected, locally path-connected space \(E\), and the projection of this path is a loop. Thus there are only countably many sheets over each domain of the chosen cover, one per point of a fiber. A countable basis on each sheet now gives a countable basis for \(E\).
+
+For each chart \((U,\varphi)\) in this basis and each sheet \(S\), take the lifted chart \((S,\varphi\circ\pi|_S)\). Its changes of coordinates on overlaps are restrictions of changes of coordinates on \(M\), so this atlas is smooth up to the boundary. It identifies the boundary points precisely with \(\pi^{-1}(\partial M)\), by invariance of the boundary in half-space charts. On each sheet \(\pi\) is represented by the identity, so it is a smooth covering. Conversely, any structure making \(\pi\) a smooth covering makes it a local diffeomorphism; each of these sheet restrictions is then a bijective local diffeomorphism, hence a diffeomorphism. Thus every lifted chart belongs to every candidate maximal atlas. Since they cover \(E\), they determine that atlas uniquely.
+
+\exercise{4.44}{The universal smooth covering}{94}
+A connected smooth manifold has a basis of simply connected coordinate balls, so Proposition~A.80 provides a simply connected topological cover \(\pi:\widetilde M\to M\). Proposition~4.40 gives its total space a unique smooth structure for which \(\pi\) is a smooth covering. For another simply connected smooth cover \(\pi':\widetilde M'\to M\), Proposition~A.80 gives a homeomorphism \(H:\widetilde M\to\widetilde M'\) with \(\pi' H=\pi\). Choose a connected common evenly covered neighborhood \(U\). Each sheet \(S\) of \(\pi\) over \(U\) is carried by \(H\) onto a sheet \(S'\) of \(\pi'\), as a homeomorphism carries components onto components. Hence
+\[
+ H|_S=(\pi'|_{S'})^{-1}\circ\pi|_S .
+\]
+These restrictions are diffeomorphisms covering the source and target, so \(H\) is a diffeomorphism over \(M\).
+
+\exercise{4.45}{The universal covering with boundary}{94}
+For a connected smooth manifold \(M\) with boundary, coordinate balls and half-balls give a basis of simply connected neighborhoods. Proposition~A.80 therefore supplies a simply connected topological cover \(\pi:\widetilde M\to M\). Exercise~4.42 makes it a smooth covering manifold with boundary \(\partial\widetilde M=\pi^{-1}(\partial M)\). Given another simply connected smooth covering, the covering equivalence supplied by Proposition~A.80 is, in lifted boundary charts, the identity when the same base chart is chosen on both sides. It and its inverse are smooth up to the boundary. Thus the universal covering manifold with boundary is unique up to diffeomorphism over \(M\).
+
+
+\clearpage\collection{End-of-chapter problems}
+
+\problem{4-1}{An invertible boundary differential}{95}
+For \(n\ge1\) let \(j:\mathbb H^n\hookrightarrow\R^n\) be the inclusion of the closed upper half-space. In standard coordinates it extends to the identity on \(\R^n\), so \(dj_p=I_n\), even at \(p\in\partial\mathbb H^n\). Every open neighborhood of \(p\) in \(\R^n\) contains points whose last coordinate is negative. Thus the image of a neighborhood in \(\mathbb H^n\) cannot contain a neighborhood of \(j(p)\) in \(\R^n\). The conclusion of Theorem~4.5 fails there.
+
+\problem{4-2}{An invertible differential forces an interior value}{96}
+Suppose \(q=F(p)\) is in \(\partial N\). In a boundary chart about \(q\) let \(h\) be the last coordinate, chosen nonnegative. Then \(h(q)=0\) and \(dh_q\ne0\). The smooth real function \(h\circ F\) has a local minimum at the interior point \(p\) of \(M\), so \(dh_q\circ dF_p=0\). Consequently \(dF_p\) is not even surjective. This proves the assertion.
+
+\problem{4-3}{The rank theorem at a boundary point}{96}
+Let \(F:M^m\to N^n\) have constant rank \(r\) near \(p\in\partial M\), with \(N\) without boundary. An additional hypothesis for a linear normal form is that \(F|_{\partial M}\) have constant rank near \(p\). Its rank is either \(r\) or \(r-1\), since the boundary tangent space has codimension one. Here are both forms.
+
+\emph{Boundary rank \(r\).} This is the condition \(\ker dF_p\not\subset T_p\partial M\) from Lee's errata. Indeed a transverse kernel vector allows every tangent vector to be adjusted into \(T_p\partial M\) without changing its image. Conversely, if the restriction has full image, adjust a transverse vector by a boundary tangent vector with the same image. The rank of the restriction then stays \(r\) on a boundary neighborhood, by a nonzero minor and the upper bound \(r\).
+
+Choose source coordinates \((u,y,t)\), with \(u\in\R^r\), \(y\in\R^{m-r-1}\), and \(t\ge0\) normal, and choose the first \(r\) target components \(Q\) of \(F\) so that \(\partial Q/\partial u\) is invertible at \(p\). All coordinates may be centered. Extend \(Q\) smoothly across \(t=0\). The inverse function theorem applied to \((u,y,t)\mapsto(Q(u,y,t),y,t)\) gives boundary coordinates: the map preserves \(t\) identically. In these coordinates \(F=(u,R(u,y,t))\). The first \(r\) columns of its Jacobian already span its image. All columns in the \((y,t)\) directions have their first \(r\) entries zero, so they vanish. Restricting to a small half-box with connected \((y,t)\)-slices gives \(R(u,y,t)=S(u)\), with \(S(u)=R(u,0,0)\) smooth. The target coordinate change \((v,w)\mapsto(v,w-S(v))\) gives
+\[
+                  F(u,y,t)=(u,0),\qquad t\ge0 .
+\]
+
+\emph{Boundary rank \(r-1\) throughout a boundary neighborhood.} Apply the ordinary rank theorem to \(F|_{\partial M}\). Use its source coordinates \((u,y)\in\R^{r-1}\times\R^{m-r}\) on the boundary, extending them independently of the original normal coordinate \(t\). In the resulting target chart \(F(u,y,0)=(u,0,\ldots,0)\). Since the full differential has rank \(r\) at \(p\), one of the remaining components, say \(h\), has nonzero normal derivative. Reorder these components, and change the sign of \(h\) if necessary so that \(\partial_t h(p)>0\). On shrinking, \(h=t a\) with \(a>0\), as follows by integrating \(\partial_t h\) along the normal segment. Thus replacing the first \(r-1\) source coordinates by the corresponding components of \(F\), keeping \(y\), and replacing \(t\) by \(s=h\) gives boundary coordinates by the inverse function theorem. For this application one takes smooth extensions to an open box; the factorization \(h=t a\) holds on both sides since \(h(u,y,0)=0\). We have \(F=(u,s,R(u,y,s))\). The rank condition gives \(\partial_yR=0\) as above, and \(R(u,0,s)\) has a smooth extension across \(s=0\). Subtract that extension in the target to obtain
+\[
+                   F(u,y,s)=(u,s,0),\qquad s\ge0 .
+\]
+
+\emph{Why a hypothesis is needed.} The map \(F(x,t)=t+x^2\) on \(\mathbb H^2\) has rank one everywhere. On the boundary its rank is zero at the origin and one arbitrarily close to it. A linear map on a half-space has constant rank on its boundary hyperplane, and changes of boundary coordinates preserve the rank of the restriction. Thus this example admits no linear normal form near the origin. At an interior point the ordinary rank theorem applies.
+
+\problem{4-4}{Density of an irrational winding}{96}
+Write \(\gamma(t)=(e^{2\pi it},e^{2\pi i\alpha t})\), where \(\alpha\) is irrational. Given \(\varepsilon>0\), the pigeonhole principle applied to sufficiently many fractional parts of \(j\alpha\) in intervals of length less than \(\varepsilon\) gives integers \(q,m\) with \(0<\delta=q\alpha-m<\varepsilon\) (choose the signs). The points \(0,\delta,\ldots,\lfloor1/\delta\rfloor\delta\) approximate every point of \([0,1)\) within \(\delta\). Modulo one they are integer multiples of \(\alpha\). Thus \(\{e^{2\pi i k\alpha}:k\in\Z\}\) is dense in \(S^1\). For any fixed first coordinate \(e^{2\pi i s}\), the parameters \(t=s+k\) have that coordinate, and their second coordinates are a rotation of this dense set. Hence \(\gamma(\R)\) is dense in \(T^2\).
+
+\problem{4-5}{Complex projective space and the two-sphere}{96}
+\textbf{(a)} Let \(\pi(z)=[z]\). Over the set where \(z_j\ne0\), write \(w_i=z_i/z_j\) for \(i\ne j\). The map \(z\mapsto((w_i)_{i\ne j},z_j)\) is a diffeomorphism onto \(\C^n\times\C^*\), with inverse given by multiplication of the ratios by the last factor and insertion of that factor in slot \(j\). In the projective chart \([z]\mapsto w\), the map \(\pi\) becomes projection to \(w\), of real rank \(2n\). Every complex line has a nonzero representative, proving surjectivity.
+
+\textbf{(b)} Identify \(S^2\subset\C\times\R\). For \(D=|z_0|^2+|z_1|^2\), put
+\[
+ \Phi([z_0:z_1])=
+ \left(\frac{2\overline z_0 z_1}{D},\frac{|z_1|^2-|z_0|^2}{D}\right).
+\]
+Both components are invariant under simultaneous nonzero complex rescaling, and the sum of their squared norms is one. In either affine chart this is a smooth formula. For \((W,Z)\in S^2\), an inverse is
+\[
+ [1:W/(1-Z)]\quad(Z\ne1),\qquad
+ [\overline W/(1+Z):1]\quad(Z\ne-1).
+\]
+These expressions agree on their overlap since \(|W|^2=1-Z^2\). Substitution in the two formulas verifies both inverse identities, including at the poles. Each branch is smooth in its projective chart.
+
+\problem{4-6}{Submersions from compact manifolds to Euclidean space}{96}
+If \(F:M\to\R^k\) were a submersion, its first component \(f\) would have nonzero differential everywhere: the projection \(\R^k\to\R\) composed with a surjection is surjective. Compactness and nonemptiness give a point of maximum for \(f\). Since \(M\) has no boundary, \(df\) vanishes there, a contradiction.
+
+\problem{4-7}{Uniqueness of the quotient smooth structure}{96}
+Write \(i:N\to\widetilde N\) for the set-theoretic identity. Apply the assumed testing property of \(\widetilde N\) with target \(\widetilde N\) to its own identity map: it follows that \(i\circ\pi:M\to\widetilde N\) is smooth. Theorem~4.29 applied to the original smooth submersion now shows that \(i\) is smooth. In the opposite direction, \(i^{-1}\circ(i\circ\pi)=\pi\) is smooth with target \(N\). The testing property of \(\widetilde N\) with target \(N\) makes \(i^{-1}\) smooth as well. This also identifies the two topologies.
+
+\problem{4-8}{A smooth quotient with a critical point}{96}
+Multiplication \(\pi(x,y)=xy\) is polynomial and has a smooth right inverse \(s(t)=(t,1)\), so in particular it is onto. If \(F\circ\pi\) is smooth, then \(F=(F\circ\pi)\circ s\) is smooth; the reverse implication follows by composition. Yet \(d\pi_{(x,y)}(a,b)=ya+xb\), which vanishes at \((0,0)\).
+
+\problem{4-9}{Uniqueness of a smooth structure on a covering space}{96}
+Give the same topological covering space \(E\) two smooth structures making \(\pi\) a smooth covering. Choose any sufficiently small connected evenly covered neighborhood \(U\) of \(\pi(e)\) working for both structures, and let \(V\) be its sheet through \(e\). This can be done by shrinking inside the intersection of two evenly covered neighborhoods. The underlying sheets over \(U\) coincide in both structures because they are the topological components of \(\pi^{-1}(U)\). On \(V\) the identity from the first structure to the second is the projection \(\pi|_V\) in the first structure followed by its smooth local inverse in the second. This proves smoothness; interchanging the structures proves it for the inverse. A diffeomorphic identity makes their maximal atlases equal.
+
+\problem{4-10}{The antipodal covering of real projective space}{96}
+For \(n\ge1\), take \(U_j=\{[x]:x_j\ne0\}\) in \(\RP^n\). In its usual projective chart let \(v(w)\) be the vector with a 1 in position \(j\) and the ratios \(w\in\R^n\) in the other positions. The preimage of \(U_j\) in \(S^n\) consists of the two open hemispheres \(\{x_j>0\}\) and \(\{x_j<0\}\). Projection to the ratios is smooth there, and the two smooth inverse branches are \(w\mapsto \pm v(w)/\|v(w)\|\). The sets \(U_j\) cover \(\RP^n\), proving that \(q\) is a two-sheeted smooth covering.
+
+\problem{4-11}{Proper coverings and finite fibers}{96}
+If \(\pi:E\to M\) is proper, every fiber is compact as the preimage of a singleton. It is discrete because a sheet of an evenly covered neighborhood contains only one point in that fiber. A compact discrete space is finite.
+
+Conversely, let the fibers be finite, fix a compact \(K\subset M\), and take any open cover of \(\pi^{-1}(K)\) (use open sets in \(E\) by relative openness). For \(q\in K\), choose an evenly covered neighborhood \(U\) with its finitely many sheets. In each sheet take the intersection with a cover member containing its point over \(q\). Each intersection projects onto a neighborhood of \(q\) in \(U\). Their finite intersection \(U_q\) thus has its entire preimage covered by these finitely many members. Compactness gives finitely many such \(U_q\) covering \(K\). All the corresponding members together cover \(\pi^{-1}(K)\), proving properness. The smooth covering \(\R\to S^1\), \(t\mapsto e^{2\pi it}\), has infinite fibers and is not proper, which disproves the converse of Proposition~4.46.
+
+\problem{4-12}{Embedding the torus as a surface of revolution}{97}
+Write a point of \(T^2\) as \((\xi,\eta)\in S^1\times S^1\), and identify \(\R^3=\C\times\R\). Both variables of \(X(u,v)\) in Example~4.2(d) are 1-periodic. Hence \(X=\widetilde X\circ\pi_2\), where \(\pi_2(u,v)=(e^{2\pi iu},e^{2\pi iv})\) and
+\[
+ \widetilde X(\xi,\eta)=\big((2+\operatorname{Re}\xi)\eta,\operatorname{Im}\xi\big).
+\]
+The covering has smooth local sections, so the factor is smooth. For \((W,Z)\) in its image, \(|W|=2+\operatorname{Re}\xi\ge1\), and consequently
+\[
+                 \xi=(|W|-2)+iZ,\qquad \eta=W/|W|.
+\]
+This proves injectivity. Because \(d\pi_2\) is invertible and \(X\) is an immersion, \(d\widetilde X\) is injective. Compactness of \(T^2\) and the Hausdorff property of \(\R^3\) make the injective immersion an embedding. The displayed inverse also shows that the image is exactly \((|W|-2)^2+Z^2=1\), the stated circle of radius one revolved about the vertical axis.
+
+\problem{4-13}{An embedding of the real projective plane in four-space}{97}
+Put \(w=x+iy\) and write \(S^2=\{(w,z):|w|^2+z^2=1\}\). After an invertible real-linear change of the four target coordinates, the given map is
+\[
+                        G(w,z)=(w^2,zw)\in\C^2.
+\]
+Indeed the first complex component is \((x^2-y^2)+2i xy\). The two components are invariant under \((w,z)\mapsto(-w,-z)\), so \(G\) descends to \(\overline G:\RP^2\to\C^2\). The local sections of the antipodal covering \(q\) make \(\overline G\) smooth. If two points have the same image, equality of squares gives \(w'=\pm w\). For \(w\ne0\), equality of the products forces \(z'\) to have the same choice of sign relative to \(z\). For \(w=0\) the two possibilities are the two antipodal poles. Thus \(\overline G\) is injective.
+
+For a tangent vector \((h,c)\in\C\times\R\) we have \(\operatorname{Re}(\bar w h)+zc=0\) and
+\[
+                          dG(h,c)=(2wh,zh+wc).
+\]
+If \(w\ne0\), vanishing of the first component forces \(h=0\), and the second then forces \(c=0\). At either pole, the tangent condition forces \(c=0\), and the second component forces \(h=0\). Thus \(G\) is an immersion. Since \(dq\) is an isomorphism, \(\overline G\) is an immersion as well. Its domain is compact and its target Hausdorff, so it is an embedding. Undoing the real-linear target change gives the desired conclusion for the original map.
+
+
+\unit{5}{Chapter 5. Submanifolds}
+
+\collection{In-text exercises}
+
+\exercise{5.10}{Spherical coordinates as slice coordinates}{104}
+On any domain of a spherical coordinate chart the radial coordinate satisfies
+\(\rho=(x^2+y^2+z^2)^{1/2}\). Consequently the part of the unit sphere in that domain is exactly the locus \(\rho=1\). Ordering the coordinates as \((\varphi,\theta,\rho)\) makes this an ordinary two-dimensional slice. The polar axis and the choice of angular branch only affect which open sets carry the chart.
+
+\exercise{5.20}{Comparing the two topologies on an immersed submanifold}{110}
+Write \(i:S\hookrightarrow M\) for the inclusion with the given smooth structure on \(S\). Every set open in the subspace topology is \(S\cap O=i^{-1}(O)\) for some open \(O\subset M\). It is open in the given topology because \(i\) is continuous. The converse inclusion of topologies holds precisely when they agree, equivalently when \(i\) is a homeomorphism onto its image. As \(i\) is already a smooth immersion, this is precisely the embedding condition.
+
+\exercise{5.24}{Charts and smooth local parametrizations}{111}
+Let \(i:S\hookrightarrow M\) and let \(U\subset\R^k\) be open. If \(X:U\to M\) is a smooth local parametrization, its image \(V\) is open in the given manifold topology of \(S\), and its corestriction \(X_S:U\to V\) is a diffeomorphism. Thus \(\varphi=X_S^{-1}\) is a smooth coordinate map on \(V\), and \(X=i\circ\varphi^{-1}\). Conversely, the inverse of any smooth chart \(\varphi:V\to U\) is a diffeomorphism of \(U\) onto \(V\), so its composition with \(i\) is a smooth local parametrization. A chart at each \(p\in S\) provides one whose image contains \(p\).
+
+\exercise{5.36}{Tangent vectors represented by curves in the submanifold}{116}
+Let \(i:S\hookrightarrow M\). If \(v=d i_p(w)\), take a smooth chart \(\varphi\) of \(S\) at \(p\) and set
+\[
+ c(t)=\varphi^{-1}\bigl(\varphi(p)+t\,d\varphi_p(w)\bigr)
+\]
+for small \(|t|\), using \(T_{\varphi(p)}\R^k=\R^k\). The submanifolds in Proposition~5.35 have empty boundary, so this formula defines a curve on an open interval even when \(p\in\partial M\). It gives \(c'(0)=w\) and \((i\circ c)'(0)=v\). Conversely, if \(\gamma\) is smooth both in the ambient space and as a curve \(c\) in \(S\), then \(\gamma=i\circ c\), so \(\gamma'(0)=d i_p(c'(0))\) belongs to the identified tangent space \(T_pS\). This uses the stipulated smoothness into \(S\) in the immersed case.
+
+\exercise{5.40}{The tangent space of a constant-rank level set}{118}
+Put \(S=\Phi^{-1}(q)\), let \(i:S\hookrightarrow M\) be its inclusion, and let \(r\) be the rank. The constant-rank level set theorem gives \(S\) dimension \(\dim M-r\). Since \(\Phi\circ i\) is constant, \(d\Phi_p\circ d i_p=0\). Thus the identified tangent space \(T_pS\) lies in \(\ker d\Phi_p\), and rank--nullity gives the latter the same dimension. This proves equality at every \(p\in S\).
+
+\exercise{5.42}{Signs of normal components at the boundary}{118}
+Use boundary coordinates centered at \(p\) with \(M\) on the side \(x^n\geq0\), and write \(v=(v^1,\ldots,v^n)\) in these coordinates. The boundary inclusion is \(u\mapsto(u,0)\), so its tangent image is exactly \(v^n=0\). For a smooth curve through \(p\) defined for \(t\geq0\), the right derivative at zero of its nonnegative last coordinate is nonnegative. If the velocity is nontangential, this derivative is positive. Conversely, when \(v^n>0\), the coordinate line \(t\mapsto tv\), for sufficiently small \(t\geq0\), gives a curve in \(M\) with velocity \(v\). Reversing the parameter proves the corresponding assertions for \(t\leq0\) and \(v^n<0\). The three signs exhaust the tangent space, and negation exchanges the inward and outward classes.
+
+\exercise{5.44}{Testing the direction with a boundary defining function}{119}
+In the boundary coordinates of Exercise~5.42, \(f(x',0)=0\) and \(f(x',s)\geq0\) for \(s\geq0\). At \(p\) the first \(n-1\) partial derivatives vanish, and the one-sided normal derivative \(a=\partial_n f(p)\) is nonnegative. Since \(df_p\ne0\), necessarily \(a>0\). Hence \(vf=a v^n\). Its sign is positive on inward-pointing vectors, negative on outward-pointing ones, and zero precisely on \(T_p\partial M\).
+
+\exercise{5.50}{Four properties of submanifolds with boundary}{122}
+\textbf{(a)} Restrict the charts of \(M\) to an open subset \(U\). The inclusion is the identity in these coordinates, has full rank, and induces the subspace topology. Thus \(U\) is embedded with codimension zero and \(\partial U=U\cap\partial M\) as a manifold.
+
+\textbf{(b)} An embedding \(F:N\to M\) is a homeomorphism from \(N\) to \(F(N)\) with its subspace topology. For every chart \((U,\varphi)\) of \(N\), use \((F(U),\varphi\circ F^{-1})\) as a chart of the image. The transition maps agree with the original ones, including at boundary points. In the resulting structure \(F:N\to F(N)\) is a diffeomorphism. The inclusion of \(F(N)\) into \(M\) is the composition of its inverse with the original embedding, and hence is itself an embedding.
+
+\textbf{(c)} For a closed embedded \(S\), the inverse image of a compact \(K\subset M\) under inclusion is \(K\cap S\), a closed subset of \(K\), with the same topology, so it is compact. Conversely, if inclusion is proper, each point of \(M\) has a compact neighborhood \(K\), and \(S\cap K\) is compact in \(S\). Its image is compact and therefore closed in the Hausdorff space \(M\). This makes \(S\) closed on \(\operatorname{Int}K\). These interiors cover \(M\), so \(S\) is closed.
+
+\textbf{(d)} For the inclusion of an immersed \(k\)-submanifold, take charts at \(p\) and its image. In these charts choose a projection onto \(k\) target coordinates whose composition with inclusion has invertible derivative at \(p\). Its smooth Euclidean extension is a local diffeomorphism by the inverse function theorem. After shrinking the source chart, the inverse of the restricted inclusion is therefore given on its image by that projection followed by the local inverse (and the source chart inverse). This proves it is continuous in the subspace topology, also when either chart is a half-space chart. The restricted inclusion is thus an embedding on a neighborhood of \(p\) in \(S\).
+
+\exercise{5.52}{The local slice and half-slice criterion}{122}
+Let \(M\) have empty boundary and \(S\) be an embedded \(k\)-submanifold with boundary. For its inclusion at \(p\), use the immersion normal form at an interior point and Theorem~4.15 at a boundary point. In centered coordinates the map is \(u\mapsto (u,0)\) on an open neighborhood of zero in \(E\), where \(E=\R^k\) or \(\mathbb H^k\), respectively. Choose a sufficiently small ambient coordinate ball \(B\) so that the entire corresponding piece of \(E\times\{0\}\) lies in the chart image of this parametrization. The source chart domain is relatively open in \(S\), so it equals \(S\cap O\) for some ambient open \(O\) containing \(p\). Restrict the ball chart to \(B\cap O\), interpreting \(B\) in \(M\). Its intersection with \(S\) is precisely the slice or half-slice, since no point of \(S\cap O\) comes from outside the chosen source chart.
+
+Conversely, in each slice chart translate the fixed normal coordinates to zero. Project \(S\) in this chart onto the first \(k\) coordinates. This is a homeomorphism of the indicated piece of \(S\) onto an open subset of \(\R^k\) or a relatively open subset of \(\mathbb H^k\). Its inverse in ambient coordinates is \(j(u)=(u,0)\). The subspace topology is Hausdorff and second-countable. Each transition map has the form \(\pi\circ\psi\circ\varphi^{-1}\circ j\) on its domain, with \(\pi\) projection and \(\varphi,\psi\) the translated ambient charts. It extends smoothly across each boundary point by this same Euclidean formula locally. Interchanging the charts proves smoothness in both directions. They therefore give \(S\) a smooth structure with boundary, and the inclusion, represented by \(j\), is an immersion and a topological embedding.
+
+\exercise{5.54}{Restriction of domain and codomain in the boundary case}{122}
+\textbf{(a)} With \(i:S\hookrightarrow M\) the smooth inclusion, the restriction of \(F:M\to N\) is \(F\circ i:S\to N\), a smooth map.
+
+\textbf{(b)} Assume \(\partial M=\varnothing\) and \(F:N\to M\) is smooth with image in \(S\). Its corestriction \(F_S:N\to S\) is continuous because \(S\) is embedded. Near \(F(p)\) choose an ambient slice or half-slice chart as in Theorem~5.51. In the induced coordinates on \(S\), the coordinate representation of \(F_S\) at \(p\) is the ambient representation of \(F\) followed by projection onto the first \(\dim S\) coordinates. This composition is smooth, including at a boundary point of \(N\), where the ambient representation has a smooth local extension. The coordinate values automatically lie in the chart image of \(S\). This proves smoothness at every \(p\).
+
+
+\clearpage\collection{End-of-chapter problems}
+
+\problem{5-1}{A two-sphere in a polynomial fiber}{123}
+Write \(f=x^2+y\) and \(g=y^2+s^2+t^2\). The map in the problem is \(\Phi=(f,f+g)\), so its differential has the same rank as that of \((f,g)\). Its fiber at \((0,1)\) is
+\[
+ L=\{y=-x^2,\quad x^4+s^2+t^2=1\}.
+\]
+At points with \((s,t)\ne(0,0)\), the covector \(dg=2y\,dy+2s\,ds+2t\,dt\) has a nonzero component in a direction in which \(df=2x\,dx+dy\) vanishes, so the two covectors are independent. At the remaining points, \(x=\pm1\) and \(y=-1\). There \(dg=-2\,dy\) and \(df\) has a nonzero \(dx\)-component. This proves regularity, and \(L\) carries the regular level set structure.
+
+Since \(1-x^4=(1-x^2)(1+x^2)\), an explicit diffeomorphism and its inverse are
+\[
+\begin{aligned}
+ L\longrightarrow S^2,&\quad (x,y,s,t)\longmapsto
+       \bigl(x,s/\sqrt{1+x^2},t/\sqrt{1+x^2}\bigr),\\
+ S^2\longrightarrow L,&\quad (a,b,c)\longmapsto
+       \bigl(a,-a^2,b\sqrt{1+a^2},c\sqrt{1+a^2}\bigr).
+\end{aligned}
+\]
+The factorization verifies the target equations, and the formulas compose to the identities. Both are restrictions of smooth Euclidean maps and both targets are embedded. In particular no coordinate inversion at a pole is required.
+
+\problem{5-2}{The boundary as a properly embedded submanifold}{123}
+Let \(M\) be an \(n\)-manifold with boundary. For each boundary chart \(\varphi:U\to V\subset\mathbb H^n\), the set \(U\cap\partial M\) is carried onto \(V\cap\{x^n=0\}\). Omitting the last coordinate gives a homeomorphism onto an open subset of \(\R^{n-1}\). These charts cover \(\partial M\) in its Hausdorff, second-countable subspace topology. A transition map is the composition of \(u\mapsto(u,0)\), the ambient boundary-chart transition, and the projection dropping the last coordinate. It is smooth by the local extension property of the ambient transition. These charts give \(\partial M\) a smooth structure without boundary. The inclusion has coordinate formula \(u\mapsto (u,0)\), hence is an injective immersion and, by the choice of topology, an embedding. Finally \(\partial M\) is closed because \(\operatorname{Int}M\) is open. Its intersection with every compact subset of \(M\) is compact, so inclusion is proper.
+
+\problem{5-3}{Three criteria for an immersed submanifold to be embedded}{123}
+Write \(i:S\hookrightarrow M\) for inclusion. It is an injective smooth immersion, and \(S\) in Proposition~5.21 has empty boundary.
+\textbf{(a)} In codimension zero, \(d i_p\) is an isomorphism. If \(i(p)\) lay on \(\partial M\), the last boundary coordinate composed with \(i\) would be nonnegative and vanish at the interior point \(p\) of \(S\). Its differential there would be zero, contradicting surjectivity of \(d i_p\). Hence \(i(S)\subset\operatorname{Int}M\), and the inverse function theorem makes \(i\) a local diffeomorphism there. This open injective map is a homeomorphism onto its image.
+\textbf{(b)} Suppose \(i\) is proper. For closed \(A\subset S\) and a compact neighborhood \(K\) in \(M\), the set \(A\cap i^{-1}(K)\) is compact, so its image \(i(A)\cap K\) is closed in \(M\). Such neighborhoods have interiors covering \(M\), which proves that \(i(A)\) is closed. Thus \(i\) is closed, hence an embedding.
+\textbf{(c)} If \(S\) is compact, the continuous bijection \(S\to i(S)\) is a homeomorphism because the target is Hausdorff. In each case the existing immersion is therefore a smooth embedding.
+
+\problem{5-4}{The crossing prevents embeddedness of the figure-eight}{123}
+Let \(S\) be the image of \(t\mapsto(\sin 2t,\sin t)\), for \(-\pi<t<\pi\). Two smooth ambient curves through the origin whose values lie in \(S\) are
+\[
+ c_1(t)=(\sin 2t,\sin t),\qquad c_2(t)=(\sin 2t,-\sin t)\qquad(|t|\text{ small}).
+\]
+Indeed \(c_2(t)\) is the same periodic parametrization at \(t+\pi\), which can be reduced modulo \(2\pi\) into \((-\pi,\pi)\) except at \(t=0\), where \(c_2(0)=c_1(0)\). If \(S\) were embedded with any smooth structure, the codomain restriction theorem would make both curves smooth as curves in \(S\). Thus \(T_0S\) would contain \((2,1)\) and \((2,-1)\). It would have dimension two, forcing \(S\) to contain a neighborhood of zero in the plane by the inverse function theorem. But \(S\) meets the horizontal axis only at the origin, since \(\sin t=0\) on the given interval only at zero. This contradiction excludes every embedded structure on the image.
+
+\problem{5-5}{The dense irrational line in the torus}{123}
+Let \(S=\{(e^{2\pi i t},e^{2\pi i\alpha t}):t\in\R\}\), where \(\alpha\) is irrational. For a fixed first coordinate \(z=e^{2\pi i t_0}\), the second coordinates over \(z\) are
+\[
+ e^{2\pi i\alpha t_0}\{e^{2\pi i n\alpha}:n\in\Z\}.
+\]
+This is countable and dense in the circle by irrational rotation (Problem~4-4). Hence \(S\) is dense in \(T^2\), while it contains no nonempty open set: each open product of arcs includes an uncountable arc over any fixed first coordinate in its first arc. If \(S\) were embedded, a slice chart about any of its points would exhibit \(S\cap U\) as relatively closed in the open chart domain \(U\), since a coordinate plane is closed. Density forces \(S\cap U=U\), contradicting empty interior. This argument uses only the image subset and rules out every possible embedded structure.
+
+
+\problem{5-6}{The unit tangent bundle}{123}
+Assume \(m>0\), as specified in Lee's errata. First identify \(TM\) with
+\(\{(x,v):x\in M,\ v\in T_xM\}\subset T\R^n\). In an ambient slice chart \(\phi\) for \(M\), the induced tangent coordinates are
+\((x,v)\mapsto(\phi(x),d\phi_xv)\). Both blocks have their last \(n-m\) coordinates zero exactly on \(TM\). These charts exhibit \(TM\) as an embedded \(2m\)-manifold. On it let \(h(x,v)=|v|^2\), with norm in the original Euclidean coordinates. At a unit vector the curve \(t\mapsto(x,(1+t)v)\) is in \(TM\), and the derivative of \(h\) along it at zero is 2. Thus 1 is a regular value, and \(UM=h^{-1}(1)\) is embedded of dimension \(2m-1\) in \(TM\). Composing the two embeddings gives the asserted embedding in \(T\R^n\). When \(m=0\), all tangent spaces are zero and \(UM\) is empty.
+
+\problem{5-7}{The singular levels of a cubic}{123}
+The equations for a critical point of \(F(x,y)=x^3+xy+y^3\) are \(y=-3x^2\) and \(x=-3y^2\). Substitution gives the two points \((0,0)\) and \((-1/3,-1/3)\), with values 0 and \(1/27\). Every other level is an embedded curve by the regular level set theorem.
+
+At level zero put \(y=x^2u\). The equation becomes \(x^3(1+u+x^3u^3)=0\). At \((x,u)=(0,-1)\) the second factor has \(u\)-derivative 1. The implicit function theorem gives a smooth branch \((x,x^2u(x))\) through the origin tangent to the horizontal axis. By symmetry there is a vertical tangent branch as well. If the level were embedded, both velocities would lie in its tangent space, forcing dimension two and hence openness near the origin. Points \((s,0)\), \(s\ne0\), contradict this.
+
+For the other critical value,
+\[
+ F-\tfrac1{27}
+ =\tfrac12(x+y-\tfrac13)\big((x-y)^2+(x+\tfrac13)^2+(y+\tfrac13)^2\big).
+\]
+Thus its level consists of the line \(x+y=1/3\) and the isolated point \((-1/3,-1/3)\). No fixed manifold dimension fits the subspace neighborhoods at both the isolated point and a point on the line. The two critical levels are precisely the exceptions.
+
+\problem{5-8}{Removing a regular coordinate ball}{123}
+Use a chart \(\phi\) on a larger ball in which \(B\) and \(\overline B\) correspond to \(\{|u|<r\}\) and \(\{|u|\le r\}\). Away from \(\overline B\), the complement is open. Near each point of \(\partial B\), the function \(|\phi|^2-r^2\) has nonzero differential and can serve as the last coordinate; the complement has last coordinate nonnegative. These boundary charts and the ordinary charts off \(\overline B\) give the embedded smooth manifold with boundary \(M\setminus B\). Its boundary goes under \(\phi\) to the sphere of radius \(r\), so \(p\mapsto\phi(p)/r\) is the required diffeomorphism. In dimension zero a coordinate ball is a singleton and its complement has empty boundary (the unit sphere in \(\R^0\) is empty).
+
+\problem{5-9}{The square cannot be immersed}{123}
+At the upper right corner \(p\), both coordinate functions on the square boundary attain their maxima. For every two-sided smooth ambient curve in that boundary through \(p\), both coordinate derivatives are therefore zero at \(p\). If the inclusion of a smooth manifold structure on the square boundary were an immersion, every tangent vector at \(p\) could be represented by such a curve, and its image would vanish. Injectivity would force dimension zero. A second-countable zero-dimensional manifold is discrete and countable, whereas the square boundary is uncountable. This rules out every choice of manifold topology and smooth structure.
+
+\problem{5-10}{Real cubics with a repeated root}{123}
+Write \(P_a(x)=x(x-1)(x-a)\) and \(H(x,y)=y^2-P_a(x)\). For \(a\notin\{0,1\}\), the three real roots are simple. A critical point on the zero set would require \(y=0\) and \(P_a(x)=P_a'(x)=0\), which is impossible. Thus \(M_a\) is embedded, in particular immersed.
+
+For \(a=0\), the equation is \(y^2=x^2(x-1)\). The origin is isolated, and the portion with \(x\ge1\) is uncountable. For any manifold topology making the inclusion continuous, the origin would remain an open singleton. This forces dimension zero, contrary to second countability and uncountability. There is no immersed structure.
+
+For \(a=1\), set \(c(t)=(t^2,t(t^2-1))\). Its image is exactly \(M_1\): for \(x\ne1\) an inverse parameter is \(y/(x-1)\), and \((1,0)\) has the two parameters \(\pm1\). The velocity \((2t,3t^2-1)\) never vanishes. Restricting to \(\R\setminus\{-1\}\) gives an injective immersion onto \(M_1\) and hence an immersed structure. To test embeddedness, retain the original two smooth arcs at \((1,0)\). Their velocities \((2,2)\) and \((-2,2)\) are independent. An embedded submanifold containing both arcs would have dimension two near this point and hence be open there, which the equation contradicts (on \(x=1\) it permits only \(y=0\)). Thus embeddedness holds exactly when \(a\notin\{0,1\}\), and immersibility exactly when \(a\ne0\).
+
+\problem{5-11}{A crossing and a cusp}{123}
+\textbf{(a)} The zero set of \(x^2-y^2\) consists of the lines \(L_+=\{y=x\}\) and \(L_-=\{y=-x\}\). At the origin both line directions would be tangent to an embedded submanifold, which would consequently be open there. The union contains no disk.
+
+\textbf{(b)} Give the set the structure of the disjoint union of the line \(L_+\) and the punctured line \(L_-\setminus\{0\}\), with the usual smooth structure on each. The inclusion is injective and restricts on each piece to an immersion, giving the desired immersed curve.
+
+\textbf{(c)} On the cusp \(x^2=y^3\), one has \(y\ge0\). Along any two-sided smooth curve \((x(t),y(t))\) through the origin at \(t=0\), the minimum implies \(y'(0)=0\). Also \(|x(t)|=y(t)^{3/2}=O(|t|^{3/2})\), so \(x'(0)=0\). Thus every intrinsic tangent vector for an immersed structure would map to zero at the origin, forcing dimension zero. The cusp contains uncountably many points, impossible for a second-countable zero-manifold. It has neither an immersed nor an embedded structure.
+
+\problem{5-12}{A covering restricted to a boundary component}{124}
+Let \(\pi:E\to M\) be the covering. A local diffeomorphism of manifolds with boundary preserves interior and boundary, so \(\pi^{-1}(\partial M)=\partial E\). Near any \(p\in\partial M\), take an evenly covered boundary coordinate half-ball \(U\). Intersecting its sheets with \(\partial E\) gives a disjoint union of sheets over \(U\cap\partial M\), each mapped diffeomorphically by restriction; in boundary charts these restrictions and their inverses are smooth.
+
+Fix a component \(C\) of \(\partial E\), and let \(B\) be the component of \(\partial M\) containing its image. Components of manifolds are path connected. Lift a path in \(B\) from an image point to an arbitrary point of \(B\), beginning at a point of \(C\) over its initial point. The lift stays in \(\partial E\) and hence in \(C\), proving surjectivity onto \(B\). Each sheet over the connected disk \(U\cap\partial M\subset B\) is connected, so a sheet meeting \(C\) is wholly contained in \(C\). The sheets contained in \(C\) now give the required smooth covering neighborhoods.
+
+\problem{5-13}{The irrational line is weakly embedded}{124}
+Write the torus as \(\R^2/\Z^2\) and its irrational line as the image of \(j(t)=[(t,\alpha t)]\), with the smooth structure transported from \(\R\). For a smooth \(F:N\to T^2\) taking values in this image, choose about each point of \(N\) a connected neighborhood on which \(F\) has a smooth lift \((u,v)\) to \(\R^2\). At each point there are integers \(k,l\) such that the unique parameter of the image point is \(t=u+k\) and \(v=\alpha(u+k)+l\). Hence \(v-\alpha u\) is continuous and takes values in the countable set \(\alpha\Z+\Z\). Its connected image is a singleton. Irrationality makes the representing integer pair \((k,l)\) unique, so it is constant on the neighborhood. There \(j^{-1}F=u+k\) is smooth. This proves the defining property of weak embeddedness.
+
+\problem{5-14}{Fixing the topology fixes the immersed structure}{124}
+Let \(S_1,S_2\) be the same subset with the given topology and with two immersed smooth structures. The identity \(S_1\to S_2\) is continuous, and its composite with \(S_2\hookrightarrow M\) is the smooth inclusion of \(S_1\). The restriction theorem for immersed submanifolds (Theorem~5.29) therefore makes the identity smooth. Interchange \(S_1,S_2\) to obtain a smooth inverse. An identity diffeomorphism means exactly that the maximal smooth atlases coincide.
+
+\problem{5-15}{Two immersed structures on one crossing}{124}
+Use the two lines \(L_+,L_-\) of Problem~5-11. One immersed structure is the disjoint union of \(L_+\) and \(L_-\setminus\{0\}\); another is the disjoint union of \(L_-\) and \(L_+\setminus\{0\}\). Both inclusions are immersions chart by chart. The set \(L_+\) is open in the first topology. In the second, its intersection with the open piece \(L_-\) is the singleton \(\{0\}\), which is not open in that line. The topologies, and thus the smooth structures on this fixed set, are distinct.
+
+\problem{5-16}{Uniqueness for a weakly embedded submanifold}{124}
+Give \(S\) its weakly embedded structure and let \(S'\) be the same set with an arbitrary immersed structure. The inclusion \(S'\to M\) is smooth, so weak embeddedness gives a smooth identity map \(h:S'\to S\). Since the composite \(S'\xrightarrow{h}S\hookrightarrow M\) is an immersion, \(dh\) is injective everywhere. Thus \(h\) is a bijective map of constant rank. By the global rank theorem (Theorem~4.14(c)), it is a diffeomorphism. Its being the identity implies equality of both topologies and both smooth structures.
+
+\problem{5-17}{Extension from an embedded submanifold}{124}
+\textbf{(a)} Around every point of \(S\) choose slice coordinates \((u,w)\) on an ambient open set \(U_i\), with coordinate image a product of balls and with \(S\) given by \(w=0\). In these coordinates, \(f_i(u,w)=f(u,0)\) is a smooth local extension of the given intrinsic function \(f\). The union \(U=\bigcup_i U_i\) is open and contains \(S\). A smooth partition of unity \(\{\rho_i\}\) on \(U\) subordinate to this cover gives \(\widetilde f=\sum_i\rho_i f_i\), where each product is extended by zero outside its chart. The sum is locally finite and restricts to \((\sum_i\rho_i)f=f\) on \(S\).
+
+\textbf{(b)} A properly embedded submanifold is closed. Include \(M\setminus S\) in the cover with the local function zero, and repeat the partition construction on all of \(M\).
+
+\problem{5-18}{Extension properties characterize embeddedness}{124}
+\textbf{(a)} The forward implication is Problem~5-17(a). Conversely, assume that each smooth scalar function extends to an ambient neighborhood of \(S\). Fix \(p\in S\) and an arbitrary intrinsic open neighborhood \(V\) of \(p\). Take a smooth bump \(h\) on \(S\) with \(h(p)=1\) and support in \(V\), and let \(H\) be an extension. The ambient open set \(\{H>1/2\}\) in the open domain of \(H\) contains \(p\) and meets \(S\) only inside \(V\). Thus the subspace topology contains every intrinsic open set. The converse inclusion follows from continuity of \(S\hookrightarrow M\). Since this map is already an injective immersion, equality of the topologies makes it an embedding.
+
+\textbf{(b)} Problem~5-17(b) proves sufficiency. If every smooth scalar function extends globally, part (a) gives embeddedness. Choose a smooth nonnegative exhaustion \(h\) of \(S\) with compact sublevel sets, and let \(H\) extend it to \(M\). For each nonempty compact \(K\subset M\), its preimage under the inclusion is closed in \(S\) and lies in the compact sublevel \(\{h\le\max_K H\}\). Hence that preimage is compact. The inclusion is proper.
+
+\problem{5-19}{Velocities of curves lying in a submanifold}{124}
+If \(i:S\hookrightarrow M\) is an embedding, a smooth ambient curve \(\gamma:J\to M\) with values in \(S\) is smooth as a curve \(\gamma_S\) in \(S\). In slice coordinates its intrinsic components are the first coordinate components of \(\gamma\); this also works for a one-sided parameter endpoint. The chain rule yields \(\gamma'(t)=di_{\gamma(t)}\gamma_S'(t)\in T_{\gamma(t)}S\).
+
+For an immersed counterexample, give the union of the coordinate axes the structure consisting of the entire horizontal line and the punctured vertical line as disjoint pieces. At the origin its tangent space is horizontal, but the ambient curve \(\gamma(t)=(0,t)\) lies in the union and has vertical velocity there.
+
+\problem{5-20}{Ambient vanishing functions on a dense curve}{124}
+For the immersed irrational line \(S\) in \(T^2\) from Example~4.20, density implies that every continuous ambient function vanishing on \(S\) is identically zero. Consequently every vector in \(T_p T^2\) annihilates every such smooth function. This annihilator is two-dimensional, while \(T_pS\) is one-dimensional. Thus the characterization in Proposition~5.37 fails for this immersion.
+
+\problem{5-21}{Regular sublevel sets and slabs}{124}
+\textbf{(a)} Put \(D=\{f\le b\}\). It is closed; at a point with \(f<b\) it contains an ordinary open neighborhood. At a point with \(f=b\), regularity gives a coordinate chart whose last coordinate is \(b-f\), so that \(D\) is the coordinate half-space with last coordinate nonnegative. These local descriptions equip \(D\) with the subspace topology and compatible smooth charts (their transitions extend by the ambient transitions). Inclusion is an embedding of codimension zero. Closedness makes it proper, hence \(D\) is a regular domain with boundary \(f^{-1}(b)\).
+
+\textbf{(b)} For \(D=\{a\le f\le b\}\), the strict inequalities give interior neighborhoods. Near \(f=a\) use \(f-a\) as the last coordinate, shrinking so that \(f<b\); near \(f=b\) use \(b-f\), shrinking so that \(f>a\). These charts yield a codimension-zero embedded manifold with boundary \(f^{-1}(a)\cup f^{-1}(b)\). It is closed and hence properly embedded. The same arguments cover empty level sets.
+
+\problem{5-22}{A global defining function for a regular domain}{124}
+Let \(D\) be a regular domain. Near each \(p\in\partial D\) take ambient coordinates in which \(D\) is a half-space (the local description in Proposition~5.46). Choose the sign of the transverse coordinate to obtain a local function \(h_i\) which is zero on the boundary, strictly negative inside, and strictly positive outside. Add the open sets \(\operatorname{Int}D\) and \(M\setminus D\) with functions \(-1\) and \(+1\), respectively. A subordinate smooth partition of unity \(\{\rho_i\}\) gives a smooth global function \(h=\sum_i\rho_i h_i\) by zero extension of the products. Off the boundary all active terms have the prescribed sign, so \(D=\{h\le0\}\) and \(h^{-1}(0)=\partial D\).
+
+At a boundary point \(p\) all active local defining functions vanish. The differential there is \(dh_p=\sum_i\rho_i(p)(dh_i)_p\), since supports lie in the respective domains. Each contributing differential annihilates \(T_p\partial D\) and is nonzero. They are positive multiples of each other: evaluate on any vector pointing transversely out of \(D\), using a curve crossing toward the exterior. Each derivative has positive sign by the local half-space description and transversality. Their convex combination is nonzero. Thus 0 is a regular value.
+
+If \(D\) is compact, choose a smooth compactly supported cutoff \(0\le\chi\le1\) equal to 1 on a neighborhood of \(D\), and let \(g\ge1\) be a smooth exhaustion of \(M\). Put \(f=\chi h+(1-\chi)g\). It agrees with \(h\) near \(D\), is positive off \(D\), and equals \(g\) off the compact support of \(\chi\). Each sublevel of \(f\) is closed in the union of that compact support and a compact sublevel of \(g\), so \(f\) is the desired defining exhaustion.
+
+\problem{5-23}{Regular fibers at the boundary}{124}
+Write \(m=\dim M\), \(n=\dim N\), and \(S=F^{-1}(c)\). In \(\operatorname{Int}M\) the regular level set theorem gives ordinary slice charts of dimension \(m-n\). If \(p\in S\cap\partial M\), choose boundary coordinates \(x=(x^1,\dots,x^{m-1},r)\), \(r\ge0\), centered at \(p\), and target coordinates centered at \(c\); let \(G\) be the coordinate expression of \(F\). Surjectivity of \(d(F|_{\partial M})_p\) says that the first \(m-1\) columns of \(DG(0)\) have rank \(n\). Permute the tangential coordinates so the first \(n\) columns are independent. Extend \(G\) smoothly across \(r=0\). The map
+\[
+ x\longmapsto\big(G(x),\,x^{n+1},\ldots,x^{m-1},\,r\big)
+\]
+has invertible Jacobian at zero. The inverse function theorem gives local coordinates, and their last coordinate is still \(r\); restricting the diffeomorphism to \(r\ge0\) gives a boundary chart. In this chart \(S\) is defined by vanishing of the first \(n\) coordinates, leaving the other \(m-n\) coordinates free with \(r\ge0\). The resulting slice charts make \(S\) embedded with boundary precisely \(S\cap\partial M\). When no boundary point lies in the fiber the interior charts give the entire conclusion.
+
+
+\Needspace{8\baselineskip}\medskip\phantomsection\label{supp524}\addcontentsline{toc}{subsubsection}{Supplement 5-24. Smooth maps into the boundary}
+{\small\sffamily\bfseries\color{accent}Supplement 5-24}\hfill{\footnotesize\color{meta}Lee's errata to p.~124}\par\nopagebreak
+{\large\bfseries\color{ink}Smooth maps into the boundary\par}\nopagebreak
+Lee added this problem in his corrections to the second edition. Let \(B=\partial M\) carry the smooth boundary structure from Theorem~5.11. Suppose the smooth map \(F:N\to M\) takes values in \(B\). In any boundary chart \(u=(u',u^m)\) of \(M\), the last component of \(u\circ F\) vanishes. The restricted chart \(u'|_B\) is a coordinate chart of \(B\), and \(u'\circ F\) is smooth as a coordinate projection of \(u\circ F\). Continuity into \(B\) follows from its subspace topology. Thus the same set map \(F:N\to B\) is smooth.
+
+Let \(\widetilde B\) be any other smooth manifold structure on the same set making its inclusion \(j:\widetilde B\to M\) an embedding. Applying the first part to \(j\) gives a smooth identity \(k:\widetilde B\to B\). As \(j=i\circ k\) for the canonical inclusion \(i:B\hookrightarrow M\), the differential of \(k\) is injective. Both structures induce the subspace topology, so invariance of dimension gives \(\dim\widetilde B=\dim B\) when the boundary is nonempty. The inverse function theorem makes \(k\) a local diffeomorphism. It is bijective and therefore a diffeomorphism. The empty-boundary case is immediate.
+
+
+\unit{6}{Chapter 6. Sard's Theorem}
+
+\collection{In-text exercises}
+
+\exercise{6.1}{Cubes, balls, and null sets}{126}
+Let a bounded open rectangle have side lengths \(L_1,\ldots,L_n>0\). In direction \(i\), divide its closure into \(\lceil L_i/h\rceil\) equal intervals. Each resulting closed cell fits inside the open cube of side \(3h/2\) centered at its midpoint, including all its faces. The total volume of these cubes is
+\[
+ (3/2)^n\prod_{i=1}^n h\lceil L_i/h\rceil
+ \longrightarrow (3/2)^n\prod_{i=1}^n L_i
+ \qquad(h\downarrow0).
+\]
+Thus for a sufficiently small \(h\) the covering volume is at most \(2^n\) times the rectangle's volume. Replacing each rectangle of a countable cover by these finitely many cubes gives a countable cube cover with the same fixed factor. Conversely, cubes are rectangles.
+
+An open cube of side \(s\) lies inside the concentric open ball of radius \(s\sqrt n/2\). An open ball of radius \(r\) lies inside the concentric open cube of side \(2r\). In each direction the ratio of volumes is a constant depending only on \(n\). Starting with a cover whose total volume is less than the desired tolerance divided by that constant proves the equivalence for balls as well.
+
+\exercise{6.7}{Countable unions in manifold charts}{128}
+Let \(A_j\) have measure zero in \(M\) for each \(j\ge1\). In any smooth chart \((U,\phi)\), cover \(\phi(U\cap A_j)\subset\R^n\) by open rectangles of total volume less than \(2^{-j}\varepsilon\). The combined countable family covers \(\phi(U\cap\bigcup_j A_j)\) and has total volume at most \(\varepsilon\). Since the chart and positive tolerance were arbitrary, the union has measure zero. The same calculation applies in a boundary chart because the chart image is measured in \(\R^n\).
+
+
+\clearpage\collection{End-of-chapter problems}
+
+\problem{6-1}{Lower-dimensional smooth images have measure zero}{147}
+Write \(m=\dim M<n=\dim N\) and \(k=n-m\). In the product \(M\times\R^k\), the subset \(M\times\{0\}\) has measure zero: product charts carry it into the proper coordinate subspace \(\R^m\times\{0\}\) of \(\R^n\) (up to a permutation of coordinates in boundary charts). Lemma~6.6 allows us to check just these charts. The smooth map \(G(p,t)=F(p)\) has domain and target of equal dimension. Applying Proposition~6.5 in charts, as in Theorem~6.9, shows that \(G(M\times\{0\})=F(M)\) has measure zero in \(N\).
+
+\problem{6-2}{An immersion into twice the dimension}{147}
+For \(n=0\) the map to \(\R^0\) is already an immersion. Suppose \(n>0\) and \(\partial M=\varnothing\). Use Theorem~6.15 to embed \(M\) in \(\R^{2n+1}\). Its unit tangent bundle \(UM\) has dimension \(2n-1\) (Problem~5-6). Sending \((p,v)\) to the direction \([v]\in\RP^{2n}\) is smooth, since it first takes the nonzero vector \(v\) and then applies projectivization. By Corollary~6.11 its image has measure zero. Choose a direction \([a]\) outside this image, if desired in the open chart \(a_{2n+1}\ne0\). Take a surjective linear map \(P:\R^{2n+1}\to\R^{2n}\) with kernel \(\R a\). For every \(p\in M\), a nonzero vector in \(T_pM\cap\R a\) could be normalized to a unit tangent with direction \([a]\). Thus this intersection is zero and \(d(P|_M)_p=P|_{T_pM}\) is injective at every point.
+
+\problem{6-3}{A smooth minorant with a prescribed zero set}{147}
+By Theorem~2.29 choose \(u\ge0\) smooth with \(u^{-1}(0)=B\). By Corollary~6.22 choose a smooth \(e\) with \(0<e<\delta\). Then \(\widetilde\delta=e\,u/(1+u)\) is smooth, vanishes precisely on \(B\), is positive off \(B\), and satisfies \(\widetilde\delta<\delta\) everywhere.
+
+\problem{6-4}{Relative approximation away from a closed subset}{147}
+\textbf{(a)} Choose \(\eta\) as in Problem~6-3, so \(0<\eta<\delta\) on \(M\setminus B\) and \(\eta=0\) on \(B\). Apply Theorem~6.21 on the open submanifold \(M\setminus B\) to obtain a smooth \(g\) with \(|g-f|<\eta\) there. Define \(\widetilde f=g\) off \(B\) and \(\widetilde f=f\) on \(B\). The bound \(|\widetilde f-f|\le\eta\) and continuity of \(\eta\) give continuity at each point of \(B\). The required strict \(\delta\)-bound holds there as well because \(\delta>0\).
+
+\textbf{(b)} Identify the target \(N\) with a properly embedded submanifold of \(\R^s\), and choose a tubular neighborhood \(U\) with smooth retraction \(r\). There is a positive continuous \(b\) on \(N\) with \(B_{b(q)}(q)\subset U\): take the minimum of 1 and the distance to \(\R^s\setminus U\), or take 1 if that complement is empty. Apply (a) to the Euclidean-valued \(F\) with tolerance \(b\circ F\), obtaining \(g\). The segment from \(F(p)\) to \(g(p)\) lies in \(U\), and
+\[
+ H(p,t)=r\big((1-t)F(p)+t g(p)\big)
+\]
+is continuous, constant in \(t\) on \(B\), and ends at the map \(r\circ g\), smooth off \(B\).
+
+\problem{6-5}{A tubular retraction giving the nearest point}{147}
+If \(q\in M\) minimizes the distance to \(y\), differentiating \(z\mapsto |z-y|^2\) along curves in \(M\) at \(q\) gives \(y-q\perp T_qM\). Begin with a tubular neighborhood supplied by Theorem~6.24, written \(E(V)\), where \(E(q,v)=q+v\) and \(V\) is given by \(|v|<a(q)\) for a positive continuous \(a\). On \(V\), \(E\) is injective and the tubular retraction sends \(E(q,v)\) to \(q\).
+
+Fix \(p\in M\). Choose \(s>0\) so that \(M\cap\overline B_{3s}(p)\) is compact and \(a(q)>s\) for every \(q\) in that set. This is possible because in an ambient slice chart \(M\) is relatively closed, and \(a\) is positive and continuous at \(p\). For \(y\in B_s(p)\), the distance to \(y\) attains a minimum on that compact set, with value at most \(|p-y|<s\). Any point of \(M\) outside \(\overline B_{3s}(p)\) has distance greater than \(2s\) from \(y\), so the minimizer is global. Every global minimizer \(q\) belongs to the compact set and satisfies \(y=E(q,y-q)\) with \(y-q\in N_qM\) and \(|y-q|<s<a(q)\). Injectivity of \(E|_V\) gives uniqueness and identifies \(q\) with the tubular retraction of \(y\).
+
+The union \(W\) of these balls over \(p\in M\) is an open neighborhood of \(M\) where the property holds. To retain a tube of the required disk-fiber form, choose a positive continuous \(b(q)\le a(q)\) with \(B_{b(q)}(q)\subset W\), for instance by taking the minimum with 1 and the distance to the complement of \(W\) (omit the distance if \(W=\R^n\)). The tube \(E(\{(q,v):|v|<b(q)\})\) now has the asserted property.
+
+\problem{6-6}{Boundaries of small metric tubes}{148}
+Let \(d(y)=\operatorname{dist}(y,M)\). In the nearest-point tube from Problem~6-5, with radius function \(a(q)\), normal coordinates \(E(q,v)=q+v\) give \(d(E(q,v))^2=|v|^2\). If \(M\) is nonempty, compactness gives \(a_0=\min_M a>0\). Every \(y\) with \(d(y)<a_0\) has a nearest point \(q\) by compactness. The normality condition from Problem~6-5 puts \((q,y-q)\) in the tube domain. Consequently \(d^2\) is smooth throughout \(\{d<a_0\}\).
+
+Fix \(0<\varepsilon<a_0\). On \(d=\varepsilon\), the derivative of \(d^2\) along \(t\mapsto E(q,(1+t)v)\) at zero is \(2|v|^2=2\varepsilon^2\). Thus this level is an embedded hypersurface. The same curve moves from \(d<\varepsilon\) to \(d>\varepsilon\), showing that \(\partial M_\varepsilon=\{d=\varepsilon\}\) and \(\overline{M_\varepsilon}=\{d\le\varepsilon\}\). The regular sublevel set theorem gives the latter the structure of a regular domain, with interior \(M_\varepsilon\supset M\). Both the domain and its boundary are compact because they are closed and bounded in \(\R^n\). For empty \(M\) both sets are empty.
+
+\problem{6-7}{Relative smoothing with a half-plane target}{148}
+For \(F(t)=(t,|t|)\), the restriction to \(A=[0,\infty)\) is \(t\mapsto(t,t)\), smooth on \(A\) in the corrected boundary-target definition on p.~45: the coordinate functions extend smoothly to the line with values in \(\R^2\). Suppose a smooth \(G:\R\to\mathbb H^2\) agreed with \(F\) on \(A\). Its second component \(g\) is nonnegative with \(g(0)=0\), so \(g'(0)=0\) at this minimum. But \(g(t)=t\) for all \(t\ge0\), giving right derivative 1. Hence there is no such \(G\). The given continuous extension proves failure of the extension conclusion, and the absence of a smooth endpoint agreeing on \(A\) rules out the relative homotopy conclusion. In the supplied printing the uncorrected p.~45 definition requires a local extension already valued in \(\mathbb H^2\). The same derivative argument shows why this example requires the author's correction there.
+
+\problem{6-8}{A proper smooth representative}{148}
+Let \(F:M\to N\) be continuous and proper. Properly embed \(N\) in \(\R^s\) and use the nearest-point tube \(U\) of Problem~6-5 with retraction \(r\). As in Problem~6-4(b), choose a continuous \(0<b(q)\le1\) with \(B_{b(q)}(q)\subset U\). Theorem~6.21 gives smooth \(g:M\to\R^s\) with \(|g(p)-F(p)|<b(F(p))\). Write \(z_t=(1-t)F(p)+tg(p)\) and set \(H(p,t)=r(z_t)\). This is a homotopy from \(F\) to the smooth map \(r\circ g\). Since \(F(p)\in N\) is a candidate for the nearest point,
+\[
+ |H(p,t)-F(p)|\le |r(z_t)-z_t|+|z_t-F(p)|
+ \le 2|z_t-F(p)|<2 .
+\]
+For compact \(K\subset N\), its closed Euclidean 2-neighborhood meets the closed submanifold \(N\) in a compact set \(K'\). Then \(H^{-1}(K)\) is a closed subset of the compact set \(F^{-1}(K')\times[0,1]\). In particular the endpoint is proper, and the entire homotopy is proper as well.
+
+\problem{6-9}{Transversality to concentric spheres}{148}
+Let \(h(u)=|u|^2\). The sphere of radius \(r>0\) is the regular level \(h=r^2\), so \(F\) is transverse to it precisely when \(d(h\circ F)\) is nonzero at every point of the preimage. Here
+\[
+ (h\circ F)(x,y)=e^{2y}+e^{-2y}=2\cosh(2y).
+\]
+This function has minimum 2 and derivative in \(y\) equal to \(4\sinh(2y)\). For \(0<r<\sqrt2\) the preimage is empty and transversality is vacuous. For \(r>\sqrt2\) the preimage consists of the two horizontal lines \(y=\pm\tfrac12\operatorname{arcosh}(r^2/2)\), on both of which the derivative is nonzero. At \(r=\sqrt2\) the preimage is the single line \(y=0\) and the derivative vanishes everywhere on it. Thus transversality holds exactly for \(r\ne\sqrt2\), whereas the preimage is an embedded submanifold for every \(r>0\), including the empty cases.
+
+\problem{6-10}{The tangent space of a transverse preimage}{148}
+Fix \(p\in W\) and set \(q=F(p)\). Choose a local defining submersion \(h\) for \(X\) at \(q\). Thus \(X=h^{-1}(0)\) locally and \(\ker dh_q=T_qX\). Transversality gives surjectivity of \(dh_q\,dF_p\), since \(dF_p(T_pN)+\ker dh_q=T_qM\). Now \(W\) is locally the zero set of \(h\circ F\), so the tangent-space formula for regular levels yields
+\[
+ T_pW=\ker d(h\circ F)_p=(dF_p)^{-1}(T_qX).
+\]
+For two transverse embedded submanifolds use the inclusion \(F:X'\hookrightarrow M\). Its differential identifies \(T_pX'\) with a subspace of \(T_pM\). The displayed preimage becomes exactly \(T_pX'\cap T_pX\).
+
+\problem{6-11}{Transversality under composition}{148}
+Write \(Y=G^{-1}(X)\), and consider any \(p\) with \(q=F(p)\in Y\), \(z=G(q)\). Modulo \(T_zX\), \(dG_q\) induces a surjection
+\[
+ L:T_qN\longrightarrow T_zP/T_zX
+\]
+by transversality of \(G\). Its kernel is \(T_qY\) by Problem~6-10. For any subspace \(S\subset T_qN\), surjectivity of \(L\) gives \(S+\ker L=T_qN\) exactly when \(L(S)=T_zP/T_zX\). Apply this to \(S=dF_p(T_pM)\). The first condition is transversality of \(F\) to \(Y\) at \(p\), and the second is transversality of \(G\circ F\) to \(X\) there. Both conditions are tested on the same set of points \(p\), giving the equivalence.
+
+
+\problem{6-12}{Uniform approximation by immersions}{148}
+Fix \(f:M\to\R^N\) and \(\varepsilon>0\). If \(n=0\), the differential already has zero kernel at every point. For \(n>0\), choose an embedding \(e:M\hookrightarrow\R^k\) by Whitney's theorem and use the metric induced by \(e\) on \(TM\). Problem~5-6 identifies the unit tangent bundle \(UM\) as a smooth manifold of dimension \(2n-1\). With \(L=\operatorname{Hom}(\R^k,\R^N)\), consider
+\[
+ f_A(p)=f(p)+Ae(p),\qquad
+ H:UM\times L\longrightarrow\R^N,\qquad
+ H(p,v,A)=df_p(v)+A\,de_p(v).
+\]
+This map is smooth in local tangent coordinates. Its derivative in the matrix variable sends \(B\) to \(B\,de_p(v)\), which ranges over \(\R^N\) because \(de_p(v)\ne0\). Consequently \(Z=H^{-1}(0)\) is a submanifold of dimension \(\dim L+2n-1-N<\dim L\), if nonempty. Its projection to \(L\) has measure zero by Corollary~6.11. Outside this projection, \(df_A\) kills no unit tangent vector, so \(f_A\) is an immersion. Every ball about zero in \(L\) contains such an \(A\). Compactness gives \(C=\sup_M|e|<\infty\), so choose \(\|A\|<\varepsilon/(1+C)\). Then \(\sup_M|f_A-f|<\varepsilon\), including the threshold \(N=2n\).
+
+\problem{6-13}{Transverse maps and the fiber product}{148}
+\textbf{(a)} At a coincidence \(F(x)=F'(y)=q\), the map
+\(T_qM\oplus T_qM\to T_qM\), \((u,v)\mapsto u-v\), has kernel exactly \(T_{(q,q)}\Delta_M\). The differential of \(F\times F'\), followed by this quotient map, has image \(dF_x(T_xN)+dF'_y(T_yN')\). This image fills \(T_qM\) precisely when the product is transverse to the diagonal there. Apply the criterion at every coincidence.
+
+\textbf{(b)} For the inclusion \(i:S\hookrightarrow M\), each coincidence over \(F(x)\in S\) has \(y=F(x)\), and the image of \(di_y\) is \(T_yS\). This gives exactly the definition of \(F\) transverse to \(S\).
+
+\textbf{(c) Counterexample and corrected statements.} Take \(N=M=\R^2\), \(F=\mathrm{id}\), and let \(F'\) map the two components of \(N'=\R\sqcup\R\) to the two coordinate axes by \(t\mapsto(t,0)\) and \(t\mapsto(0,t)\). The identity makes the pair transverse everywhere. The proposed preimage is the union of the axes. An embedded curve through the origin containing both axes would have to contain both coordinate directions in its one-dimensional tangent space. Thus the asserted one-dimensional embedded submanifold does not exist.
+
+For general transverse maps it is the \emph{fiber product}
+\[
+ N\times_M N'=\{(x,y):F(x)=F'(y)\}=(F\times F')^{-1}(\Delta_M)
+\]
+that is embedded in \(N\times N'\), by (a) and Theorem~6.30. Its dimension, when nonempty, is \(\dim N+\dim N'-\dim M\), since the diagonal has codimension \(\dim M\). If \(F'\) is an embedding, its image \(S\) is embedded and has tangent spaces given by \(dF'\). Part (b) and Theorem~6.30 now give the asserted conclusion for \(F^{-1}(S)\) itself. Lee's errata delete the unrestricted part (c).
+
+\problem{6-14}{Realizing an arbitrary closed intersection}{148}
+Identify \(S\) with \(\R^n\), and let \(A_0=\{x:(x,0)\in A\}\). Theorem~2.29 gives a nonnegative smooth \(h:\R^n\to\R\) with zero set \(A_0\). Its graph \(S'\) is a hypersurface, since it is the zero set of \((x,t)\mapsto t-h(x)\), whose last partial derivative is \(1\). It is closed in \(\R^{n+1}\), so its embedding is proper. A point \((x,0)\) lies in the graph exactly when \(x\in A_0\). This also works for \(A=\varnothing\) or \(A=S\), by taking \(h=1\) or \(h=0\).
+
+\problem{6-15}{Recognizing a global graph}{149}
+Write \(g=\pi_M|_S\) and \(h=\pi_N|_S\). Both are smooth. For \(z=(p,q)\in S\) the kernel of the ambient \(d\pi_M\) is the vertical tangent space \(0\oplus T_qN\). Consequently \(dg_z\) is onto precisely when \(S\) is transverse at \(z\) to \(\{p\}\times N\). Condition (c) thus says exactly that \(g\) is a bijective submersion. In local submersion coordinates the fibers have dimension \(\dim S-\dim M\), and a singleton fiber forces this number to be zero. The inverse function theorem and bijectivity give a global smooth inverse, proving (b). Conversely a diffeomorphism has exactly one point in each fiber and surjective differential there, proving (c).
+
+Under (b), let \(f=h\circ g^{-1}\). Each point of \(S\) is \((p,f(p))\), since its two projections are \(p\) and \(f(p)\), proving (a) and the required formula. Conversely, if \(S\) has the usual graph structure of a smooth \(f\), then \(p\mapsto(p,f(p))\) is the smooth inverse of \(g\). Even if (a) is read only as equality of sets, this conclusion still holds for the given immersed structure. Indeed \(h=f\circ g\), so any vector in \(\ker dg\) is in \(\ker dh\) as well. The inclusion \((g,h)\) is an immersion, hence \(dg\) is injective and \(\dim S\le\dim M\). For nonempty \(M\), strict inequality contradicts the surjectivity of \(g\) by Corollary~6.11. The bijective map \(g\) is therefore a local diffeomorphism. For empty \(M\) all three statements hold directly.
+
+\problem{6-16}{Stability of six classes on a compact source}{149}
+Let \(F:N\times S\to M\) be the smooth family, with \(N\) compact, and fix \(s_0\). We use the following compactness observation. If an open subset of \(N\times S\) contains \(N\times\{s_0\}\), finitely many product neighborhoods covering that slice give a neighborhood \(V\) of \(s_0\) with \(N\times V\) contained in the open set.
+
+\textbf{(a), (b), (e).} The differential in the source variables, \(d(F_s)_x\), depends continuously on \((x,s)\) in charts. Full column rank and full row rank are open conditions, since they are detected by nonzero minors. Apply the observation to prove stability of immersions and of submersions. In equal dimensions the nonsingular case gives the same statement for local diffeomorphisms.
+
+\textbf{(c)} Assume \(F_{s_0}\) is an embedding. For \(s\) close enough to \(s_0\) all \(F_s\) are immersions by (a). To see that they remain injective, suppose otherwise and choose \(s_j\to s_0\) and \(x_j\ne y_j\) with \(F_{s_j}(x_j)=F_{s_j}(y_j)\). Compactness permits a subsequence with \(x_j\to x\), \(y_j\to y\). Continuity and injectivity at \(s_0\) imply \(x=y\). Now \(\Phi(x,s)=(F_s(x),s)\) has injective differential at \((x,s_0)\): any kernel vector has zero parameter component and then lies in \(\ker d(F_{s_0})_x\). The local immersion theorem makes \(\Phi\) injective on a neighborhood of \((x,s_0)\), contradicting the equality for large \(j\). An injective immersion of the compact source into Hausdorff \(M\) is an embedding.
+
+\textbf{(d)} If \(F_{s_0}\) is a diffeomorphism, then (c) and (e) give embeddings with open image for all nearby \(s\). The image is closed by compactness and hence a union of components of \(M\). Shrink to a path-connected neighborhood of \(s_0\). For each \(x\), a path of parameters joins \(F_{s_0}(x)\) to \(F_s(x)\). Surjectivity at \(s_0\) therefore ensures that the image meets every component of \(M\). It equals \(M\), and a bijective local diffeomorphism is a diffeomorphism.
+
+\textbf{(f)} Proper embeddedness makes \(X\) closed. At any \((x,s)\) with \(F_s(x)\notin X\), all nearby pairs miss \(X\). At a point mapping into \(X\), take a local defining submersion \(\rho\) for \(X\). Transversality means that \(d(\rho\circ F_s)_x\) is onto. This remains true for nearby pairs by the full row rank criterion. Thus the set of pairs where the pointwise transversality condition holds is open. Compactness of \(N\) and the initial transversality give the required parameter neighborhood.
+
+\problem{6-17}{Loss of stability on a noncompact source}{149}
+For the proposed family \(F_s(x)=x\varphi(sx)\), smoothness of the evaluation map follows from smoothness of multiplication and of \(\varphi\). At \(s=0\) the map is the identity, an embedding, diffeomorphism, local diffeomorphism, immersion and submersion. It is also transverse to the properly embedded submanifold \(X=\{0\}\). For \(s\ne0\), choose \(R\) with \(\operatorname{supp}\varphi\subset[-R,R]\). On \(|x|>R/|s|\), the map and its derivative vanish identically. It fails injectivity, has zero derivative there, and is not transverse to \(\{0\}\) there. This excludes all six classes in every neighborhood of the parameter zero.
+
+
+\unit{B}{Appendix B. Review of Linear Algebra}
+
+\collection{In-text exercises}
+
+\exercise{B.1}{Linear relations and subsets}{619}
+\textbf{(a)} A nontrivial finite linear relation among elements of a subset of $S$ would also be a nontrivial relation in $S$. Thus a subset of an independent set is independent.
+
+\textbf{(b)} Every superset of a dependent set inherits a nontrivial relation. If $S$ spans $V$ and $U$ properly contains $S$, take $v\in U\setminus S$. Express $v$ as a finite linear combination of elements of $S$. Subtracting that combination from $v$ gives a relation in $U$ with coefficient $1$ at $v$.
+
+\textbf{(c)} In any nontrivial relation among distinct elements of $S$, solve for an element with nonzero coefficient. This expresses it as a linear combination of the others, with the empty sum allowed if the chosen element is zero. Conversely, subtracting any such expression from the chosen element gives a relation with coefficient $1$ there.
+
+\textbf{(d)} Choose coefficients $a_1,\ldots,a_k$, not all zero, with $\sum_j a_jv_j=0$. If $i$ is the largest index with $a_i\ne0$, then $i>1$, for otherwise $a_1v_1=0$ would contradict $v_1\ne0$. Hence $v_i=-\sum_{j<i}(a_j/a_i)v_j$.
+
+\exercise{B.4}{Basis extension and dimension of a subspace}{620}
+Write $n=\dim V$. Lemma~B.2 bounds the size of every independent set in $V$ by $n$.
+
+\textbf{(a)} Given a spanning set $A$, start with the empty set and adjoin an element of $A$ outside the span of the elements already chosen whenever possible. Each addition preserves independence, so after at most $n$ additions the process stops. Its final span contains $A$ and hence equals $V$. To extend an independent set $I$, start with $I$ and make the same choices from $V$. At termination the resulting independent set spans $V$.
+
+\textbf{(b)} Choosing independent vectors inside a subspace $S$ by the same construction gives a basis of $S$ of length at most $n$. If the length equals $n$, any vector of $V$ outside $S$ would extend the list to $n+1$ independent vectors. Thus $S=V$, which also gives the converse.
+
+\textbf{(c)} The span of the empty basis is $\{0\}$, so dimension zero implies $V=\{0\}$. Conversely, the empty set is independent and spans the zero space.
+
+\exercise{B.5}{Bases in infinite dimension}{620}
+\textbf{(a)} Fix an independent set $I$ in $V$. Partially order by inclusion the independent subsets containing $I$. The union of a nonempty chain is independent: any finite list of vectors in that union lies in a single member of the chain. The empty chain has upper bound $I$. Zorn's lemma therefore gives a maximal independent superset $B$. Any vector outside $\operatorname{span}B$ could be adjoined while preserving independence, so $B$ spans $V$.
+
+\textbf{(b)} Let $B,C$ be bases. Each $c\in C$ has a unique expansion on a finite subset $F_c$ of $B$ with nonzero coefficients. Then $D=\bigcup_{c\in C}F_c$ spans $V$, since it spans $C$. Consequently $D=B$: an element of $B\setminus D$ cannot lie in $\operatorname{span}D$ by independence. Since $C$ is infinite, the union of $|C|$ finite sets has cardinality at most $|C|\cdot\aleph_0=|C|$ (with the axiom of choice, as in (a)). Thus $|B|\le |C|$. Interchanging the two bases gives equality.
+
+\exercise{B.8}{The dimension formula for a sum}{621}
+\textbf{(a)} Both subspaces contain $0$, and every linear combination of elements of $S\cap T$ belongs to both $S$ and $T$.
+
+\textbf{(b)} Take a basis $(u_1,\ldots,u_d)$ for $S\cap T$, and extend it to bases $(u_1,\ldots,u_d,s_1,\ldots,s_a)$ for $S$ and $(u_1,\ldots,u_d,t_1,\ldots,t_b)$ for $T$. The combined list $(u_i,s_j,t_k)$ spans $S+T$. In a relation among its elements, the $t_k$-combination belongs to $S$ by the relation and to $T$ by construction, so it is a combination of the $u_i$. Independence of the basis for $T$ forces all $t_k$-coefficients to vanish. The remaining coefficients vanish by independence in $S$. Counting gives
+\[
+ \dim(S+T)=d+a+b=\dim S+\dim T-\dim(S\cap T).
+\]
+
+\textbf{(c)} Under $S+T=V$, equality $\dim V=\dim S+\dim T$ is thus equivalent to $\dim(S\cap T)=0$, i.e., $S\cap T=\{0\}$. This is exactly the direct-sum condition.
+
+\exercise{B.9}{A complement spanned by prescribed basis vectors}{621}
+Begin with any basis of $S$. Read the given basis $E_1,\ldots,E_n$ of $V$ in order and append $E_j$ precisely if it lies outside the span of the current list. The final list is independent, and its span contains every $E_j$, including each one skipped earlier. Thus it is a basis of $V$. Let $T$ be the span of the appended vectors. The full list spans, so $S+T=V$. An element in the intersection would have expressions using the two disjoint parts of this basis, and uniqueness of coordinates forces that element to be zero. Hence $V=S\oplus T$.
+
+\exercise{B.10}{Translation of a linear subspace}{621}
+\textbf{(a)} If $v+S$ is linear, it contains $0$. The condition $0\in v+S$ is equivalent to $-v\in S$ and hence to $v\in S$. In that case $v+S=S$ is linear.
+
+\textbf{(b)} For $A=v+S$, the set of differences $\{x-y:x,y\in A\}$ is exactly $S$: differences belong to $S$, and every $s\in S$ occurs as $(v+s)-v$. Thus equality $v+S=\tilde v+\tilde S$ implies $S=\tilde S$ and $v-\tilde v\in S$. Conversely, under these two conditions, translating $S$ by $v-\tilde v$ leaves it invariant, so the affine spaces coincide.
+
+\exercise{B.11}{Operations and dimension in a quotient}{622}
+\textbf{(a)} Write $[v]=v+S$. Replacing $v,w$ by $v+s,w+t$ with $s,t\in S$ changes $v+w$ by $s+t\in S$ and $cv$ by $cs\in S$. Hence $[v]+[w]=[v+w]$ and $c[v]=[cv]$ are well defined. Associativity, commutativity, the two distributive laws, and the scalar multiplication identities follow by applying the identities in $V$ to representatives. The zero vector is $[0]=S$, and $[-v]$ is the additive inverse of $[v]$.
+
+\textbf{(b)} Extend a basis of $S$ to one of $V$ by appending $w_1,\ldots,w_k$. Every coset is a combination of the $[w_j]$, since the basis vectors in $S$ have zero coset. A relation $\sum_j a_j[w_j]=[0]$ means $\sum_j a_jw_j\in S$. Independence of the extended basis forces every $a_j=0$. This gives $\dim(V/S)=k=\dim V-\dim S$.
+
+\exercise{B.13}{A linear map specified on a basis}{623}
+Each $v\in V$ has a unique representation $v=\sum_i a_i E_i$. Set $T(v)=\sum_i a_iw_i$. The coordinates of $av+bv'$ are the same linear combination of those of $v$ and $v'$, so $T$ is linear, and the coordinate list of $E_i$ gives $T(E_i)=w_i$. For any linear map with these prescribed values, linearity forces exactly this formula on every $v$, proving uniqueness.
+
+\exercise{B.14}{Kernels, images, and composition}{623}
+\textbf{(a)} The kernel contains $0$ and is closed under linear combinations because $S(av+bw)=aS(v)+bS(w)$. The same identity shows that every combination of two elements of the image is again in the image, which also contains $S(0)=0$.
+
+\textbf{(b)} The equality $S(v)=S(w)$ holds exactly when $v-w\in\ker S$. Thus injectivity is equivalent to $\ker S=\{0\}$.
+
+\textbf{(c)} An isomorphism carries a basis of $V$ to a basis of $W$. Injectivity preserves independence, and surjectivity makes the images span. The bases have the same cardinality, proving the claim in both finite and infinite dimensions.
+
+\textbf{(d)} If both maps are injective, $T(Sv)=T(Sw)$ implies first $Sv=Sw$ and then $v=w$. If both are surjective, any $x\in X$ equals $T(w)$ for some $w\in W$, and $w=S(v)$ for some $v\in V$.
+
+\textbf{(e)} Since $(T\circ S)(V)\subseteq T(W)$, surjectivity of the composition forces $T(W)=X$. Let $S:\R\to\R^2$ be $S(t)=(t,0)$ and $T:\R^2\to\R$ be $T(x,y)=x$. Their composition is the identity of $\R$, though $S$ misses $(0,1)$.
+
+\textbf{(f)} If the composition is injective, then $Sv=Sw$ implies $T(Sv)=T(Sw)$ and hence $v=w$. In the example in (e), $T(0,1)=T(0,0)$, so $T$ can fail to be injective.
+
+\exercise{B.15}{The quotient map and factorization}{623}
+\textbf{(a)} Let $\pi(v)=[v]$. The quotient operations give $\pi(av+bw)=a\pi(v)+b\pi(w)$. Every coset has a representative, so $\pi$ is onto, and $[v]=[0]$ holds exactly for $v\in S$.
+
+\textbf{(b)} If $T=\widetilde T\circ\pi$ with $\widetilde T$ linear, then $T(s)=\widetilde T([0])=0$ for all $s\in S$. Conversely, assume $S\subseteq\ker T$. Define $\widetilde T([v])=T(v)$. Representatives of the same coset differ by an element of $S$ and therefore have equal images under $T$. The quotient operations and linearity of $T$ give linearity of $\widetilde T$. The defining equality gives the required factorization, and surjectivity of $\pi$ also gives uniqueness.
+
+\exercise{B.16}{The image and fibers of an affine map}{623}
+Write $F(v)=w_0+L(v)$ with $L$ linear. Then $F(V)=w_0+\operatorname{im}L$, an affine subspace of $W$. For $z\in F(V)$ choose $v_0$ with $F(v_0)=z$. The equation $F(v)=z$ is equivalent to $L(v-v_0)=0$, giving
+\[
+ F^{-1}(z)=v_0+\ker L .
+\]
+Thus all nonempty fibers are parallel translates of the same subspace.
+
+The printed claim for every $z\in W$ requires a qualification under the book's definition of an affine subspace as a translate. For the zero map $F:\R\to\R$, the fiber $F^{-1}(1)$ is empty, whereas a translate always contains its translating vector. Restricting $z$ to $F(V)$ gives the assertion proved above. If the assertion is to hold for every $z\in W$, the necessary and sufficient additional hypothesis is surjectivity.
+
+\exercise{B.17}{An affine subspace as a fiber}{623}
+Given the affine subspace $v_0+S$, take $W=V/S$ and the linear (hence affine) quotient map $F(v)=[v]$. For $z=[v_0]$ one has $F(v)=z$ exactly when $v-v_0\in S$. Therefore $F^{-1}(z)=v_0+S$.
+
+\exercise{B.18}{The real algebras of square matrices}{625}
+Let $\mathbb K$ denote $\R$ or $\C$. In $M(n,\mathbb K)$, the formula $(AB)_{ij}=\sum_h A_{ih}B_{hj}$ is real-linear separately in $A$ and $B$, since multiplication in $\mathbb K$ has these properties. The two entries $((AB)C)_{ij}$ and $(A(BC))_{ij}$ both equal $\sum_{h,k}A_{ih}B_{hk}C_{kj}$, giving associativity. For $n\ge2$, the matrix units satisfy $E_{12}E_{21}=E_{11}$ while $E_{21}E_{12}=E_{22}$, and $E_{11}\ne E_{22}$. For $n=1$ the product is scalar multiplication in the commutative field $\mathbb K$. If one also admits $0\times0$ matrices, they form the zero algebra, which is commutative as well.
+
+\exercise{B.19}{Two-sided and one-sided inverses of square matrices}{625}
+\textbf{(a)} Existence of a two-sided inverse is the definition of nonsingularity. If $B$ and $C$ both satisfy the inverse identities for $A$, then $B=B(AC)=(BA)C=C$.
+
+\textbf{(b)} Let $E$ and $G$ be the coordinate isomorphisms from the scalar coordinate space onto $V$ and $W$, respectively. The identity $A=G^{-1}TE$ makes invertibility equivalent for $A$ and $T$. When inverses exist, $A^{-1}=E^{-1}T^{-1}G$ is precisely the matrix of $T^{-1}$ with the domain and target bases reversed.
+
+\textbf{(c)} Suppose $AB=I_n$. Then the linear operator $A$ is surjective, so its $n$ columns span the $n$-dimensional coordinate space and hence form a basis. Thus $A$ is invertible and left multiplication by $A^{-1}$ gives $B=A^{-1}$. If $BA=I_n$, then $A$ is injective, so its $n$ columns are independent and likewise form a basis. Right multiplication by $A^{-1}$ now gives $B=A^{-1}$.
+
+\exercise{B.22}{Rank inequalities and their equality conditions}{627}
+Set $U=\operatorname{im}S\subseteq W$ and $K=\ker T\subseteq W$.
+
+\textbf{(a)} Rank--nullity gives $\operatorname{rank}S=\dim V-\dim\ker S\le\dim V$. Equality holds exactly when $\ker S=\{0\}$, equivalently when $S$ is injective.
+
+\textbf{(b)} Since $U\subseteq W$, its dimension is at most $\dim W$. In finite dimension equality holds exactly when $U=W$, equivalently when $S$ is surjective.
+
+\textbf{(c)} If $\dim V=\dim W$, the equality criteria in (a) and (b) show that injectivity and surjectivity imply each other. A bijective linear map is an isomorphism.
+
+\textbf{(d)} The restriction $T|_U$ has kernel $U\cap K$ and image $(T\circ S)(V)$. Rank--nullity on $U$ gives
+\[
+ \operatorname{rank}(T\circ S)=\dim U-\dim(U\cap K)\le \operatorname{rank}S,
+\]
+with equality exactly when $U\cap K=\{0\}$.
+
+\textbf{(e)} The inclusion $T(U)\subseteq T(W)$ gives $\operatorname{rank}(T\circ S)\le\operatorname{rank}T$. Equality of dimensions is equivalent to $T(U)=T(W)$. This means precisely that for every $w\in W$ there is some $u\in U$ with $w-u\in K$, i.e., $U+K=W$.
+
+\textbf{(f)} If $S$ is an isomorphism, $U=W$, so (e) gives $\operatorname{rank}(T\circ S)=\operatorname{rank}T$.
+
+\textbf{(g)} If $T$ is an isomorphism, $K=\{0\}$, so (d) gives $\operatorname{rank}(T\circ S)=\operatorname{rank}S$.
+
+\exercise{B.23}{Transposing a matrix product}{627}
+For $A$ of size $m\times n$ and $B$ of size $n\times k$, both candidate transposes have size $k\times m$. For $1\le i\le k$ and $1\le j\le m$, their entries agree:
+\[
+ ((AB)^{\mathsf T})_{ij}
+ =(AB)_{ji}
+ =\sum_{h=1}^n A_{jh}B_{hi}
+ =\sum_{h=1}^n (B^{\mathsf T})_{ih}(A^{\mathsf T})_{hj}
+ =(B^{\mathsf T}A^{\mathsf T})_{ij}.
+\]
+
+
+\end{document}

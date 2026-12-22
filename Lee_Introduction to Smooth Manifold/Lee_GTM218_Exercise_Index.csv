@@ -1,0 +1,655 @@
+﻿chapter,kind,id,printed_page,pdf_page,parts_or_referenced_statements,planned_part,completed,solution_page,combined_solution_page
+1,Exercise,1.1,3,18,,1,Yes,2,3
+1,Exercise,1.6,7,22,,1,Yes,2,3
+1,Exercise,1.7,7,22,,1,Yes,2,3
+1,Exercise,1.14,9,24,"Lemma 1.13(a,b)",1,Yes,2,3
+1,Exercise,1.18,14,29,Proposition 1.17(b),1,Yes,2,3
+1,Exercise,1.20,15,30,Proposition 1.19,1,Yes,3,4
+1,Exercise,1.39,27,42,"Proposition 1.38(a-d), identify uses of invariance of the boundary",1,Yes,3,4
+1,Exercise,1.41,27,42,Proposition 1.40(a-f),1,Yes,3,4
+1,Exercise,1.42,28,43,,1,Yes,4,5
+1,Exercise,1.43,28,43,"Lemma 1.35(i-v), mixed Euclidean and half-space chart models",1,Yes,4,5
+1,Exercise,1.44,28,43,(a-c),1,Yes,5,6
+1,Problem,1-1,29,44,,1,Yes,6,7
+1,Problem,1-2,30,45,,1,Yes,6,7
+1,Problem,1-3,30,45,,1,Yes,6,7
+1,Problem,1-4,30,45,(a-c),1,Yes,6,7
+1,Problem,1-5,30,45,,1,Yes,6,7
+1,Problem,1-6,30,45,,1,Yes,7,8
+1,Problem,1-7,30,45,(a-d),1,Yes,7,8
+1,Problem,1-8,31,46,,1,Yes,8,9
+1,Problem,1-9,31,46,,1,Yes,8,9
+1,Problem,1-10,31,46,,1,Yes,8,9
+1,Problem,1-11,31,46,,1,Yes,8,9
+1,Problem,1-12,31,46,"Proposition 1.45, product boundary formula",1,Yes,9,10
+2,Exercise,2.1,33,48,,1,Yes,10,11
+2,Exercise,2.2,33,48,,1,Yes,10,11
+2,Exercise,2.3,33,48,,1,Yes,10,11
+2,Exercise,2.7,35,50,"Proposition 2.5(a,b) and Proposition 2.6(a,b)",1,Yes,10,11
+2,Exercise,2.9,35,50,,1,Yes,11,12
+2,Exercise,2.11,36,51,Proposition 2.10(a-c),1,Yes,11,12
+2,Exercise,2.16,39,54,Proposition 2.15(a-e),1,Yes,11,12
+2,Exercise,2.19,39,54,"Theorem 2.18, both the boundary and interior conclusions",1,Yes,12,13
+2,Exercise,2.24,44,59,Theorem 2.23 for nonempty boundary,1,Yes,12,13
+2,Exercise,2.27,45,60,,1,Yes,12,13
+2,Problem,2-1,48,63,,1,Yes,13,14
+2,Problem,2-2,48,63,"Proposition 2.12, both implications",1,Yes,13,14
+2,Problem,2-3,48,63,(a-c),1,Yes,13,14
+2,Problem,2-4,48,63,,1,Yes,13,14
+2,Problem,2-5,48,63,"(a,b)",1,Yes,14,15
+2,Problem,2-6,48,63,,1,Yes,14,15
+2,Problem,2-7,48,63,,1,Yes,14,15
+2,Problem,2-8,48,63,,1,Yes,15,16
+2,Problem,2-9,48,63,,1,Yes,15,16
+2,Problem,2-10,49,64,(a-c),1,Yes,15,16
+2,Problem,2-11,49,64,,1,Yes,15,16
+2,Problem,2-12,49,64,,1,Yes,16,17
+2,Problem,2-13,49,64,,1,Yes,16,17
+2,Problem,2-14,49,64,,1,Yes,16,17
+3,Exercise,3.5,54,69,"Lemma 3.4(a,b)",1,Yes,17,18
+3,Exercise,3.7,56,71,Proposition 3.6(a-d),1,Yes,17,18
+3,Exercise,3.17,65,80,"global chart and comparison of two coordinate tangent vectors at (1,0)",1,Yes,17,18
+3,Exercise,3.19,67,82,"Tangent boundary chart, topology and smooth structure",1,Yes,17,18
+3,Exercise,3.27,74,89,covariant and contravariant,1,Yes,18,19
+3,Problem,3-1,75,90,,1,Yes,19,20
+3,Problem,3-2,75,90,"Proposition 3.14, tangent space of a product",1,Yes,19,20
+3,Problem,3-3,75,90,,1,Yes,19,20
+3,Problem,3-4,75,90,,1,Yes,19,20
+3,Problem,3-5,75,90,,1,Yes,20,21
+3,Problem,3-6,75,90,,1,Yes,20,21
+3,Problem,3-7,76,91,,1,Yes,20,21
+3,Problem,3-8,76,91,,1,Yes,20,21
+4,Exercise,4.3,79,94,Example 4.2(a-d),2,Yes,2,23
+4,Exercise,4.4,79,94,,2,Yes,2,23
+4,Exercise,4.7,80,95,Proposition 4.6(a-g),2,Yes,2,23
+4,Exercise,4.9,80,95,"Proposition 4.8(a,b), boundary distinction",2,Yes,3,24
+4,Exercise,4.10,80,95,"(a,b)",2,Yes,3,24
+4,Exercise,4.16,85,100,,2,Yes,3,24
+4,Exercise,4.24,87,102,,2,Yes,3,24
+4,Exercise,4.27,89,104,,2,Yes,3,24
+4,Exercise,4.32,91,106,Theorem 4.31,2,Yes,4,25
+4,Exercise,4.34,91,106,Proposition 4.33(a-c),2,Yes,4,25
+4,Exercise,4.37,92,107,,2,Yes,4,25
+4,Exercise,4.38,92,107,,2,Yes,4,25
+4,Exercise,4.39,92,107,,2,Yes,4,25
+4,Exercise,4.42,94,109,Proposition 4.41,2,Yes,4,25
+4,Exercise,4.44,94,109,Corollary 4.43,2,Yes,5,26
+4,Exercise,4.45,94,109,Corollary 4.43 for manifolds with boundary,2,Yes,5,26
+4,Problem,4-1,95,110,,2,Yes,6,27
+4,Problem,4-2,96,111,,2,Yes,6,27
+4,Problem,4-3,96,111,"Rank theorem at boundary, counterexample and corrected normal forms",2,Yes,6,27
+4,Problem,4-4,96,111,,2,Yes,7,28
+4,Problem,4-5,96,111,"(a,b)",2,Yes,7,28
+4,Problem,4-6,96,111,,2,Yes,7,28
+4,Problem,4-7,96,111,"Theorem 4.29, uniqueness",2,Yes,7,28
+4,Problem,4-8,96,111,,2,Yes,8,29
+4,Problem,4-9,96,111,"Proposition 4.40, uniqueness",2,Yes,8,29
+4,Problem,4-10,96,111,,2,Yes,8,29
+4,Problem,4-11,96,111,,2,Yes,8,29
+4,Problem,4-12,97,112,,2,Yes,8,29
+4,Problem,4-13,97,112,,2,Yes,9,30
+5,Exercise,5.10,104,119,,2,Yes,10,31
+5,Exercise,5.20,110,125,,2,Yes,10,31
+5,Exercise,5.24,111,126,Proposition 5.23,2,Yes,10,31
+5,Exercise,5.36,116,131,Proposition 5.35,2,Yes,10,31
+5,Exercise,5.40,118,133,,2,Yes,10,31
+5,Exercise,5.42,118,133,Proposition 5.41,2,Yes,11,32
+5,Exercise,5.44,119,134,,2,Yes,11,32
+5,Exercise,5.50,122,137,Proposition 5.49(a-d),2,Yes,11,32
+5,Exercise,5.52,122,137,"Theorem 5.51, both directions",2,Yes,11,32
+5,Exercise,5.54,122,137,"Theorem 5.53(a,b)",2,Yes,12,33
+5,Problem,5-1,123,138,,2,Yes,13,34
+5,Problem,5-2,123,138,Theorem 5.11; see errata supplement 5-24 for uniqueness,2,Yes,13,34
+5,Problem,5-3,123,138,Proposition 5.21(a-c),2,Yes,13,34
+5,Problem,5-4,123,138,,2,Yes,14,35
+5,Problem,5-5,123,138,,2,Yes,14,35
+5,Problem,5-6,123,138,Positive-dimensional hypothesis in errata,2,Yes,14,35
+5,Problem,5-7,123,138,,2,Yes,14,35
+5,Problem,5-8,123,138,,2,Yes,15,36
+5,Problem,5-9,123,138,,2,Yes,15,36
+5,Problem,5-10,123,138,,2,Yes,15,36
+5,Problem,5-11,123,138,(a-c),2,Yes,15,36
+5,Problem,5-12,124,139,,2,Yes,16,37
+5,Problem,5-13,124,139,,2,Yes,16,37
+5,Problem,5-14,124,139,Theorem 5.32,2,Yes,16,37
+5,Problem,5-15,124,139,,2,Yes,16,37
+5,Problem,5-16,124,139,Theorem 5.33,2,Yes,17,38
+5,Problem,5-17,124,139,"Lemma 5.34(a,b)",2,Yes,17,38
+5,Problem,5-18,124,139,"(a,b)",2,Yes,17,38
+5,Problem,5-19,124,139,,2,Yes,17,38
+5,Problem,5-20,124,139,"Proposition 5.37, immersed counterexample",2,Yes,18,39
+5,Problem,5-21,124,139,"Proposition 5.47(a,b)",2,Yes,18,39
+5,Problem,5-22,124,139,"Theorem 5.48, including compact case",2,Yes,18,39
+5,Problem,5-23,124,139,,2,Yes,18,39
+6,Exercise,6.1,126,141,,2,Yes,20,41
+6,Exercise,6.7,128,143,,2,Yes,20,41
+6,Problem,6-1,147,162,Corollary 6.11 without Sard,2,Yes,21,42
+6,Problem,6-2,147,162,"Theorem 6.18, no boundary",2,Yes,21,42
+6,Problem,6-3,147,162,,2,Yes,21,42
+6,Problem,6-4,147,162,"(a,b)",2,Yes,21,42
+6,Problem,6-5,147,162,,2,Yes,21,42
+6,Problem,6-6,148,163,,2,Yes,22,43
+6,Problem,6-7,148,163,Theorem 6.26 and Corollary 6.27; corrected p. 45 definition,2,Yes,22,43
+6,Problem,6-8,148,163,,2,Yes,22,43
+6,Problem,6-9,148,163,,2,Yes,23,44
+6,Problem,6-10,148,163,,2,Yes,23,44
+6,Problem,6-11,148,163,,2,Yes,23,44
+6,Problem,6-12,148,163,,2,Yes,23,44
+6,Problem,6-13,148,163,"(a-c); counterexample to (c), fiber product and embedded-image correction",2,Yes,24,45
+6,Problem,6-14,148,163,,2,Yes,24,45
+6,Problem,6-15,149,164,Theorem 6.32(a-c),2,Yes,24,45
+6,Problem,6-16,149,164,(a-f),2,Yes,25,46
+6,Problem,6-17,149,164,Counterexamples to all six parts of 6-16,2,Yes,25,46
+7,Exercise,7.2,151,166,Proposition 7.1,3,Yes,2,47
+7,Exercise,7.8,155,170,"Theorem 7.7, both inverse identities",3,Yes,2,47
+7,Exercise,7.13,156,171,,3,Yes,2,47
+7,Exercise,7.20,158,173,"Lie subgroup, closure, nonembeddedness and nondensity",3,Yes,2,47
+7,Exercise,7.31,168,183,Group structure in (7.10),3,Yes,2,47
+7,Exercise,7.34,169,184,Proposition 7.33(a-c),3,Yes,3,48
+7,Problem,7-1,171,186,,3,Yes,4,49
+7,Problem,7-2,171,186,(a-b),3,Yes,4,49
+7,Problem,7-3,171,186,,3,Yes,4,49
+7,Problem,7-4,171,186,(a-b),3,Yes,4,49
+7,Problem,7-5,172,187,Theorem 7.9,3,Yes,4,49
+7,Problem,7-6,172,187,,3,Yes,5,50
+7,Problem,7-7,172,187,Proposition 7.15,3,Yes,5,50
+7,Problem,7-8,172,187,,3,Yes,5,50
+7,Problem,7-9,172,187,,3,Yes,5,50
+7,Problem,7-10,172,187,,3,Yes,5,50
+7,Problem,7-11,172,187,,3,Yes,6,51
+7,Problem,7-12,172,187,Theorem 7.5 by equivariant rank,3,Yes,6,51
+7,Problem,7-13,172,187,,3,Yes,6,51
+7,Problem,7-14,172,187,,3,Yes,6,51
+7,Problem,7-15,172,187,,3,Yes,6,51
+7,Problem,7-16,172,187,,3,Yes,7,52
+7,Problem,7-17,172,187,,3,Yes,7,52
+7,Problem,7-18,172,187,Theorem 7.35 in corrected form,3,Yes,7,52
+7,Problem,7-19,172,187,,3,Yes,7,52
+7,Problem,7-20,172,187,(a-d),3,Yes,8,53
+7,Problem,7-21,173,188,(a-d); corrected direct-product classification,3,Yes,8,53
+7,Problem,7-22,173,188,(a-e),3,Yes,8,53
+7,Problem,7-23,173,188,,3,Yes,9,54
+7,Problem,7-24,173,188,"Example 7.36(g), faithfulness",3,Yes,9,54
+8,Exercise,8.9,177,192,"Proposition 8.8(a,b)",3,Yes,10,55
+8,Exercise,8.18,182,197,"Example 8.17, direct and test-function proofs",3,Yes,10,55
+8,Exercise,8.29,188,203,Proposition 8.28(d),3,Yes,10,55
+8,Exercise,8.34,190,205,,3,Yes,10,55
+8,Exercise,8.35,190,205,,3,Yes,10,55
+8,Exercise,8.43,195,210,Corollary 8.42 via Proposition 8.41,3,Yes,11,56
+8,Problem,8-1,199,214,Lemma 8.6,3,Yes,12,57
+8,Problem,8-2,199,214,,3,Yes,12,57
+8,Problem,8-3,199,214,,3,Yes,12,57
+8,Problem,8-4,200,215,,3,Yes,12,57
+8,Problem,8-5,200,215,Proposition 8.11(a-c),3,Yes,12,57
+8,Problem,8-6,200,215,(a-c),3,Yes,13,58
+8,Problem,8-7,200,215,Octonionic nonassociativity and a frame on the seven-sphere,3,Yes,13,58
+8,Problem,8-8,200,215,Explicit sedenion zero divisor,3,Yes,13,58
+8,Problem,8-9,201,216,,3,Yes,14,59
+8,Problem,8-10,201,216,,3,Yes,14,59
+8,Problem,8-11,201,216,(a-c),3,Yes,14,59
+8,Problem,8-12,201,216,All three projective charts,3,Yes,14,59
+8,Problem,8-13,201,216,,3,Yes,14,59
+8,Problem,8-14,201,216,,3,Yes,15,60
+8,Problem,8-15,201,216,Local and global extensions; positive-dimensional correction,3,Yes,15,60
+8,Problem,8-16,201,216,(a-c),3,Yes,15,60
+8,Problem,8-17,202,217,,3,Yes,16,61
+8,Problem,8-18,202,217,(a-d); nonempty-source qualification for nonuniqueness in (b),3,Yes,16,61
+8,Problem,8-19,202,217,,3,Yes,16,61
+8,Problem,8-20,202,217,,3,Yes,16,61
+8,Problem,8-21,202,217,,3,Yes,17,62
+8,Problem,8-22,202,217,,3,Yes,17,62
+8,Problem,8-23,203,218,(a-b),3,Yes,17,62
+8,Problem,8-24,203,218,(a-b),3,Yes,17,62
+8,Problem,8-25,203,218,,3,Yes,17,62
+8,Problem,8-26,203,218,,3,Yes,18,63
+8,Problem,8-27,203,218,,3,Yes,18,63
+8,Problem,8-28,203,218,,3,Yes,18,63
+8,Problem,8-29,203,218,Five matrix Lie algebras,3,Yes,18,63
+8,Problem,8-30,204,219,Explicit isomorphisms,3,Yes,18,63
+8,Problem,8-31,204,219,(a-b),3,Yes,19,64
+9,Exercise,9.5,208,223,Lemma 9.4,3,Yes,20,65
+9,Exercise,9.30,225,240,Theorem 9.29 for selected boundary components,3,Yes,20,65
+9,Exercise,9.37,229,244,,3,Yes,20,65
+9,Exercise,9.40,230,245,Corollary 9.39(a-e),3,Yes,21,66
+9,Exercise,9.49,238,253,,3,Yes,21,66
+9,Problem,9-1,245,260,(a-c),3,Yes,22,67
+9,Problem,9-2,245,260,(a-c),3,Yes,22,67
+9,Problem,9-3,245,260,(a-d),3,Yes,22,67
+9,Problem,9-4,246,261,,3,Yes,23,68
+9,Problem,9-5,246,261,,3,Yes,23,68
+9,Problem,9-6,246,261,Lemma 9.19,3,Yes,23,68
+9,Problem,9-7,246,261,,3,Yes,23,68
+9,Problem,9-8,246,261,Uniform compact flowout,3,Yes,23,68
+9,Problem,9-9,246,261,,3,Yes,24,69
+9,Problem,9-10,246,261,All four fields of 9-3,3,Yes,24,69
+9,Problem,9-11,246,261,"Theorem 9.24, corrected hint",3,Yes,24,69
+9,Problem,9-12,246,261,,3,Yes,25,70
+9,Problem,9-13,246,261,Theorem 5.29 and Theorem 5.53(b) with boundary,3,Yes,25,70
+9,Problem,9-14,246,261,Theorem 6.18 via the double,3,Yes,25,70
+9,Problem,9-15,247,262,Theorem 9.35,3,Yes,25,70
+9,Problem,9-16,247,262,,3,Yes,26,71
+9,Problem,9-17,247,262,(a-c),3,Yes,26,71
+9,Problem,9-18,247,262,,3,Yes,26,71
+9,Problem,9-19,247,262,,3,Yes,26,71
+9,Problem,9-20,247,262,,3,Yes,27,72
+9,Problem,9-21,247,262,"(a,b); corrected generator",3,Yes,27,72
+9,Problem,9-22,248,263,(a-c); printed and corrected sign in (c),3,Yes,27,72
+9,Problem,9-23,248,263,(a-c); both versions of (c),3,Yes,28,73
+9,Problem,9-24,248,263,Converse to Problem 8-2,3,Yes,29,74
+10,Exercise,10.1,250,265,,4,Yes,2,75
+10,Exercise,10.9,256,271,,4,Yes,2,75
+10,Exercise,10.11,257,272,"(a,b)",4,Yes,2,75
+10,Exercise,10.13,257,272,Lemma 10.12,4,Yes,2,75
+10,Exercise,10.14,257,272,,4,Yes,2,75
+10,Exercise,10.16,258,273,Proposition 10.15(a-c),4,Yes,3,76
+10,Exercise,10.23,260,275,,4,Yes,3,76
+10,Exercise,10.27,262,277,,4,Yes,3,76
+10,Exercise,10.31,265,280,,4,Yes,3,76
+10,Problem,10-1,268,283,"(a-c), Example 10.3",4,Yes,4,77
+10,Problem,10-2,269,284,,4,Yes,4,77
+10,Problem,10-3,269,284,,4,Yes,4,77
+10,Problem,10-4,269,284,Lemma 10.5,4,Yes,5,78
+10,Problem,10-5,269,284,Transition cocycle,4,Yes,5,78
+10,Problem,10-6,269,284,,4,Yes,5,78
+10,Problem,10-7,269,284,,4,Yes,5,78
+10,Problem,10-8,269,284,,4,Yes,6,79
+10,Problem,10-9,270,285,Local extension and the proper-embedding equivalence for positive rank,4,Yes,6,79
+10,Problem,10-10,270,285,Transverse sections and a vector field with finitely many zeros,4,Yes,6,79
+10,Problem,10-11,270,285,Proposition 10.26,4,Yes,7,80
+10,Problem,10-12,270,285,,4,Yes,7,80
+10,Problem,10-13,270,285,,4,Yes,7,80
+10,Problem,10-14,270,285,,4,Yes,7,80
+10,Problem,10-15,270,285,,4,Yes,8,81
+10,Problem,10-16,271,286,,4,Yes,8,81
+10,Problem,10-17,271,286,,4,Yes,8,81
+10,Problem,10-18,271,286,"(a,b), arbitrary embedded submanifolds per errata",4,Yes,8,81
+10,Problem,10-19,271,286,"(a-d), empty-base qualification for (c,d)",4,Yes,9,82
+11,Exercise,11.2,273,288,Proposition 11.1,4,Yes,10,83
+11,Exercise,11.3,273,288,,4,Yes,10,83
+11,Exercise,11.5,274,289,"Proposition 11.4(a,b)",4,Yes,10,83
+11,Exercise,11.7,274,289,"(a,b)",4,Yes,10,83
+11,Exercise,11.10,277,292,,4,Yes,10,83
+11,Exercise,11.12,278,293,Proposition 11.11(a-e),4,Yes,11,84
+11,Exercise,11.16,279,294,Proposition 11.15,4,Yes,11,84
+11,Exercise,11.17,280,295,,4,Yes,11,84
+11,Exercise,11.21,282,297,Proposition 11.20(a-e),4,Yes,11,84
+11,Exercise,11.24,283,298,,4,Yes,11,84
+11,Exercise,11.30,287,302,,4,Yes,12,85
+11,Exercise,11.32,288,303,,4,Yes,12,85
+11,Exercise,11.35,290,305,Proposition 11.34(a-d),4,Yes,12,85
+11,Exercise,11.41,292,307,Proposition 11.40,4,Yes,12,85
+11,Problem,11-1,299,314,"(a,b)",4,Yes,13,86
+11,Problem,11-2,299,314,(a-c),4,Yes,13,86
+11,Problem,11-3,299,314,,4,Yes,13,86
+11,Problem,11-4,299,314,"(a,b)",4,Yes,14,87
+11,Problem,11-5,300,315,,4,Yes,14,87
+11,Problem,11-6,300,315,(a-c),4,Yes,14,87
+11,Problem,11-7,300,315,(a-c),4,Yes,15,88
+11,Problem,11-8,300,315,"(a,b)",4,Yes,15,88
+11,Problem,11-9,301,316,,4,Yes,15,88
+11,Problem,11-10,301,316,(a-d),4,Yes,15,88
+11,Problem,11-11,301,316,,4,Yes,16,89
+11,Problem,11-12,301,316,,4,Yes,16,89
+11,Problem,11-13,301,316,Positive-dimensional case and the dimension-zero counterexample,4,Yes,16,89
+11,Problem,11-14,301,316,(a-c),4,Yes,16,89
+11,Problem,11-15,302,317,(a-c),4,Yes,16,89
+11,Problem,11-16,302,317,,4,Yes,17,90
+11,Problem,11-17,302,317,,4,Yes,17,90
+11,Problem,11-18,302,317,"(a-d), corrections to the naturality statements",4,Yes,17,90
+12,Exercise,12.3,306,321,,4,Yes,19,92
+12,Exercise,12.6,308,323,Proposition 12.5,4,Yes,19,92
+12,Exercise,12.13,314,329,(a-c),4,Yes,19,92
+12,Exercise,12.16,315,330,"Proposition 12.15(a,b)",4,Yes,19,92
+12,Exercise,12.17,316,331,(a-c),4,Yes,19,92
+12,Exercise,12.18,317,332,"Covariant, contravariant and mixed tensor bundles",4,Yes,20,93
+12,Exercise,12.20,318,333,Proposition 12.19(a-e),4,Yes,20,93
+12,Exercise,12.21,318,333,Contravariant and mixed analogues of Proposition 12.19,4,Yes,20,93
+12,Exercise,12.23,318,333,Proposition 12.22,4,Yes,21,94
+12,Exercise,12.26,320,335,"Proposition 12.25(a-f), corrected domains in (e)",4,Yes,21,94
+12,Exercise,12.27,320,335,,4,Yes,21,94
+12,Exercise,12.31,321,336,Lemma 12.30,4,Yes,21,94
+12,Exercise,12.38,324,339,Theorem 12.37,4,Yes,22,95
+12,Problem,12-1,324,339,,4,Yes,23,96
+12,Problem,12-2,324,339,,4,Yes,23,96
+12,Problem,12-3,324,339,,4,Yes,23,96
+12,Problem,12-4,325,340,,4,Yes,23,96
+12,Problem,12-5,325,340,,4,Yes,23,96
+12,Problem,12-6,325,340,(a-c),4,Yes,24,97
+12,Problem,12-7,325,340,,4,Yes,24,97
+12,Problem,12-8,326,341,,4,Yes,24,97
+12,Problem,12-9,326,341,,4,Yes,24,97
+12,Problem,12-10,326,341,(a-f),4,Yes,25,98
+12,Problem,12-11,326,341,,4,Yes,25,98
+12,Problem,12-12,326,341,(a-d),4,Yes,25,98
+13,Exercise,13.7,330,345,Proposition 13.6,5,Yes,2,100
+13,Exercise,13.10,331,346,Proposition 13.9,5,Yes,2,100
+13,Exercise,13.13,332,347,,5,Yes,2,100
+13,Exercise,13.15,333,348,"Theorem 13.14, (a) implies (b) implies (c) implies (d)",5,Yes,2,100
+13,Exercise,13.22,337,352,Proposition 13.21,5,Yes,2,100
+13,Exercise,13.23,337,352,,5,Yes,3,101
+13,Exercise,13.24,337,352,,5,Yes,3,101
+13,Exercise,13.27,338,353,,5,Yes,3,101
+13,Problem,13-1,344,359,Unit tangent bundle and the zero-dimensional exception,5,Yes,3,101
+13,Problem,13-2,344,359,"(a,b)",5,Yes,3,101
+13,Problem,13-3,344,359,"(a,b)",5,Yes,4,102
+13,Problem,13-4,345,360,,5,Yes,4,102
+13,Problem,13-5,345,360,,5,Yes,4,102
+13,Problem,13-6,345,360,,5,Yes,5,103
+13,Problem,13-7,345,360,,5,Yes,5,103
+13,Problem,13-8,345,360,,5,Yes,5,103
+13,Problem,13-9,345,360,,5,Yes,5,103
+13,Problem,13-10,345,360,"Euclidean length inequality and the equality condition, per errata",5,Yes,5,103
+13,Problem,13-11,345,360,,5,Yes,6,104
+13,Problem,13-12,345,360,"(a,b)",5,Yes,6,104
+13,Problem,13-13,345,360,"(a,b)",5,Yes,6,104
+13,Problem,13-14,346,361,"(a,b)",5,Yes,7,105
+13,Problem,13-15,346,361,,5,Yes,7,105
+13,Problem,13-16,346,361,,5,Yes,7,105
+13,Problem,13-17,346,361,,5,Yes,7,105
+13,Problem,13-18,346,361,(a-c),5,Yes,7,105
+13,Problem,13-19,347,362,,5,Yes,8,106
+13,Problem,13-20,347,362,"Boundedness, completeness and flatness for all four examples",5,Yes,8,106
+13,Problem,13-21,347,362,"(a,b)",5,Yes,8,106
+13,Problem,13-22,347,362,,5,Yes,9,107
+13,Problem,13-23,347,362,,5,Yes,9,107
+13,Problem,13-24,347,362,"(a,b)",5,Yes,9,107
+13,Problem,13-25,348,363,,5,Yes,9,107
+14,Exercise,14.4,351,366,"Proposition 14.3(a,b)",5,Yes,10,108
+14,Exercise,14.6,352,367,,5,Yes,10,108
+14,Exercise,14.12,357,372,,5,Yes,10,108
+14,Exercise,14.14,359,374,Exterior power subbundle and its rank,5,Yes,10,108
+14,Exercise,14.17,361,376,Lemma 14.16(a-c),5,Yes,10,108
+14,Exercise,14.22,362,377,"(a,b)",5,Yes,11,109
+14,Exercise,14.25,366,381,,5,Yes,11,109
+14,Exercise,14.28,368,383,Diagram (14.27) and higher-dimensional end squares,5,Yes,11,109
+14,Exercise,14.31,369,384,"Proposition 14.30, via (14.28)",5,Yes,12,110
+14,Exercise,14.34,372,387,Proposition 14.33,5,Yes,12,110
+14,Problem,14-1,373,388,,5,Yes,12,110
+14,Problem,14-2,374,389,,5,Yes,12,110
+14,Problem,14-3,374,389,"(a,b)",5,Yes,13,111
+14,Problem,14-4,374,389,"(a,b)",5,Yes,13,111
+14,Problem,14-5,375,390,,5,Yes,14,112
+14,Problem,14-6,375,390,(a-d),5,Yes,14,112
+14,Problem,14-7,375,390,(a-c),5,Yes,14,112
+14,Problem,14-8,376,391,,5,Yes,15,113
+14,Problem,14-9,376,391,,5,Yes,15,113
+15,Exercise,15.1,379,394,,5,Yes,16,114
+15,Exercise,15.4,381,396,Connected-frame criterion and disconnected-domain counterexample,5,Yes,16,114
+15,Exercise,15.8,382,397,Proposition 15.7,5,Yes,16,114
+15,Exercise,15.10,382,397,Proposition 15.9,5,Yes,16,114
+15,Exercise,15.12,382,397,Proposition 15.11,5,Yes,16,114
+15,Exercise,15.13,383,398,(a-c),5,Yes,17,115
+15,Exercise,15.14,383,398,,5,Yes,17,115
+15,Exercise,15.16,383,398,,5,Yes,17,115
+15,Exercise,15.20,384,399,Proposition 15.19,5,Yes,17,115
+15,Exercise,15.30,389,404,Orientation hypothesis for invariance of the volume form,5,Yes,17,115
+15,Problem,15-1,397,412,Orienting a union and application to spheres in dimension greater than one,5,Yes,18,116
+15,Problem,15-2,397,412,,5,Yes,18,116
+15,Problem,15-3,397,412,"Antipodal map, corrected dimension of the ball",5,Yes,18,116
+15,Problem,15-4,397,412,Orientation along flow maps,5,Yes,18,116
+15,Problem,15-5,397,412,,5,Yes,19,117
+15,Problem,15-6,397,412,(a-d),5,Yes,19,117
+15,Problem,15-7,397,412,,5,Yes,20,118
+15,Problem,15-8,398,413,"(a,b)",5,Yes,20,118
+15,Problem,15-9,398,413,,5,Yes,20,118
+15,Problem,15-10,398,413,,5,Yes,20,118
+15,Problem,15-11,398,413,Theorem 15.42,5,Yes,21,119
+15,Problem,15-12,398,413,,5,Yes,21,119
+15,Problem,15-13,398,413,"(a,b) and uniqueness of smooth structures on the line and circle",5,Yes,21,119
+15,Problem,15-14,398,413,,5,Yes,21,119
+15,Problem,15-15,399,414,,5,Yes,22,120
+15,Problem,15-16,399,414,,5,Yes,22,120
+16,Exercise,16.7,408,423,"Proposition 16.6(a,b)",6,Yes,2,121
+16,Exercise,16.18,415,430,,6,Yes,2,121
+16,Exercise,16.22,418,433,Proposition 16.8 for manifolds with corners,6,Yes,2,121
+16,Exercise,16.24,418,433,Example 16.23,6,Yes,2,121
+16,Exercise,16.29,422,437,,6,Yes,3,122
+16,Exercise,16.31,423,438,,6,Yes,3,122
+16,Exercise,16.39,431,446,"Proposition 16.38(a-d), including corrected pullback regularity",6,Yes,3,122
+16,Exercise,16.43,432,447,Proposition 16.42(a-c),6,Yes,3,122
+16,Exercise,16.44,432,447,Density version of Proposition 16.8,6,Yes,4,123
+16,Exercise,16.46,433,448,"(a,b)",6,Yes,4,123
+16,Exercise,16.47,433,448,,6,Yes,4,123
+16,Problem,16-1,434,449,,6,Yes,5,124
+16,Problem,16-2,434,449,,6,Yes,5,124
+16,Problem,16-3,434,449,"(a,b)",6,Yes,5,124
+16,Problem,16-4,435,450,No retraction onto a nonempty boundary; corrected hypothesis,6,Yes,5,124
+16,Problem,16-5,435,450,,6,Yes,6,125
+16,Problem,16-6,435,450,(a-e),6,Yes,6,125
+16,Problem,16-7,435,450,,6,Yes,6,125
+16,Problem,16-8,435,450,,6,Yes,7,126
+16,Problem,16-9,435,450,"(a,b)",6,Yes,7,126
+16,Problem,16-10,435,450,(a-c),6,Yes,7,126
+16,Problem,16-11,436,451,,6,Yes,8,127
+16,Problem,16-12,436,451,(a-c),6,Yes,8,127
+16,Problem,16-13,436,451,,6,Yes,8,127
+16,Problem,16-14,436,451,(a-c),6,Yes,8,127
+16,Problem,16-15,437,452,"(a,b)",6,Yes,9,128
+16,Problem,16-16,437,452,"(a,b)",6,Yes,9,128
+16,Problem,16-17,437,452,,6,Yes,9,128
+16,Problem,16-18,437,452,(a-e),6,Yes,10,129
+16,Problem,16-19,438,453,"(a,b)",6,Yes,10,129
+16,Problem,16-20,438,453,"(a,b)",6,Yes,10,129
+16,Problem,16-21,438,453,,6,Yes,11,130
+16,Problem,16-22,438,453,(a-c),6,Yes,11,130
+16,Problem,16-23,439,454,"(a-c), metric ball areas for the printed and corrected metrics",6,Yes,11,130
+17,Exercise,17.19,448,463,,6,Yes,13,132
+17,Exercise,17.22,450,465,,6,Yes,13,132
+17,Exercise,17.24,451,466,Corollary 17.23 outside a closed ball,6,Yes,13,132
+17,Exercise,17.29,453,468,Theorem 17.28,6,Yes,13,132
+17,Exercise,17.37,459,474,Proposition 17.36(a-c),6,Yes,13,132
+17,Exercise,17.41,462,477,Zigzag lemma,6,Yes,14,133
+17,Problem,17-1,464,479,,6,Yes,14,133
+17,Problem,17-2,464,479,(a-c),6,Yes,14,133
+17,Problem,17-3,465,480,,6,Yes,15,134
+17,Problem,17-4,465,480,,6,Yes,15,134
+17,Problem,17-5,465,480,,6,Yes,15,134
+17,Problem,17-6,465,480,,6,Yes,16,135
+17,Problem,17-7,465,480,,6,Yes,16,135
+17,Problem,17-8,465,480,"(a,b), compactness and connectedness in (b)",6,Yes,16,135
+17,Problem,17-9,465,480,Theorem 1.37,6,Yes,16,135
+17,Problem,17-10,465,480,,6,Yes,17,136
+17,Problem,17-11,465,480,"(a,b)",6,Yes,17,136
+17,Problem,17-12,466,481,,6,Yes,17,136
+17,Problem,17-13,466,481,,6,Yes,18,137
+18,Exercise,18.1,468,483,,6,Yes,19,138
+18,Exercise,18.11,481,496,Five lemma,6,Yes,19,138
+18,Problem,18-1,487,502,"(a,b)",6,Yes,19,138
+18,Problem,18-2,487,502,,6,Yes,19,138
+18,Problem,18-3,487,502,"(a,b)",6,Yes,20,139
+18,Problem,18-4,488,503,,6,Yes,20,139
+18,Problem,18-5,488,503,,6,Yes,20,139
+18,Problem,18-6,488,503,(a-c),6,Yes,20,139
+18,Problem,18-7,489,504,"(a,b), Poincare duality",6,Yes,21,140
+18,Problem,18-8,489,504,"(a,b)",6,Yes,22,141
+18,Problem,18-9,489,504,,6,Yes,23,142
+19,Exercise,19.9,495,510,Proposition 19.8(a-c),6,Yes,24,143
+19,Exercise,19.10,495,510,,6,Yes,24,143
+19,Exercise,19.15,499,514,"Flow formulas (19.5), (19.6)",6,Yes,24,143
+19,Exercise,19.20,502,517,Proposition 19.19,6,Yes,24,143
+19,Exercise,19.30,512,527,Proposition 19.29,6,Yes,25,144
+19,Problem,19-1,512,527,Proposition 19.11,6,Yes,25,144
+19,Problem,19-2,512,527,,6,Yes,25,144
+19,Problem,19-3,512,527,"(a,b)",6,Yes,26,145
+19,Problem,19-4,512,527,Adapted coordinates onto an open cube on the printed and corrected domains,6,Yes,26,145
+19,Problem,19-5,513,528,"(a,b)",6,Yes,26,145
+19,Problem,19-6,513,528,"(a,b)",6,Yes,26,145
+19,Problem,19-7,513,528,,6,Yes,27,146
+19,Problem,19-8,513,528,,6,Yes,27,146
+19,Problem,19-9,513,528,Proposition 19.23,6,Yes,27,146
+19,Problem,19-10,513,528,,6,Yes,27,146
+19,Problem,19-11,513,528,,6,Yes,28,147
+19,Problem,19-12,513,528,"(a,b)",6,Yes,28,147
+19,Problem,19-13,514,529,(a-c),6,Yes,28,147
+20,Exercise,20.17,529,544,Uniqueness in Theorem 20.16,7,Yes,2,148
+20,Exercise,20.26,534,549,Proposition 20.25,7,Yes,2,148
+20,Problem,20-1,536,551,"(a,b)",7,Yes,2,148
+20,Problem,20-2,536,551,,7,Yes,2,148
+20,Problem,20-3,536,551,,7,Yes,3,149
+20,Problem,20-4,536,551,,7,Yes,3,149
+20,Problem,20-5,536,551,Three one-parameter matrix subgroups,7,Yes,3,149
+20,Problem,20-6,537,552,"(a,b), trace-zero correction in (a)",7,Yes,3,149
+20,Problem,20-7,537,552,(a-c),7,Yes,3,149
+20,Problem,20-8,537,552,,7,Yes,4,150
+20,Problem,20-9,537,552,Formula (20.20),7,Yes,4,150
+20,Problem,20-10,537,552,,7,Yes,4,150
+20,Problem,20-11,537,552,(a-c),7,Yes,4,150
+20,Problem,20-12,538,553,,7,Yes,5,151
+20,Problem,20-13,538,553,,7,Yes,5,151
+20,Problem,20-14,538,553,General integration and the action for Problem 8-20,7,Yes,5,151
+20,Problem,20-15,538,553,"Theorem 20.18(a,b)",7,Yes,5,151
+20,Problem,20-16,538,553,,7,Yes,5,151
+20,Problem,20-17,538,553,,7,Yes,6,152
+20,Problem,20-18,538,553,Equivalence of categories,7,Yes,6,152
+20,Problem,20-19,539,554,"Theorem 20.22(i-iii), counterexample and corrected local correspondence in (ii)",7,Yes,6,152
+20,Problem,20-20,539,554,,7,Yes,7,153
+20,Problem,20-21,539,554,,7,Yes,7,153
+20,Problem,20-22,539,554,,7,Yes,7,153
+21,Exercise,21.16,551,566,Unitary and special unitary transitivity,7,Yes,8,154
+21,Exercise,21.25,555,570,Theorems 21.23 and 21.24,7,Yes,8,154
+21,Problem,21-1,560,575,Implication and converse counterexample,7,Yes,8,154
+21,Problem,21-2,560,575,,7,Yes,8,154
+21,Problem,21-3,560,575,,7,Yes,8,154
+21,Problem,21-4,560,575,,7,Yes,9,155
+21,Problem,21-5,560,575,,7,Yes,9,155
+21,Problem,21-6,560,575,Bundle structure and compactness,7,Yes,9,155
+21,Problem,21-7,560,575,,7,Yes,9,155
+21,Problem,21-8,560,575,,7,Yes,10,156
+21,Problem,21-9,561,576,Nontriviality of the bundle and its normal covering,7,Yes,10,156
+21,Problem,21-10,561,576,,7,Yes,10,156
+21,Problem,21-11,561,576,"(a,b)",7,Yes,10,156
+21,Problem,21-12,561,576,,7,Yes,11,157
+21,Problem,21-13,561,576,,7,Yes,11,157
+21,Problem,21-14,561,576,Pluecker embedding and image,7,Yes,11,157
+21,Problem,21-15,562,577,,7,Yes,12,158
+21,Problem,21-16,562,577,"Homogeneity, dimension and compactness of flags",7,Yes,12,158
+21,Problem,21-17,562,577,Immersed orbits and embedded orbits,7,Yes,12,158
+21,Problem,21-18,562,577,,7,Yes,12,158
+21,Problem,21-19,562,577,,7,Yes,13,159
+21,Problem,21-20,562,577,"(a,b)",7,Yes,13,159
+21,Problem,21-21,562,577,(a-c),7,Yes,13,159
+21,Problem,21-22,562,577,Exact sequence of the identity component and the component group; corrected extension convention,7,Yes,14,160
+21,Problem,21-23,563,578,,7,Yes,14,160
+21,Problem,21-24,563,578,,7,Yes,14,160
+21,Problem,21-25,563,578,Both diffeomorphisms and connectedness conclusions,7,Yes,14,160
+21,Problem,21-26,563,578,(a-c),7,Yes,15,161
+22,Exercise,22.1,565,580,(a-c),7,Yes,16,162
+22,Exercise,22.4,566,581,,7,Yes,16,162
+22,Exercise,22.6,566,581,(a-e),7,Yes,16,162
+22,Exercise,22.10,568,583,Both equivalences,7,Yes,16,162
+22,Exercise,22.25,582,597,Proposition 22.24,7,Yes,16,162
+22,Exercise,22.26,582,597,,7,Yes,17,163
+22,Exercise,22.29,584,599,"Example 22.27(a-c), corrected Reeb field in (b)",7,Yes,17,163
+22,Exercise,22.30,584,599,,7,Yes,17,163
+22,Exercise,22.38,590,605,Proposition 22.37,7,Yes,17,163
+22,Problem,22-1,590,605,Proposition 22.5(a-e),7,Yes,17,163
+22,Problem,22-2,591,606,(a-d),7,Yes,17,163
+22,Problem,22-3,591,606,(a-e),7,Yes,18,164
+22,Problem,22-4,591,606,,7,Yes,18,164
+22,Problem,22-5,591,606,"(a-c), positive-dimensional spheres",7,Yes,18,164
+22,Problem,22-6,591,606,Positive dimension and the finite-set exception,7,Yes,19,165
+22,Problem,22-7,591,606,"(a,b)",7,Yes,19,165
+22,Problem,22-8,591,606,,7,Yes,19,165
+22,Problem,22-9,592,607,(a-c),7,Yes,19,165
+22,Problem,22-10,592,607,,7,Yes,20,166
+22,Problem,22-11,592,607,"(a,b)",7,Yes,20,166
+22,Problem,22-12,592,607,,7,Yes,20,166
+22,Problem,22-13,592,607,,7,Yes,20,166
+22,Problem,22-14,592,607,Path of symplectic forms and Moser isotopy,7,Yes,20,166
+22,Problem,22-15,592,607,Moser volume-form theorem and disconnected counterexample,7,Yes,21,167
+22,Problem,22-16,593,608,"(a,b)",7,Yes,21,167
+22,Problem,22-17,593,608,"(a,b)",7,Yes,21,167
+22,Problem,22-18,593,608,Proposition 22.21(a-c),7,Yes,22,168
+22,Problem,22-19,594,609,"(a,b)",7,Yes,22,168
+22,Problem,22-20,594,609,,7,Yes,22,168
+22,Problem,22-21,594,609,Theorem 22.33,7,Yes,23,169
+22,Problem,22-22,594,609,,7,Yes,23,169
+22,Problem,22-23,594,609,Theorem 22.34 with corrected zero set,7,Yes,23,169
+22,Problem,22-24,594,609,,7,Yes,23,169
+22,Problem,22-25,595,610,Uniqueness for a fixed covector lift,7,Yes,23,169
+22,Problem,22-26,595,610,Theorem 22.39,7,Yes,24,170
+A,Exercise,A.1,597,612,"(a,b)",1,Yes,22,171
+A,Exercise,A.2,597,612,(a-c),1,Yes,22,171
+A,Exercise,A.3,597,612,,1,Yes,22,171
+A,Exercise,A.9,600,615,"topology, limits of all sequences, continuity of every map into X",1,Yes,22,171
+A,Exercise,A.10,600,615,,1,Yes,22,171
+A,Exercise,A.11,600,615,closed finite subsets and uniqueness of sequential limits,1,Yes,22,171
+A,Exercise,A.13,601,616,Lemma A.12(a-d),1,Yes,23,172
+A,Exercise,A.14,601,616,,1,Yes,23,172
+A,Exercise,A.15,601,616,,1,Yes,23,172
+A,Exercise,A.18,602,617,Proposition A.17(a-i),1,Yes,23,172
+A,Exercise,A.21,602,617,"Lemmas A.19 and A.20(a,b)",1,Yes,24,173
+A,Exercise,A.22,602,617,,1,Yes,24,173
+A,Exercise,A.24,603,618,Proposition A.23(a-j),1,Yes,24,173
+A,Exercise,A.26,604,619,Proposition A.25(a-g),1,Yes,25,174
+A,Exercise,A.28,605,620,Theorem A.27(a-f),1,Yes,25,174
+A,Exercise,A.29,605,620,(a-c),1,Yes,26,175
+A,Exercise,A.32,606,621,,1,Yes,26,175
+A,Exercise,A.33,606,621,open and closed injections,1,Yes,26,175
+A,Exercise,A.34,606,621,,1,Yes,26,175
+A,Exercise,A.35,606,621,,1,Yes,26,175
+A,Exercise,A.36,606,621,,1,Yes,26,175
+A,Exercise,A.37,606,621,"(a,b)",1,Yes,26,175
+A,Exercise,A.40,608,623,Proposition A.39(a-g),1,Yes,27,176
+A,Exercise,A.42,608,623,"Proposition A.41(a,b), including A.39(a-g) for path components and correction to (d)",1,Yes,27,176
+A,Exercise,A.44,608,623,Proposition A.43(a-d),1,Yes,28,177
+A,Exercise,A.46,609,624,Proposition A.45(a-i),1,Yes,28,177
+A,Exercise,A.47,609,624,both chains of implications,1,Yes,29,178
+A,Exercise,A.49,610,625,"both functions, all three continuity properties",1,Yes,29,178
+A,Exercise,A.51,610,625,,1,Yes,29,178
+A,Exercise,A.54,611,626,Proposition A.53(a-e),1,Yes,29,178
+A,Exercise,A.55,611,626,(a-c),1,Yes,30,179
+A,Exercise,A.56,611,626,open and closed subspaces,1,Yes,30,179
+A,Exercise,A.61,613,628,,1,Yes,30,179
+A,Exercise,A.63,613,628,"Proposition A.62, unrestricted and endpoint-preserving homotopies",1,Yes,30,179
+A,Exercise,A.66,614,629,Proposition A.64 and Proposition A.65(a-c),1,Yes,30,179
+A,Exercise,A.67,614,629,,1,Yes,31,180
+A,Exercise,A.70,614,629,"Proposition A.68(a,b) and Proposition A.69",1,Yes,31,180
+A,Exercise,A.72,615,630,"local homeomorphism, open map, quotient map",1,Yes,32,181
+A,Exercise,A.73,615,630,,1,Yes,32,181
+A,Exercise,A.74,615,630,,1,Yes,32,181
+A,Exercise,A.75,615,630,,1,Yes,32,181
+A,Exercise,A.76,615,630,,1,Yes,32,181
+B,Exercise,B.1,619,634,(a-d),2,Yes,26,182
+B,Exercise,B.4,620,635,(a-c),2,Yes,26,182
+B,Exercise,B.5,620,635,(a-b),2,Yes,26,182
+B,Exercise,B.8,621,636,(a-c),2,Yes,27,183
+B,Exercise,B.9,621,636,,2,Yes,27,183
+B,Exercise,B.10,621,636,(a-b),2,Yes,27,183
+B,Exercise,B.11,622,637,(a-b),2,Yes,27,183
+B,Exercise,B.13,623,638,,2,Yes,28,184
+B,Exercise,B.14,623,638,(a-f),2,Yes,28,184
+B,Exercise,B.15,623,638,(a-b),2,Yes,28,184
+B,Exercise,B.16,623,638,Nonempty fibers; counterexample outside image,2,Yes,28,184
+B,Exercise,B.17,623,638,,2,Yes,29,185
+B,Exercise,B.18,625,640,,2,Yes,29,185
+B,Exercise,B.19,625,640,(a-c),2,Yes,29,185
+B,Exercise,B.22,627,642,(a-g),2,Yes,29,185
+B,Exercise,B.23,627,642,,2,Yes,30,186
+B,Exercise,B.27,629,644,Proposition B.26(a-c),4,Yes,27,186
+B,Exercise,B.29,632,647,,4,Yes,27,186
+B,Exercise,B.30,632,647,"(a,b)",4,Yes,27,186
+B,Exercise,B.39,636,651,,4,Yes,28,187
+B,Exercise,B.41,636,651,Hermitian version of Proposition B.40,4,Yes,28,187
+B,Exercise,B.42,637,652,,4,Yes,28,187
+B,Exercise,B.43,637,652,,4,Yes,28,187
+B,Exercise,B.44,637,652,,4,Yes,29,188
+B,Exercise,B.45,637,652,,4,Yes,29,188
+B,Exercise,B.48,638,653,,4,Yes,29,188
+B,Exercise,B.49,638,653,,4,Yes,29,188
+B,Exercise,B.50,638,653,,4,Yes,29,188
+B,Exercise,B.51,638,653,,4,Yes,30,189
+B,Exercise,B.52,638,653,,4,Yes,30,189
+B,Exercise,B.54,639,654,Proposition B.53,4,Yes,30,189
+B,Exercise,B.56,640,655,Proposition B.55,4,Yes,30,189
+C,Exercise,C.1,642,657,,5,Yes,23,190
+C,Exercise,C.2,642,657,(a-g),5,Yes,23,190
+C,Exercise,C.5,645,660,(a-c),5,Yes,23,190
+C,Exercise,C.9,646,661,,5,Yes,24,191
+C,Exercise,C.12,647,662,"Corollary C.11(a,b)",5,Yes,24,191
+C,Exercise,C.13,647,662,,5,Yes,24,191
+C,Exercise,C.19,651,666,Proposition C.18(a-d),5,Yes,24,191
+C,Exercise,C.24,654,669,Propositions C.22(a-d) and C.23(a-f),5,Yes,25,192
+C,Exercise,C.33,657,672,Proposition C.32,5,Yes,25,192
+C,Exercise,C.39,661,676,Examples C.37 and C.38,5,Yes,26,193
+D,Exercise,D.7,674,689,(a-g); maximal solution intervals,3,Yes,30,194

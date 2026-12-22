@@ -1,0 +1,751 @@
+\documentclass[11pt,a4paper,oneside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,geometry,microtype,needspace,fancyhdr}
+\geometry{left=26mm,right=26mm,top=25mm,bottom=23mm,headheight=14pt}
+\definecolor{ink}{HTML}{172D38}\definecolor{accent}{HTML}{175853}
+\definecolor{meta}{HTML}{4C6066}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksnumbered=false,
+pdftitle={Introduction to Smooth Manifolds: Solutions, Part V},pdfauthor={Independent study companion to John M. Lee}]{hyperref}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\N}{\mathbb N}
+\newcommand{\RP}{\mathbb{RP}}\newcommand{\CP}{\mathbb{CP}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{meta}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{meta}GTM 218\enspace /\enspace Part V}
+\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus .6pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\unit}[2]{\clearpage\phantomsection\label{unit:#1}\addcontentsline{toc}{section}{#2}%
+\markboth{#2}{}{\sffamily\Large\bfseries\color{ink}#2\par}\medskip}
+\newcommand{\collection}[1]{\Needspace{9\baselineskip}\phantomsection\addcontentsline{toc}{subsection}{#1}%
+{\sffamily\large\bfseries\color{accent}#1\par}}
+\newcommand{\entry}[4]{\Needspace{6\baselineskip}\medskip\phantomsection\label{item:#2}%
+\addcontentsline{toc}{subsubsection}{#1 #2. #3}%
+{\small\sffamily\bfseries\color{accent}#1 #2}\hfill{\footnotesize\color{meta}Lee, p.~#4}\par\nopagebreak
+{\large\bfseries\color{ink}#3\par}\nopagebreak}
+\newcommand{\exercise}[3]{\entry{Exercise}{#1}{#2}{#3}}
+\newcommand{\problem}[3]{\entry{Problem}{#1}{#2}{#3}}
+
+
+\begin{document}
+\thispagestyle{empty}\pdfbookmark[0]{Coverage and contents}{cover}
+{\small\sffamily\color{accent}GRADUATE TEXTS IN MATHEMATICS\enspace 218\par}
+\vspace{7mm}
+{\Huge\bfseries\color{ink}Introduction to Smooth Manifolds\par}
+\vspace{1mm}{\Large Exercises and Problems\par}
+\medskip
+{\large Part V\enspace\textcolor{meta}{/}\enspace Chapters 13--15 and Appendix C\par}
+\vspace{3mm}
+An independent solution companion to John M. Lee's second edition (Springer, 2013).
+The numbers and printed page references identify each item in the supplied edition.
+The PDF bookmarks lead to the individual solutions.
+
+\bigskip
+{\sffamily\large\bfseries\color{ink}Contents\par}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule & Exercises & Problems & Starts on\\\midrule
+\hyperref[unit:13]{13\quad Riemannian Metrics}&8&25&\pageref*{unit:13}\\
+\hyperref[unit:14]{14\quad Differential Forms}&10&9&\pageref*{unit:14}\\
+\hyperref[unit:15]{15\quad Orientations}&10&16&\pageref*{unit:15}\\
+\hyperref[unit:C]{C\quad Review of Calculus}&10&0&\pageref*{unit:C}\\\midrule
+Total&38&50&\\\bottomrule
+\end{tabular*}
+
+\medskip
+The 88 solutions include all numbered exercises and problems in these four sections. In \hyperref[item:C.24]{Exercise C.24}, the properties of volume and of integration are labeled separately to match the two propositions in the question.
+
+\bigskip
+{\sffamily\large\bfseries\color{ink}Notes on the statements\par}
+\hyperref[item:13-10]{Problem 13-10} characterizes all shortest paths between two points in Euclidean space. A path may pause without increasing its length, as the example following the proof illustrates.
+
+\hyperref[item:14-2]{Problem 14-2} classifies the degrees in which every form is decomposable and gives explicit counterexamples in every remaining positive degree up to the dimension.
+
+\hyperref[item:15.30]{Exercise 15.30} computes the sign of a pulled-back Riemannian volume form and gives a reflection counterexample. \hyperref[item:15-4]{Problem 15-4} treats time maps of flows, including the boundary case in the supplied printing.
+
+\medskip
+\href{https://sites.math.washington.edu/~lee/Books/ISM/errata.pdf}{John M. Lee, Corrections to the second edition.}
+
+
+\unit{13}{Chapter 13. Riemannian Metrics}
+
+\collection{In-text exercises}
+
+\exercise{13.7}{Orthonormalizing a smooth frame}{330}
+Starting with the frame \(X_1,\ldots,X_n\) on \(U\), define successively
+\[
+ Y_j=X_j-\sum_{i<j}g(X_j,E_i)E_i,\qquad E_j=Y_j/\sqrt{g(Y_j,Y_j)}.
+\]
+For \(j=1\) the sum is empty. Suppose \(E_1,\ldots,E_{j-1}\) are orthonormal and span the first \(j-1\) original vectors in each fiber. The subtracted term is the orthogonal projection of \(X_j\) onto that span. Linear independence gives \(Y_j(p)\ne0\) throughout \(U\). Thus the denominator is a positive smooth function, and \(E_j\) is smooth, of norm one, and orthogonal to the previous fields. Adjoining it has exactly the same effect on their span as adjoining \(X_j\). Induction proves Proposition~13.6 on the entire frame domain, including any boundary points.
+
+\exercise{13.10}{When a pullback is a metric}{331}
+The pullback of \(g\) by a smooth map \(F:M\to N\) is smooth and symmetric. At \(p\in M\),
+\[
+  (F^*g)_p(v,v)=g_{F(p)}(dF_pv,dF_pv).
+\]
+The right side is nonnegative and vanishes precisely on \(\ker dF_p\). Positive definiteness at every point is therefore equivalent to the injectivity of every \(dF_p\), which is the immersion condition in Proposition~13.9.
+
+\exercise{13.13}{Flatness under Riemannian isometry}{332}
+Let \(F:(M,g)\to(\widetilde M,\widetilde g)\) be an isometry and suppose \(g\) is flat. For \(q\in\widetilde M\), take an isometry \(\varphi\) from a neighborhood \(U\) of \(F^{-1}(q)\) onto a Euclidean open set. Then \(\varphi\circ F^{-1}\) is a chart on \(F(U)\) and pulls back the Euclidean metric to \((F^{-1})^*g=\widetilde g\) there. This proves flatness at every \(q\). Applying the same argument to the inverse isometry gives the converse.
+
+\exercise{13.15}{Euclidean charts and commuting frames}{333}
+\textbf{(a) implies (b).} At a given point choose a local isometry \(\varphi\) to a Euclidean open set. If \(u^i\) denote standard coordinates there, the functions \(x^i=u^i\circ\varphi\) are coordinates on its domain. Pulling back \(\sum_i du^i\otimes du^i\) gives \(g=\sum_i dx^i\otimes dx^i\).
+
+\textbf{(b) implies (c).} Applying this expression to \((\partial_{x^j},\partial_{x^k})\) gives \(\sum_i\delta^i_j\delta^i_k=\delta_{jk}\), so the coordinate frame is orthonormal.
+
+\textbf{(c) implies (d).} Coordinate vector fields commute by equality of mixed partials on every smooth function. The orthonormal frame of (c) therefore has the required additional property.
+
+\exercise{13.22}{Smooth orthonormal frames for the normal bundle}{337}
+Write \(i:S\hookrightarrow M\) for the immersion and work in the restricted bundle \(i^*TM\) over the intrinsic manifold \(S\). Choose a smooth tangent frame of \(S\) near \(p\). Its images \(X_1,\ldots,X_k\) under \(di\) are smooth and independent. At \(p\) complete them to a basis of \(T_{i(p)}M\), then extend the additional vectors to smooth sections of the restricted bundle using constant components in a trivialization. The resulting determinant stays nonzero near \(p\). Fiberwise Gram--Schmidt as in Exercise~13.7 gives smooth orthonormal fields \(E_1,\ldots,E_n\) there. Its span property implies that the first \(k\) fields span \(di(TS)\). The remaining \(n-k\) fields consequently form a basis for the normal space at every point in this neighborhood. The local frame criterion proves that the normal spaces form a smooth rank-\((n-k)\) subbundle, with the asserted local orthonormal frames. The construction also works in boundary charts.
+
+\exercise{13.23}{Splitting a length integral}{337}
+Choose a subdivision of \([a,b]\) into intervals of smoothness of \(\gamma\) and refine it by the prescribed point \(c\). Length is the sum of the integrals of \(\sqrt{g(\dot\gamma,\dot\gamma)}\) on the individual intervals. Additivity of the integral leaves this sum unchanged by the refinement. The terms on the two sides of \(c\) give respectively \(L_g(\gamma|_{[a,c]})\) and \(L_g(\gamma|_{[c,b]})\).
+
+\exercise{13.24}{Length under a local isometry}{337}
+For each smooth piece of \(\gamma\), the chain rule gives \((F\circ\gamma)'(t)=dF_{\gamma(t)}\gamma'(t)\). Since \(F^*\widetilde g=g\), these two velocity vectors have equal norms in their corresponding metrics. Integrating on the piece and summing over the subdivision gives \(L_{\widetilde g}(F\circ\gamma)=L_g(\gamma)\). This uses only the metric identity along the curve, so injectivity on its entire image is unnecessary.
+
+\exercise{13.27}{Distance under a global isometry}{338}
+Composition with \(F\) bijects the piecewise smooth curves from \(p\) to \(q\) with those from \(F(p)\) to \(F(q)\), since composition with \(F^{-1}\) is its inverse. Exercise~13.24 gives equality of the lengths of corresponding curves. These length sets have the same infimum, namely \(d_g(p,q)=d_{\widetilde g}(F(p),F(q))\).
+
+
+\bigskip\collection{End-of-chapter problems}
+
+\problem{13-1}{Local trivializations of the unit tangent bundle}{344}
+Assume \(n\ge1\). On a neighborhood \(U\) choose a smooth orthonormal tangent frame \(E_1,\ldots,E_n\). In its bundle trivialization \((p,v)\) has coordinates \((p,a)\), where \(a_i=g_p(v,E_i(p))\). Consequently \(|v|_g^2=\sum_i a_i^2\), and \(UM\) over \(U\) is exactly \(U\times S^{n-1}\) inside \(U\times\R^n\). This is an embedded product submanifold, also when \(U\) is a boundary chart. Changes between such trivializations send \((p,a)\) to \((p,Q(p)a)\) for smooth orthogonal matrices \(Q(p)\) and give smooth inverse changes on the spheres. The projection is the first projection and each fiber is nonempty. These trivializations establish the smooth bundle assertion.
+
+If \(n=0\) and \(M\) is nonempty, every tangent space is zero and \(UM\) is empty. For example, over a one-point manifold the projection is not surjective. Thus the positive-dimension qualification is necessary under the book's definition of a fiber bundle on p.~268.
+
+\problem{13-2}{Sections with convex constraints in each fiber}{344}
+\textbf{(a)} For each \(p\) select \(v_p\in V\cap E_p\). In a trivialization extend \(v_p\) to a smooth local section with constant coefficients. Since \(V\) is open, shrinking its domain gives a section \(s_p:U_p\to V\). Let \((\psi_p)\) be a smooth locally finite partition of unity subordinate to these neighborhoods. Extend each product \(\psi_p s_p\) by zero, which is smooth because \(\operatorname{supp}\psi_p\subset U_p\). The sum \(s=\sum_p\psi_p s_p\) is a smooth section of \(E\). At each \(q\) its value is a finite convex combination of elements of \(V\cap E_q\), so it takes values in \(V\).
+
+\textbf{(b)} At each \(p\in A\) take a local extension on \(U_p\) of the prescribed section, with values in \(V\). Complete this open cover by \(M\setminus A\), using there the section from (a). Patch by the same partition construction. At a point of \(A\) every contributing local section takes the prescribed value, so the sum agrees with the data. If all zero vectors lie in \(V\) and a neighborhood \(O\) of \(A\) is prescribed, take the \(U_p\) inside \(O\), and instead assign the zero section to \(M\setminus A\). The partition supports belonging to the \(U_p\) form a locally finite family of closed sets contained in \(O\). Their union is closed, lies in \(O\), and contains the support of the resulting section.
+
+\problem{13-3}{Smoothing independent vector fields}{344}
+\textbf{(a)} Choose a smooth Riemannian metric and let \(X\) be the continuous nowhere-zero field. In \(TM\) the inequality
+\[
+ \lvert v-X(p)\rvert_g<\tfrac12\lvert X(p)\rvert_g,\qquad v\in T_pM,
+\]
+defines an open set by continuity. Each fiber slice is a nonempty convex ball avoiding zero. A smooth section in this set exists by Problem~13-2(a) and is nowhere zero.
+
+\textbf{(b)} For \(k\ge1\) regard the given fields as the columns of a continuous bundle map \(A_p:\R^k\to T_pM\). Put \(m(p)=\min_{|u|=1}|A_pu|_g\). Independence and compactness of the unit sphere give \(m(p)>0\). In a local orthonormal trivialization the matrices \(A_p\) vary continuously, and the least stretch of two matrices differs by at most their operator-norm difference, so \(m\) is continuous. In the bundle \(\operatorname{Hom}(\R^k,TM)\), whose fiber at \(p\) consists of these linear maps, the balls \(\|B-A_p\|_{\rm op}<m(p)/2\) form an open set with nonempty convex fiber slices. Apply Problem~13-2(a) to obtain a smooth section \(B\). For every unit \(u\),
+\[
+ |B_pu|_g\ge |A_pu|_g-\|B_p-A_p\|_{\rm op}>m(p)/2 .
+\]
+Its columns form the desired independent smooth fields. The empty tuple handles \(k=0\).
+
+\problem{13-4}{The round metric in stereographic coordinates}{345}
+Write \(D=1+|u|^2\), so the inverse chart from the north pole is
+\(F(u)=(2u/D,1-2/D)\). For \(h\in\R^n\), put \(a=\langle u,h\rangle\). Then
+\[
+ dF_u h=\left(\frac{2h}{D}-\frac{4a u}{D^2},\frac{4a}{D^2}\right),
+ \qquad
+ |dF_u h|^2=\frac{4|h|^2}{D^2}-\frac{16a^2}{D^3}
+           +\frac{16a^2(|u|^2+1)}{D^4}=\frac{4|h|^2}{D^2}.
+\]
+Polarization gives the full metric in this chart:
+\[
+  F^*g_{\rm round}=\frac{4}{(1+|u|^2)^2}\sum_{j=1}^n du^j\otimes du^j .
+\]
+The inverse chart from the south pole differs only by reversing the last ambient coordinate. That reflection preserves the Euclidean metric, giving the identical expression in the south chart's own coordinates.
+
+\problem{13-5}{An arc-length parameter}{345}
+Fix \(t_0\in J\). The positive speed \(v(t)=|\gamma'(t)|_g\) is smooth since its square is smooth and nowhere zero. Set
+\[
+ s(t)=\int_{t_0}^t v(u)\,du.
+\]
+Its positive derivative makes \(s\) strictly increasing and a local diffeomorphism, hence a diffeomorphism from \(J\) onto its image interval \(I=s(J)\). At an included endpoint this follows from the inverse function theorem applied to a smooth local extension with positive derivative. For \(t=s^{-1}(s_1)\), the reparametrized curve \(\gamma\circ s^{-1}\) has velocity \(\gamma'(t)/v(t)\) at \(s_1\), of norm one.
+
+\problem{13-6}{Flatness of one-dimensional metrics}{345}
+On a coordinate interval write \(g=a(x)\,dx\otimes dx\) with \(a>0\) smooth. The function \(s(x)=\int_{x_0}^x\sqrt{a(u)}\,du\) is a smooth coordinate because \(ds/dx>0\), and \(ds\otimes ds=a(x)\,dx\otimes dx\). Thus \(s\) gives a local isometry to a Euclidean interval about each point, which proves flatness.
+
+\problem{13-7}{Flatness of a product metric}{345}
+For each factor \((M_j,g_j)\) choose local Euclidean isometry charts around the components of a given point. Their product maps a product neighborhood diffeomorphically to a Euclidean open product. Its differential acts separately on each factor. The squared Euclidean norm of the resulting tangent vector is \(\sum_jg_j(v_j,v_j)\), the squared product-metric norm of the input. Polarization makes this chart an isometry for the product metric, proving flatness.
+
+\problem{13-8}{The induced metric on the product of circles}{345}
+Use local angle coordinates at any point of the torus. The embedding is parametrized there by \(F(\theta_1,\ldots,\theta_n)=(e^{i\theta_1},\ldots,e^{i\theta_n})\). Its \(j\)th partial derivative has the one nonzero entry \(i e^{i\theta_j}\) in the \(j\)th complex coordinate. These vectors form an orthonormal family for the real Euclidean inner product on \(\C^n\). Thus the induced metric in the angle chart is \(\sum_j d\theta_j\otimes d\theta_j\), giving the required local Euclidean isometries.
+
+
+\problem{13-9}{The helicoid and the catenoid}{345}
+The helicoid parametrization \(F(u,v)=(u\cos v,u\sin v,v)\) gives the metric \(du^2+(1+u^2)dv^2\). Substituting \(u=\sinh t\), \(v=\theta\) turns this into \(\cosh^2t\,(dt^2+d\theta^2)\). The catenoid parametrization
+\[
+ C(t,\theta)=(\cosh t\cos\theta,\cosh t\sin\theta,t)
+\]
+has orthogonal coordinate derivatives with squared lengths \(1+\sinh^2 t\) and \(\cosh^2 t\), respectively. Thus sending \(F(\sinh t,\theta)\) to \(C(t,\theta)\) gives a surjective local isometry. Globally the helicoid is diffeomorphic to \(\R^2\), whereas the catenoid is diffeomorphic to \(\R\times S^1\) by the height and angular coordinates. Their fundamental groups are respectively trivial and infinite cyclic, so they admit no global isometry.
+
+\problem{13-10}{Euclidean length and its equality case}{345}
+For \(x\ne y\), put \(e=(y-x)/|y-x|\). For every piecewise smooth path \(c:[a,b]\to\R^n\) from \(x\) to \(y\), integration on its smooth pieces gives
+\[
+ L(c)=\int_a^b |c'(t)|\,dt
+ \ \ge\ \int_a^b\langle c'(t),e\rangle\,dt
+ = \langle y-x,e\rangle=|y-x|.
+\]
+The straight segment has exactly this length. On each smooth piece the difference of the integrands is continuous and nonnegative. Equality therefore holds precisely when \(c'(t)\) is a nonnegative multiple of \(e\) on the interior of each piece. Integrating, this says \(c(t)=x+s(t)(y-x)\) for a nondecreasing piecewise smooth function \(s\) with \(s(a)=0\) and \(s(b)=1\). If \(x=y\), the minimum is zero and only the constant path attains it.
+
+The strict version in the original printing fails for Lee's definition of reparametrization. For example, take \(s(t)=0\) on \([0,1/2]\) and \(s(t)=2t-1\) on \([1/2,1]\). The resulting curve has minimum length but its parameter change is not injective. The author's correction asks for the weak inequality above.
+
+\problem{13-11}{Distance without a minimizing path}{345}
+Take \(p=(-1,0)\) and \(q=(1,0)\). Every path has Euclidean length at least \(2\). For \(0<\varepsilon<1\), follow the horizontal diameter toward the origin, replace the missing part of radius \(\varepsilon\) by the upper semicircle of that radius, and continue along the diameter. This path has length \(2(1-\varepsilon)+\pi\varepsilon\), hence the infimum is \(2\). The equality characterization in Problem~13-10 would force a minimizing path to traverse the entire diameter from \(p\) to \(q\), including the deleted origin. The infimum is therefore unattained.
+
+\problem{13-12}{Rigidity of Euclidean isometries}{345}
+\textbf{(a)} Write \(F\) for either isometry and \(F_i=\partial_iF\). Metric preservation reads \(\langle F_i,F_j\rangle=\delta_{ij}\). Commuting mixed derivatives and differentiating inner products gives
+\[
+ 2\langle\partial_i\partial_jF,F_k\rangle
+ =\partial_i\langle F_j,F_k\rangle+\partial_j\langle F_i,F_k\rangle
+  -\partial_k\langle F_i,F_j\rangle=0 .
+\]
+Since the \(F_k\) form a basis, all second derivatives vanish. Thus \(dF\) is locally constant and is constant on connected \(U\), with orthogonal value \(A\). Now \(F(x)-Ax\) also has zero differential and is constant, so \(F(x)=F(p)+A(x-p)\). The two prescribed values at \(p\) determine this formula uniquely.
+
+\textbf{(b)} Every map \(x\mapsto Ax+b\) with \(A\in O(n)\) is a diffeomorphism with orthogonal differential, hence an isometry. Applying (a) on \(\R^n\) shows that every isometry is of this form. These maps constitute exactly the stated action of \(E(n)\).
+
+\problem{13-13}{Killing fields and the Killing equation}{345}
+\textbf{(a)} For the local flow \(\theta_t\) of \(V\), the flow differentiation formula gives \(\frac{d}{dt}\theta_t^*g=\theta_t^*(\mathcal L_Vg)\). Thus the flow preserves the metric on its domains exactly when \(\mathcal L_Vg=0\). For vector fields \(Y,Z\) one has
+\[
+ (\mathcal L_Vg)(Y,Z)=V(g(Y,Z))-g([V,Y],Z)-g(Y,[V,Z]).
+\]
+This expression is real-linear in \(V\). The commutator identity of Problem~12-11 gives \(\mathcal L_{[V,W]}g=[\mathcal L_V,\mathcal L_W]g\), which vanishes when \(V,W\) are Killing. Hence these fields form a Lie subalgebra.
+
+\textbf{(b)} Substitute \(Y=\partial_i\), \(Z=\partial_j\) and \([V,\partial_i]=-(\partial_iV^k)\partial_k\) into the displayed formula. The coordinate components of \(\mathcal L_Vg\) are
+\[
+ V^k\partial_k g_{ij}+g_{kj}\partial_i V^k+g_{ik}\partial_j V^k.
+\]
+Their simultaneous vanishing is equivalent to the tensor equation from (a).
+
+\problem{13-14}{All Euclidean Killing fields}{346}
+\textbf{(a)} In Cartesian coordinates the equations become \(K_{jk}:=\partial_jV_k+\partial_kV_j=0\), lowering indices with the Euclidean metric. The identity
+\[
+ 2\partial_i\partial_j V_k
+ =\partial_iK_{jk}+\partial_jK_{ik}-\partial_kK_{ij}=0
+\]
+shows that \(V(x)=b+Ax\) with constant \(b\) and \(A\). The equations say \(A+A^{\mathsf T}=0\), and conversely every such affine field satisfies them. If \(V(0)=0\), then \(b=0\) and \(DV(0)=A\) determines the entire field. This is the required injective linear map into \(\mathfrak o(n)\).
+
+\textbf{(b)} The constant fields \(\partial_i\) give a basis for the possible \(b\). For \(i<j\), the field \(x^i\partial_j-x^j\partial_i\) has matrix with entry \(1\) in position \((j,i)\), entry \(-1\) in position \((i,j)\), and zero elsewhere. These matrices form a basis of the skew-symmetric matrices. The independent choices of \(b\) and \(A\) give precisely the asserted basis.
+
+\problem{13-15}{Vertical translations on a product}{346}
+The flow is \(\theta_s(p,t)=(p,t+s)\), defined for all \(s\). This map leaves \(\pi_M^*g\) invariant and pulls \(dt\) back to \(dt\). Consequently it preserves the product metric \(\pi_M^*g+dt^2\) and its generator is Killing.
+
+\problem{13-16}{A completeness test in one dimension}{346}
+Since \(f>0\), the function \(s(t)=\int_0^t\sqrt{f(u)}\,du\) has positive derivative and maps \(\R\) diffeomorphically onto the open interval between its limits at the two ends. It pulls \(ds^2\) back to \(f(t)dt^2\). The intrinsic distance in this interval is the ordinary absolute difference. A finite endpoint produces a Cauchy sequence tending to the missing endpoint. If both ends are infinite, the interval is the complete real line. Thus both improper integrals in the question must diverge, and that condition suffices.
+
+\problem{13-17}{Making a metric complete by conformal rescaling}{346}
+Choose a smooth nonnegative proper exhaustion \(f:M\to\R\) and put \(h=1+|df|_g^2\), using the metric norm on covectors. For \(\widetilde g=hg\) we have \(|df|_{\widetilde g}=|df|_g/\sqrt h\le1\). Integrating along any connecting path and taking the infimum of lengths gives
+\[
+ |f(q)-f(p)|\le d_{\widetilde g}(p,q).
+\]
+A \(d_{\widetilde g}\)-Cauchy sequence is bounded, so its \(f\)-values lie in a compact interval. Properness puts the sequence in a compact subset of \(M\). By Theorem~13.29 the metric topology is the manifold topology. There is therefore a convergent subsequence, and the Cauchy property gives convergence of the full sequence. This proves completeness. Every smooth manifold admits a Riemannian metric. In the connected noncompact case apply this construction to it, and in the compact case any such metric is complete by compactness.
+
+\problem{13-18}{Completeness of a properly embedded submanifold}{346}
+\textbf{(a)} The induced metric assigns a path in \(S\) exactly its ambient length. Such paths form a subclass of the paths in \(M\), giving \(d_g(p,q)\le d_{\widetilde g}(p,q)\).
+
+\textbf{(b)} An intrinsic Cauchy sequence is ambient Cauchy by (a), hence has an ambient limit by completeness. The properly embedded image \(S\) is closed, so this limit belongs to \(S\). Embeddedness identifies the topology of \(S\) with its subspace topology, and the intrinsic distance induces that topology. The sequence therefore converges intrinsically.
+
+\textbf{(c)} Whitney's proper embedding theorem (Theorem~6.15) gives a proper smooth embedding of \(M\) into some \(\R^N\). Euclidean space is complete, so (b) applies to the image and its induced metric. Pulling this metric back to \(M\) gives a complete Riemannian metric.
+
+\problem{13-19}{A complete nonproper spiral}{347}
+Write \(r(t)=1+e^t\) and \(F(t)=r(t)(\cos t,\sin t)\). The strictly increasing radius determines \(t\) by \(t=\log(|F(t)|-1)\), giving a smooth inverse on the image. Since \(|F'|^2=(r')^2+r^2>0\), this is an embedding. The preimage of the closed Euclidean disk of radius two is \(({-}\infty,0]\), so it is not proper. The induced metric is \(((e^t)^2+(1+e^t)^2)dt^2\), whose length density is at least one. The two integrals in Problem~13-16 diverge, giving completeness.
+
+\problem{13-20}{Four induced metrics on the plane}{347}
+Each \(F_i\) identifies the source isometrically with its image in the induced metric.
+\[
+\begin{array}{c|ccc}
+ &\text{bounded}&\text{complete}&\text{flat}\\ \hline
+ g_1&\text{no}&\text{yes}&\text{yes}\\
+ g_2&\text{no}&\text{no}&\text{yes}\\
+ g_3&\text{no}&\text{yes}&\text{no}\\
+ g_4&\text{yes}&\text{no}&\text{no}
+\end{array}
+\]
+The first image is the whole Euclidean plane. The second is its open upper half-plane. Convexity makes the intrinsic distances there ordinary Euclidean distances. It contains entire horizontal lines, and the points \((0,1/j,0)\) are Cauchy with limit on the excluded boundary. Its Euclidean coordinates exhibit flatness.
+
+The third image is the closed graph \(z=x^2+y^2\), hence properly embedded and complete by Problem~13-18(b). Intrinsic distance dominates the Euclidean chord length, which is unbounded from the vertex. Away from the vertex this is a surface of revolution with meridian \((r,r^2)\), \(r>0\). Proposition~13.19 excludes flatness there because the meridian is not part of a straight line.
+
+The fourth image is the round unit sphere with the north pole removed. Every point can be joined to the south pole by a meridian arc of length less than \(\pi\), giving intrinsic diameter at most \(2\pi\). Moving toward the missing pole on a fixed meridian produces a Cauchy sequence, because its remaining arc length tends to zero. It has no intrinsic limit: inclusion is continuous and the only ambient limit is the north pole. Finally the open spherical band between the poles has semicircular generating curve, so it is nonflat by Proposition~13.19. Thus the punctured sphere is nonflat as well.
+
+\problem{13-21}{The direction of steepest ascent}{347}
+\textbf{(a)} Put \(w=\operatorname{grad}f|_p\). Since \(p\) is regular, \(w\ne0\). For \(|v|_g=1\), the defining relation and Cauchy--Schwarz give \(vf=g_p(w,v)\le |w|_g\). Equality holds exactly for \(v=w/|w|_g\), proving both assertions.
+
+\textbf{(b)} At a regular point the tangent space to the local level hypersurface is \(\ker df_p\). For \(u\) in this kernel, \(g_p(w,u)=df_p(u)=0\), so the gradient is normal there.
+
+\problem{13-22}{A smooth isomorphism with the cotangent bundle}{347}
+Choose a smooth Riemannian metric on \(M\). At \(p\) send \(v\in T_pM\) to the covector \(w\mapsto g_p(v,w)\). Positive definiteness makes this map an isomorphism on each fiber. In bundle coordinates the map and its inverse are given by multiplication by \((g_{ij})\) and its smooth inverse matrix. These coordinate formulas also apply at boundary points, so this is a smooth bundle isomorphism over the identity.
+
+\problem{13-23}{A one-form with exactly one zero on the sphere}{347}
+In stereographic coordinates \(x=(x^1,x^2)\) on the complement of the north pole, take the vector field \(V=\partial_{x^1}\). The other stereographic chart has coordinates \(y=x/|x|^2\). Differentiating this coordinate change gives
+\[
+ V=((y^2)^2-(y^1)^2)\partial_{y^1}-2y^1y^2\partial_{y^2}.
+\]
+The coefficient polynomials extend smoothly over \(y=0\), where both vanish. Elsewhere the original constant field is nonzero. Pairing the extended \(V\) with the round metric gives a smooth one-form with the same zero set, the north pole alone.
+
+\problem{13-24}{A product neighborhood between regular levels}{347}
+\textbf{(a)} On the complement of the critical points, \(df(X)=g(\operatorname{grad} f,\operatorname{grad} f)/|\operatorname{grad} f|^2=1\). Thus on each maximal flow line \(t\mapsto\theta_t(p)\) the function \(f\) has derivative one and equals \(f(p)+t\).
+
+\textbf{(b)} The slab \(K=f^{-1}([a,b])\) is compact and contains no critical point. For \(p\in K\), part (a) keeps its flow in \(K\) during all existing times between \(a-f(p)\) and \(b-f(p)\). A solution staying in a compact subset of the flow domain cannot have a finite maximal endpoint there, by the escape lemma applied forward and backward. Thus the entire indicated closed time interval is available. The required map and inverse are
+\[
+ (t,p)\longmapsto\theta_t(p),\qquad
+ q\longmapsto\big(f(q)-a,\theta_{a-f(q)}(q)\big).
+\]
+The flow law and (a) prove these are inverse. Smooth dependence of the flow and the regular-level smooth structures give smoothness up to both ends of the slab. If the slab is empty, both domains are empty.
+
+\problem{13-25}{A proper submersion onto the line}{348}
+Choose a metric and put \(X=\operatorname{grad}f/|\operatorname{grad}f|^2\), smooth everywhere because \(df\ne0\). Along its maximal flow, \(f(\theta_t(p))=f(p)+t\). If a maximal positive time \(T\) were finite, the forward trajectory would stay in the compact set \(f^{-1}([f(p),f(p)+T])\), contradicting the escape lemma. The same argument backward rules out a finite negative endpoint. Thus the flow is complete, and every orbit meets the level \(N=f^{-1}(0)\) exactly once. This level is a smooth hypersurface by regularity and compact by properness. A diffeomorphism and its inverse are
+\[
+ N\times\R\longrightarrow M,\quad(q,t)\longmapsto\theta_t(q),
+ \qquad p\longmapsto\big(\theta_{-f(p)}(p),f(p)\big).
+\]
+Smoothness follows from the smooth flow and the induced smooth structure of the embedded level set.
+
+
+\unit{14}{Chapter 14. Differential Forms}
+
+\collection{In-text exercises}
+
+\exercise{14.4}{Alternation as a projection}{351}
+\textbf{(a)} In the signed average defining \(\operatorname{Alt}T\), replace the tuple \((v_1,\ldots,v_k)\) by \((v_{\tau(1)},\ldots,v_{\tau(k)})\). Its summand indexed by \(\sigma\) now evaluates \(T\) on the tuple indexed by \(\tau\sigma\). Reindexing by \(\rho=\tau\sigma\) leaves the set of summands unchanged and contributes the common factor \(\operatorname{sgn}\tau\), because \(\operatorname{sgn}\sigma=(\operatorname{sgn}\tau)(\operatorname{sgn}\rho)\). This proves alternation.
+
+\textbf{(b)} If \(T\) is alternating, the sign from permuting the inputs cancels the sign in each summand. The average of the \(k!\) identical terms is \(T\). Conversely, if \(T=\operatorname{Alt}T\), part (a) shows that \(T\) is alternating.
+
+\exercise{14.6}{The generalized Kronecker delta}{352}
+Write \(I=(i_1,\ldots,i_k)\) and \(J=(j_1,\ldots,j_k)\). In the matrix \((\delta^{i_a}_{j_b})_{a,b}\), a repetition in \(I\) gives two equal rows and a repetition in \(J\) gives two equal columns. In either case its determinant is zero. If both lists are repetition-free but have different underlying sets, some \(i_a\) never occurs in \(J\) and the corresponding row is zero. In the remaining case \(j_b=i_{\sigma(b)}\) for a unique permutation \(\sigma\). Column \(b\) is then the \(\sigma(b)\)-th standard basis vector. Its determinant is \(\operatorname{sgn}\sigma\).
+
+\exercise{14.12}{Why the determinant rule fixes the wedge product}{357}
+Choose a coframe \(\epsilon^1,\ldots,\epsilon^n\). If \(\star\) is a product with the stated properties, (14.7) expresses \(\epsilon^I\) and \(\epsilon^J\) as iterated \(\star\)-products of their individual covectors. By associativity, \(\epsilon^I\star\epsilon^J\) is the iterated product for the concatenated list \(IJ\). By (14.7) again this is \(\epsilon^{IJ}\), including zero for a repeated index. Increasing multi-indices give a basis in each degree, so bilinearity forces \(\star\) to agree with \(\wedge\) on all forms of positive degrees. Proposition~14.11 gives existence and the graded commutation law.
+
+The usual exterior-algebra convention makes \(1\in\Lambda^0(V^*)\) the empty product and its unit. Bilinearity then forces \(a\star\omega=a\omega=\omega\star a\) as well. If one imposes (14.7) only on nonempty lists and imposes no unit or scalar convention, uniqueness in degree zero does require that extra condition: declaring every product having a degree-zero factor to be zero would still satisfy the positive-degree rules.
+
+\exercise{14.14}{The bundle of alternating covariant tensors}{359}
+In any chart, the forms \(dx^{i_1}\wedge\cdots\wedge dx^{i_k}\) with \(i_1<\cdots<i_k\) are smooth sections of the covariant tensor bundle. Indeed, each is a finite signed sum of products of coordinate covectors. At every point they are a basis of the alternating subspace by Proposition~14.8. The local frame criterion for subbundles therefore gives a smooth subbundle with rank \(\binom nk\). The same frames work in boundary charts. For \(k=0\) the section \(1\) spans the scalar line, and for \(k>n\) every alternating fiber is zero.
+
+\exercise{14.17}{Pullback of differential forms}{361}
+\textbf{(a)} Let \(L=dF_p\). The formula for \((F^*\omega)_p\) inserts \(Lv_j\) in the \(j\)-th slot of \(\omega_{F(p)}\). Linear combinations of \(\omega\)'s pass through evaluation, so the pullback is real-linear. Alternation is preserved, and the coordinate formula below shows smoothness.
+
+\textbf{(b)} Inserting \(L\) in each slot commutes both with permutations of the slots and with tensor products. It thus commutes with the signed average defining alternation. Multiplying by the same wedge normalization \((k+\ell)!/(k!\ell!)\) before or after pullback shows \(F^*(\omega\wedge\eta)=F^*\omega\wedge F^*\eta\).
+
+\textbf{(c)} A scalar coefficient \(a\) becomes \(a\circ F\), and \(F^*dy^i=d(y^i\circ F)\) by the chain rule. Applying (a) and (b), on the preimage of the target chart one obtains
+\[
+ F^*\Bigl(\sum_{I}\omega_I\,dy^{i_1}\wedge\cdots\wedge dy^{i_k}\Bigr)
+ =\sum_{I}(\omega_I\circ F)\,d(y^{i_1}\circ F)\wedge\cdots\wedge d(y^{i_k}\circ F),
+\]
+with both sums indexed by increasing \(I\).
+
+\exercise{14.22}{Interior multiplication by a vector field}{362}
+\textbf{(a)} Write \(X=\sum_j X^j\partial_{x^j}\) in a chart. By insertion in the first slot the coefficient of \(\iota_X\omega\) on an increasing tuple \(J\) of length \(k-1\) is
+\[
+ (\iota_X\omega)_J=\sum_j X^j\omega(\partial_{x^j},\partial_{x^{j_1}},\ldots,\partial_{x^{j_{k-1}}}).
+\]
+Each summand is smooth, including at boundary points in boundary charts. On degree zero contraction is zero by convention.
+
+\textbf{(b)} Pointwise insertion gives \(\iota_X(f\omega+g\eta)=f\iota_X\omega+g\iota_X\eta\) for smooth functions \(f,g\). Explicitly the associated bundle map over the identity sends \((p,\lambda)\) to \((p,\iota_{X_p}\lambda)\). In the wedge bases its matrix entries are signed sums of components of \(X\), by (a), so it is smooth and linear on every fiber.
+
+\exercise{14.25}{Contraction as an antiderivation}{366}
+Inserting \(X\) in the first slot lowers degree by one and gives zero on functions. For homogeneous forms of degrees \(k,\ell\), the algebraic product rule of Lemma~14.13(b) in each fiber gives
+\[
+ \iota_X(\omega\wedge\eta)=(\iota_X\omega)\wedge\eta+(-1)^k\omega\wedge(\iota_X\eta).
+\]
+Linearity and smoothness were proved in Exercise~14.22. In degree at least two, inserting \(X_p\) twice in an alternating form gives zero. In degrees one and zero a second contraction also gives zero by the convention for functions. Thus \(\iota_X^2=0\).
+
+\exercise{14.28}{Gradient, curl, and divergence as exterior derivatives}{368}
+Write \(\mathcal V_n=dx^1\wedge\cdots\wedge dx^n\). The two identifications at the right are \(\beta(X)=\iota_X\mathcal V_n\) and \(f\mapsto f\mathcal V_n\). In every dimension the Euclidean metric gives \((\operatorname{grad}f)^\flat=\sum_i(\partial_i f)dx^i=df\), which proves commutativity of the first square. For the last square, put \(X=\sum_i X^i\partial_{x^i}\). Then
+\[
+ \beta(X)=\sum_i(-1)^{i-1}X^i\,dx^1\wedge\cdots\wedge\widehat{dx^i}\wedge\cdots\wedge dx^n.
+\]
+In its derivative, only \(\partial_i X^i\,dx^i\) survives from each \(dX^i\), and restoring the order produces another sign \((-1)^{i-1}\). Hence \(d\beta(X)=(\operatorname{div} X)\mathcal V_n\).
+
+For the middle square in dimension three, write \(X=P\partial_x+Q\partial_y+R\partial_z\). Expanding gives
+\[
+ d(X^\flat)=(R_y-Q_z)\,dy\wedge dz+(P_z-R_x)\,dz\wedge dx+(Q_x-P_y)\,dx\wedge dy
+ =\beta(\operatorname{curl}X).
+\]
+Here \(\beta\) is injective since the three displayed basis forms are independent. It follows that \(\beta(\operatorname{curl}\operatorname{grad}f)=d^2f=0\) and \((\operatorname{div}\operatorname{curl}X)\mathcal V_3=d^2(X^\flat)=0\), proving both identities.
+
+\exercise{14.31}{The exterior derivatives of a dual coframe}{369}
+The invariant formula (14.28) with \(\omega=\epsilon^i\) gives
+\[
+ d\epsilon^i(E_j,E_k)=E_j(\delta^i_k)-E_k(\delta^i_j)-\epsilon^i([E_j,E_k])=-c^i_{jk}.
+\]
+For \(j<k\) the left side extracts precisely the coefficient \(b^i_{jk}\) in the increasing-index expansion of \(d\epsilon^i\). Thus \(b^i_{jk}=-c^i_{jk}\), with the remaining orderings following by skew-symmetry.
+
+\exercise{14.34}{Leibniz rule for the Lie derivative of a wedge}{372}
+Let \(\Phi_t\) be the local flow of \(V\). Work near any point for times near zero, where pullback is defined. By Exercise~14.17(b),
+\(\Phi_t^*(\omega\wedge\eta)=\Phi_t^*\omega\wedge\Phi_t^*\eta\). At the chosen point the factors on the right vary smoothly in fixed exterior powers of a single cotangent space. Differentiate at zero, using bilinearity of wedge and \(\Phi_0=\mathrm{id}\), to obtain
+\[
+ \mathcal L_V(\omega\wedge\eta)=(\mathcal L_V\omega)\wedge\eta+\omega\wedge(\mathcal L_V\eta).
+\]
+The result extends by linearity to inhomogeneous forms.
+
+
+\bigskip\collection{End-of-chapter problems}
+
+\problem{14-1}{Independence detected by a wedge}{373}
+If the covectors are dependent, the rows of their evaluation matrix \((\omega^i(v_j))_{i,j}\) are dependent for every input tuple. Its determinant, the wedge evaluated on that tuple, vanishes. If they are independent, extend them to a basis of \(V^*\) and choose the dual basis in \(V\). Evaluating the wedge on the first \(k\) dual vectors yields the determinant of the identity, hence one. For \(k>\dim V\) there are no independent lists and the alternating space is zero, as the same criterion predicts.
+
+\problem{14-2}{The degrees in which every multicovector is decomposable}{374}
+For \(1\le k\le n\) the answer is \(k=1,n-1,n\), retaining only degrees in the stated range. Degree one is immediate. For \(n\ge1\), a top-degree form is a scalar multiple of \(e^1\wedge\cdots\wedge e^n\), and the scalar can be included in one factor. To handle \(k=n-1\ge1\), fix a volume form \(\Omega\). The map \(v\mapsto\iota_v\Omega\) is an isomorphism onto \(\Lambda^{n-1}V^*\), since the images of the vectors of any basis are nonzero multiples of distinct basis wedges. For \(v\ne0\), use a basis whose first vector is \(v\). In its dual basis \(\iota_v\Omega\) is a multiple of the wedge of the last \(n-1\) covectors. The zero form is a wedge with one zero factor.
+
+To rule out the intermediate degrees, the contraction kernel of a nonzero simple form \(\lambda^1\wedge\cdots\wedge\lambda^k\) is exactly \(\bigcap_i\ker\lambda^i\) and has dimension \(n-k\). Indeed the factors are independent by Problem~14-1, and in the expansion of the contraction the omitted-factor wedges are independent basis elements after extending the factors to a basis. Conversely, if the contraction kernel \(K\) of a nonzero \(k\)-form has dimension \(n-k\), the form descends to \(V/K\): changing an argument by an element of \(K\) does not affect its value. It is a top-degree form on this \(k\)-dimensional quotient, hence a wedge of covectors there. Pulling the factors back proves decomposability.
+
+If \(2\le k\le n-2\), use the coordinate form
+\[
+ \omega=e^1\wedge\cdots\wedge e^{k-2}\wedge
+       (e^{k-1}\wedge e^k+e^{k+1}\wedge e^{k+2}).
+\]
+When \(k=2\) the leading product is empty. The two summands have index sets of size \(k\) whose intersection has size \(k-2\). Removing one index from each set can never give equal \((k-1)\)-sets. Consequently every term in \(\iota_v\omega\) has a distinct basis wedge, with coefficient \(\pm v^j\) for the removed index \(j\). Its kernel is given by \(v^1=\cdots=v^{k+2}=0\), of dimension \(n-k-2\), so \(\omega\) is not simple. In particular all positive degrees up to three work in dimension three, while degree two fails in dimension four.
+
+For \(k>n\) there is only the zero form, which is decomposable. Degree zero depends on the convention: treating scalar multiples of the empty wedge as simple includes all scalars, whereas a literal product of exactly zero covectors has only the value \(1\).
+
+\problem{14-3}{Alternating tensors as a quotient}{374}
+\textbf{(a)} Write \(T_k=(V^*)^{\otimes k}\), \(A_k\) for the subspace generated by simple tensors with a repeated factor, and \(\pi_k:T_k\to T_k/A_k\) for the projection. Use the canonical identification of \(T_k\) with multilinear scalar-valued forms. Alternation kills every generator of \(A_k\): interchanging the two equal factors pairs terms of opposite sign in its permutation sum. Consequently \(F_k(\pi_k t)=\operatorname{Alt}t\) is a well-defined linear map. It is unique since \(\pi_k\) is onto, and surjective since alternation fixes alternating tensors.
+
+In the quotient, swapping any two slots of a simple tensor negates its class. Indeed, insert \(a+b\) at both slots and expand its zero class; the two diagonal terms also have zero class, leaving the desired relation. Expand all factors in a chosen coframe. The quotient is therefore spanned by the tensors with strictly increasing lists of coframe indices: repetitions vanish and any permutation can be reordered with its sign. The image of each such class is \(1/k!\) times the corresponding basis wedge. These images are independent, so the spanning classes are independent and \(F_k\) is injective. This argument also gives the zero quotient for \(k>\dim V\), and the identity map in degrees zero and one.
+
+\textbf{(b)} Tensoring a generator of \(A_k\) on the right by a simple \(\ell\)-tensor leaves its repeated pair in place. The analogous assertion holds for a repeated pair in the right block. By linearity,
+\[
+ A_k\otimes T_\ell+T_k\otimes A_\ell\ \subseteq\ A_{k+\ell}.
+\]
+Thus changing either representative leaves \(\pi_{k+\ell}(t\otimes u)\) unchanged, giving the required product on quotient classes. By (a), \(t\) and \(\operatorname{Alt}_k t\) have the same class, because their images under \(F_k\) agree by idempotence. The corresponding statement holds for \(u\). Applying \(F_{k+\ell}\) to the quotient product therefore gives
+\[
+ \operatorname{Alt}_{k+\ell}\bigl((\operatorname{Alt}_k t)\otimes(\operatorname{Alt}_\ell u)\bigr).
+\]
+This is precisely the Alt-convention product (14.9) of \(F_k(\pi_k t)\) and \(F_\ell(\pi_\ell u)\).
+
+
+\problem{14-4}{A multivector determines the plane it spans}{374}
+\textbf{(a)} Use the realization of a \(k\)-vector as an alternating functional on \(k\) covectors, with the determinant convention. For \(P=v_1\wedge\cdots\wedge v_k\),
+\[
+ P(\lambda^1,\ldots,\lambda^k)=\det\bigl(\lambda^i(v_j)\bigr)_{i,j=1}^k .
+\]
+If the vectors are dependent, a fixed nontrivial relation holds among the columns for every choice of covectors. If they are independent, extend them to a basis and take the first \(k\) dual basis elements. The displayed determinant is then one.
+
+\textbf{(b)} If the spans agree, write \(v_j=\sum_i a_{ij}w_i\). The change-of-basis matrix is invertible, and multilinearity and alternation give \(P=(\det a)\, w_1\wedge\cdots\wedge w_k\). Conversely, for every \(z\in V\), part (a) in degree \(k+1\) gives
+\[
+ z\wedge P=0\quad\Longleftrightarrow\quad z\in\operatorname{span}(v_1,\ldots,v_k).
+\]
+Multiplying \(P\) by a nonzero constant preserves the left-hand condition and therefore determines the same span. The argument also covers \(k=\dim V\), when the span is all of \(V\).
+
+\problem{14-5}{Cartan's lemma}{375}
+Near any point extend \(\omega^1,\ldots,\omega^k\) to a smooth coframe by adjoining suitable coordinate one-forms. Independence at the chosen point persists on a neighborhood, also in a boundary chart. Write the coframe as \(\theta^1,\ldots,\theta^n\) with \(\theta^i=\omega^i\) for \(i\le k\), and write \(\alpha^i=\sum_j a_{ij}\theta^j\) with smooth coefficients. For \(j>k\), the coefficient of \(\theta^i\wedge\theta^j\) in \(\sum_{r=1}^k\alpha^r\wedge\omega^r\) equals \(-a_{ij}\). For \(1\le i<j\le k\) it equals \(a_{ji}-a_{ij}\). Independence of the coframe wedge products forces
+\[
+ \alpha^i=\sum_{j=1}^k a_{ij}\omega^j,\qquad a_{ij}=a_{ji}.
+\]
+Since the \(\omega^j\) are independent, these coefficients are pointwise unique. On overlapping neighborhoods the locally computed functions agree and thus give smooth coefficients on all of \(U\).
+
+\problem{14-6}{A radial two-form on the sphere}{375}
+\textbf{(a)} Let \(\Omega=dx\wedge dy\wedge dz\) and \(R=x\partial_x+y\partial_y+z\partial_z\). Then \(\omega=\iota_R\Omega\). Write \(\rho\) for radius, \(\varphi\) for colatitude, and \(\theta\) for longitude. For the map
+\[
+  (\rho,\varphi,\theta)\longmapsto
+  (\rho\sin\varphi\cos\theta,\rho\sin\varphi\sin\theta,\rho\cos\varphi),
+\]
+the ordered coordinate columns are the radial unit vector, the meridian unit vector times \(\rho\), and the longitude unit vector times \(\rho\sin\varphi\). Their oriented determinant is \(\rho^2\sin\varphi\). Consequently \(\Omega=\rho^2\sin\varphi\,d\rho\wedge d\varphi\wedge d\theta\). The radial field is \(R=\rho\partial_\rho\); contraction gives \(\omega=\rho^3\sin\varphi\,d\varphi\wedge d\theta\).
+
+\textbf{(b)} In Cartesian coordinates each of the three differentiated summands contributes \(\Omega\), because a cyclic permutation of three factors has positive sign. In spherical coordinates differentiation gives \(3\rho^2\sin\varphi\,d\rho\wedge d\varphi\wedge d\theta\); the term containing \(d\varphi\) twice is zero. This is exactly \(3\Omega\).
+
+\textbf{(c)} The inclusion of the unit sphere sets \(\rho=1\), so in the angular chart the restricted form is \(\sin\varphi\,d\varphi\wedge d\theta\).
+
+\textbf{(d)} At every \(p\in S^2\), take a unit tangent vector \(u\) and put \(v=p\times u\). Then \(v\) is tangent and \((\iota_{S^2}^{*}\omega)_p(u,v)=\det(p,u,v)=1\). This also covers both poles, where the preceding angular coordinates do not apply.
+
+\problem{14-7}{Pullback and exterior derivative in three examples}{375}
+\textbf{(a)} For \(F(s,t)=(st,e^t)\) and \(\omega=x\,dy\), we have \(d\omega=dx\wedge dy\) and \(F^*\omega=ste^t\,dt\). Direct differentiation gives \(d(F^*\omega)=te^t\,ds\wedge dt\), while \(F^*(d\omega)=(t\,ds+s\,dt)\wedge e^t\,dt\) gives the same result.
+
+\textbf{(b)} Put \(a=2+\cos\varphi\), so \(x=a\cos\theta\), \(y=a\sin\theta\), \(z=\sin\varphi\) on the parametrized torus. The given form \(y\,dz\wedge dx\) has derivative \(dy\wedge dz\wedge dx=dx\wedge dy\wedge dz\). Substituting \(dz=\cos\varphi\,d\varphi\) and \(dx=-a\sin\theta\,d\theta-\sin\varphi\cos\theta\,d\varphi\) gives
+\[
+ F^*\omega=a^2\sin^2\theta\cos\varphi\,d\theta\wedge d\varphi .
+\]
+The derivative of the coefficient wedges to zero with \(d\theta\wedge d\varphi\). Pulling back \(d\omega\) wedges three linear combinations of the same two coordinate one-forms, which is also zero.
+
+\textbf{(c)} Put \(r^2=x^2+y^2+z^2\) and \(\beta=x\,dy\wedge dz+y\,dz\wedge dx+z\,dx\wedge dy\). On \(r>0\), \(\omega=r^{-3}\beta\). Writing \(\Omega=dx\wedge dy\wedge dz\), compute
+\[
+ d\beta=3\Omega,\qquad
+ (x\,dx+y\,dy+z\,dz)\wedge\beta=r^2\Omega .
+\]
+Since \(d(r^{-3})=-3r^{-5}(x\,dx+y\,dy+z\,dz)\), we get \(d\omega=0\).
+On the open unit disk let \(w=(1-u^2-v^2)^{1/2}\). The map is \(F(u,v)=(u,v,w)\), so \(r\circ F=1\) and \(dw=-(u\,du+v\,dv)/w\). Substituting into the three terms yields
+\[
+ F^*\omega=\left(\frac{u^2+v^2}{w}+w\right)du\wedge dv
+           =\frac1w\,du\wedge dv.
+\]
+As \(d(1/w)\) is a combination of \(du,dv\), \(d(F^*\omega)=0=F^*(d\omega)\).
+
+\problem{14-8}{The exterior derivative as a natural transformation}{376}
+Assign \(M\mapsto\Omega^k(M)\) and \(F:M\to N\mapsto F^*:\Omega^k(N)\to\Omega^k(M)\). The fiberwise formula evaluates a form on the images of its inputs under \(dF\), so the assignment on arrows is real-linear. The identity differential gives the identity pullback and the chain rule gives \((G\circ F)^*=F^*\circ G^*\). This proves contravariance, including degree zero where pullback is composition of functions. For each \(M\), exterior differentiation is a real-linear map \(d_M:\Omega^k(M)\to\Omega^{k+1}(M)\). For \(\eta\in\Omega^k(N)\), writing it locally as a sum of \(a\,dy^{i_1}\wedge\cdots\wedge dy^{i_k}\), pullback gives the summands \((a\circ F)\,dF^{i_1}\wedge\cdots\wedge dF^{i_k}\). Differentiating them uses \(d^2F^{i_j}=0\) and \(d(a\circ F)=F^*(da)\). Thus \(d_M F^*\eta=F^* d_N\eta\), exactly the naturality square in every degree.
+
+\problem{14-9}{Descending a form through a submersion}{376}
+If \(\omega=\pi^*\eta\), inserting a vertical vector in any slot gives zero. The same holds for \(d\omega=\pi^*d\eta\). For a function (degree zero) the first contraction is zero by convention.
+
+Conversely, suppose both contractions vanish. Use product coordinates \((x^1,\ldots,x^n,y^1,\ldots,y^m)\) near a point of \(M\) in which \(\pi(x,y)=x\), shrinking to coordinate boxes. Inserting each \(\partial_{y^a}\) into \(\omega\) shows that every coefficient of a basis wedge containing \(dy^a\) is zero. Hence \(\omega=\sum_I f_I(x,y)\,dx^I\), with \(I\) strictly increasing. Now
+\[
+ 0=\iota_{\partial_{y^a}}d\omega=\sum_I (\partial_{y^a} f_I)\,dx^I .
+\]
+Thus each \(f_I\) is independent of \(y\) on this box, including the case of the single empty index in degree zero.
+
+Fix \(q\in N\). At each \(p\in\pi^{-1}(q)\) define a form \(b(p)\) on \(T_qN\) by evaluating \(\omega_p\) on arbitrary lifts of the input vectors under the surjection \(d\pi_p\). Horizontality makes this independent of the lifts. In a product box its coefficients are precisely the \(f_I\) in the fixed base coordinates, so \(p\mapsto b(p)\) is locally constant along the fiber. Connectedness of the fiber makes this a single tensor \(\eta_q\). Surjectivity gives one such tensor over every \(q\). A local section \(s\) of \(\pi\) exists through each chosen point by the submersion theorem. On its domain \(\eta=s^*\omega\), proving smoothness. The defining evaluation yields \(\pi^*\eta=\omega\) everywhere and also gives uniqueness.
+
+
+\unit{15}{Chapter 15. Orientations}
+
+\collection{In-text exercises}
+
+\exercise{15.1}{The two classes of ordered bases}{379}
+For two ordered bases \(E,F\), let \(s(E,F)\) be the sign of the determinant of their change-of-basis matrix. The identity, inverse, and composition formulas give
+\[
+ s(E,E)=1,\qquad s(F,E)=s(E,F),\qquad s(E,H)=s(E,F)s(F,H).
+\]
+Consequently \(s(E,F)=1\) defines an equivalence relation. Relative to one fixed basis, two bases are equivalent precisely when their signs coincide. Both signs occur since changing the sign of the first basis vector reverses the determinant. Here \(\dim V\ge1\), as assumed in the definition preceding the exercise.
+
+\exercise{15.4}{The sign of a local frame}{381}
+If \(E\) is a frame on \(U\), compare it near each point with a positively oriented local frame. The change-of-frame matrix depends continuously on the point and has nonzero determinant. Its sign is therefore locally constant, and the chosen orientation makes this sign independent of the positive comparison frame. It is constant on connected \(U\). For a disconnected example take \(U=\R\setminus\{0\}\) in the standard oriented line and use \(\partial_x\) on \(x>0\), \(-\partial_x\) on \(x<0\). This is a smooth frame whose sign takes both values.
+
+\exercise{15.8}{The orientation of a product}{382}
+For the given orientations choose positive top forms \(\omega_i\) on \(M_i\) and let \(\pi_i\) be the product projections. Under the ordered tangent-space splitting of the product, evaluate \(\Omega=\pi_1^*\omega_1\wedge\cdots\wedge\pi_k^*\omega_k\) on a concatenation of bases from the tangent spaces of the factors. Each pulled-back form annihilates vectors from the other factors, so the value is the product of the individual evaluations. Zero-dimensional factors contribute their nonzero scalar values. Thus \(\Omega\) is a smooth nowhere-vanishing top form and gives an orientation. Any other choices of positive forms are \(f_i\omega_i\) with \(f_i>0\). They multiply \(\Omega\) by \(\prod_i(f_i\circ\pi_i)>0\), preserving its orientation. Finally, requiring even one such \(\Omega\) to be positive already determines the orientation at every point. This proves Proposition~15.7.
+
+\exercise{15.10}{Comparing two orientations on a connected manifold}{382}
+Fix an orientation with positive form \(\omega\). For any other orientation take a positive form \(\eta\). In every fiber there is a unique scalar \(h\) such that \(\eta=h\omega\), and computing in local frames shows \(h\) is smooth and nowhere zero. Its sign is constant on connected \(M\). Thus the second orientation is the first if they agree at one point, and otherwise is its opposite. Both choices exist by using \(\omega\) and \(-\omega\), and they are distinct provided \(M\) is nonempty. This includes a connected zero-manifold consisting of a single point. If the empty manifold is admitted as connected, it has just one orientation, the empty assignment.
+
+\exercise{15.12}{Restricting an orientation in codimension zero}{382}
+Let \(i:D\hookrightarrow M\) denote the inclusion. For every \(p\in D\), \(di_p\) is an injection between vector spaces of equal dimension, hence an isomorphism, including at boundary points. Pull the orientation on \(T_pM\) back by this isomorphism. If \(\omega\) is a positive top form for the orientation of \(M\), then \(i^*\omega\) is smooth, nonzero, and positive for these pointwise orientations. They therefore define an orientation on \(D\). In dimension zero this simply restricts the sign assignment and the corresponding nonvanishing function to \(D\).
+
+\exercise{15.13}{Three tests for preserving orientation}{383}
+Choose positive top forms \(\eta\) on \(M\) and \(\omega\) on \(N\), and write \(F^*\omega=h\eta\). Since \(F\) is a local diffeomorphism, \(h\) is smooth and nowhere zero. Evaluating both sides on a positive basis shows that \(h(p)>0\) precisely when \(dF_p\) preserves orientation. Changing \(\omega\) to any other positive form multiplies \(h\) by a positive function. This proves the equivalence of (a) and (c).
+
+In oriented coordinates on both sides, the matrix of \(dF_p\) is the coordinate Jacobian between two positive bases. Its determinant has the same sign as \(h(p)\), giving (b) from (a). Conversely, every interior point has oriented charts on both sides, since a local diffeomorphism maps interior points to interior points. Condition (b) therefore gives \(h>0\) throughout the interior. The interior is dense, and \(h\) is continuous and never zero, so it is also positive on the boundary. This last step covers oriented one-manifolds where a given boundary point might admit no positively oriented boundary chart.
+
+\exercise{15.14}{Composition preserves orientation}{383}
+Let \(F:M\to N\) and \(G:N\to P\) preserve orientation. Their composition is a local diffeomorphism. Given a positive basis at \(p\), its image under \(dF_p\) is positive at \(F(p)\), and the image of this basis under \(dG_{F(p)}\) is positive at \(G(F(p))\). By the chain rule the resulting basis is exactly its image under \(d(G\circ F)_p\). In dimension zero the equalities of the pointwise signs compose in the same way.
+
+\exercise{15.16}{Pulling back orientations in stages}{383}
+Let \(\omega\) be positive for the orientation \(\mathcal O\) on \(P\). By construction the pullback orientation under \(G\) has positive form \(G^*\omega\), and its pullback under \(F\) has positive form \(F^*(G^*\omega)\). Functoriality of form pullback identifies this last form with \((G\circ F)^*\omega\). Since a nonvanishing top form determines its orientation uniquely, the two induced orientations agree.
+
+\exercise{15.20}{Left-invariant orientations on a Lie group}{384}
+When \(\dim G>0\), choose one orientation of \(\mathfrak g=T_eG\) and a positive basis \((u_1,\ldots,u_n)\) for it. The fields \(E_i(g)=d(L_g)_e u_i\) form a smooth global frame. Its orientation is independent of the chosen positive basis because left translation preserves the change-of-basis coefficients. The chain rule and \(L_hL_g=L_{hg}\) give \(d(L_h)_gE_i(g)=E_i(hg)\), so every left translation preserves this orientation. Conversely, left invariance forces the orientation at \(g\) to be the translate of the orientation at \(e\), even when \(G\) has several components. The two choices at \(e\) thus give exactly two choices on \(G\). In dimension zero, left invariance says that every point has the sign chosen at \(e\), again giving two choices.
+
+\exercise{15.30}{Volume forms under a local isometry}{389}
+Give both manifolds their stated choices of orientation. For a positively oriented orthonormal basis \((e_1,\ldots,e_n)\) at \(p\), a local isometry \(F\) sends the basis to an orthonormal basis at \(F(p)\). Consequently
+\[
+ (F^*\omega_{\widetilde g})_p(e_1,\ldots,e_n)
+ =\omega_{\widetilde g,F(p)}(dF_p e_1,\ldots,dF_p e_n)
+ =\operatorname{sgn}(dF_p),
+\]
+where the sign compares the two orientations. Since \(\omega_{g,p}(e_1,\ldots,e_n)=1\), the asserted identity holds for an orientation-preserving local isometry, as in Lee's correction. With the standard orientation and Euclidean metric on the line, \(F(x)=-x\) instead gives \(F^*(dx)=-dx\), a counterexample to the unqualified statement.
+
+
+\bigskip\collection{End-of-chapter problems}
+
+\problem{15-1}{Gluing orientations on two open sets}{397}
+Write \(M=U\cup V\) and choose an orientation on each open set. On their intersection the sign comparing the orientations is locally constant, by comparing positive top forms. If the intersection is nonempty and connected, this sign is constant. Reverse the orientation of \(V\) if necessary to make the two agree there. The pointwise choices then give a single orientation on \(M\), since continuity holds locally on \(U\) or \(V\). An empty intersection gives an orientation by disjoint union.
+
+For \(S^n\), delete the north pole to obtain \(U\) and the south pole to obtain \(V\). Each set is diffeomorphic to \(\R^n\) and hence orientable. Their intersection is diffeomorphic to \(\R^n\setminus\{0\}\), which is connected for \(n>1\). This is the dimension restriction in the author's correction. For \(n=1\) the overlap has two components, but \((-y,x)\) on the unit circle is a global nonvanishing tangent field and orients it directly. The two points of \(S^0\) can also be oriented separately.
+
+\problem{15-2}{The sign of a local diffeomorphism}{397}
+For positive top forms \(\omega_M,\omega_N\), write \(F^*\omega_N=h\omega_M\). The differential is invertible everywhere, so \(h\) is a smooth nonvanishing function. On a connected source its sign is constant. A positive sign means all differentials preserve orientation, a negative sign that all reverse it. For a zero-dimensional source the same expression compares the sign at \(p\) with that at \(F(p)\), giving the assertion in that case as well.
+
+\problem{15-3}{The sign of the antipodal map}{397}
+Use the usual boundary orientation of \(S^n=\partial\overline B^{n+1}\). The dimension of the ball here is the one corrected in Lee's errata. A tuple \((v_1,\ldots,v_n)\) is positive at \(x\) when \((x,v_1,\ldots,v_n)\) is positive in \(\R^{n+1}\). Under \(-I\), the outward normal \(x\) becomes the outward normal \(-x\), and the remaining vectors become the images under the differential of the antipodal map. The whole frame changes sign by \(\det(-I_{n+1})=(-1)^{n+1}\), so the tangent frame has that sign relative to the boundary orientation at \(-x\). Thus the antipodal map preserves orientation exactly when \(n\) is odd. Reversing the sphere orientation changes both comparisons together and leaves the answer unchanged.
+
+\problem{15-4}{The time maps of a flow}{397}
+For the maximal flow of a smooth vector field on a manifold without boundary, Theorem~9.12 shows that each time map is a diffeomorphism between open subsets. Fix a positive top form \(\omega\) and a point \(p\). Throughout the open time interval for \(p\) the ratio \((\theta_s^*\omega)_p/\omega_p\) is continuous and nonzero. At \(s=0\) it is one, so at every admissible \(t\) it is positive. This proves the statement in the corrected formulation.
+
+The same conclusion holds for the broader printed formulation, including boundary and nonmaximal flows. For each \(q\), the openness of the flow domain and \(\theta_0(q)=q\) ensure that for \((h,r)\) close to \((0,q)\) the maps \(\theta_h\) and \(\theta_{-h}\) are local inverses at \(r\) and \(\theta_h(r)\). Indeed, the two compositions are defined on neighborhoods and the flow law makes them identities. The sign of the pullback there is positive after shrinking, by continuity at \((0,q)\). For fixed \(p,t\), the orbit segment from time \(0\) to time \(t\) is compact. Finitely many such neighborhoods cover the segment and give one \(\varepsilon>0\) for which every step \(|h|<\varepsilon\) starting on the segment is an orientation-preserving local diffeomorphism. Subdivide \([0,t]\) (in reverse order if \(t<0\)) into steps this small. Their composition agrees with \(\theta_t\) on a neighborhood of \(p\) by the flow law and openness of the domains. Thus \(\theta_t\) preserves orientation there as well.
+
+\problem{15-5}{Orienting the total tangent and cotangent spaces}{397}
+On a base coordinate domain with coordinates \(x\), let \(v\) be the column of vector components and \(a\) the column of covector components. Under a change \(y=y(x)\) put \(A=Dy(x)\). The bundle coordinate changes are
+\[
+  (x,v)\longmapsto(y,Av),\qquad
+  (x,a)\longmapsto(y,A^{-\mathsf T}a).
+\]
+Their Jacobian matrices are block triangular with diagonal blocks \((A,A)\) and \((A,A^{-\mathsf T})\), respectively. Their determinants are \((\det A)^2>0\) and \(1\). Consequently the local forms given by the wedge of base coordinate differentials followed by the wedge of fiber coordinate differentials determine the same orientations on overlaps. These smooth nonvanishing local top forms give orientations on \(TM\) and \(T^*M\), including over boundary points, regardless of the orientability of the base. For \(n=0\) the empty wedge gives the constant positive sign.
+
+
+\problem{15-6}{An embedded open M\"obius band in a solid torus}{397}
+\textbf{(a)} Let \(D=\{(a,b):a^2+b^2<1\}\). The solid torus has product coordinates
+\[
+ (e^{i\theta},a,b)\longmapsto
+ ((2+a)\cos\theta,(2+a)\sin\theta,b).
+\]
+Indeed \(2+a>0\), so the inverse recovers the angle as \((x+iy)/\sqrt{x^2+y^2}\), and \(a=\sqrt{x^2+y^2}-2,\ b=z\). In these coordinates \(F\) is
+\[
+ (u,v)\longmapsto (e^{2\pi iu},\tanh(v)h(u)),\qquad
+ h(u)=(\cos\pi u,\sin\pi u).
+\]
+Because \(h(u+m)=(-1)^mh(u)\), the map is invariant under \((u,v)\mapsto(u+m,(-1)^mv)\), the defining identifications of \(E\). Equality of two images forces their first arguments to differ by an integer \(m\), and then their second arguments differ by the factor \((-1)^m\) since \(\tanh\) is odd and injective. Thus the descended map is injective.
+
+Over an arc of the circle choose a smooth lift \(u\) of its angle. Using \(h(u)\) and its positive quarter-turn as a moving orthonormal basis of the disk identifies the map there with \((u,v)\mapsto(u,\tanh v,0)\). Since \(\tanh:\R\to(-1,1)\) is a diffeomorphism, this gives a smooth embedding on the entire inverse image of each arc, with the subspace topology on its image. The arcs cover the base, proving the global embedding assertion.
+
+\textbf{(b)} In each such product chart the image \(S\) is the zero set of the last disk coordinate, hence is relatively closed. These open charts cover \(U\), so \(S\) is closed in \(U\). Its embedded inclusion is proper: its intersection with a compact subset of \(U\) is a closed subset of that compact set.
+
+\textbf{(c)} Write \(e_r(u)=(\cos 2\pi u,\sin 2\pi u,0)\), let \(e_\theta(u)\) be its positive quarter-turn in the horizontal plane, and set \(e_z=(0,0,1)\). On the core \(F(u,0)\) the tangent plane is spanned by \(e_\theta(u)\) and \(\cos(\pi u)e_r(u)+\sin(\pi u)e_z\). A unit normal along the lifted core is therefore
+\[
+ n(u)=-\sin(\pi u)e_r(u)+\cos(\pi u)e_z .
+\]
+A continuous unit normal on \(S\), pulled back to this core for \(0\le u\le1\), must be a constant sign times \(n(u)\). But \(n(1)=-n(0)\), while \(F(1,0)=F(0,0)\). This contradicts single-valuedness.
+
+\textbf{(d)} A global defining function for the hypersurface would have nonvanishing differential along \(S\) with kernel \(TS\). Its normalized Euclidean gradient there would give the unit normal excluded in (c).
+
+\problem{15-7}{The unit normal selected by an orientation}{397}
+At each point of the hypersurface the normal line contains two unit vectors. For a positive basis \((e_1,\ldots,e_{n-1})\) of the hypersurface, precisely one of them, \(N\), makes \((N,e_1,\ldots,e_{n-1})\) positive in the ambient tangent space. Changing to another positive tangent basis preserves this choice. It agrees with the normal-first convention of Proposition~15.21. In a neighborhood choose a smooth positive tangent frame and a smooth unit normal, obtained, for instance, by projecting a local transverse field to the normal line and normalizing. The ambient orientation evaluated on this frame with the normal first has locally constant sign. Taking this sign times the local normal gives the prescribed choice smoothly. These local choices agree on overlaps by uniqueness. The argument uses tangent spaces also at boundary points. For a zero-dimensional hypersurface, the assigned sign of the point chooses the positive or negative ambient unit vector directly.
+
+\problem{15-8}{Orientations from the normal bundle}{398}
+\textbf{(a)} Choose an ambient orientation form \(\Omega\) and a smooth ordered global frame \(N_1,\ldots,N_k\) for the normal bundle. For tangent vectors \(v_1,\ldots,v_m\) to \(S\), set
+\[
+ \omega(v_1,\ldots,v_m)=\Omega(N_1,\ldots,N_k,di(v_1),\ldots,di(v_m)),
+\]
+where \(i:S\to M\) is the immersed inclusion. This is a smooth form on the intrinsic manifold \(S\). For a tangent basis the vectors in the ambient evaluation constitute a basis by the orthogonal splitting, so \(\omega\) never vanishes and orients \(S\).
+
+\textbf{(b)} Choose orientations on the ambient manifold and on the hypersurface. Problem~15-7 supplies a smooth unit normal \(N\) along the immersion. In particular \((p,t)\mapsto tN_p\) trivializes the normal line bundle, with smooth inverse on each fiber given by \(w\mapsto\langle w,N_p\rangle\).
+
+\problem{15-9}{The sign of the boundary frame in three dimensions}{398}
+The outward-pointing unit vector in \(TS\) orthogonal to \(T\) is \(-V\). The boundary convention says \((-V,T)\) is positive in \(TS\). The normal convention then makes \((N,-V,T)\) positive in \(\R^3\). Interchanging the last two positions and reversing the sign of \(-V\) preserves the orientation, so \((N,T,V)\) is positive. A cyclic permutation gives \((T,V,N)\) with the same orientation. The three fields are mutually perpendicular and unit by construction.
+
+\problem{15-10}{Lifting a local diffeomorphism to the orientation covering}{398}
+Denote the orientation of \(X\) at \(x\) by \(o_x\). A point of \(\widehat M\) is a pair \((p,o)\) with \(o\) an orientation of \(T_pM\). Define
+\[
+ \widehat F(x)=\big(F(x),(dF_x)_*o_x\big).
+\]
+Take a neighborhood \(V\) of \(x\) mapped diffeomorphically onto an open set \(U\). The orientation of \(V\) transports to a smooth orientation of \(U\), which selects a sheet over \(U\). On \(V\) the displayed map is \(F\) followed by the inverse of the projection from that sheet. Thus \(\widehat F\) is a smooth local diffeomorphism and \(\widehat\pi\widehat F=F\). At \((p,o)\), the tautological orientation of \(\widehat M\) projects to \(o\). Hence \(\widehat F\) preserves orientation. Conversely, differentiating the projection identity for any orientation-preserving lift at \(x\) forces the second component of its value to be exactly \((dF_x)_*o_x\), proving uniqueness.
+
+\problem{15-11}{Uniqueness of the oriented double covering}{398}
+Let \(q:Y\to M\) be the given two-sheeted covering with \(Y\) oriented. Problem~15-10 yields a unique orientation-preserving local diffeomorphism \(H:Y\to\widehat M\) with \(\widehat\pi H=q\). For \(z\in\widehat M\), put \(m(z)=\#H^{-1}(z)\). To see that \(m\) is locally constant, choose a connected neighborhood evenly covered by both projections. Each of the two \(q\)-sheets has connected image under \(H\) in one of the two orientation sheets. It maps diffeomorphically onto that sheet, since there \(H\) equals \(q\) followed by the inverse of \(\widehat\pi\). Thus \(m\) counts the sheets assigned to a given orientation sheet. Theorem~15.41 gives connectedness of \(\widehat M\) since \(M\) is connected and nonorientable. Consequently \(m\) has a single value. Over each base point the sum of its values at the two orientations is \(2\), the degree of \(q\), so \(m=1\). The bijective local diffeomorphism \(H\) is a diffeomorphism; uniqueness follows from the uniqueness of its lift.
+
+\problem{15-12}{An orientation-reversing diffeomorphism of the line}{398}
+Such a diffeomorphism \(f:\R\to\R\) is strictly decreasing. The continuous function \(h(x)=f(x)-x\) is strictly decreasing too. For \(x<0\), \(h(x)\ge f(0)-x\), and for \(x>0\), \(h(x)\le f(0)-x\). It therefore changes sign and has exactly one zero by the intermediate value theorem. This zero is the fixed point of \(f\).
+
+\problem{15-13}{Connected one-manifolds without boundary}{398}
+\textbf{(a)} Choose a Riemannian metric on the oriented one-manifold. The positive unit tangent vector is a global smooth field \(X\), as is seen by normalizing a positive local frame. Every maximal integral curve of \(X\) has nonzero velocity and is therefore a local diffeomorphism onto an open subset. Its image is an orbit, and uniqueness of integral curves makes distinct orbits disjoint. Connectedness gives a single orbit. By Problem~9-1 the maximal curve is injective on an open interval, or periodic with least period \(T>0\). In the first case the curve is a bijective local diffeomorphism from an open interval, hence identifies \(M\) with \(\R\). In the second case it induces a bijective local diffeomorphism \(\R/T\Z\to M\), identifying \(M\) with \(S^1\).
+
+\textbf{(b)} The universal smooth covering manifold \(\widetilde M\) is simply connected, hence orientable by Theorem~15.43. Part (a) and simple connectedness identify it with \(\R\). A nonidentity deck transformation of a connected covering has no fixed point, by uniqueness of lifts. Problem~15-12 therefore excludes any orientation-reversing deck transformation. Since the universal cover is normal, the orientation descends by Theorem~15.36. Part (a) now applies to \(M\) itself. For any smooth structure on the topological line or circle the classification gives one of these two standard models. Compactness distinguishes the circle from the line, proving uniqueness up to diffeomorphism in each case.
+
+\problem{15-14}{Connected one-manifolds with nonempty boundary}{398}
+The double \(D(M)\) is a connected one-manifold without boundary, hence is diffeomorphic to \(\R\) or \(S^1\) by Problem~15-13. The involution \(\tau\) interchanging the copies fixes precisely their common boundary. In a doubled collar it reverses the transverse coordinate, so it interchanges the local sides at each fixed point.
+
+If the double is a line, the involution is decreasing: an increasing involution must be the identity, since either strict inequality between \(x\) and \(\tau(x)\) would contradict \(\tau^2(x)=x\). By Problem~15-12 it has one fixed point, whose complement is two open rays. They are exchanged, so either copy of \(M\) is the closure of one ray and is diffeomorphic to \([0,\infty)\).
+
+If the double is a circle, delete one fixed point. Its complement is a line invariant under \(\tau\), and the restriction is again a nonidentity involution. It has exactly one fixed point by the line argument. Thus the circle has precisely two fixed points, separating it into two open arcs. The collar interchange shows that the arcs are exchanged. Each is connected and lies in the interior of one copy. The closure of either is a smooth closed arc, diffeomorphic to \([0,1]\) by an angular coordinate along that arc. These closures are the two copies of \(M\).
+
+\problem{15-15}{The unit normal covering of a hypersurface}{399}
+On the smooth normal line bundle consider the function \(s(x,v)=|v|^2\). At any point of its level set \(W=s^{-1}(1)\), differentiation along the fiber curve \((x,(1+t)v)\) gives \(2\), so \(W\) is an embedded hypersurface of \(NM\). A local unit normal \(n\) over an open set gives exactly two disjoint smooth sheets, the graphs of \(n\) and \(-n\), and both project diffeomorphically. With \(\Omega=dx^1\wedge\cdots\wedge dx^n\), define the map over \(M\)
+\[
+ (x,v)\longmapsto\big(x,\text{orientation of }T_xM
+      \text{ represented by }(\iota_v\Omega)|_{T_xM}\big).
+\]
+The restricted form is nonzero because a normal together with a tangent basis spans \(\R^n\). The two unit normals give opposite orientations. In the local charts just described, this map identifies the two graphs with the corresponding orientation sheets by the identity in the base variable. It is therefore a diffeomorphism of the two covers. In particular the cover is connected when \(M\) is connected and nonorientable. If \(M\) has several components, the same identification works component by component.
+
+\problem{15-16}{The orientation covering of the M\"obius bundle}{399}
+Write \(E=\R^2/\langle g\rangle\), where \(g(u,v)=(u+1,-v)\). Its square acts by translation \((u,v)\mapsto(u+2,v)\). The intermediate quotient is therefore
+\[
+ C=\R^2/\langle g^2\rangle
+   \simeq (\R/2\Z)\times\R\simeq S^1\times\R.
+\]
+The standard orientation descends to \(C\) under these translations. The subgroup has index two and the induced map \(C\to E\) is a smooth two-sheeted covering: on an arc of the base circle choose a local lift of \(u\), and the two sheets correspond to its even and odd translates modulo \(2\). The surface \(E\) is nonorientable, since an orientation would lift to a \(g\)-invariant orientation on connected \(\R^2\), whereas the derivative of \(g\) has determinant \(-1\). By Theorem~15.42 this oriented cylinder is isomorphic over \(E\) to its orientation covering.
+
+
+\unit{C}{Appendix C. Review of Calculus}
+
+\collection{In-text exercises}
+
+\exercise{C.1}{Uniqueness of the total derivative}{642}
+Suppose \(L\) and \(T\) both satisfy (C.1). Subtracting their two linear approximations gives \(\|(L-T)h\|=o(\|h\|)\) as \(h\to0\). For a fixed \(v\ne0\), set \(h=tv\) and divide by \(|t|\). The left side becomes \(\|(L-T)v\|\), while the right side tends to zero. Thus \(L=T\) on every vector, including zero by linearity.
+
+\exercise{C.2}{Seven elementary differentiation rules}{642}
+Write \(\Delta F=F(a+h)-F(a)\). Differentiability means \(\Delta F=DF(a)h+o(\|h\|)\).
+
+\textbf{(a)} Every linear map between finite-dimensional normed spaces is bounded, so the displayed expansion gives \(\Delta F=O(\|h\|)\). In particular \(F(a+h)\to F(a)\).
+
+\textbf{(b)} For a constant map the increment is zero. The zero map is a linear approximation with identically zero remainder.
+
+\textbf{(c)} Add the expansions for \(F\) and \(G\). The two remainders sum to \(o(\|h\|)\), so \(D(F+G)(a)=DF(a)+DG(a)\).
+
+\textbf{(d)} Expand the scalar product:
+\[
+ \Delta(fg)=f(a)\Delta g+g(a)\Delta f+(\Delta f)(\Delta g).
+\]
+The final term is \(O(\|h\|^2)\) by (a). The linear terms give \(D(fg)(a)=f(a)Dg(a)+g(a)Df(a)\).
+
+\textbf{(e)} Put \(b=g(a)\ne0\) and \(u=\Delta g\). By (a), \(|b+u|\ge |b|/2\) for small \(h\), so the quotient is defined there. The exact identity
+\[
+ (b+u)^{-1}=b^{-1}-b^{-2}u+\frac{u^2}{b^2(b+u)}
+\]
+and \(u=O(\|h\|)\) give \(D(1/g)(a)=-Dg(a)/b^2\). Apply (d) to \(f(1/g)\) to obtain \(D(f/g)(a)=(g(a)Df(a)-f(a)Dg(a))/g(a)^2\).
+
+\textbf{(f)} For a linear map \(T\), the identity \(T(v+h)-T(v)=Th\) gives \(DT(v)=T\) at every \(v\).
+
+\textbf{(g)} Expanding \(B(v+x,w+y)-B(v,w)\) gives \(B(v,y)+B(x,w)+B(x,y)\). In finite dimensions \(\|B(x,y)\|\le C\|x\|\|y\|\), as follows by expanding in fixed bases and using norm equivalence. Thus the last term is \(O((\|x\|+\|y\|)^2)\), and the derivative is the linear map \((x,y)\mapsto B(v,y)+B(x,w)\).
+
+\exercise{C.5}{The algebra of smooth real functions}{645}
+\textbf{(a)} Derivatives of sums and scalar multiples are obtained term by term. For a product the first partial is \(\partial_j(fg)=(\partial_j f)g+f\partial_jg\). Repetition expresses every ordered higher partial as a finite sum of products of continuous partial derivatives of the factors. Thus \(f+g\), \(cf\), and \(fg\) are smooth.
+
+\textbf{(b)} Addition, multiplication and scalar multiplication are pointwise. Associativity and commutativity of addition and multiplication, distributivity, and all vector-space and bilinearity identities follow by evaluating at each point and using the corresponding real identities. The zero and unit are the constant functions \(0\) and \(1\), and the additive inverse of \(f\) is \(-f\). Together with (a), this proves the ring and real-algebra assertions.
+
+\textbf{(c)} If \(g\) never vanishes, then \(u=1/g\) is continuous and \(\partial_j u=-u^2\partial_jg\). If \(u\) is \(C^r\), this identity and the product rule imply that every first partial of \(u\) is \(C^r\), so \(u\) is \(C^{r+1}\). Induction gives smoothness, and (a) applied to \(fu\) gives the result.
+
+\exercise{C.9}{Differentiability one component at a time}{646}
+If \(F(a+h)=F(a)+Lh+r(h)\) with \(\|r(h)\|=o(\|h\|)\), apply the \(j\)th coordinate projection \(\pi_j\). Its boundedness gives derivative \(\pi_jL\) for \(F^j\). Conversely, let \(L_j=DF^j(a)\) and form \(Lh=(L_1h,\ldots,L_mh)\). For the maximum norm the remainder divided by \(\|h\|\) is the maximum of finitely many quantities tending to zero. Hence \(DF(a)=L\). Its Jacobian has the row vectors \(DF^1(a),\ldots,DF^m(a)\) in this order.
+
+\exercise{C.12}{The chain rule in coordinates}{647}
+\textbf{(a)} The \(C^1\) hypotheses give total derivatives by Proposition~C.10. The total-derivative chain rule and Proposition~C.8 identify the Jacobian of \(G\circ F\) at \(x\) as the product of the Jacobians of \(G\) at \(F(x)\) and \(F\) at \(x\). In components,
+\[
+ \partial_{x^j}(G^i\circ F)(x)
+ =\sum_{s=1}^{m}(\partial_{y^s}G^i)(F(x))\,\partial_{x^j}F^s(x).
+\]
+All terms are continuous, so the composite is \(C^1\).
+
+\textbf{(b)} Inductively suppose compositions of \(C^r\) maps are \(C^r\), starting at \(r=1\). For \(C^{r+1}\) maps, each \((\partial_{y^s}G^i)\circ F\) is \(C^r\) by induction, and each \(\partial_{x^j}F^s\) is \(C^r\). By the product rule the displayed first partials of \(G\circ F\) are \(C^r\). This proves the induction step, hence smoothness for smooth maps.
+
+\exercise{C.13}{Composing locally extendible maps}{647}
+Fix \(a\in A\). Choose a smooth extension \(\widetilde F\) on an open neighborhood \(U\) of \(a\) and a smooth extension \(\widetilde G\) on an open neighborhood \(V\) of \(F(a)\). The set \(U'=\{x\in U:\widetilde F(x)\in V\}\) is open and contains \(a\). On \(U'\) the composition \(\widetilde G\circ\widetilde F\) is smooth by C.12. At every \(x\in A\cap U'\), we have \(\widetilde F(x)=F(x)\in B\cap V\), so its value equals \(G(F(x))\). This gives a smooth local extension at each point.
+
+\exercise{C.19}{Null sets and coordinate subspaces}{651}
+\textbf{(a)} Translating a countable rectangular cover of \(X\) gives a cover of its translate by open rectangles with exactly the same individual volumes. Thus arbitrarily small total volume is preserved.
+
+\textbf{(b)} A cover of a set covers each of its subsets.
+
+\textbf{(c)} For \(X_1,X_2,\ldots\) of measure zero and \(\varepsilon>0\), cover \(X_j\) by countably many open rectangles of total volume \(<\varepsilon 2^{-j}\). Combining the covers gives a countable cover of the union of total volume \(<\varepsilon\).
+
+\textbf{(d)} For \(m\ge1\), the portion \([-m,m]^k\times\{0\}\) of the coordinate subspace in \(\R^n\) is covered by \((-m-1,m+1)^k\times(-t,t)^{n-k}\). Its volume tends to zero as \(t\downarrow0\), since \(n>k\). Take the countable union over \(m\), and apply (b) to every subset.
+
+\exercise{C.24}{Volume and integration on bounded domains}{654}
+Write \(\mathbf 1_E\) for the indicator of \(E\), and take one closed rectangle containing all domains. We use linearity and monotonicity of the Riemann integral on this rectangle. Finite unions, intersections and differences of domains of integration remain domains: the boundary of each result is contained in the union of the original boundaries. In particular their indicators are integrable by Proposition~C.21.
+
+\emph{Proposition C.22.}
+\textbf{(a)} On a closed rectangle the integral of the constant one equals the product of the side lengths by its Darboux sums. On the corresponding open rectangle, the upper integral of the indicator has the same bound. The indicator equals one on every smaller concentric closed rectangle, whose volumes tend to that product. The same value follows by squeezing.
+
+\textbf{(b)} The indicator is nonnegative. If its integral is zero, choose a partition with upper sum \(<\varepsilon/2\). The closed cells meeting \(D\) cover \(D\) and have total volume \(<\varepsilon/2\). Enlarging these finitely many cells slightly gives an open rectangular cover of total volume \(<\varepsilon\).
+
+Conversely, if \(D\) is null then its closure is null as well, because \(\overline D\subset D\cup\partial D\). Given \(\varepsilon>0\), cover the compact set \(\overline D\) by finitely many open rectangles \(R_j\) of total volume \(<\varepsilon\), taking a finite subcover from a countable null cover. Enlarge the common integration rectangle to contain their closures. Since \(\mathbf1_D\le\sum_j\mathbf1_{R_j}\), part (a) and monotonicity give \(\operatorname{Vol}(D)<\varepsilon\).
+
+\textbf{(c)} For \(D=\bigcup_{i=1}^kD_i\), set \(E=\bigcup_{i<j}(D_i\cap D_j)\). Away from \(E\) each point is counted at most once. Everywhere,
+\[
+ \mathbf1_E\le \sum_i\mathbf1_{D_i}-\mathbf1_D\le k\,\mathbf1_E .
+\]
+Integration gives the inequality and, by (b), equality precisely when \(E\) is null. By C.19 this is equivalent to all the pairwise intersections being null.
+
+\textbf{(d)} For \(D_1\subset D\) we have \(\mathbf1_D-\mathbf1_{D_1}=\mathbf1_{D\setminus D_1}\). Integrate and apply (b).
+
+\emph{Proposition C.23.}
+\textbf{(a)} Extend \(f,g\) by zero to the common rectangle. Proposition~C.21 gives integrability. Extension by zero commutes with linear combinations, so linearity on the rectangle proves the formula on \(D\).
+
+\textbf{(b)} With \(|f|\le K\), its zero extension lies between \(-K\mathbf1_D\) and \(K\mathbf1_D\). If \(D\) is null both bounds have integral zero by C.22(b).
+
+\textbf{(c)} With \(E\) as in C.22(c), the difference between the sum of the zero extensions from the \(D_i\) and the extension from \(D\) has absolute value at most \(kK\mathbf1_E\). The pairwise-null hypothesis makes \(E\) null, so the difference integrates to zero.
+
+\textbf{(d)} Positivity of the integral follows by monotonicity. If \(f\) vanishes throughout \(\operatorname{Int}D\), its zero extension has absolute value at most \(K\mathbf1_{\partial D}\). The boundary is a compact null set and itself a domain of integration, since its boundary is contained in it. Hence its indicator integrates to zero. Conversely, if \(f(x)>0\) at an interior point, continuity gives a closed rectangle of positive side lengths in \(D\) on which \(f\ge f(x)/2\). Part C.22(a) and monotonicity give a strictly positive integral.
+
+\textbf{(e)} For nonempty \(D\), bound the zero extension of \(f\) from below by \((\inf_D f)\mathbf1_D\) and above by \((\sup_D f)\mathbf1_D\), then integrate. On the empty domain every integral is zero.
+
+\textbf{(f)} Integrate \(-|f|\le f\le |f|\) on \(D\) to obtain \(\big|\int_D f\big|\le\int_D|f|\).
+
+\exercise{C.33}{Uniform convergence by a summable majorant}{657}
+For partial sums \(s_m=\sum_{j=0}^m f_j\), the triangle inequality yields
+\[
+ \|s_m(x)-s_n(x)\|\le\sum_{j=n+1}^m M_j\qquad (m>n,\ x\in S).
+\]
+At each \(x\), the sums are Cauchy in the complete space \(\R^k\), so have a limit \(s(x)\). Let \(m\to\infty\) to get \(\|s(x)-s_n(x)\|\le\sum_{j>n}M_j\). The right side tends to zero independently of \(x\), which is uniform convergence.
+
+\exercise{C.39}{Polar and spherical coordinates}{661}
+\emph{Polar coordinates.} The smooth map \(F(r,\theta)=(r\cos\theta,r\sin\theta)\) has derivative columns \((\cos\theta,\sin\theta)\) and \(r(-\sin\theta,\cos\theta)\), hence determinant \(r>0\). By Corollary~C.36 its restriction to any open subset on which it is injective is a diffeomorphism onto its image. For \(-\pi<\theta<\pi\), the image is the complement of the nonpositive \(x\)-axis: there the radius is recovered as \(\sqrt{x^2+y^2}\) and the unit direction has exactly one argument in \((-\pi,\pi)\).
+
+\emph{Spherical coordinates.} Introduce the vectors
+\[
+ \begin{aligned}
+ e_r&=(\sin\varphi\cos\theta,\sin\varphi\sin\theta,\cos\varphi),\\
+ e_\varphi&=(\cos\varphi\cos\theta,\cos\varphi\sin\theta,-\sin\varphi),\\
+ e_\theta&=(-\sin\theta,\cos\theta,0).
+ \end{aligned}
+\]
+This is an orthonormal triple with \(e_\varphi\times e_\theta=e_r\). The smooth map \(G(\rho,\varphi,\theta)=\rho e_r\) has derivative columns \(e_r,\rho e_\varphi,\rho\sin\varphi\,e_\theta\), so its determinant is \(\rho^2\sin\varphi>0\) for \(\rho>0\), \(0<\varphi<\pi\). Again C.36 applies on every open injectivity domain. For \(-\pi<\theta<\pi\) the image is the complement of \(\{(x,0,z):x\le0\}\). There \(\rho=\sqrt{x^2+y^2+z^2}\), \(\varphi\in(0,\pi)\) is uniquely determined by \(\cos\varphi=z/\rho\), and \(\theta\) is the unique argument of \((x,y)\) in \((-\pi,\pi)\). These formulas also verify the asserted geometric meanings of the three coordinates.
+
+
+\end{document}
