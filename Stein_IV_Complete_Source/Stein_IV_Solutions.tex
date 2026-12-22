@@ -1,0 +1,116 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[left=25mm,right=25mm,top=23mm,bottom=23mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage{needspace,booktabs,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{1B2C38}
+\definecolor{accent}{HTML}{19566E}
+\definecolor{muted}{HTML}{4E5D66}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent,bookmarksopen=true,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={Functional Analysis: Solutions to the Exercises and Problems},pdfauthor={Independent study companion to Stein and Shakarchi},pdfsubject={Princeton Lectures in Analysis IV},pdflang={en}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus .5pt}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\newcommand{\running}{Contents}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}\hyperlink{toc.0}{Functional Analysis}\enspace/\enspace Solutions}
+\fancyhead[R]{\sffamily\small\color{muted}\running}
+\fancyfoot[R]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\chapterstart}[3]{\clearpage\renewcommand{\running}{Chapter #1}\pdfbookmark[0]{Chapter #1. #3}{ch#1}}
+\newcommand{\groupstart}[3]{\pdfbookmark[1]{#1}{#3}{\sffamily\small\bfseries\color{accent}#2\par}\vspace{1pt}{\sffamily\bfseries\LARGE\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\solution}[5]{\par\Needspace{6\baselineskip}\addvspace{9pt}\pdfbookmark[2]{#1. #5}{#4}\label{#4}{\sffamily\bfseries\color{accent}#1}\hfill{\sffamily\small\color{muted}Text, p.\ #3}\par\nobreak{\sffamily\large\bfseries\color{ink}\raggedright #2\par}\nobreak\vspace{1pt}\nobreak}
+\newcommand{\noterow}[2]{\par\noindent\hyperlink{#1.2}{#2}\hfill\pageref*{#1}\par}
+\begin{document}
+\pdfbookmark[0]{Contents}{toc}
+\thispagestyle{empty}
+{\sffamily\small\bfseries\color{accent}PRINCETON LECTURES IN ANALYSIS \enspace / \enspace IV\par}
+\vspace{7mm}
+{\sffamily\bfseries\fontsize{34}{40}\selectfont\color{ink}Functional Analysis\par}
+{\Large\itshape Introduction to Further Topics in Analysis\par}
+\vspace{3mm}
+{\large Solutions to the exercises and problems of Elias M. Stein and Rami Shakarchi\par}
+\vspace{5mm}{\color{accent}\hrule height 1pt}
+\vspace{6mm}
+{\sffamily\bfseries\Large\color{ink}Contents\par}
+The eight chapters contain 207 exercises and 60 problems. Each numbered solution has a PDF bookmark and gives the corresponding printed page in the 2011 Princeton edition. An asterisk follows the original numbering.\par\vspace{2mm}
+{\small\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lrr@{}}\toprule
+\sffamily\bfseries Chapter & \sffamily\bfseries Text pages & \sffamily\bfseries Exercises & \sffamily\bfseries Problems\\\midrule
+\hyperlink{ch1.0}{1. $L^p$ Spaces and Banach Spaces} & 34--46 & \hyperlink{c1-E01.2}{1--36 (p.\,\pageref*{c1-E01})} & \hyperlink{c1-P01.2}{1--9 (p.\,\pageref*{c1-P01})}\\[4pt]
+\hyperlink{ch2.0}{2. $L^p$ Spaces in Harmonic Analysis} & 90--97 & \hyperlink{c2-E01.2}{1--24 (p.\,\pageref*{c2-E01})} & \hyperlink{c2-P01.2}{1--10 (p.\,\pageref*{c2-P01})}\\[4pt]
+\hyperlink{ch3.0}{3. Distributions: Generalized Functions} & 145--156 & \hyperlink{c3-E01.2}{1--34 (p.\,\pageref*{c3-E01})} & \hyperlink{c3-P01.2}{1--8 (p.\,\pageref*{c3-P01})}\\[4pt]
+\hyperlink{ch4.0}{4. Applications of the Baire Category Theorem} & 181--187 & \hyperlink{c4-E01.2}{1--15 (p.\,\pageref*{c4-E01})} & \hyperlink{c4-P01.2}{1--7 (p.\,\pageref*{c4-P01})}\\[4pt]
+\hyperlink{ch5.0}{5. Rudiments of Probability Theory} & 227--237 & \hyperlink{c5-E01.2}{1--35 (p.\,\pageref*{c5-E01})} & \hyperlink{c5-P01.2}{1--5 (p.\,\pageref*{c5-P01})}\\[4pt]
+\hyperlink{ch6.0}{6. An Introduction to Brownian Motion} & 268--275 & \hyperlink{c6-E01.2}{1--21 (p.\,\pageref*{c6-E01})} & \hyperlink{c6-P01.2}{1--7 (p.\,\pageref*{c6-P01})}\\[4pt]
+\hyperlink{ch7.0}{7. A Glimpse into Several Complex Variables} & 314--320 & \hyperlink{c7-E01.2}{1--19 (p.\,\pageref*{c7-E01})} & \hyperlink{c7-P01.2}{1--6 (p.\,\pageref*{c7-P01})}\\[4pt]
+\hyperlink{ch8.0}{8. Oscillatory Integrals in Fourier Analysis} & 398--408 & \hyperlink{c8-E01.2}{1--23 (p.\,\pageref*{c8-E01})} & \hyperlink{c8-P01.2}{1--8 (p.\,\pageref*{c8-P01})}\\[4pt]
+\bottomrule\end{tabular*}}\par
+\vspace{6mm}
+{\sffamily\bfseries\Large\color{ink}Reading the solutions\par}
+Where a printed identity, hypothesis, or normalization changes the result, the solution explains the discrepancy and proves the corrected statement. The \hyperlink{notes.0}{index of selected corrections} gives direct links to these discussions.\par
+Some starred problems lead to classical research theorems. Where a proof uses one of these results, the solution states the input and shows how it applies. Examples include the \hyperlink{c3-P05.2}{continuation of polynomial powers}, \hyperlink{c7-P04.2}{smooth boundary solvability of the Cauchy--Riemann equations}, and the \hyperlink{c8-P02.2}{planar circular maximal theorem}.\par
+\input{chapters/chapter01}
+\input{chapters/chapter02}
+\input{chapters/chapter03}
+\input{chapters/chapter04}
+\input{chapters/chapter05}
+\input{chapters/chapter06}
+\input{chapters/chapter07}
+\input{chapters/chapter08}
+\clearpage\pdfbookmark[0]{Index of selected corrections}{notes}\label{notes}\renewcommand{\running}{Index of selected corrections}
+{\sffamily\bfseries\LARGE\color{ink}Index of selected corrections\par}
+The links lead to the corresponding solutions. Page numbers at right refer to this volume.\par
+\vspace{2mm}{\sffamily\bfseries\color{accent}Chapter 1}\par
+\noterow{c1-E19}{Exercise 19.\quad Correct powers in the convolution factorization}
+\noterow{c1-E23}{Exercise 23.\quad The Luxemburg norm and the growth of a Young function}
+\noterow{c1-E25}{Exercise 25.\quad The real polarization identity}
+\vspace{2mm}{\sffamily\bfseries\color{accent}Chapter 2}\par
+\noterow{c2-E11}{Exercise 11.\quad The multiplier of the conjugate Poisson kernel}
+\noterow{c2-E15}{Exercise 15.\quad Continuous linear functionals on weak $L^1$}
+\noterow{c2-E17}{Exercise 17.\quad An odd singularity that belongs to real $H^1$}
+\noterow{c2-E22}{Exercise 22.\quad The tail of the maximal average}
+\noterow{c2-P08}{Problem 8*.\quad The sign in the weak Hilbert transform pairing}
+\vspace{2mm}{\sffamily\bfseries\color{accent}Chapter 3}\par
+\noterow{c3-E29}{Exercise 29.\quad The highest derivatives in the Sobolev inner product}
+\noterow{c3-P04}{Problem 4*.\quad Angular integrability in polynomially modulated kernels}
+\noterow{c3-P06}{Problem 6*.\quad The pole for polynomial division}
+\noterow{c3-P08}{Problem 8*.\quad Wave kernels, homogeneity and the one-dimensional limit}
+\vspace{2mm}{\sffamily\bfseries\color{accent}Chapter 4}\par
+\noterow{c4-E05}{Exercise 5.\quad Countable dense $G_\delta$ sets and isolated points}
+\noterow{c4-E15}{Exercise 15.\quad The volume of the unit ball in the covering hint}
+\noterow{c4-P05}{Problem 5.\quad Zero radius of convergence for a Taylor series}
+\clearpage{\sffamily\bfseries\LARGE\color{ink}Index of selected corrections\par}
+\vspace{2mm}{\sffamily\bfseries\color{accent}Chapter 5}\par
+\noterow{c5-E22}{Exercise 22.\quad Stationarity and the measure on sequence space}
+\noterow{c5-E28}{Exercise 28.\quad The first-crossing event in the martingale maximal inequality}
+\noterow{c5-E29}{Exercise 29.\quad The vector-valued maximal inequality}
+\noterow{c5-E31}{Exercise 31.\quad Weak convergence on open sets with boundary mass}
+\noterow{c5-P03}{Problem 3.\quad Indices in the Lindeberg condition}
+\vspace{2mm}{\sffamily\bfseries\color{accent}Chapter 6}\par
+\noterow{c6-E01}{Exercise 1.\quad Covariance of the nearest-neighbor walk}
+\noterow{c6-E09}{Exercise 9.\quad Path law and a pointwise isomorphism of realizations}
+\noterow{c6-E12}{Exercise 12.\quad The sign of the growth exponent at infinity}
+\noterow{c6-E20}{Exercise 20.\quad One-sidedness in the exterior cone condition}
+\vspace{2mm}{\sffamily\bfseries\color{accent}Chapter 7}\par
+\noterow{c7-E07}{Exercise 7.\quad The sign of the Cauchy kernel}
+\noterow{c7-E08}{Exercise 8.\quad Division by a regular defining function}
+\noterow{c7-E13}{Exercise 13.\quad The normal variable in the boundary remainder}
+\noterow{c7-E16}{Exercise 16.\quad The constant Fourier coefficient}
+\noterow{c7-E19}{Exercise 19.\quad Normalizing the Cauchy--Szeg\H{o} projection}
+\vspace{2mm}{\sffamily\bfseries\color{accent}Chapter 8}\par
+\noterow{c8-E09}{Exercise 9.\quad Principal curvatures under dilation}
+\noterow{c8-E14}{Exercise 14.\quad Time continuity for the forced solution}
+\noterow{c8-E15}{Exercise 15.\quad The potential energy involves $|u|^{\lambda+1}$}
+\noterow{c8-E18}{Exercise 18.\quad The adjoint, normalization, and order of Radon inversion}
+\noterow{c8-P04}{Problem 4*.\quad The convolution exponent in planar restriction}
+\noterow{c8-P07}{Problem 7*.\quad The factor of two in the hyperbola kernel}
+\end{document}

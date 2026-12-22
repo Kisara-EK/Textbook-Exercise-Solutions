@@ -1,0 +1,303 @@
+\chapterstart{8}{Oscillatory Integrals in Fourier Analysis}{Oscillatory Integrals in Fourier Analysis}
+\groupstart{Exercises}{CHAPTER 8\enspace /\enspace Oscillatory Integrals in Fourier Analysis}{ch8E}
+\solution{Exercise 1}{The Fourier transform of surface measure on the sphere}{398}{c8-E01}{The Fourier transform of surface measure on the sphere}
+Rotate the polar axis to $\xi/|\xi|$ and write a point of the sphere as $(\sin\theta\,\omega,\cos\theta)$, $\omega\in S^{d-2}$. The area element is $(\sin\theta)^{d-2}\,d\theta\,d\sigma(\omega)$. Substituting $u=\cos\theta$ gives
+\[
+ \widehat\sigma(\xi)=|S^{d-2}|\int_{-1}^1e^{-2\pi i|\xi|u}(1-u^2)^{(d-3)/2}\,du.
+\]
+In the Poisson integral representation of $J_\nu(t)$ this integral is $\sqrt\pi\,\Gamma(\nu+1/2)(2/t)^\nu J_\nu(t)$, where $\nu=d/2-1$ and $t=2\pi|\xi|$. Since $|S^{d-2}|=2\pi^{(d-1)/2}/\Gamma((d-1)/2)$, this gives (3), namely $2\pi|\xi|^{1-d/2}J_{d/2-1}(2\pi|\xi|)$. At zero take the continuous limit.
+
+\solution{Exercise 2}{An obstruction from a flat patch}{398}{c8-E02}{An obstruction from a flat patch}
+Assume that the smooth surface density is nonzero somewhere in the interior of the flat patch. Choose $\chi\in C_c^\infty$ supported there with $\int\chi\,d\mu\ne0$. In coordinates where the patch lies in $x_d=c$, one has $\widehat{\chi\mu}(te_d)=e^{-2\pi itc}\int\chi\,d\mu$. A bound $|\widehat\mu(\xi)|\lesssim(1+|\xi|)^{-\varepsilon}$ would pass to $\widehat{\chi\mu}=\widehat\chi*\widehat\mu$, by rapid decay of $\widehat\chi$ and $1+|\xi|\le(1+|\eta|)(1+|\xi-\eta|)$. This contradicts the constant modulus above. The density qualification is necessary. A surface may contain both a flat and a spherical patch, with density supported entirely on the latter, where Theorem~3.1 gives power decay.
+
+\solution{Exercise 3}{One-dimensional stationary phase to arbitrary order}{398}{c8-E03}{One-dimensional stationary phase to arbitrary order}
+\textbf{(a)} For $\Phi(x)=s x^2$, $s=\pm1$, write $a$ for the amplitude. Fourier inversion followed by the Gaussian integral, initially with damping $e^{-\epsilon x^2}$ and then by dominated convergence on the Fourier side, yields
+\[
+ \int e^{is\lambda x^2}a(x)\,dx
+ =e^{is\pi/4}(\pi/\lambda)^{1/2}
+   \int e^{-is\pi^2\xi^2/\lambda}\widehat a(\xi)\,d\xi .
+\]
+Expand the exponential through degree $N$. The error inside the last integral is bounded by
+\[
+ C_N\lambda^{-N-1}\int_{\R} |\xi|^{2N+2}|\widehat a(\xi)|\,d\xi .
+\]
+Fourier inversion gives $\int \xi^{2k}\widehat a(\xi)\,d\xi=(-4\pi^2)^{-k}a^{(2k)}(0)$. Thus the coefficient of $\lambda^{-k}$ in that integral is $(is/4)^k a^{(2k)}(0)/k!$.
+
+\textbf{(b)} Localize near zero. Away from the critical point, repeated integration by parts using $(i\lambda\Phi')^{-1}\partial_x$ gives $O(\lambda^{-M})$ for any $M$. Near zero take $s=\operatorname{sgn}\Phi''(0)$ and $y=x\sqrt{s(\Phi(x)-\Phi(0))/x^2}$. The quotient has smooth positive extension and $y'(0)=\sqrt{|\Phi''(0)|/2}$. The transformed amplitude is $a(y)=\psi(x(y))x'(y)$ times the cutoff. Restoring the phase at the critical point gives
+\[
+ I(\lambda)= e^{i\lambda\Phi(0)} e^{is\pi/4}\sqrt{\pi}\,\lambda^{-1/2}
+ \sum_{k=0}^{N}\frac{(is/4)^k}{k!}a^{(2k)}(0)\lambda^{-k}
+ +O(\lambda^{-N-3/2}).
+\] The leading coefficient is $e^{is\pi/4}\sqrt{2\pi/|\Phi''(0)|}\,\psi(0)$. In $a^{(2k)}(0)$ the inverse change of coordinate uses the Taylor expansion of $y(x)$ through degree $2k+1$, hence that of $\Phi$ through degree $2k+2$, as claimed.
+
+\solution{Exercise 4}{The higher derivative van der Corput bound}{398}{c8-E04}{The higher derivative van der Corput bound}
+For the first-derivative estimate assume that $\Phi'$ is monotone, of constant sign and $|\Phi'|\ge h$. Integration by parts (or the change of variable $u=\Phi(x)$ and the second mean value theorem) gives $|\int e^{i\lambda\Phi}|\le 4/(\lambda h)$. Suppose now $|\Phi^{(k)}|\ge1$. The function $\Phi^{(k-1)}$ is monotone and the interval where $|\Phi^{(k-1)}|<h$ has length at most $2h$. On each of the at most two remaining intervals apply the estimate of order $k-1$ to $\Phi/h$ with parameter $\lambda h$. For $k=2$ the required monotonicity follows from the sign of $\Phi''$. This gives $2h+2C_{k-1}(\lambda h)^{-1/(k-1)}$. Set $h=\lambda^{-1/k}$ to complete the induction.
+
+\solution{Exercise 5}{Fourier decay of a finite-type monomial curve}{399}{c8-E05}{Fourier decay of a finite-type monomial curve}
+\textbf{(a)} Write the Fourier integral as $\int e^{-2\pi i(\xi_1t+\xi_2t^k)}\psi(t)\,dt$. On the compact support, if $|\xi_1|>2k\sup|t|^{k-1}|\xi_2|$ the phase derivative is bounded below by a multiple of $|\xi|$ (enlarge the fixed constant if necessary), and integration by parts gives $O(|\xi|^{-1})$. Otherwise $|\xi_2|\gtrsim |\xi|$ and the $k$th derivative has modulus $k!|\xi_2|$. Exercise~4 bounds the integral with constant amplitude on every subinterval. Partial integration against $\psi$ then gives $O(|\xi|^{-1/k})$.
+
+\textbf{(b)} Let $L=2\pi|\xi_2|$, $s=\operatorname{sgn}\xi_2$. Rescaling $t=L^{-1/k}v$ shows that $L^{1/k}\widehat\mu(0,\xi_2)$ tends to $\psi(0)\int_{\R}e^{-isv^k}\,dv$. Indeed on $|v|\le A$ use dominated convergence. Outside this interval the monotone first-derivative estimate and partial integration bound the tails by $C A^{1-k}(\|\psi\|_\infty+\|\psi'\|_1)$ uniformly in $L$. The positive half-line integral is $k^{-1}\Gamma(1/k)e^{-is\pi/(2k)}$, by the substitution $w=v^k$ and exponential damping. The full integral is twice this for even $k$, and twice its real part for odd $k$. Taking the two signs separately and using $\psi(0)\ne0$ yields $|\widehat\mu(0,\xi_2)|\ge c|\xi_2|^{-1/k}$ for all sufficiently large $|\xi_2|$.
+
+\solution{Exercise 6}{Three necessary inequalities for spherical averages}{399}{c8-E06}{Three necessary inequalities for spherical averages}
+In $\R^3$, normalize surface area on the unit sphere to mass one.
+\textbf{(a)} If $p>q$, choose $3/p<r\le3/q$. A smoothly truncated tail $f(x)=|x|^{-r}$ for $|x|\ge2$ belongs to $L^p$, but $Af(x)\gtrsim |x|^{-r}$ for $|x|\ge3$, which is not in $L^q$. This also works for $p=\infty$, $q<\infty$.
+\textbf{(b)} For $f=\mathbf1_{B(0,\delta)}$ and $||x|-1|<\delta/2$, a spherical cap of angular radius $c\delta$ contributes, giving $Af(x)\gtrsim\delta^2$. The shell has volume comparable to $\delta$, so $\delta^{2+1/q}\lesssim\delta^{3/p}$ requires $2+1/q\ge3/p$.
+\textbf{(c)} By self-adjointness the same inequality applies to $(q',p')$. Thus $1/p\le3/q$. Together the three inequalities describe precisely the triangle in the question.
+
+\solution{Exercise 7}{Sharpness of the Sobolev gain at the Hilbert exponent}{399}{c8-E07}{Sharpness of the Sobolev gain at the Hilbert exponent}
+In three dimensions choose $f_\delta(x)=\phi(|x|/\delta)$ with $\phi$ a smooth radial cutoff equal to one near zero. For $r=|x|$ near one, direct integration in polar angle gives
+\[
+ Af_\delta(r)=\frac1{2r}\int_{|1-r|}^{1+r}u\phi(u/\delta)\,du .
+\]
+On a shell $a\delta<r-1<b\delta$, where $0<a<b$ and $\phi=1$ on $[0,b]$, differentiating the lower endpoint gives a term of size $\delta$ and differentiating $1/r$ gives $O(\delta^2)$. Hence $\|\nabla Af_\delta\|_p\gtrsim\delta^{1+1/p}$ whereas $\|f_\delta\|_p\asymp\delta^{3/p}$. For $p<2$ the proposed estimate fails. The lower bound on the gradient in the hint should be made on such an off-center shell. At $r=1$ the derivative is only $O(\delta^2)$ for this radial example.
+
+For completeness the same obstruction works in every $d\ge2$, including the fractional gain. Put $s=(d-1)/2$, $J^s=(1-\Delta)^{s/2}$, and take $f_N(x)=\phi(Nx)$ with $\widehat\phi(\xi)=b(|\xi|)$, $b\ge0$ a nonzero smooth bump in $(1,2)$. In radial Fourier inversion for $J^s A f_N$ the two sphere transforms are evaluated at $u$ and $ru$ with $N<u<2N$. Their large-argument expansions are $c v^{-s}\cos(2\pi v-\pi s/2)+O(v^{-s-1})$ with $c\ne0$. Consequently at $r=1+z/N$ one gets, uniformly for bounded $z$,
+\[
+ (J^sAf_N)(x)=c' N^{-s}\int_1^2 b(w)w^s\cos(2\pi zw)\,dw+O(N^{-s-1}),\qquad c'\ne0 .
+\]
+Indeed the product-to-sum term with phase $2\pi (1+r)Nw$ is $O(N^{-M})$ after integrations by parts. The integral is positive near $z=0$. The norm on the shell therefore forces $N^{-s-1/p}\lesssim N^{-d/p}$, i.e. $p\ge2$. The multiplier $J^s A$ is real and even, so duality also forces $p'\ge2$. This excludes $p>2$, including the endpoint by testing the adjoint on Schwartz functions.
+
+\solution{Exercise 8}{Three descriptions of surface measure}{399}{c8-E08}{Three descriptions of surface measure}
+\textbf{(a)} On a sufficiently small compact patch, let $\Gamma(u)=(u,\varphi(u))$ and choose a unit normal $n(u)$. The tubular map $(u,s)\mapsto\Gamma(u)+sn(u)$ is one-to-one for small $|s|$, with signed distance $s$. This follows locally from the inverse function theorem and the perpendicularity of shortest segments to the smooth surface, after shrinking the patch around the support. Its absolute Jacobian is continuous and equals $\sqrt{1+|\nabla\varphi(u)|^2}$ at $s=0$. The transformed integrand converges uniformly on the compact support to its value at $s=0$. Averaging over $-\epsilon<s<\epsilon$ therefore gives
+\[
+ \lim_{\epsilon\downarrow0}\frac1{2\epsilon}\int_{d(x,M)<\epsilon}F(x)\,dx
+ =\int_{\R^{d-1}}f(u,\varphi(u))\sqrt{1+|\nabla\varphi(u)|^2}\,du
+ =\int_M f\,d\sigma .
+\]
+
+\textbf{(b),(c)} Rotate coordinates so that $\partial_d\rho\ne0$ throughout the patch. Write $x_d=g(u,v)$ with $v=\rho(x)$, and set
+\[
+ H(v)=\int F(u,g(u,v))\,|\partial_d\rho(u,g(u,v))|^{-1}\,du .
+\]
+This is continuous near zero and bounded, extending by zero after localization. At zero $H(0)=\int_M f\,d\sigma/|\nabla\rho|$, since $\sqrt{1+|\nabla_u g|^2}=|\nabla\rho|/|\partial_d\rho|$. The two normalized integrals become $(2\epsilon)^{-1}\int_{-\epsilon}^{\epsilon}H(v)\,dv$ and $\int h(w)H(\epsilon w)\,dw$. Both tend to $H(0)$, the second by $\int h=1$. No symmetry of $h$ is required.
+
+\solution{Exercise 9}{Principal curvature under rigid motions and dilation}{400}{c8-E09}{Principal curvature under rigid motions and dilation}
+\textbf{(a) Correction.} At the corresponding points $x+h$ and $Rx$ the eigenvalues of the second fundamental form are unchanged: the unit normal is translated or rotated with the tangent space. For a dilation $D_\delta x=\delta x$, orient the image by $n_\delta(\delta x)=\operatorname{sgn}(\delta)n(x)$. Since $dn_\delta(\delta x)=|\delta|^{-1}dn(x)$ under the natural tangent-space identification, the principal curvatures at $\delta x$ are $|\delta|^{-1}\lambda_j(x)$, up to simultaneous reversal of orientation. The printed $\delta^{-2}$ is incompatible with a sphere of radius $R$, whose curvature magnitude is $1/R$.
+
+\textbf{(b)} At $(r\omega,\pm r)$, $r>0$, take $\rho=|x'|^2-x_d^2$. Its gradient has length $2\sqrt2\,r$. The normalized second form on the tangent space is $\operatorname{Hess}\rho/|\nabla\rho|$. It vanishes in the generator direction $(\omega,\pm1)$ and its mixed entries with the angular directions vanish. On the $d-2$ unit angular directions $(v,0)$, $v\perp\omega$, it equals $1/(\sqrt2\,r)$. Thus the nonzero curvature scales as $1/(\sqrt2|x_d|)$, with possible common sign, rather than the printed $x_d^{-2}$.
+
+\solution{Exercise 10}{The endpoint radial obstruction to restriction}{400}{c8-E10}{The endpoint radial obstruction to restriction}
+\textbf{(a)} For fixed $\rho>0$ the Bessel asymptotic is $J_k(2\pi\rho r)=c_\rho r^{-1/2}\cos(2\pi\rho r-\theta_k)+O_\rho(r^{-3/2})$. On a fixed positive fraction of every sufficiently large period its absolute value is at least $c r^{-1/2}$. The resulting lower bound is a constant times $\sum_{n\ge 3}n^{-1}(\log n)^{-\delta}$, which diverges.
+
+\textbf{(b)} Put $p_0=2d/(d+1)$ and choose $1/p_0<\delta<1$. For $2<r<R$ take the radial function
+\[
+ f_R(r)=r^{-(d+1)/2}(\log r)^{-\delta}\operatorname{sgn}J_{d/2-1}(2\pi r),
+\]
+zero elsewhere. Its $L^p$ norms are uniformly bounded for $p\ge p_0$, since the endpoint integral is $\int_2^\infty dr/[r(\log r)^{p_0\delta}]$. Formula (4) and (a) give $\widehat f_R(\xi)\to+\infty$ on $|\xi|=1$, with the value constant on the entire sphere. For each finite $R$ the function can be approximated by smooth compactly supported functions in $L^1$ and $L^p$ for $p<\infty$, hence uniformly on the Fourier side. For $p=\infty$ mollification preserves its uniform bound and converges in $L^1$. Thus restriction fails for every target exponent.
+
+\solution{Exercise 11}{The cap test for Fourier restriction}{400}{c8-E11}{The cap test for Fourier restriction}
+\textbf{(a)} The change $g(x)=f(x/r)$ gives $\widehat g(\xi)=r^d\widehat f(r\xi)$ and $\|g\|_p=r^{d/p}\|f\|_p$. Thus the restriction bound on the unit circle gives a uniform bound on all circles of radii $1-\delta\le r\le1$ for $\delta<1/2$. Integrate it in $r$ with measure $r\,dr$ to obtain the asserted annular bound for finite $q$.
+
+\textbf{(b)} Use a smooth bump equal to one near the origin. Center the frequency rectangle at $(1-\delta/2,0)$, with small fixed multiples of $\delta$ and $\sqrt\delta$ as its normal and tangent side lengths. The rectangle fits inside the annulus by the quadratic expansion of the circle. Take $\widehat f$ to be the product of bumps at these scales. Its inverse Fourier transform has norm $\asymp\delta^{3/(2p')}$, whereas its $q$th integral on the annulus is $\gtrsim\delta^{3/2}$. Therefore $\delta^{3/2}\lesssim\delta^{1+3q/(2p')}$ implies $q\le p'/3$. For $q=\infty$ evaluating directly at a circle point with a bump centered there rules out $p>1$. The two printed widths both equal to $\delta$, and the printed cutoff equal to one outside the unit interval, do not give the claimed cap; the tangential width is $\sqrt\delta$ and the cutoff is one near zero.
+
+In general dimension, center the bump at a point on the sphere; give it normal width $\delta$ and each of its $d-1$ tangential widths $\sqrt\delta$. It is one on a cap of surface measure comparable to $\delta^{(d-1)/2}$, while its inverse transform has $L^p$ norm comparable to $\delta^{(d+1)/(2p')}$. Thus the restriction inequality requires $(d-1)/q\ge(d+1)/p'$, also when a reciprocal exponent is zero.
+
+\solution{Exercise 12}{The chirp factorization of the free Schrödinger group}{401}{c8-E12}{The chirp factorization of the free Schrödinger group}
+For $U(t)=e^{it\Delta}$, Proposition~6.1 gives $K_t(z)=(4\pi i t)^{-d/2}e^{i|z|^2/(4t)}$, with the Gaussian branch for the power. Expanding $|x-y|^2$ gives, first for Schwartz data,
+\[
+ U(t)f(x)=(4\pi it)^{-d/2}e^{i|x|^2/(4t)}
+       \widehat{\,e^{i|\cdot|^2/(4t)}f\,}\big(x/(4\pi t)\big).
+\]
+This solves \textbf{(b)} for both signs of $t$ and extends to $L^2$ by Plancherel. In \textbf{(a)} put $t=1/(4\pi)$: with $Mf(x)=e^{i\pi|x|^2}f(x)$ the result is $U(t)=e^{-i\pi d/4}M\mathcal F M$. The negative chirp and constants printed in the exercise conflict with (36). For example, at $x=0$ the two functionals on $f$ would have kernels proportional to $e^{i\pi|y|^2}$ and $e^{-i\pi|y|^2}$, which are not proportional.
+
+\solution{Exercise 13}{Existence and decay of the Airy integral}{401}{c8-E13}{Existence and decay of the Airy integral}
+\textbf{(a)} For fixed $u$ the tails on either side of $|v|=A\gg1+\sqrt{|u|}$ are $O(A^{-2})$ by the monotone first-derivative estimate, since $|v^2+u|\gtrsim A^2$. This also shows boundedness for $|u|\le1$. For $U=|u|\ge1$ put $v=\sqrt U\,w$. The large parameter is $L=U^{3/2}$, and the phase is $w^3/3+\operatorname{sgn}(u)w$.
+
+\textbf{(b)} For $u<0$ use a smooth partition near $w=1,-1$ and on the complement. At the two critical points the second derivative $2w$ is bounded away from zero, so the integrals are $O(L^{-1/2})$ by Exercise~4 and partial integration of the cutoff. Away from them one integration by parts costs $O(L^{-1})$, including the tails where $(w^2-1)^{-1}$ tends to zero and its derivative is integrable. Multiplying by $\sqrt U$ gives $O(U^{-1/4})$.
+
+\textbf{(c)} For $u>0$ the derivative is $1+w^2$. Each integration by parts applies $a\mapsto (a/(1+w^2))'$ and gains $L^{-1}$. Starting at $a=1$, every resulting derivative is integrable and all boundary terms vanish. Thus for every $N\ge1$ the bound is $O_N(\sqrt U L^{-N})$, proving rapid decay.
+
+\solution{Exercise 14}{Time continuity of the Duhamel integral}{401}{c8-E14}{Time continuity of the Duhamel integral}
+\textbf{(a)} Write $U(t)=e^{it\Delta}$ and $H(t)=i\int_0^t U(-s)F(s)\,ds$ as a Bochner integral in $L_x^2$. Unitarity and Cauchy--Schwarz give $\|S(F)(t)\|_2=\|H(t)\|_2\le |t|^{1/2}\|F\|_{L^2_{x,t}}$.
+
+\textbf{(b),(c) Correction.} The two valid conclusions are
+\[
+ \|H(t_1)-H(t_2)\|_2\le |t_1-t_2|^{1/2}\|F\|_{L^2_{x,t}},
+ \qquad t\longmapsto S(F)(t)=U(t)H(t)\text{ is continuous in }L_x^2 .
+\]
+The inequality follows by integrating from $t_2$ to $t_1$. In the original variables it bounds $\|S(F)(t_1)-U(t_1-t_2)S(F)(t_2)\|_2$ by the same right-hand side. For continuity, add and subtract $U(t_1)H(t_2)$ and use strong continuity of $U$. Equivalently, if $F(t)=U(t)G(t)$ it is the primitive $i\int_0^tG(s)\,ds$ that obeys the displayed increment bound. The claims on the printed $G$ and $F$ themselves fail. Take $G(t)=\mathbf1_{(0,1)}(t)g$ with $0\ne g\in L_x^2$. Neither $G$ nor $U(t)G(t)$ has a norm-continuous representative across zero.
+
+\solution{Exercise 15}{Mass and the corrected nonlinear energy}{401}{c8-E15}{Mass and the corrected nonlinear energy}
+Equation (54) gives $u_t=i(\Delta u+\sigma |u|^{\lambda-1}u)$. Thus $2\operatorname{Re}\int u_t\overline u=0$ since both $\int\Delta u\overline u$ and $\int |u|^{\lambda+1}$ are real. The conserved energy is
+\[
+ E(u)=\int\left(\tfrac12|\nabla u|^2-\tfrac\sigma{\lambda+1}|u|^{\lambda+1}\right)\,dx .
+\]
+Its derivative after integration by parts is $-\operatorname{Re}\int(\Delta u+\sigma|u|^{\lambda-1}u)\overline{u_t}=0$. The printed power $\lambda$ in the potential must be $\lambda+1$. For an explicit test, take smooth initial data $a(x)e^{i|x|^2}$, where $a(x)=c e^{-|x|^2}$. At time zero the equation gives $\partial_t\int |u|^s=2d(2-s)\int a^s$ for $s>1$, by computing $\partial_t|u|=-2\nabla a\cdot\nabla|x|^2-a\Delta|x|^2$ and integrating by parts. The derivatives for $s=\lambda$ and $s=\lambda+1$ differ for a suitable $c>0$ (their distinct powers of $c$ cannot agree identically). Thus the misprinted energy is not in general conserved.
+
+\solution{Exercise 16}{Uniqueness of the distributional inhomogeneous evolution}{402}{c8-E16}{Uniqueness of the distributional inhomogeneous evolution}
+By Exercise~14, $S(F)$ is continuous into $L_x^2$ with zero initial value. Differentiating its interaction representation gives $(\partial_t/i-\Delta)S(F)=F$ distributionally, first for smooth $F$. Indeed, approximate $F$ by $F_j\in C_c^\infty$ in spacetime $L^2$. Exercise~14(a) gives $S(F_j)\to S(F)$ uniformly in $L_x^2$ on every bounded time interval, so the identities for $S(F_j)$ pass to distributions. Let $w=u-S(F)$. For a Schwartz function $g$, $t\mapsto\langle w(t),U(t)g\rangle$ is continuous and has zero distributional derivative by the homogeneous equation and unitarity (use compactly supported time tests; spatial cutoffs tend to one against the Schwartz functions uniformly on bounded time intervals). It is thus constant, and vanishes at zero. Since $U(t)$ maps the Schwartz class onto itself, $w(t)=0$ for every $t$.
+
+\solution{Exercise 17}{Uniqueness and stability at the mass-critical power}{402}{c8-E17}{Uniqueness and stability at the mass-critical power}
+Write $q=2+4/d=\lambda+1$ and $N(z)=|z|^{\lambda-1}z$. On a time interval $I$ starting at $t_0$, every strong solution has the Duhamel form with initial value at $t_0$: subtract the integral solution for $\sigma N(u)\in L^{q'}$, using Proposition~6.8 and homogeneous uniqueness as in Exercise~16. The same formula holds backwards. Theorems~6.3 and 6.7, H\"older, and the pointwise bound $|N(z)-N(w)|\lesssim(|z|^{\lambda-1}+|w|^{\lambda-1})|z-w|$ give
+\[
+ \|u-v\|_{L^q(I\times\R^d)}
+ \le C\|u(t_0)-v(t_0)\|_2+
+ C_\sigma(\|u\|_{L^q(I)}^{\lambda-1}+\|v\|_{L^q(I)}^{\lambda-1})\|u-v\|_{L^q(I)} .
+\]
+\textbf{(a)} Subdivide each side of zero into short intervals on which the parenthesis, including $C_\sigma$, is at most $1/2$. Absolute continuity of the $L^q$ integral permits a finite subdivision of any compact time subinterval. Start at zero, absorb the last term and propagate equality endpoint by endpoint using $L_x^2$ continuity. Exhaust $(-a,a)$.
+
+\textbf{(b)} Fix a ball radius $b>0$ so small that $2C_\sigma b^{\lambda-1}\le1/2$, decreasing it further for the ball invariance estimate. The global linear bound and absolute continuity give $a>0$ with $\|U(t)f\|_{L^q(|t|<a)}<b/4$. For $\|g-f\|_2<\epsilon$ and $C\epsilon<b/4$, the same norm for $g$ is at most $b/2$. The Duhamel map for either datum maps the closed $L^q$ ball of radius $b$ into itself and is a contraction there by the displayed estimate. Its solutions are the given ones by (a). Absorption now gives $\|u-v\|_{L^q(|t|<a)}\le2C\|f-g\|_2$.
+
+\solution{Exercise 18}{The bilinear Radon transform and its normalization}{402}{c8-E18}{The bilinear Radon transform and its normalization}
+Use $n=d-1=2m$, $B(x',y')=(Cx')\cdot y'$, and the $2\pi$ Fourier convention. A Fourier transform only in $x_d$ gives
+\[
+ \mathcal F_d(\mathcal R_B f)(x',\tau)=\widehat f(\tau Cx',\tau).
+\]
+\textbf{(a)} Apply Plancherel in $x_d$ and put $\eta=\tau Cx'$ for $\tau\ne0$. Then
+\[
+ \|\partial_d^m\mathcal R_B f\|_2^2=
+ \int |2\pi\tau|^{n}|\widehat f(\tau Cx',\tau)|^2\,dx'\,d\tau
+ =\frac{(2\pi)^n}{|\det C|}\|f\|_2^2.
+\]
+This gives half the printed constant: the integral on the right already includes both signs of $\tau$.
+
+\textbf{(b)} Substitution $y_d=x_d-B(x',y')$ in the dual pairing yields $(\mathcal R_B)^*=\mathcal R_{B^*}$ with $B^*(x',y')=-B(y',x')$. The transpose is necessary unless $B$ is symmetric. For instance $C=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ gives different $B(x',y')$ and $B(y',x')$. Differentiation in the last variable commutes with the transform.
+
+\textbf{(c)} For $f\in\mathcal S$, differentiation before backprojection gives a pointwise inversion formula. Fourier inversion in the last variable gives
+\[
+ \mathcal R_B^*(i\partial_d)^n\mathcal R_B f(x)
+ = (2\pi)^n\iint e^{2\pi i\tau(x_d+B(z',x'))}
+          |\tau|^n\widehat f(\tau Cz',\tau)\,d\tau\,dz'
+ = \frac{(2\pi)^n}{|\det C|} f(x).
+\]
+Indeed $n=2m$, and $\eta=\tau Cz'$ turns the integral of the absolute value of the integrand into $|\det C|^{-1}\|\widehat f\|_1$. The pointwise formula thus uses only absolutely convergent integrals after differentiation. For $L^2$ data its bounded extension is $T^*T=c_B I$ by polarization in (a), with $T=\partial_d^m\mathcal R_B$ and $c_B=(2\pi)^n/|\det C|$.
+
+The order in the printed formula is formal. For example, let $f(y)=e^{-|y|^2}$ and $n\ge2$. Before differentiation Tonelli gives
+\[
+ (\mathcal R_B^*\mathcal R_B f)(x)
+ =\iint e^{-|y'|^2-|x_d+B(z',x'-y')|^2}\,dz'\,dy'=+\infty .
+\]
+For $y'\ne x'$ the integrand is positive and constant along the $(n-1)$-dimensional kernel directions of $z'\mapsto B(z',x'-y')$. Thus differentiating the unregularized composition does not give a classical integral, even on Schwartz data. On data supported away from $\tau=0$ in frequency one may move the derivatives to the outside as written.
+
+\solution{Exercise 19}{Localization and the exact Sobolev gain}{403}{c8-E19}{Localization and the exact Sobolev gain}
+Set $T f=a\mathcal R_B(bf)$ for the two compactly supported smooth cutoffs.
+\textbf{(a)} At fixed $x$, the $y'$ integration is over a fixed bounded set. Cauchy--Schwarz bounds $|Tf(x)|^2$ by a constant times the integral of $|bf(y',x_d-B(x',y'))|^2$. Integrating $x_d$ by translation and $x'$ over the projection of $\operatorname{supp}a$ gives the bound.
+
+\textbf{(b)} An $x_j$ derivative, $j<d$, acting on the interior evaluation yields $-B(e_j,y')\partial_d(bf)$; an $x_d$ derivative yields $\partial_d(bf)$. Polynomial factors in $y'$ can be absorbed into the input cutoff. Repeated Leibniz differentiation therefore gives terms $a_1\partial_d^\ell\mathcal R_B(b_1f)$ for $0\le\ell\le|\alpha|$, with smooth compactly supported cutoffs. Moving the derivatives to the outside of the product, again by Leibniz and induction, gives the specified alternative form.
+
+\textbf{(c)} Write $m=(d-1)/2$. For the high last-variable frequencies $|\tau|\ge1$ the global $L^2$ norms of $\partial_d^\ell \mathcal R_B(b_1 f)$, $\ell\le m$, are bounded by (a) of Exercise~18 with $m$ derivatives. For the low frequencies choose a smooth cutoff in $\tau$, identically one on $[-1,1]$. Inverting this cutoff times $(2\pi i\tau)^\ell$ convolves the $x_d$ output by an $L^1$ kernel. Before multiplying by $a_1$, the argument of (a) bounds the output on bounded $x'$ and all $x_d$. Young's inequality gives the required localized bound for these low frequencies as well. Summing over $|\alpha|\le m$ proves $L^2\to L_m^2$.
+
+\solution{Exercise 20}{Improving estimates under rotational curvature}{403}{c8-E20}{Improving estimates under rotational curvature}
+Use the dyadic operators $\mathcal A_k$ from (65), with low-frequency cutoff $\gamma$ for $k=0$. To make the displayed partition on p.~371 telescope with the indexing in (65), take $\eta(u)=\gamma(u)-\gamma(2u)$. Then $\gamma(u)+\sum_{k=1}^r\eta(2^{-k}u)=\gamma(2^{-r}u)\to1$. The printed $\gamma(u)-\gamma(u/2)$ gives the wrong sign and index. The replacement is still smooth and supported on a fixed annulus ($1/4\le |u|\le1$), so the scale estimates in Section~7.4 apply after a fixed index shift. Put $a=(d-1)/2$. \textbf{(a)} On $\operatorname{Re}s=-a$ the operators $2^{ka}\mathcal A_k$ are uniformly bounded by (66). Their cross-products with each other's adjoints, in either order, are bounded by $C_N2^{-N|k-j|}$ by (70),(71): the separated scale estimates are rapidly decreasing and the neighboring scales use (66). The unit scalar phases $2^{-ik\operatorname{Im}s}$ do not alter these estimates. Cotlar--Stein (Proposition~7.4) bounds every partial sum uniformly in $r$ and $\operatorname{Im}s$. The remaining prefactor $(1-2^{1-s})e^{s^2}$ is bounded on the line.
+
+\textbf{(b)} On $\operatorname{Re}s=1$ the oscillatory kernel, apart from the bounded compactly supported amplitude, is a sum of $z^k\check\eta(2^k v)$ with $z=2^{1-s}$, $|z|=1$, and $v=\rho(x,y)$. The $k=0$ low-frequency term is independently bounded. For $2^k|v|\le1$, replace $\check\eta(2^k v)$ by $\check\eta(0)+O(2^k|v|)$. The errors have bounded sum. Multiplication by $1-z$ bounds the geometric sum by two, including at $z=1$ by continuity. For $2^k|v|>1$ use $|\check\eta(2^k v)|\lesssim(2^k|v|)^{-1}$ and sum geometrically. This also handles $v=0$ using the low part only. The uniform kernel bound yields $L^1\to L^\infty$.
+
+The interpolation parameter for $s=0$ is $(d-1)/(d+1)$. Thus $T_0=-\sum_{k=0}^r\mathcal A_k$ is uniformly bounded $L^{(d+1)/d}\to L^{d+1}$. On smooth data its limit is $-\mathcal A$ by (65), so Fatou and density pass the endpoint estimate to $\mathcal A$. Integrating the absolute surface kernel gives the $L^\infty$ diagonal bound. Its adjoint has the same local incidence description with the variables exchanged (the defining function has nonzero gradients in both variables), giving the $L^1$ diagonal bound. Interpolation gives all the bounds in the triangle of Corollary~4.2.
+
+The support condition in (60) matters if the corollary is read as describing the \emph{entire} Riesz diagram. All outputs of $\mathcal A$ are supported in a fixed compact set, so $\|\mathcal A f\|_1\le C\|f\|_\infty$. The extra vertex $(0,1)$ and the preceding three vertices give a quadrilateral by interpolation. This is exact whenever the amplitude is nonzero at some incidence $(x_0,y_0)$ with $\rho(x_0,y_0)=0$. To see necessity, test on a smooth nonnegative cutoff which is one on $B(y_0,\delta/2)$ and supported in $B(y_0,\delta)$. For $x$ in a fixed small neighborhood of $x_0$ with $|\rho(x,y_0)|<c\delta$, the implicit function theorem in $y$ gives a piece of $\{\rho(x,y)=0\}$ inside the ball with area at least $c'\delta^{d-1}$. Shrink the neighborhoods and multiply by a fixed unit complex number so the real part of the amplitude is positive and bounded below there. This prevents cancellation. Since $\nabla_x\rho(x_0,y_0)\ne0$, the indicated $x$ set has volume comparable to $\delta$. Boundedness requires $d/p\le d-1+1/q$. Applying the same test to the adjoint gives $1/p\le d/q$. These two conditions in the unit square describe exactly the four vertices above. If the amplitude vanishes along the entire incidence surface then the operator is zero.
+
+\solution{Exercise 21}{Thickening a convex body}{404}{c8-E21}{Thickening a convex body}
+Choose $r>0$ with $\overline B(0,r)\subset\Omega$. If $x=Rz$ with $z\in\Omega$ and $|y|\le\delta$, write $y=(\delta/r)w$ with $w\in\overline B(0,r)$ when $\delta>0$. Convexity puts $(x+y)/(R+\delta/r)$ in $\Omega$ as a convex combination of $z,w$. For $\delta=0$ the claim is immediate. This proves the statement with $c=1/r$ without any boundary smoothness.
+
+\solution{Exercise 22}{Two weighted divisor sums}{405}{c8-E22}{Two weighted divisor sums}
+Writing $k=mn$ gives $D(x)=\sum_{k\le x}d(k)\le x\sum_{m\le x}m^{-1}\lesssim x\log(2x)$ for $x\ge1$. Thus on $X<k\le2X$ with $X\ge1$, the weighted sum is $O_\alpha(X^{\alpha+1}\log(2X))$. In \textbf{(a)}, sum dyadically down from $r$ and use $\sum_{j\ge0}2^{-j(\alpha+1)}<\infty$ since $\alpha>-1$. In \textbf{(b)}, sum up from $r$, using $\sum_{j\ge0}2^{j(\alpha+1)}(1+j)<\infty$ since $\alpha<-1$. Each bound is $O_\alpha(r^{\alpha+1}\log r)$ as $r\to\infty$.
+
+\solution{Exercise 23}{Integrating the Bessel recurrence}{405}{c8-E23}{Integrating the Bessel recurrence}
+Write $J_m(r)=(2\pi)^{-1}\int_0^{2\pi} e^{ir\sin\theta-im\theta}\,d\theta$. \textbf{(a)} Differentiating under the integral and using $i\sin\theta=(e^{i\theta}-e^{-i\theta})/2$ yields $2J_1'=J_0-J_2$. \textbf{(b)} The integral over a period of $\partial_\theta e^{ir\sin\theta-i\theta}$ is zero, so $J_1=r(J_0+J_2)/2$ by the exponential formula for $\cos\theta$. Consequently $(rJ_1)'=rJ_0$. Integrate from zero, where $rJ_1(r)$ vanishes.
+
+\clearpage
+\groupstart{Problems}{CHAPTER 8\enspace /\enspace Oscillatory Integrals in Fourier Analysis}{ch8P}
+\solution{Problem 1*}{The Jacobian of the Gauss map}{405}{c8-P01}{The Jacobian of the Gauss map}
+Choose a smooth unit normal $\nu$ locally. Since $|\nu|=1$, $d\nu_x$ maps $T_x M$ into $T_{\nu(x)}S^{d-1}=T_xM$ under the ambient parallel identification. For a defining function normalized to have unit gradient on $M$, choose $\nu=\nabla\rho$ there. The entries of $d\nu_x$ against tangent vectors are precisely the Hessian of $\rho$ restricted to the tangent space. Thus its eigenvalues, with this orientation, are the principal curvatures. The inverse function theorem shows that $\nu$ is a local diffeomorphism exactly where their product is nonzero. On such a chart change variables by $\nu$ in the surface integral: the area Jacobian is $|\det d\nu_x|=|\prod_j\lambda_j(x)|$. Consequently $\nu^*(d\sigma_{S^{d-1}})=|\prod_j\lambda_j|\,d\sigma_M$ locally, independently of the choice of normal.
+
+\solution{Problem 2*}{Spherical maximal estimates and differentiation}{406}{c8-P02}{Spherical maximal estimates and differentiation}
+Use normalized measure on $S^{d-1}\subset\R^d$ (the index $S^d$ on p.~406 should be $S^{d-1}$). Write $A_t f=f*\sigma_t$. The symmetry of the sphere gives $A_{-t}=A_t$. Here is a proof for $d\ge3$ and the precise classical input for $d=2$. At $1\le t\le2$ the multiplier of $\partial_t A_t$ is uniformly bounded for $d\ge3$: the sphere-transform estimate for the smooth vector densities $y_j\,d\sigma(y)$ gives $O(|\xi|(1+|\xi|)^{-(d-1)/2})$. Apply Plancherel in space, then the fundamental theorem of calculus and Cauchy--Schwarz in $t$, to prove the local $L^2$ inequality in the question.
+
+For all $t>0$, split $m(\xi)=\widehat\sigma(\xi)$ by a smooth radial dyadic partition, applied at $t\xi$. The low piece has a Schwartz kernel and its dilates are bounded by the Hardy--Littlewood maximal function $Mf$. A high piece $m_N=m\beta(\cdot/N)$, $N=2^j\ge2$, with $\beta$ supported in $1/2<|\xi|<2$, has kernel bounded by
+\[
+ C N(1+|x|)^{-d-1}.
+\]
+Indeed its kernel is $\sigma*N^d\check\beta(N\cdot)$. A cap of radius $h\le1$ has measure $O(h^{d-1})$, and summing the rapidly decaying kernel over dyadic distances from $x$ gives $O(N)$ for $|x|\le2$. For $|x|>2$ use rapid decay directly. Thus the maximal operator for this piece has norm $O_p(N)$ on every $L^p$, $p>1$.
+
+There is also an $L^2$ maximal bound $O(N^{-(d-2)/2})$. Write $h(t,x)=m_N(tD)f(x)$ with Fourier symbol $m_N(t\xi)$. For Schwartz $f$, integrating $\partial_t|h|^2$ gives
+\[
+ \sup_t |h(t,x)|^2
+ \le 2\left(\int_0^\infty |h|^2\frac{dt}t\right)^{1/2}
+       \left(\int_0^\infty |t\partial_t h|^2\frac{dt}t\right)^{1/2}.
+\]
+In the two square functions Plancherel and the substitution $v=t|\xi|$ give operator norms $O(N^{-(d-1)/2})$ and $O(N^{1-(d-1)/2})$ respectively, by the sphere estimate and its differentiated version. Cauchy--Schwarz in $x$ gives the claimed geometric mean. Interpolating between $p_1>1$ close to one and $2$ gives a negative power of $N$ whenever $d/(d-1)<p\le2$. Sum in $N$, then interpolate with the trivial $L^\infty$ estimate for the original averages. In the plane we use Bourgain's circular maximal theorem, which asserts precisely $L^p$ boundedness for $p>2$; see \href{https://doi.org/10.1007/BF02792533}{Bourgain, \emph{Averages in the plane over convex curves and maximal operators}}. The higher-dimensional theorem is due to \href{https://doi.org/10.1073/pnas.73.7.2174}{Stein}.
+
+To pass from smooth functions to the actual averages over all spheres, fix $p<\infty$ in the admissible range. Every nonnegative Borel $h\in L^p$ has a lower semicontinuous majorant $H$ with $\|H\|_p\le2\|h\|_p+\delta$ for any $\delta>0$. Indeed take open supersets $U_j$ of $E_j=\{h>2^j\}$ so that $\sum_{j\in\Z}2^j|U_j\setminus E_j|^{1/p}<\delta$, and put $H=\sum_j2^j\mathbf1_{U_j}$. The corresponding sum for $E_j$ lies between $h$ and $2h$. Approximate $H$ from below by increasing nonnegative continuous compactly supported functions. The maximal bound holds for each by smooth uniform approximation on a common compact set and Fatou. Monotone convergence now gives the bound for $H$ at all radii. Its maximal average is measurable since each $A_t H$ is lower semicontinuous by Fatou. Thus $\sup_{t>0}A_t h$ is dominated by a measurable function of $L^p$ norm at most $C(2\|h\|_p+\delta)$. This also shows that changing a Borel representative on a null set changes none of its spherical averages for almost every center. For continuous compactly supported functions $A_tf\to f$. The maximal inequality and density give a.e. convergence for every finite $p$ in the stated range, by applying Chebyshev to $A^*(f-g)+|f-g|$ with $g$ smooth. For bounded data localize on balls and use a finite admissible exponent. Sharpness follows from the nonnegative bump
+\[
+ g(y)=\mathbf1_{0<|y|<1/2}|y|^{-(d-1)}\big/\log(2/|y|).
+\]
+It belongs to $L^p$ for $1\le p\le d/(d-1)$, but on every sphere through the origin the integral diverges by comparison with $\int_0^c ds/[s\log(2/s)]$ in local tangent coordinates. Thus $A^*g(x)=\infty$ for $x\ne0$. To see actual failure of differentiation, take $f=\sum 2^{-j}g(\cdot-a_j)$ with $a_j$ enumerating a dense countable set. It still lies in $L^p$ and is finite almost everywhere. For every $x$, spheres centered at $x$ passing through centers $a_j\ne x$ at distances tending to zero give infinite means.
+
+\solution{Problem 3*}{Initial-velocity recovery for the wave equation}{406}{c8-P03}{Initial-velocity recovery for the wave equation}
+The multiplier of $u(t)/t$ is $m(t\xi)$ with $m(\xi)=\sin(2\pi|\xi|)/(2\pi|\xi|)$, extended by $m(0)=1$. Dominated convergence gives convergence to $f$ in $L^2$. We prove the maximal bound needed for pointwise convergence for $2d/(d+1)<p\le2$. Split $m$ into a low-frequency cutoff and $m_N=m\beta(\cdot/N)$ as in Problem~2. The low maximum is bounded by $Mf$. The maximal $L^2$ norm of the $N$ piece is $O(N^{-1/2})$ by the square-function argument of Problem~2: $|m_N|\lesssim N^{-1}$ and $|\xi\cdot\nabla m_N|\lesssim1$ on its annulus.
+
+The kernel estimate for this piece is
+\[
+ |\check m_N(x)|\lesssim N^{(d-1)/2}(1+|x|)^{-d-1}.
+\]
+For $1/2\le|x|\le2$, use polar coordinates: the radial factor contributes $O(N^{d-1})$ and the angular sphere transform $O(N^{-(d-1)/2})$. For $|x|\le1/2$ or $|x|\ge2$, write the sine as two exponentials. In the rescaled Fourier integral the phases $x\cdot\eta\pm|\eta|$ have gradient at least $c(1+|x|)$ on the annulus. Repeated integrations by parts there prove the stronger $O_M(N^{d-1-M}(1+|x|)^{-M})$. The maximal $N$ piece is therefore bounded by $C N^{(d-1)/2}Mf$. Interpolation of the corresponding $L^{p_1}$ estimate, $p_1>1$ arbitrarily close to one, with the $L^2$ estimate gives $O(N^{-\epsilon_p})$ whenever $2d/(d+1)<p\le2$. Summing gives $\|\sup_{t\ne0}|u(t)/t|\|_p\lesssim\|f\|_p$ for Schwartz data. To specify the pointwise representative for rough data, take Schwartz $f_k\to f$ with summable $L^p$ errors. The maximal estimate applied to successive differences gives
+\[
+ \sum_k\big\|\sup_{t\ne0}|u_{k+1}(t)/t-u_k(t)/t|\big\|_p<\infty.
+\]
+Consequently the solution quotients converge uniformly in $t$ for almost every $x$, and $f_k(x)\to f(x)$ there. For each $k$, Fourier inversion gives $u_k(t)/t\to f_k$ at zero. The uniform limit gives the claimed trace. At each fixed time it agrees distributionally with the wave multiplier solution, since $f_k\to f$ in $\mathcal S'$ and the fixed-time multiplier maps $\mathcal S$ continuously into itself. In dimension one the same conclusion also follows from the interval-average wave formula.
+
+For $p>2$ multiply $f$ by the indicator of $B(0,R+2)$ to get $L^2$ data there. Finite speed of propagation gives the same solution in $B(0,R)$ for $|t|<1$. Applying the $L^2$ result on each such ball proves the claim for all $p>2$, including bounded data.
+
+\solution{Problem 4*}{Sharp planar restriction on a curved arc}{406}{c8-P04}{Sharp planar restriction on a curved arc}
+Localize the curve to $\gamma(t)=(t,\varphi(t))$ with $0<c\le|\varphi''|\le C$ on a compact interval. Absorb the smooth parametrization density into $F$. In extension notation we prove $\|\widehat{F\,d\mu}\|_{3p'}\lesssim\|F\|_p$ for $1\le p<4$. For $p=1$ this is direct. For $1<p<4$ set $3/r=1+2/p$, so $1<r<2$. Let $\nu=F\,d\mu$. The map $(s,t)\mapsto(s+t,\varphi(s)+\varphi(t))$ has Jacobian $|\varphi'(s)-\varphi'(t)|\asymp|s-t|$. It is one-to-one on $s<t$, since after fixing $s+t$, the second coordinate is strictly monotone there. Interchanging $s,t$ contributes just the other sheet. Thus $\nu*\nu$ has a density $h$ and
+\[
+ \|h\|_r^r\lesssim\iint |F(s)|^r |F(t)|^r |s-t|^{1-r}\,ds\,dt .
+\]
+These statements follow by change of variables away from the diagonal and limit, since the diagonal is product-null. The one-dimensional Hardy--Littlewood--Sobolev inequality with $a=2/(3-r)=p/r>1$ bounds the last expression by $C\||F|^r\|_a^2=C\|F\|_p^{2r}$. For the original smooth nonnegative density $w\,dt$, the $L^p(dt)$ norm of $Fw$ is at most $\|w\|_\infty^{1-1/p}\|F\|_{L^p(d\mu)}$. Hausdorff--Young now gives $\|\widehat\nu\|_{2r'}^2=\|\widehat h\|_{r'}\le\|h\|_r$ with $2r'=3p'$. Duality gives restriction at $q=p_{\rm in}'/3$ for $1<p_{\rm in}<4/3$. Smaller target exponents follow from finite surface measure, and $p_{\rm in}=1$ is immediate. Sum over the finitely many charts meeting the cutoff. For completeness, the obstructions also localize to each arc on which the density is positive. A smooth frequency cutoff equal to one on an arc of length $\delta$ can be supported in a rectangle of tangential length $C\delta$ and normal width $C\delta^2$. Its inverse Fourier transform has $L^{p_{\rm in}}$ norm $O(\delta^{3/p_{\rm in}'})$, whereas the restriction has $L^q(d\mu)$ norm at least $c\delta^{1/q}$. This forces $q\le p_{\rm in}'/3$, as in Exercise~11. To see the strict condition $p_{\rm in}<4/3$, test the dual estimate on a smooth density supported in a short arc and positive on a smaller arc. In a narrower cone of normal directions there is exactly one stationary point, inside the smaller arc. The one-dimensional stationary-phase formula gives modulus at least $c|x|^{-1/2}$ there for large $|x|$, since its leading coefficient is bounded away from zero. This is not in $L^{p_{\rm in}'}(\R^2)$ when $p_{\rm in}'\le4$.
+
+\emph{The printed hint.} The convolution density is in $L^r$ for $1\le p<4$, with $3/r=1+2/p$ (at $p=1$ it is in $L^1$ by change of variables). The assertion of $L^p$ integrability and the intermediate allowance $p=4$ on p.~407 both fail. For instance, take $\varphi(t)=t^2/2$ on a short arc and the smooth density $F\,d\mu=dt$ on a smaller interval, tapering nonnegatively to zero outside it. For $s<t$ in that interval the two sheets give $h(s+t,(s^2+t^2)/2)=2/(t-s)$, and planar area pulls back to $(t-s)\,ds\,dt$. The local $L^2$ integral of $h$ therefore diverges as $\iint_{s<t}(t-s)^{-1}ds\,dt$. This disproves the printed $L^p$ claim at $p=2$ and the proposed inclusion of $p=4$ even for the corrected exponent $r=2$. With the positive phase of $\mathcal R^*$, its pointwise square is $\widehat h(-x)$, whose norm is the one used above.
+
+\solution{Problem 5*}{A spacetime estimate for the wave propagator}{407}{c8-P05}{A spacetime estimate for the wave propagator}
+Write $D=\sqrt{-\Delta}$, so $u(t)=D^{-1}\sin(tD)f$. We give a frequency-localized proof of the stated Strichartz estimate. For a smooth cutoff $P$ on $1/2<|\xi|<2$ consider $Tg=e^{itD}Pg$. The kernel of $e^{itD}PP^*$ has supremum $O((1+|t|)^{-(d-1)/2})$. Indeed, for $|x|\asymp|t|$ use stationary phase on the sphere in polar coordinates (take a radial cutoff). Outside that region integrate by parts in the full frequency variables since $|\nabla_\xi(x\cdot\xi+t|\xi|)|\gtrsim |x|+|t|$. Plancherel also gives a uniform $L^2_x\to L^2_x$ bound. Interpolating gives $L_x^{q'}\to L_x^q$ decay $(1+|t|)^{-\beta}$, $\beta=(d-1)(1/2-1/q)$. For $q=2(d+1)/(d-2)$, $\beta q/2=3(d-1)/(2(d-2))>1$. Young's inequality in time therefore yields $TT^*:L^{q'}_{t,x}\to L^q_{t,x}$ since the time kernel lies in $L^{q/2}$. By duality $T:L_x^2\to L_{t,x}^q$.
+
+At frequency $N$ scaling yields $\|e^{\pm itD}P_N f\|_q\lesssim N^{d/2-(d+1)/q}\|P_N f\|_2=N\|P_N f\|_2$, using a slightly wider cutoff equal to one on the original annulus. The factor $D^{-1}$ cancels this $N$. To sum, use the spatial Littlewood--Paley square-function inequality at each time, then Minkowski in $L_{t,x}^{q/2}$. This bounds the norm of the sum by $C(\sum_N\|P_N f\|_2^2)^{1/2}\lesssim\|f\|_2$, uniformly on finite partial sums. Density proves the claim.
+
+\solution{Problem 6*}{Hardy's series and the circle discrepancy}{407}{c8-P06}{Hardy's series and the circle discrepancy}
+Write $P(X)=N(\sqrt X)-\pi X$, so $E(R)=P(R^2)$. This problem collects several classical arithmetic theorems. We identify the inputs explicitly, including the difference between a smoothed identity and ordinary convergence.
+
+\textbf{(a)} For $R>0$, the Fourier transform of the radius-$R$ disk at $\xi\ne0$ is $R J_1(2\pi R|\xi|)/|\xi|$, by polar coordinates and Exercise~23. Convolve the indicator with a radial even smooth approximate identity and apply Poisson summation. Boundary lattice points in the spatial sum are counted with limiting weight $1/2$ (flatten the circle and use symmetry); interior points have weight one. Grouping the nonzero frequency points by $|k|^2=n$ gives the smoothed Hardy series. To pass to its ordinary, increasing-$n$ sum use Hardy's circle identity, which asserts ordinary convergence for every $X>0$ with this same half weight at the boundary. See G.~H. Hardy, \emph{On the expression of a number as the sum of two squares}, Quart. J. Math. \textbf{46} (1915), 263--283. Thus the actual sum is
+\[
+ R\sum_{n\ge1}\frac{r_2(n)}{\sqrt n}J_1(2\pi R\sqrt n)
+ = E(R)-\tfrac12\#\{k\in\Z^2:|k|=R\},\quad R>0 .
+\]
+At $R=0$ all terms of the series are zero, while $N(0)=1$ for the closed disk containing the origin. The claimed agreement away from positive square-root radii thus also needs $R>0$.
+
+\textbf{(b)} The classical Cram\'er mean-square theorem with Landau's remainder states $\int_0^X P(s)^2\,ds=C X^{3/2}+O_\epsilon(X^{1+\epsilon})$, where $C=(3\pi^2)^{-1}\sum_{n\ge1} r_2(n)^2 n^{-3/2}>0$. For the remainder and its history see \href{https://msp.org/cnt/2019/8-3/moscow-v8-n3-p05-p.pdf}{\emph{The mean square discrepancy in the circle problem}}, introduction. Substitution $s=R^2$ gives the requested weighted integral with $c=C/2$ and error $O_\epsilon(r^{2+\epsilon})$ after renaming $\epsilon$.
+
+\textbf{(c)} Hardy's omega theorem gives a sequence $X_j\to\infty$ with $P(X_j)\le-c(X_j\log X_j)^{1/4}$ for some $c>0$ (G.~H. Hardy, \emph{On Dirichlet's divisor problem}, Proc. London Math. Soc. (2) \textbf{15} (1916), 1--25). Taking $R_j=\sqrt{X_j}$ makes $|E(R_j)|/R_j^{1/2}$ unbounded. This conclusion does not follow from the mean square alone.
+
+\textbf{(d)} Huxley's planar lattice discrepancy theorem for smooth strictly convex domains with nonvanishing curvature gives $O_\epsilon(R^{131/208+\epsilon})$ in the dilation parameter. The closed unit disk has everywhere positive curvature, so the theorem applies directly. Logarithmic factors in its usual statement are absorbed in $R^\epsilon$. See \href{https://doi.org/10.1112/S0024611503014485}{M.~N. Huxley, \emph{Exponential sums and lattice points III}}.
+
+\solution{Problem 7*}{Two integral representations and the factor of two}{407}{c8-P07}{Two integral representations and the factor of two}
+Take $\lambda>0$ and $z=2\lambda$. In the notation of p.~386 put $u=e^v$. The plus integral is $\int_\R e^{iz\cosh v}\,dv$, and the minus integral is $\int_\R e^{iz\sinh v}\,dv$. By the integral formula $K_0(w)=\int_0^\infty e^{-w\cosh v}\,dv$ for $\operatorname{Re}w>0$,
+\[
+ \mathfrak J^+(\lambda)=2K_0(-iz+0),\qquad
+ \operatorname{Re}\mathfrak J^+(\lambda)=-\pi Y_0(z).
+\]
+Here the second equality uses $K_0(-iz+0)=\tfrac{\pi i}{2}H^{(1)}_0(z)$. The Abel limit agrees with the oscillatory integral by integration by parts on the tails, uniformly under damping. For the minus sign set $s=\sinh v$:
+\[
+ \mathfrak J^-(\lambda)=\int_\R\frac{e^{izs}}{\sqrt{1+s^2}}\,ds=2K_0(z).
+\]
+For the last identity insert the gamma integral for $(1+s^2)^{-1/2}$ and transform the Gaussian; the result is $\int_0^\infty t^{-1}e^{-t-z^2/(4t)}dt=2K_0(z)$ (or perform these operations in tempered distributions away from $z=0$). The connection and integral formulas are listed in the \href{https://dlmf.nist.gov/10.27}{NIST DLMF, Sections 10.27 and 10.32}.
+
+\emph{Normalization correction.} Each integral at $-\lambda$ is the conjugate of the integral at $\lambda$. Hence the sum of the four integrals is $4K_0(z)-2\pi Y_0(z)$, as printed in the problem. The definition on p.~392 multiplies that sum by two. With that definition the value of $\mathfrak J(\lambda)$ is $8K_0(2\lambda)-4\pi Y_0(2\lambda)$. For $\lambda<0$ use $|\lambda|$ by evenness. At $\lambda=0$ the defining integrals reduce to $\int_0^\infty du/u$ and have no finite value, in accordance with Proposition~8.6. The factor two in the definition is consistent with (95), whose $\rho\,d\rho$ becomes $dx/2$ on putting $x=\rho^2$.
+
+\solution{Problem 8*}{Voronoï's exact identity for the divisor discrepancy}{408}{c8-P08}{Voronoï's exact identity for the divisor discrepancy}
+Let $D_0(x)=\sum_{n\le x}d(n)-x\log x-(2\gamma-1)x$, and $\Delta(x)=D_0(x)-1/4$. Vorono\"i's exact summation theorem for the divisor function (including its convergence assertion) is the classical input. In its interval form the dual kernel for $n$ is
+$4K_0(4\pi\sqrt{nx})-2\pi Y_0(4\pi\sqrt{nx})$, as also follows from Problem~7 after $x=\rho^2$. To see the normalization of the primitive put $z=4\pi\sqrt{nx}$. Since $(zK_1(z))'=-zK_0(z)$ and $(zY_1(z))'=zY_0(z)$, an antiderivative of the kernel is
+\[
+ -\frac2\pi\sqrt{\frac{x}{n}}
+ \left[K_1(4\pi\sqrt{nx})+\frac\pi2Y_1(4\pi\sqrt{nx})\right].
+\]
+In the pointwise form of the theorem the main term is $x(\log x+2\gamma-1)+1/4$ and an integer endpoint in the divisor sum is half weighted. In Mellin notation these main terms are the residues of $\zeta(s)^2x^s/s$ at $1$ and $0$ (use $\zeta(0)=-1/2$). Thus for $x>0$ nonintegral, multiplying the displayed primitive by $d(n)$ and summing over increasing $n$ gives precisely $\Delta(x)$. At a positive integer $m$ the series instead sums to $\Delta(m)-d(m)/2$ under the displayed closed-endpoint convention. The pointwise theorem guarantees ordinary convergence; formal integration of the smooth test-function formula alone would not suffice. See \href{https://bibliotheque.imo.universite-paris-saclay.fr/media/filer_public/86/6d/866d1cf0-a942-4f8a-9d30-7cb3b03e1b1c/i_ivic-66.pdf}{A.~Ivi\'c, \emph{Lectures on Mean Values of the Riemann Zeta Function}, Chapter~3, (3.1)--(3.3)}.
+
+The divisor mean-square theorem gives the leading constant
+$C_D=(6\pi^2)^{-1}\sum_{n\ge1}d(n)^2n^{-3/2}>0$ for $D_0$ with remainder $O_\epsilon(X^{1+\epsilon})$. The shift by $1/4$ gives the same result for $\int_1^X\Delta(t)^2dt$. To see this directly it is enough to bound $\int_1^X D_0(t)\,dt=O(X)$. With $m=\lfloor\sqrt t\rfloor$ and $\psi(v)=v-\lfloor v\rfloor-1/2$, the hyperbola identity and the harmonic sum give
+\[
+ \sum_{n\le t}d(n)=2\sum_{n\le m}\lfloor t/n\rfloor-m^2,
+ \qquad D_0(t)=-2\sum_{n\le m}\psi(t/n)+O(1).
+\]
+Indeed $\sum_{n\le m}1/n=\log m+\gamma+(2m)^{-1}+O(m^{-2})$, and writing $\sqrt t=m+\theta$, $0\le\theta<1$, cancels all terms of order $m$ after expansion. Since $\psi$ has a bounded periodic primitive, $\int_{n^2}^X\psi(t/n)\,dt=O(n)$ for $n\le\sqrt X$. Summing proves the bound on the first moment.
+
+Hardy's divisor omega theorem gives unbounded $|D_0(x)|/x^{1/4}$ along a sequence. Huxley's divisor estimate gives $D_0(x)=O_\epsilon(x^{131/416+\epsilon})$. Adding a fixed constant has no effect on these conclusions, and $131/416$ is half the circle exponent $131/208$ for the radius in Problem~6. For the mean-square estimate see \href{https://doi.org/10.1017/S0305004108001874}{Y.-K. Lau and K.-M. Tsang, \emph{On the mean square formula of the error term in the Dirichlet divisor problem}}. The omega theorem and the upper bound are in the cited papers of Hardy and Huxley in Problem~6.
+

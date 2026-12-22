@@ -1,0 +1,256 @@
+\chapterstart{1}{$L^p$ Spaces and Banach Spaces}{Lp Spaces and Banach Spaces}
+\groupstart{Exercises}{CHAPTER 1\enspace /\enspace $L^p$ Spaces and Banach Spaces}{ch1E}
+\solution{Exercise 1}{Power singularities and logarithmic endpoints}{34}{c1-E01}{Power singularities and logarithmic endpoints}
+For finite \(p>0\), polar coordinates reduce the two tests to the convergence of \(\int_0^1r^{d-1-p\alpha}dr\) and \(\int_1^\infty r^{d-1-p\alpha}dr\), respectively. Thus (a) requires \(p\alpha<d\) and (b) requires \(p\alpha>d\). In (c) substitution \(u=\log(2/r)\) at zero and \(u=\log(2r)\) at infinity gives the same strict tests away from equality, since exponentials dominate powers. At \(p\alpha=d\) both integrals reduce, up to constants, to \(\int_{\log2}^\infty u^{-p}du\). Thus, with the logarithms, (a) holds for \(p\alpha<d\) or \(p\alpha=d,\ p>1\), and (b) for \(p\alpha>d\) or \(p\alpha=d,\ p>1\). If \(p=\infty\) is considered separately, boundedness near zero requires \(\alpha\le0\), and boundedness at infinity requires \(\alpha\ge0\), both with and without the indicated logarithms.
+
+\solution{Exercise 2}{The triangle inequality and the dual below one}{34}{c1-E02}{The triangle inequality and the dual below one}
+(a) For disjoint unit cubes \(Q,R\), the quasi-norm of \(1_Q+1_R\) is \(2^{1/p}\), so the triangle inequality forces \(p\ge1\).
+(b) For \(f\in L^p(\R)\), partition the line into \(n\) measurable pieces carrying equal amounts of \(|f|^p dx\). This is possible by continuity of its distribution function, with the zero function immediate. If \(\ell\) has bound \(M\), linearity gives \(|\ell(f)|\le M n^{1-1/p}\|f\|_p\). Sending \(n\to\infty\) proves \(\ell=0\).
+
+\solution{Exercise 3}{Equality in the Holder inequality}{35}{c1-E03}{Equality in the Holder inequality}
+For \(1<p,q<\infty\) normalize the two nonzero norms to one. Young's inequality gives \(|fg|\le |f|^p/p+|g|^q/q\). Its pointwise deficit is nonnegative and vanishes precisely when \(|f|^p=|g|^q\). Equality after integration is therefore equivalent to this identity almost everywhere. Undoing normalization gives the stated proportionality. If the endpoint \(p=1,q=\infty\) is included, the equality condition is instead \(|g|=\|g\|_\infty\) almost everywhere on \(\{|f|>0\}\), with the roles reversed at the other endpoint.
+
+\solution{Exercise 4}{Reverse inequalities below one}{35}{c1-E04}{Reverse inequalities below one}
+(a) Write \(q=p/(p-1)<0\). Ordinary H\"older with exponents \(1/p,1/(1-p)\) gives
+\[
+ \int |f|^p=\int |fg|^p |g|^{-p}\le \Big(\int |fg|\Big)^p\Big(\int |g|^q\Big)^{1-p}.
+\]
+Rearrange when the negative-power integral is finite and positive. If it is infinite the negative-power quasi-norm is zero and the bound is immediate for \(f\in L^p\). A zero of \(g\) is interpreted by \(0^q=+\infty\).
+(b) For nonzero nonnegative \(u,v\in L^p\), put \(A=\|u\|_p,B=\|v\|_p\). Apply concavity of \(t^p\) to the convex combination of \(u/A,v/B\) with weights \(A/(A+B),B/(A+B)\). Integration yields \(\|(u+v)/(A+B)\|_p^p\ge1\). A zero summand is immediate.
+(c) The scalar inequality \(|a+b|^p\le |a|^p+|b|^p\) gives the triangle inequality for \(d(f,g)=\int|f-g|^p\). Symmetry and positive definiteness on almost-everywhere classes follow directly.
+
+\solution{Exercise 5}{Almost-everywhere convergence along a subsequence}{35}{c1-E05}{Almost-everywhere convergence along a subsequence}
+For finite \(p\) choose \(n_j\) with \(\int|f_{n_j}-f|^p\le2^{-j}\). Tonelli gives \(\sum_j|f_{n_j}-f|^p<\infty\) almost everywhere, which implies convergence there. For \(p=\infty\), away from the countable union of exceptional null sets the full sequence converges uniformly.
+
+\solution{Exercise 6}{Density of simple functions}{35}{c1-E06}{Density of simple functions}
+(a) Choose an essentially bounded representative and round the real and imaginary parts on a grid of mesh \(1/n\). The range of the result is finite, and the uniform error is at most \(2/n\). On a finite measure space every level set has finite measure.
+(b) For \(p<\infty\), first restrict to \(1/n\le |f|\le n\). This support has finite measure, and the restrictions converge in \(L^p\) by dominated convergence. Approximate on each such support by the grid construction with a sufficiently fine mesh. This gives simple functions of finite-measure support with arbitrarily small \(L^p\) error.
+
+\solution{Exercise 7}{Compactly supported continuous and smooth approximations}{35}{c1-E07}{Compactly supported continuous and smooth approximations}
+(a) By Exercise 6 it suffices to approximate \(1_E\), \(|E|<\infty\). First truncate \(E\) by a large ball. By regularity take compact \(K\subset E\subset U\) with \(U\) bounded open and \(|U\setminus K|<\varepsilon\). A distance cutoff equals one on \(K\), vanishes off \(U\), and takes values in \([0,1]\). Its error is at most \(\varepsilon^{1/p}\).
+(b) Convolving a compactly supported continuous approximant with a smooth unit-mass kernel of support radius \(h\) gives a smooth function. Its support stays in a common compact set for \(0<h<1\), and uniform continuity gives uniform, hence \(L^p\), convergence.
+
+\solution{Exercise 8}{Strong continuity of translations}{36}{c1-E08}{Strong continuity of translations}
+Translations preserve the norm. For \(u\in C_c\), the translates for \(|h|<1\) have common compact support and converge uniformly to \(u\). For general \(f\), approximate it by \(u\) in \(L^p\), and bound the translation difference by \(2\|f-u\|_p+\|u(\cdot+h)-u\|_p\). For \(p=\infty\) the characteristic function of a half-space has translation difference of norm one after every nonzero normal shift.
+
+\solution{Exercise 9}{Intersection and sum of two Lebesgue spaces}{36}{c1-E09}{Intersection and sum of two Lebesgue spaces}
+Use the Banach space \(Y=L^{p_0}\oplus_1L^{p_1}\) of pairs with the sum norm. (a) The diagonal is closed. Indeed, convergence in each \(L^{p_i}\) yields a common almost-everywhere convergent subsequence by Exercise 5, so the limits of equal components agree. Its induced norm is the required intersection norm.
+(b) The kernel of \((u,v)\mapsto u+v\) is the closed antidiagonal by the same argument. The sum with its stated norm is isometric to the quotient of \(Y\) by this kernel and is complete by Exercise 30.
+(c) For intermediate finite \(p\), split \(f=f1_{|f|>1}+f1_{|f|\le1}\). The first term is in \(L^{p_0}\) and the second in \(L^{p_1}\), also when \(p_1=\infty\). The endpoint inclusions are immediate.
+
+\solution{Exercise 10}{Separability of measure spaces and their Lebesgue spaces}{36}{c1-E10}{Separability of measure spaces and their Lebesgue spaces}
+The limit in the definition is \(k\to\infty\). (a) Enumerate all finite unions of bounded boxes with rational endpoints, allowing repetitions. Given \(E\) of finite measure, truncate its tail and use regularity to find compact \(K\subset E\) and open \(U\supset E\) with \(|U\setminus K|\) small. Finitely many rational boxes contained in \(U\) cover \(K\); their union differs from \(E\) by at most \(|U\setminus K|\).
+(b) Discard any infinite-measure members of the approximating family. Use finite combinations of the remaining indicators with rational real and imaginary coefficients. Since \(\|1_E-1_F\|_p=\mu(E\triangle F)^{1/p}\), these countably many combinations approximate every simple function of finite-measure support, and Exercise 6 gives the claim.
+
+\solution{Exercise 11}{Two nonseparable spaces}{37}{c1-E11}{Two nonseparable spaces}
+(a) The functions \(1_{(-\infty,a)}\) are pairwise at distance one in \(L^\infty(\R)\). In a separable metric space any family of disjoint open balls of a fixed positive radius is countable.
+(b) Evaluation at each $a$ on the subspace \(C_0(\R)\subset L^\infty(\R)\) has norm one, since the essential supremum of a continuous function is its supremum. Extend each evaluation by Hahn--Banach. For \(a\ne b\), a continuous compactly supported function bounded by one and taking values \(1,-1\) at \(a,b\) gives distance two between the extensions.
+
+\solution{Exercise 12}{Weak convergence and subsequence compactness}{37}{c1-E12}{Weak convergence and subsequence compactness}
+(a) H\"older bounds the testing error by \(\|f_n-f\|_p\|g\|_q\). (b) If \(\|f_n\|_p\le M\), replacing \(g\) by a dense test \(g_0\) costs at most \((M+\|f\|_p)\|g-g_0\|_q\), uniformly in \(n\). Send this error to zero.
+(c) For \(1<p<\infty\), Exercise 10 gives countably many dense tests in \(L^q\). Successive subsequences and diagonalization give a subsequence on which all their pairings converge. Uniform boundedness by \(M\|g\|_q\) makes the pairings Cauchy for every \(g\in L^q\). The limit defines a functional on \(L^q\) of norm at most \(M\). By Lebesgue-space duality it is integration against some \(f\in L^p\).
+
+\solution{Exercise 13}{Three examples of weak convergence}{37}{c1-E13}{Three examples of weak convergence}
+(a) For \(1\le p<\infty\), the range in Exercise 12, every \(L^{p'}([0,1])\) test is integrable. Its sine coefficients tend to zero by the Riemann--Lebesgue lemma. (b) For \(p>1\) finite, H\"older gives
+\(\big|\int_0^{1/n}n^{1/p}g\big|\le\|g1_{[0,1/n]}\|_q\to0\). For \(p=1\) testing with \(g=1\) gives one. Indeed no subsequence can converge weakly in \(L^1\), since tests supported away from zero force any candidate limit to vanish a.e.
+(c) Part (a) gives weak convergence to one. Positivity gives \(\|1+\sin(2\pi n x)\|_1=1\), whereas \(\|\sin(2\pi n x)\|_1=2/\pi\). Thus convergence of norms together with weak convergence does not imply norm convergence in \(L^1\). Problem 6(d) proves exactly this implication for \(1<p<\infty\).
+
+For clarity, at \(p=\infty\) the sequences in (a) and (b) still tend to zero against each \(L^1\) test. Full Banach-space weak convergence fails in both cases. For (a), extend evaluation at \(1/4\) from \(C([0,1])\) to \(L^\infty([0,1])\) by Hahn--Banach and test the sequence \(\sin(\pi n/2)\). For (b), the functional \(h\mapsto\lim_{s\downarrow0}s^{-1}\int_0^s h(x)\,dx\) has norm one on the subspace where the limit exists. A Hahn--Banach extension to \(L^\infty(\R)\) takes value one on every \(1_{[0,1/n]}\).
+
+\solution{Exercise 14}{Almost-everywhere limits of bounded sequences}{37}{c1-E14}{Almost-everywhere limits of bounded sequences}
+(a) Fatou gives \(\|f\|_p\le M\). On any finite-measure \(A\), Egorov gives uniform convergence off a set \(D\subset A\) of arbitrarily small measure, while \(\int_D|f_n-f|\le2M\mu(D)^{1/q}\). Thus \(\int_A|f_n-f|\to0\). Finite-support simple tests suffice by Exercises 6 and 12(b). (b) The \(p=1\) spike from Exercise 13(b) tends to zero almost everywhere but has integral one. (c) For the stated range \(1<p<\infty\), (a) makes \(f_1\) the weak limit. Pair the difference \(f_1-f_2\) with its norming \(L^q\) test to obtain equality a.e. The uniqueness assertion also holds at \(p=1\) if both kinds of convergence are given. Indeed, fix a finite-measure set \(A\). For each \(\varepsilon>0\), Egorov gives \(D\subset A\) of measure less than \(\varepsilon\) such that the convergence to \(f_1\) is uniform on \(A\setminus D\). On every measurable \(B\subset A\setminus D\), integration gives \(\int_B f_n\to\int_B f_1\), while weak convergence tested against \(1_B\) gives \(\int_B f_n\to\int_B f_2\). Hence \(f_1=f_2\) a.e. on \(A\setminus D\). Let \(\varepsilon\downarrow0\) and exhaust the space by finite-measure sets.
+
+\solution{Exercise 15}{Minkowski inequality for integrals}{37}{c1-E15}{Minkowski inequality for integrals}
+The chapter assumes sigma-finite measures. For \(1\le p<\infty\) test the nonnegative left-hand integral against \(h\ge0\), \(\|h\|_{p'}\le1\). Tonelli and H\"older on each slice bound the pairing by \(\int\|f(\cdot,y)\|_p\,d\mu_2(y)\). Supremizing yields the result, including infinite norms by truncation on finite-measure sets. For \(p=\infty\), \(|f(x,y)|\le\|f(\cdot,y)\|_\infty\) holds off a product-null set by Tonelli, hence for a.e. \(x\) and a.e. \(y\). Integrate in \(y\). In the complex case apply the result to \(|f|\); finiteness gives absolute convergence for a.e. \(x\), and the triangle inequality supplies the desired bound.
+
+\solution{Exercise 16}{Holder inequality for a finite product}{38}{c1-E16}{Holder inequality for a finite product}
+Pull out all \(L^\infty\) factors by their essential suprema. Normalize the remaining norms to one, omitting the trivial zero case. The weighted arithmetic--geometric mean inequality gives \(\prod_j|f_j|\le\sum_j |f_j|^{p_j}/p_j\) because the weights \(1/p_j\) sum to one. Integration proves the claim.
+
+\solution{Exercise 17}{Convolution with functions and finite measures}{38}{c1-E17}{Convolution with functions and finite measures}
+(a),(b) Choose a Borel representative of \(f\). For a finite measure \(\nu\), Exercise 15 and translation invariance give
+\[
+ \left\|\int |f(\cdot-y)|\,d|\nu|(y)\right\|_p
+ \le \int \|f(\cdot-y)\|_p\,d|\nu|(y)=\|f\|_p|\nu|(\R^d).
+\]
+This gives existence a.e., the norm estimate, and independence of representative by applying it to a null difference. Taking \(d\nu=g\,dy\) proves (a).
+(c) For each \(x\), H\"older bounds the convolution by \(\|f\|_p\|g\|_q\). At least one of \(p,q\) is finite. Translate the corresponding factor and use Exercise 8 in this bound to obtain uniform continuity on the full domain \(\R^d\). For \(1<p<\infty\), approximate both factors by compactly supported smooth functions. Their convolutions have compact support and converge uniformly by the same bound, so the limit vanishes at infinity.
+
+\solution{Exercise 18}{Mixed norms and their duals}{38}{c1-E18}{Mixed norms and their duals}
+Write \(\|f\|_{p,r}=\|\|f(\cdot,t)\|_p\|_{L^r(dt)}\), with essential suprema at infinity.
+(a) Applying Minkowski twice gives the triangle inequality. If \(\sum_j\|u_j\|_{p,r}<\infty\), monotone convergence, or the increasing-supremum identity at infinity, bounds the mixed norm of \(\sum_j|u_j|\) by this sum. Thus the series converges absolutely a.e., and its norm tails are bounded by the numerical tails. The summable-series criterion gives completeness.
+(b) Apply H\"older first in \(x\), then in \(t\).
+
+(c) Part (b) gives one inequality. Conversely restrict \(f\) to a bounded rectangle and average it on a finite dyadic product grid there. For a grid function \(F\), choose in every time row a vector of weighted \(\ell^{p'}\) norm one pairing to the weighted \(\ell^p\) norm of that row, with phases chosen for the bilinear pairing. The finite-dimensional dual norm is attained also at \(p=1,\infty\). Multiply each row vector by the corresponding entry of a nonnegative weighted \(\ell^{r'}\) norming vector for the list of row norms. The weights in space and time are the corresponding cell volumes and interval lengths. The resulting simple test has dual mixed norm one and pairs with \(F\) to give its mixed norm. Against these tests the grid average has the same pairing as \(f\). By dyadic differentiation the averages converge a.e. to \(f\) on the rectangle. Fatou in both variables, valid also for essential suprema, gives the required bound on the rectangle. Exhaust the space by rectangles.
+(d) Let \(p,r<\infty\), and let \(\ell\) be continuous. On a bounded rectangle \(Q\), \(A\mapsto\ell(1_A)\) is countably additive since indicators decreasing to zero a.e. have mixed norms tending to zero there by dominated convergence twice. Its variation is at most \(\|\ell\|\|1_Q\|_{p,r}\), by inserting the phases of a finite partition into a simple test. Its absolute continuity yields a density by Radon--Nikodym. The local densities agree on overlaps, giving \(g\). Part (c)'s rectangle proof with the conjugate exponents gives \(\|g\|_{p',r'}\le\|\ell\|\) from the simple-test bound. Simple functions supported on bounded rectangles are dense by truncation, rounding and dominated convergence. Thus \(\ell(f)=\int fg\) throughout, and (b) gives equality of norms, including \(p=1\) or \(r=1\).
+
+\solution{Exercise 19}{Young inequality for convolutions}{39}{c1-E19}{Young inequality for convolutions}
+For \(q=\infty\) use pointwise H\"older. Otherwise \(p,r\le q<\infty\). Factor the integrand in absolute value as
+\[
+ (|f(y)|^p|g(x-y)|^r)^{1/q}\,|f(y)|^{1-p/q}|g(x-y)|^{1-r/q}.
+\]
+The three reciprocal H\"older exponents are \(1/q,1/p-1/q,1/r-1/q\), with constant factors omitted. Thus the last two factors contribute \(\|f\|_p^{1-p/q}\|g\|_r^{1-r/q}\). Raise the result to \(q\) and integrate in \(x\). Tonelli gives \(\|f\|_p^p\|g\|_r^r\) from the first factor, proving \(\|f*g\|_q\le\|f\|_p\|g\|_r\). The prefactor in the printed hint should therefore be \(\|f\|_{p}^{1-p/q}\|g\|_{r}^{1-r/q}\). The norm subscript on \(g\), as well as the two powers, matters here.
+
+\solution{Exercise 20}{Logarithmic convexity of integral norms}{39}{c1-E20}{Logarithmic convexity of integral norms}
+Set \(a=p(1-t)/p_0,\ b=pt/p_1\), so \(a+b=1\). Apply H\"older to \((|f|^{p_0})^a(|f|^{p_1})^b\) and take the \(p\)-th root. This uses ordinary H\"older regardless of whether \(p_0<1\). For \(p_1=\infty\) bound \(|f|^{p-p_0}\) by \(\|f\|_\infty^{p-p_0}\) before integration. Both give \(\|f\|_p\le\|f\|_{p_0}^{1-t}\|f\|_{p_1}^{t}\).
+
+\solution{Exercise 21}{Jensen inequality for a probability measure}{39}{c1-E21}{Jensen inequality for a probability measure}
+Let \(m=\int f\,d\mu\). Convexity gives a supporting slope \(s\) at \(m\), between the two one-sided derivatives. Integrating \(\varphi(f)\ge\varphi(m)+s(f-m)\) proves the result, also when the integral of \(\varphi(f)\) is infinite. Powers give \(|\int f|^p\le\int |f|^p\), also by H\"older against \(1\). The exponential gives \(e^{a\int f}\le\int e^{af}\).
+
+\solution{Exercise 22}{Young inequality for inverse functions}{40}{c1-E22}{Young inequality for inverse functions}
+(a),(b) The graph of \(y=\varphi(x)\) splits the rectangle \([0,a]\times[0,\varphi(a)]\) into two regions of areas \(\Phi(a)\) and \(\Psi(\varphi(a))\). Hence
+\[
+ \Phi(a)+\Psi(b)-ab=\int_{\varphi(a)}^b(\psi(u)-a)\,du\ge0.
+\]
+Strict increase gives equality exactly for \(b=\varphi(a)\). The curves delimiting the areas are \(y=\varphi(x)\) and \(x=\psi(y)\), with lowercase letters. In the power case, integration gives \(\Phi(a)=a^p/p\) and \(\Psi(b)=b^q/q\). For \(0<\theta<1\) take \(p=1/\theta\), \(q=1/(1-\theta)\), \(a=A^{1/p}\), and \(b=B^{1/q}\). This gives \(A^\theta B^{1-\theta}\le\theta A+(1-\theta)B\). At the endpoint weights the inequality is equality directly.
+
+\solution{Exercise 23}{Completeness of the Luxemburg norm}{40}{c1-E23}{Completeness of the Luxemburg norm}
+Use the intended definition \(\|f\|_\Phi=\inf\{M>0:\rho(f/M)\le1\}\), where \(\rho(v)=\int\Phi(|v|)\). An infimum of the integrals themselves is zero for every member. Assume \(\Phi\not\equiv0\) if increasing is understood in the nonstrict sense; otherwise the asserted norm vanishes identically. Convexity gives \(\Phi(ct)\le c\Phi(t)\) for \(0\le c\le1\), and nontriviality implies \(\Phi(t)\to\infty\) at infinity. The hint's global bound \(\Phi(t)\ge At\) may fail near zero, as for \(\Phi(t)=t^2\).
+(a),(b) Scaling makes the defining set nonempty for every member. For admissible \(M,N\), convexity gives \(\rho((f+g)/(M+N))\le [M\rho(f/M)+N\rho(g/N)]/(M+N)\le1\). Taking infima gives the triangle inequality and closure under sums. Homogeneity follows by rescaling. If \(|f|>\varepsilon\) on a set of positive measure, its contribution forces \(\rho(f/M)>1\) as \(M\downarrow0\). This gives definiteness.
+(c) For a series with summable norms choose \(M_j>\|u_j\|_\Phi\) with \(M=\sum M_j<\infty\). Convexity gives \(\rho(\sum_{j\le n}|u_j|/M)\le1\). Monotone convergence and unboundedness of \(\Phi\) give absolute convergence a.e. Apply the same argument to tails with denominator \(\sum_{j>n}M_j\) to obtain norm convergence and completeness. In the book's special case \(\Phi(t)=t^p\), \(1\le p<\infty\), one has \(\rho(f/M)=M^{-p}\int |f|^p\), so both the space and its Luxemburg norm are exactly \(L^p\) and \(\|f\|_p\).
+
+\solution{Exercise 24}{Orlicz descriptions of intersections and sums}{41}{c1-E24}{Orlicz descriptions of intersections and sums}
+(a) Here \(\Phi(t)=\max(t^{p_0},t^{p_1})\). If \(\rho_\Phi(f/M)\le1\), both norms are at most \(M\). Conversely for \(M=\|f\|_{p_0}+\|f\|_{p_1}>0\), bounding the maximum by the sum gives \(\rho_\Phi(f/M)\le(\|f\|_{p_0}/M)^{p_0}+(\|f\|_{p_1}/M)^{p_1}\le1\). In particular \(\tfrac12\|f\|_{L^{p_0}\cap L^{p_1}}\le\|f\|_\Phi\le\|f\|_{L^{p_0}\cap L^{p_1}}\).
+(b) Set \(m(t)=\min(t^{p_0},t^{p_1})\). Direct integration on either side of one gives \(m(t)/p_1\le\Psi(t)\le m(t)/p_0\). Each \(L^{p_i}\) thus embeds into \(L^\Psi\) with norm at most one, so the sum norm dominates the Luxemburg norm. Conversely if \(\rho_\Psi(f/M)\le1\), split \(f\) at \(|f|=M\). Its large part has \(L^{p_0}\) norm at most \(Mp_1^{1/p_0}\), and its small part has \(L^{p_1}\) norm at most \(Mp_1^{1/p_1}\). Take the infimum over \(M\).
+
+\solution{Exercise 25}{Recovering an inner product from the norm}{41}{c1-E25}{Recovering an inner product from the norm}
+Write \(Q(x)=\|x\|^2\) and \(B(x,y)=[Q(x+y)-Q(x-y)]/4\) on the underlying real space. The sign between the squares in the hint must be minus; a plus would give \(B(x,0)=Q(x)/2\). The parallelogram law twice gives \(B(x+z,y)+B(x-z,y)=2B(x,y)\). Put \(z=x\) to get doubling, then substitute \(x=(u+v)/2,z=(u-v)/2\) to get additivity. By continuity and symmetry \(B\) is real bilinear, with \(B(x,x)=Q(x)\). In the complex case \(B(ix,iy)=B(x,y)\), so \(B(x,y)-iB(ix,y)\) is a Hermitian inner product linear in the first entry. Completeness gives a Hilbert space. Conversely expand the squares with an inner product. For two disjoint indicators of measure one the parallelogram law becomes \(2\cdot2^{2/p}=4\), forcing \(p=2\); at infinity it gives \(2\ne4\).
+
+\solution{Exercise 26}{Duality of sums and intersections}{41}{c1-E26}{Duality of sums and intersections}
+Embed \(I=L^{p_0}\cap L^{p_1}\) diagonally in \(L^{p_0}\oplus_1L^{p_1}\). Extend a functional of norm \(M\) by Hahn--Banach. Its component restrictions are represented by \(g_i\in L^{q_i}\) with \(\|g_i\|_{q_i}\le M\). The representing density \(g_0+g_1\) has sum norm at most \(2M\). Conversely each decomposition gives a pairing bound by its sum of norms times \(\|f\|_I\); finite-measure indicators ensure uniqueness. In the reverse direction a functional on \(L^{q_0}+L^{q_1}\) restricts to both component spaces, giving \(f_i\in L^{p_i}\) with norms at most its norm. Finite-measure indicators show \(f_0=f_1\) a.e. This intersection element represents the functional, and conversely its pairing with any decomposition is bounded by \(\max_i\|f\|_{p_i}\) times the sum norm.
+
+\solution{Exercise 27}{Strict convexity and its endpoint exceptions}{41}{c1-E27}{Strict convexity and its endpoint exceptions}
+(a) Equality in \(\int fg\le\int|fg|\le1\) requires matching signs where the product is nonzero, and Exercise 3 gives \(|f|^p=|g|^q\). Thus \(f=\operatorname{sgn}(g)|g|^{q-1}\) a.e.
+(b) For the unit interior point \(f_{t'}\) choose \(g=\operatorname{sgn}(f_{t'})|f_{t'}|^{p-1}\). The affine function \(F(t)=\int f_tg\) is at most one on \([0,1]\) and attains one at \(t'\), hence is identically one. Each \(\|f_t\|_p=1\), and (a) identifies all the functions.
+(c) In \(L^1\), normalized nonnegative functions of disjoint supports give a whole segment on the sphere. More generally equality holds for real functions exactly when \(f_0f_1\ge0\) a.e. In \(L^\infty\) take \(f_0=1,f_1=1_A\) with \(A,A^c\) of positive measure. An interior convex combination of unit vectors has norm one precisely if for every \(\varepsilon>0\) there is a positive-measure set on which both exceed \(1-\varepsilon\), or both are below \(-1+\varepsilon\). Indeed an interior weighted average within \(\delta\) of an extreme forces each summand within \(\delta/\min(t,1-t)\) of it. One-dimensional spaces are exceptional.
+
+\solution{Exercise 28}{Completeness of Holder and Sobolev spaces}{42}{c1-E28}{Completeness of Holder and Sobolev spaces}
+In \(\Lambda^\alpha\) a Cauchy sequence has a uniform limit \(f\). For large \(m,n\) the increments of \(f_n-f_m\) are bounded by \(\varepsilon|x-y|^\alpha\); letting \(m\to\infty\) gives convergence of the seminorm as well. In \(L_k^p\) let \(g_\beta\) be the \(L^p\) limit of \(\partial^\beta f_n\) for \(|\beta|\le k\). Passing to the limit against compactly supported smooth \(\phi\) gives \(\int g_\beta\phi=(-1)^{|\beta|}\int g_0\partial^\beta\phi\). Thus \(g_0\in L_k^p\) and convergence holds in the full norm.
+
+\solution{Exercise 29}{Higher regularity and the Holder exponent}{42}{c1-E29}{Higher regularity and the Holder exponent}
+(a) Divide the segment from \(x\) to \(y\) into \(n\) pieces. Summation bounds the increment by \([f]_\alpha |x-y|^\alpha n^{1-\alpha}\), which tends to zero for \(\alpha>1\).
+(b) Exercise 28 gives limits \(g_\beta\) in \(\Lambda^\alpha\) for all derivatives of a Cauchy sequence through order \(k\). For \(|\beta|<k\) the fundamental theorem on each coordinate segment passes to the uniform limit:
+\(g_\beta(x+he_j)-g_\beta(x)=\int_0^h g_{\beta+e_j}(x+te_j)\,dt\).
+The integrand is continuous, so \(\partial_jg_\beta=g_{\beta+e_j}\). Iteration identifies the limits and proves completeness.
+
+\solution{Exercise 30}{Completeness of a quotient}{42}{c1-E30}{Completeness of a quotient}
+Distance to \(S\) is constant on cosets, homogeneous and subadditive, and vanishes only on \(S\) by closedness. For any absolutely summable series of cosets select representatives \(x_j\) with norms within \(2^{-j}\) of their coset norms. Then \(\sum_jx_j\) converges in the Banach space, and its quotient is the sum of the cosets since the quotient map is contractive. This proves completeness.
+
+\solution{Exercise 31}{Restrictions and zero boundary values}{42}{c1-E31}{Restrictions and zero boundary values}
+A member of the compact-support closure and all its weak derivatives through order \(k\) vanish a.e. off \(\Omega\). Every extension of its restriction has the same derivatives on \(\Omega\), by testing there. Thus no extension can reduce its norm, and restriction is isometric on this closure. For the unit ball choose a smooth compactly supported function identically one near the closed ball. Its restriction belongs to the quotient. If it came from the zero-boundary closure its extension would be \(1_\Omega\) a.e. Any weak first derivative of the indicator in \(L^p\) must vanish inside and outside the closed ball, hence a.e. since the sphere is null. Yet testing its first derivative against a compactly supported function equal to \(x_1\) near the ball gives \(-|\Omega|\ne0\). This excludes every \(k\ge1\).
+
+\solution{Exercise 32}{Separability descends from the dual}{43}{c1-E32}{Separability descends from the dual}
+Take a dense sequence \((\ell_n)\) in the unit sphere of \(B^*\) and unit \(x_n\) with \(|\ell_n(x_n)|>1/2\). If their closed span were proper, Hahn--Banach would give a norm-one \(\ell\) annihilating it. Some \(\|\ell-\ell_n\|<1/2\), contradicting the choice of \(x_n\). Rational linear combinations (complex rational in the complex case) give a countable dense set. The zero space is immediate. For the motivating example, take \(B=L^1(\R)\). Exercise 10(b) gives its separability, and by the duality theorem and Exercise 11(a) its dual \(L^\infty(\R)\) is nonseparable. The implication just proved also precludes \(L^1(\R)\) being the full dual of \(L^\infty(\R)\).
+
+\solution{Exercise 33}{Complex Hahn--Banach extension}{43}{c1-E33}{Complex Hahn-Banach extension}
+Extend \(u_0=\operatorname{Re}\ell_0\) to a real-linear \(u\le p\) by real Hahn--Banach. Set \(\ell(v)=u(v)-iu(iv)\). This agrees with \(\ell_0\) and satisfies \(\ell(iv)=i\ell(v)\), hence is complex linear. Choose \(|z|=1\) so \(z\ell(v)=|\ell(v)|\). Then \(|\ell(v)|=u(zv)\le p(zv)=p(v)\).
+
+\solution{Exercise 34}{A functional separating a point and a subspace}{43}{c1-E34}{A functional separating a point and a subspace}
+Set \(\ell_0(s+t f_0)=t\) on \(S+\operatorname{span}(f_0)\). For \(t\ne0\), \(\|s+t f_0\|\ge|t|\operatorname{dist}(f_0,S)=|t|d\). Conversely approximating this distance at \(t=1\) gives \(\|\ell_0\|=1/d\). Extend with the same norm by Hahn--Banach.
+
+\solution{Exercise 35}{Closed kernels characterize continuous functionals}{43}{c1-E35}{Closed kernels characterize continuous functionals}
+A continuous functional has closed kernel. Conversely assume its kernel \(S\) is closed and it is nonzero. Normalize \(x_0\) by \(\ell(x_0)=1\). By Exercise 34 a bounded functional vanishes on \(S\) and equals one at \(x_0\). Since \(x-\ell(x)x_0\in S\), the two functionals agree. The zero functional is continuous.
+
+\solution{Exercise 36}{Translation-invariant extensions of Lebesgue measure}{43}{c1-E36}{Translation-invariant extensions of Lebesgue measure}
+(b) On bounded real functions on the torus take all norm-one extensions of ordinary integration from the bounded measurable functions. Hahn--Banach makes this set nonempty. Each extension \(J\) is positive: \(0\le f\le1\) implies \(J(1-f)\le1\). The extension set is weak-star compact as a closed subset of the dual unit ball. For finitely many translations \(h_1,\ldots,h_k\), average one extension over translations by \(\sum n_jh_j,\ 0\le n_j<N\), using multiplicities. Shifting the average by \(h_j\) changes it by at most \(2/N\) in norm, since the translations commute and the interior terms cancel. A cluster point is invariant under this finite family. The finite intersection property gives an extension \(I\) invariant under all translations. Extend by real and imaginary parts for complex functions.
+(a) For \(Q=[0,1)^d\), identify \(Q\) with the torus and put
+\[
+ \widetilde m(A)=\sum_{k\in\Z^d} I(1_{(A-k)\cap Q}).
+\]
+Positivity and finite additivity follow term by term, and measurable sets give Lebesgue measure by the cube partition. After a translation split each translated tile along the destination grid; it meets only finitely many tiles. Each piece's torus coordinates change by a torus translation preserving \(I\). Sum the nonnegative masses by source tile and then by destination tile to prove invariance, including infinite values.
+
+\clearpage
+\groupstart{Problems}{CHAPTER 1\enspace /\enspace $L^p$ Spaces and Banach Spaces}{ch1P}
+\solution{Problem 1}{Universal embeddings and quotients}{43}{c1-P01}{Universal embeddings and quotients}
+Take a sequence \(u_n\), indexed by \(\Z\), dense in the unit sphere of the separable space \(B\); the zero space is immediate. (a) Choose norm-one functionals \(\ell_n\) with \(\ell_n(u_n)=1\). The coordinate map \(x\mapsto(\ell_n(x))\) is a contraction; for a unit \(x\), \(u_n\) arbitrarily near \(x\) make \(|\ell_n(x)|\) arbitrarily near one. This proves isometry.
+(b) Set \(P(a)=\sum_n a_nu_n\) on \(\ell^1\), a contraction. Given \(x\ne0\) and \(0<\eta<1\), choose \(u_n\) within \(\eta\) of \(x/\|x\|\). Subtract \(\|x\|u_n\) and repeat on the residual. Its norm decreases geometrically, producing a preimage with coefficient sum at most \(\|x\|/(1-\eta)\); repeated indices may be combined. Taking \(\eta\downarrow0\) gives exactly the asserted quotient norm. For disjoint \(E_n\) of finite positive measure, encode bounded sequences as functions constant on \(E_n\) and zero elsewhere. The map \(f\mapsto(\int_{E_n} f)\) is a contractive surjection \(L^1(X)\to\ell^1\) with isometric right inverse \(a\mapsto\sum a_n1_{E_n}/\mu(E_n)\). Composing gives both generalizations.
+
+\solution{Problem 2}{A shift-invariant generalized limit}{44}{c1-P02}{A shift-invariant generalized limit}
+For bounded real sequences let \(p(s)=\limsup_n n^{-1}\sum_{j=1}^n s_j\). This is sublinear and equals the usual limit on convergent sequences. Real Hahn--Banach gives a linear extension \(L\le p\) of that limit. If \(s\ge0\), \(L(-s)\le p(-s)\le0\); constants are preserved. For the shift \(S\), the Ces\`aro averages of \(s-S^ks\) tend to zero, since their absolute values are bounded by \(2k\|s\|_\infty/n\). Domination applied to both signs gives \(L(s)=L(S^ks)\). Finite modifications differ by a null sequence, so their values also coincide.
+
+\solution{Problem 3}{Compactness of the closed unit ball}{44}{c1-P03}{Compactness of the closed unit ball}
+Finite-dimensional compactness follows from equivalence of norms and Heine--Borel. In an infinite-dimensional space every finite span \(S\) is closed and proper. Choose \(y\notin S\), put \(d=\operatorname{dist}(y,S)>0\), and take \(s\in S\) with \(\|y-s\|<2d\). Then \((y-s)/\|y-s\|\) is a unit vector at distance greater than \(1/2\) from \(S\). Applying this recursively to the spans of previously chosen vectors gives a sequence with no convergent subsequence.
+
+\solution{Problem 4}{Weak-star limits of finite measures}{44}{c1-P04}{Weak-star limits of finite measures}
+(a) The separability of \(C_b(X)\) forces the metric space \(X\) to be compact. Otherwise a sequence without a convergent subsequence gives an infinite closed discrete set \(D\). Each binary assignment on \(D\) extends to a bounded continuous function on \(X\): for its two disjoint closed color classes \(A,B\) use \(d(x,A)/(d(x,A)+d(x,B))\), with the constant cases immediate. Distinct assignments have distance at least one. On compact \(X\) take a diagonal subsequence of the bounded measures converging on a countable dense set of \(C(X)\) tests. The uniform variation bound extends convergence to all of \(C(X)\); Riesz representation gives a finite Borel measure for the limit.
+(b) Section 7 takes \(M(X)\) to consist of real signed measures, so we use real \(L^1(\mu_0)\) here. For a complex-valued version take finite complex measures as the target: even \(f=i\) on a one-point probability space gives a measure of mass \(i\). In the real case the positive and negative variations of \(f\,d\mu_0\) are \(f^+\,d\mu_0\) and \(f^-\,d\mu_0\). Thus \(\|f\,d\mu_0\|_{M(X)}=\int |f|\,d\mu_0\), and Radon--Nikodym identifies the image with the measures absolutely continuous with respect to \(\mu_0\). The complex case uses the polar decomposition for the same norm identity.
+(c) Apply (a) to these measures, uniformly bounded by the \(L^1\) norms. The limiting measure need not have a density.
+
+\solution{Problem 5*}{Duality for complementary Orlicz spaces}{45}{c1-P05}{Duality for complementary Orlicz spaces}
+(a) Dividing by admissible Luxemburg scales and integrating \(ab\le\Phi(a)+\Psi(b)\) from Exercise 22 gives \(\int|fg|\le2\|f\|_\Phi\|g\|_\Psi\), after passing to the infima.
+(b) Write \(\rho_\Phi(u)=\int\Phi(|u|)\). By the chapter's \(\sigma\)-finiteness assumption choose sets \(Q_n\uparrow X\) of finite measure. Doubling gives \(\rho_\Phi(f/\varepsilon)<\infty\) at every scale for \(f\in L^\Phi\) by iteration. Hence \(f\,1_{Q_n}1_{\{|f|\le n\}}\) approximates \(f\) in norm: the remainders have modular tending to zero at each fixed scale by domination. Rounding on finite-measure supports gives density of simple functions with finite-measure support.
+
+Let \(\ell\) have norm \(M>0\). On each \(Q_n\), \(A\mapsto\ell(1_A)\) defines an absolutely continuous measure: tails decreasing to the empty set converge to zero in norm since \(\rho_\Phi(1_A/\varepsilon)=\mu(A)\Phi(1/\varepsilon)\). Variation is at most \(M\|1_{Q_n}\|_\Phi\) by testing partitions with phases. Radon--Nikodym and consistency give a density \(g\) integrable on each \(Q_n\), with \(\ell(v)=\int vg\) for bounded \(v\) supported there, first for simple \(v\), then by uniform approximation. For bounded \(h\ge0\) supported in \(Q_n\), take \(v=h\overline g/|g|\) where \(g\ne0\) and zero elsewhere. Since \(\|h\|_\Phi\le\max(1,\rho_\Phi(h))\) by convexity,
+\[
+ \int (h|g|/M-\Phi(h))\,d\mu\le1.
+\]
+Pointwise \(\Psi(v)=\sup_{a\ge0}(av-\Phi(a))\), since the maximum is at \(a=\psi(v)\) by Exercise 22. On a fixed \(Q_n\) take the maximizing \(a\) among the first \(k\) nonnegative rationals including zero, with \(v=|g|/M\), breaking ties by the first index. This gives a measurable bounded test. Monotone convergence first as \(k\to\infty\) and then as \(n\to\infty\) gives \(\rho_\Psi(g/M)\le1\). Thus \(\|g\|_\Psi\le M\), while (a) gives \(M\le2\|g\|_\Psi\) and extends the representation by density. Uniqueness follows by indicator tests inside the \(Q_n\). The case \(M=0\) gives \(g=0\).
+
+\solution{Problem 6*}{Clarkson inequalities and uniform convexity}{45}{c1-P06}{Clarkson inequalities and uniform convexity}
+(a) For \(2\le p<\infty\) the scalar parallelogram identity and comparison of the two-dimensional \(\ell^p,\ell^2\) norms give
+\[
+ |a+b|^p+|a-b|^p\le[2(|a|^2+|b|^2)]^{p/2}
+ \le 2^{p-1}(|a|^p+|b|^p).
+\]
+Integrate and divide by \(2^p\). At the stated endpoint \(p=\infty\) powers to infinity are interpreted via the limiting maximum inequality
+\(\max_\pm\|(f\pm g)/2\|_\infty\le\max(\|f\|_\infty,\|g\|_\infty)\).
+
+(b) Put \(q=p/(p-1)\) for \(1<p\le2\). For the two-point transform \(T(a,b)=(a+b,a-b)\), the \(\ell^1\to\ell^\infty\) norm is one and the \(\ell^2\to\ell^2\) norm is \(\sqrt2\). Riesz--Thorin interpolation (Chapter 2) gives \(\|T\|_{\ell^p\to\ell^q}\le2^{1/q}\), since the interpolation parameter is \(2/q\). Minkowski's integral inequality in \(\ell^{q/p}\), applied to the two functions \(|f\pm g|^p\), gives
+\[
+ \big(\|f+g\|_p^q+\|f-g\|_p^q\big)^{1/q}
+ \le \big\|\big(|f+g|^q+|f-g|^q\big)^{1/q}\big\|_p
+ \le 2^{1/q}(\|f\|_p^p+\|g\|_p^p)^{1/p}.
+\]
+After division by two and taking the \(q\)-th power the constant is \(2^{-q/p}\). Equality when \(f=g\ne0\) proves sharpness. For \(1<p<2\) the printed \(1/2\) gives a valid weaker bound. Its right side for two unit vectors is \(2^{q/p-1}>1\). The sharp bound has right side one, giving the deduction in (c).
+(c) For unit vectors with \(\|f-g\|_p\ge\varepsilon\), the preceding results give \(\|(f+g)/2\|_p\le[1-(\varepsilon/2)^s]^{1/s}\), with \(s=p\) for \(p\ge2\) and \(s=q\) for \(p\le2\). The difference from one is a positive modulus for \(0<\varepsilon\le2\) and tends to zero with \(\varepsilon\); one may halve it to ensure it is strictly below one.
+(d) If \(\|f\|_p=0\) the claim is immediate. Otherwise normalize \(u_n=f_n/\|f_n\|_p,\ u=f/\|f\|_p\), discarding initial zero terms. Then \(u_n\rightharpoonup u\). A norming functional at \(u\) tested on \((u_n+u)/2\) shows that its norm tends to one. By (c), \(\|u_n-u\|_p\to0\). Restoring the norms gives strong convergence.
+
+\solution{Problem 7*}{Distinguishing the Lebesgue spaces up to isomorphism}{46}{c1-P07}{Distinguishing the Lebesgue spaces up to isomorphism}
+The problem specifies a class of spaces containing Lebesgue measure on \(\R^d\). Part (a) holds on every \(\sigma\)-finite space of infinite-dimensional \(L^2\). For (b) it suffices that \(L^2(X)\) be infinite-dimensional and separable and that \(X\) contain a nonatomic measurable set of positive finite measure. These hypotheses cover \(\R^d\). On a one-point space all the \(L^p\)'s are one-dimensional.
+
+(a) First record a random-sign estimate. For independent fair signs \(\epsilon_j\) and coefficients \(a_j\), put \(A^2=\sum |a_j|^2\). For every fixed \(1\le t<\infty\),
+\[
+ c_tA\le (\mathbb E|\textstyle\sum_j\epsilon_j a_j|^t)^{1/t}\le C_tA.
+\]
+For real coefficients the exponential moment is at most \(e^{u^2A^2/2}\) by \(\cosh z\le e^{z^2/2}\). Optimizing the exponential tail bound and integrating proves the upper estimate for all \(t\); complex coefficients follow by real and imaginary parts. The second moment equals \(A^2\). Cauchy--Schwarz on \(\{|\sum\epsilon_j a_j|>A/\sqrt2\}\), using the fourth moment bound, gives a positive absolute lower bound on this event's probability, proving the other estimate.
+
+For \(1\le v<\infty\), let \(s=\min(v,2)\). The upper estimate and Fubini imply
+\[
+ \mathbb E\Big\|\sum_j\epsilon_j h_j\Big\|_v
+ \le C_v\Big\|(\textstyle\sum_j|h_j|^2)^{1/2}\Big\|_v
+ \le C_v(\textstyle\sum_j\|h_j\|_v^s)^{1/s}.
+\]
+For \(v\le2\) the second step uses \(\ell^2\le\ell^v\) pointwise. For \(v\ge2\) use the triangle inequality in \(L^{v/2}\). Infinite dimensionality gives \(n\) disjoint sets of positive finite measure for every \(n\). Indeed, if the number of such sets had a finite maximum, a maximizing family would consist of atoms and cover \(X\) up to a null set by \(\sigma\)-finiteness, making \(L^2\) finite-dimensional. Suppose \(1\le u<v<\infty\) and \(u<2\). An isomorphism \(T:L^u\to L^v\) would take \(n\) normalized disjoint indicators to \(h_j\) of uniformly bounded norm. Each signed sum has norm at least \(n^{1/u}/\|T^{-1}\|\), contradicting the bound \(O(n^{1/\min(v,2)})\). When \(2\le u<v<\infty\), dualize the isomorphism and use \(1<v'<u'\le2\) to obtain the same contradiction.
+
+To distinguish \(L^\infty\) from \(L^v\), \(1\le v<\infty\), put \(r=\max(v,2)\). The lower random-sign estimate and Fubini give
+\[
+ \Big(\sum_j\|h_j\|_v^r\Big)^{1/r}
+ \le \Big\|\Big(\sum_j |h_j|^2\Big)^{1/2}\Big\|_v
+ \le c_v^{-1}\Big(\mathbb E\Big\|\sum_j\epsilon_jh_j\Big\|_v^v\Big)^{1/v}.
+\]
+The first inequality uses \(\ell^v\le\ell^2\) for \(v\ge2\), and the integral triangle inequality in \(\ell^{2/v}\) applied to \((|h_j|^v)_j\) for \(v\le2\). If \(T:L^\infty\to L^v\) were an isomorphism, take \(h_j=T1_{E_j}\) for \(n\) disjoint sets of positive measure. The left side is at least \(n^{1/r}/\|T^{-1}\|\), while the right side is at most \(c_v^{-1}\|T\|\), a contradiction. Equal exponents give the identity.
+
+(b) On a nonatomic piece of measure one after normalization, repeated bisection gives independent fair sign functions \(r_j\), extended by zero elsewhere. The two random-sign bounds show \(a\mapsto\sum_j a_jr_j\) extends from finite sequences to an isomorphism of \(\ell^2\) onto a closed subspace of \(L^p\), \(1\le p<\infty\). For \(p=\infty\), Problem 1(a) embeds \(\ell^2\) isometrically in \(\ell^\infty\), which embeds using countably many disjoint sets obtained by bisection. The separable infinite-dimensional Hilbert space \(L^2(X)\) is isometric to \(\ell^2\).
+
+Even infinite-dimensionality alone does not suffice for (b). For example, take counting measure on \(\mathbb N\) and \(p=1\). If an isomorphic embedding \(T:\ell^2\to\ell^1\) existed, then \(x_j=Te_j\) would converge weakly to zero (hence coordinatewise) with \(\|x_j\|_1\ge c>0\). Inductively take a subsequence \(x_{j_k}\) and integers \(0=m_0<m_1<\cdots\) with mass less than \(c/8\) on the first \(m_{k-1}\) coordinates, then less than \(c/8\) beyond \(m_k\). Define a single bounded test sequence on each block \((m_{k-1},m_k]\) by the conjugate phase of \(x_{j_k}\), with zeros at its zero coordinates. Its pairing with \(x_{j_k}\) has real part at least \(c/2\). This contradicts weak convergence.
+
+\solution{Problem 8*}{Hausdorff's paradox on the sphere}{46}{c1-P08}{Hausdorff's paradox on the sphere}
+We construct the rotations and the four sets. Let \(U,V\in SO(3)\) be rotations about the first and third coordinate axes with cosine \(3/5\) and sine \(4/5\). They generate a free group \(F\) on two letters. Indeed their numerator matrices are
+\[
+ 5U=\begin{pmatrix}5&0&0\\0&3&-4\\0&4&3\end{pmatrix},\qquad
+ 5V=\begin{pmatrix}3&-4&0\\4&3&0\\0&0&5\end{pmatrix}.
+\]
+Modulo five, the matrices \(5U^{\pm1},5V^{\pm1}\) have rank one and images generated by \((0,3,\pm4)\), \((3,\pm4,0)\), respectively. Each matrix annihilates the displayed image of its inverse, and none of the three other image lines, by substitution. The numerator of a reduced word of length \(n>0\) therefore has rank one modulo five, whereas \(5^n I\) is zero modulo five. This proves freeness. Each nonidentity element fixes only two points on \(S^2\). Their countable union \(Z\) is invariant, and the action on its complement is free. Choose one representative of each orbit, identifying each orbit with \(F\) under left multiplication.
+
+Map \(F\) onto the free product \(G=\langle a,b\mid a^2=b^3=1\rangle\) by \(U\mapsto a,V\mapsto b\). We construct \(A_0\subset G\) with \(aA_0=G\setminus A_0\) and \(A_0,bA_0,b^2A_0\) a partition. Make one vertex for each triple \(\{g,bg,b^2g\}\), joining the positions \(g,ag\) by an edge. This connected graph is a trivalent tree: a nonbacktracking cycle would yield a nonempty alternating reduced word in \(a\) and \(b^{\pm1}\) equal to the identity, contrary to the free-product normal form. Fix an end of the tree, for example the end of any nonbacktracking infinite ray. At each vertex mark the position of its unique outgoing edge toward that end. Exactly one end of each edge is marked, since removing the edge leaves the chosen end on precisely one side. The set \(A_0\) of marked positions has the asserted properties.
+
+Pull the three classes back to \(F\) and then to every free orbit. Their unions \(A,B,C\) partition \(S^2\setminus Z\), with \(V A=B,\ V^2 A=C,\ U A=B\cup C\). A rotation-invariant finitely additive extension of normalized area would assign all three the same mass \(m\) with \(m=2m\); since \(Z\) is Lebesgue null their masses must also sum to one. For \(S^d,\ d>2\), let the rotations act on the first three coordinates and fix the rest. Every nonidentity element fixes a proper lower-dimensional great sphere, so the exceptional union is still Lebesgue null. The free-orbit construction and contradiction are unchanged.
+
+\solution{Problem 9*}{Equidecomposition of balls of different radii}{46}{c1-P09}{Equidecomposition of balls of different radii}
+Write \(A\preceq B\) if an injection \(A\to B\) is given piecewise by finitely many Euclidean motions. Allow labeled disjoint copies, which can be placed apart by translations. Such injections compose. Injections \(f:A\to B,\ g:B\to A\) of this kind yield an equidecomposition: on \(D=\bigcup_{n\ge0}(gf)^n(A\setminus g(B))\) use \(f\), and on \(A\setminus D\) use \(g^{-1}\). The two images partition \(B\), as in Cantor--Bernstein. Restricting the original pieces to these sets still uses only finitely many motions.
+
+First \(2F\preceq F\) for the free rotation group in Problem 8. For the first copy of \(F\), leave words starting with \(U\) fixed and multiply all others on the left by \(U^{-1}\). The images then start with \(U\) or \(U^{-1}\), in disjoint classes. Use \(V,V^{-1}\) in the same way for the second copy. On every free orbit the same four motions give \(2(S^2\setminus Z)\preceq S^2\setminus Z\).
+
+To absorb \(Z\), choose an axis whose projection distinguishes every pair of distinct points of \(Z\) and which contains no member of \(Z\). The excluded axes form a countable union of great circles and points. For a rotation \(R\) about this axis through an irrational multiple of \(2\pi\), the sets \(R^nZ,\ n\ge0\), are pairwise disjoint. On their union apply \(R\), and elsewhere the identity. This is a two-piece bijection \(S^2\to S^2\setminus Z\). Hence \(2S^2\preceq S^2\) by piecewise rotations about the origin. Extend radially to the punctured three-ball. To remove its center from the full unit ball, choose an axis at distance \(0<\delta<1/2\) from zero and rotate through an irrational multiple of \(2\pi\). The orbit of zero consists of distinct points at distance at most \(2\delta<1\) from zero. Shift its forward orbit ahead by one, fixing all other points, to obtain a two-piece bijection of the ball with its punctured version. We conclude \(2B^3\preceq B^3\).
+
+For any \(d\ge3\) place a small cylinder \(C=B^3_\eta\times[-\eta,\eta]^{d-3}\) inside the \(d\)-dimensional unit ball \(B_1\). Scaling the three-dimensional construction and acting trivially in the remaining coordinates gives \(2C\preceq C\), hence \(nC\preceq C\) for every finite \(n\). Finitely many translates of its interior cover the closed ball \(B_2\) of radius two. Assigning each point to its first covering translate gives \(B_2\preceq nC\preceq C\subset B_1\). The ordinary inclusion gives \(B_1\preceq B_2\), so the piecewise Cantor--Bernstein bijection supplies the required finite decomposition. An invariant finitely additive extension would therefore give the two balls equal measure, contradicting their Lebesgue volumes.
+

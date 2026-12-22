@@ -1,0 +1,268 @@
+chapter,section,number,starred,textbook_page,solution_page,solution_title
+1,Exercises,1,no,34,2,Power singularities and logarithmic endpoints
+1,Exercises,2,no,34,2,The triangle inequality and the dual below one
+1,Exercises,3,no,35,2,Equality in the Holder inequality
+1,Exercises,4,no,35,2,Reverse inequalities below one
+1,Exercises,5,no,35,3,Almost-everywhere convergence along a subsequence
+1,Exercises,6,no,35,3,Density of simple functions
+1,Exercises,7,no,35,3,Compactly supported continuous and smooth approximations
+1,Exercises,8,no,36,3,Strong continuity of translations
+1,Exercises,9,no,36,3,Intersection and sum of two Lebesgue spaces
+1,Exercises,10,no,36,3,Separability of measure spaces and their Lebesgue spaces
+1,Exercises,11,no,37,4,Two nonseparable spaces
+1,Exercises,12,no,37,4,Weak convergence and subsequence compactness
+1,Exercises,13,no,37,4,Three examples of weak convergence
+1,Exercises,14,no,37,4,Almost-everywhere limits of bounded sequences
+1,Exercises,15,no,37,5,Minkowski inequality for integrals
+1,Exercises,16,no,38,5,Holder inequality for a finite product
+1,Exercises,17,no,38,5,Convolution with functions and finite measures
+1,Exercises,18,no,38,5,Mixed norms and their duals
+1,Exercises,19,no,39,6,Young inequality for convolutions
+1,Exercises,20,no,39,6,Logarithmic convexity of integral norms
+1,Exercises,21,no,39,6,Jensen inequality for a probability measure
+1,Exercises,22,no,40,6,Young inequality for inverse functions
+1,Exercises,23,no,40,6,Completeness of the Luxemburg norm
+1,Exercises,24,no,41,7,Orlicz descriptions of intersections and sums
+1,Exercises,25,no,41,7,Recovering an inner product from the norm
+1,Exercises,26,no,41,7,Duality of sums and intersections
+1,Exercises,27,no,41,7,Strict convexity and its endpoint exceptions
+1,Exercises,28,no,42,8,Completeness of Holder and Sobolev spaces
+1,Exercises,29,no,42,8,Higher regularity and the Holder exponent
+1,Exercises,30,no,42,8,Completeness of a quotient
+1,Exercises,31,no,42,8,Restrictions and zero boundary values
+1,Exercises,32,no,43,8,Separability descends from the dual
+1,Exercises,33,no,43,9,Complex Hahn-Banach extension
+1,Exercises,34,no,43,9,A functional separating a point and a subspace
+1,Exercises,35,no,43,9,Closed kernels characterize continuous functionals
+1,Exercises,36,no,43,9,Translation-invariant extensions of Lebesgue measure
+1,Problems,1,no,43,10,Universal embeddings and quotients
+1,Problems,2,no,44,10,A shift-invariant generalized limit
+1,Problems,3,no,44,10,Compactness of the closed unit ball
+1,Problems,4,no,44,10,Weak-star limits of finite measures
+1,Problems,5,yes,45,11,Duality for complementary Orlicz spaces
+1,Problems,6,yes,45,11,Clarkson inequalities and uniform convexity
+1,Problems,7,yes,46,12,Distinguishing the Lebesgue spaces up to isomorphism
+1,Problems,8,yes,46,13,Hausdorff's paradox on the sphere
+1,Problems,9,yes,46,13,Equidecomposition of balls of different radii
+2,Exercises,1,no,90,15,A necessary condition for Fourier coefficients
+2,Exercises,2,no,90,15,Hausdorff-Young for an orthonormal system and the torus
+2,Exercises,3,no,90,15,Scaling of the Euclidean Fourier inequality
+2,Exercises,4,no,90,15,A local Fourier bound forces the exponent at most two
+2,Exercises,5,no,90,15,A boundary bound without interior control
+2,Exercises,6,no,90,16,Interpolation of mixed norms
+2,Exercises,7,no,91,16,Cancellation and integrability of a Hilbert transform
+2,Exercises,8,no,91,16,Complexification and vector extensions with the same norm
+2,Exercises,9,no,91,17,Poisson extensions of continuous functions vanishing at infinity
+2,Exercises,10,no,91,17,The Poisson approximate identity
+2,Exercises,11,no,92,17,Conjugate Poisson kernels and Hilbert truncations
+2,Exercises,12,no,92,17,The maximal function of a borderline logarithmic singularity
+2,Exercises,13,no,92,17,A reverse distribution inequality
+2,Exercises,14,no,92,17,The local maximal function and the logarithmic integral
+2,Exercises,15,no,92,18,The weak L1 quasi-norm and its continuous dual
+2,Exercises,16,no,93,18,Completeness of the atomic Hardy space
+2,Exercises,17,no,93,19,An odd singularity and a corrected endpoint counterexample
+2,Exercises,18,no,93,19,An atomic decomposition without cancellation
+2,Exercises,19,no,93,19,Positive Hardy functions and local logarithmic integrability
+2,Exercises,20,no,93,19,The Hardy inequality for the Fourier transform
+2,Exercises,21,no,94,20,A decaying function of integral zero is in Hardy space
+2,Exercises,22,no,94,20,Failure of a discontinuous averaging kernel
+2,Exercises,23,no,94,20,Logarithmic examples in BMO
+2,Exercises,24,no,94,20,A Hardy function and a BMO function with nonintegrable product
+2,Problems,1,no,94,21,Subsequential convergence against compactly supported functions
+2,Problems,2,no,95,21,Boundary values of holomorphic Hardy functions
+2,Problems,3,no,95,21,The logarithm of a polynomial
+2,Problems,4,no,95,22,The John-Nirenberg inequalities
+2,Problems,5,no,95,22,Two proofs of the endpoint Hilbert transform bound
+2,Problems,6,yes,96,22,The radial maximal characterization and its two basic kernels
+2,Problems,7,yes,96,23,The analytic and real Hardy spaces at exponent one
+2,Problems,8,yes,96,23,The distributional sign of the Hilbert transform
+2,Problems,9,yes,96,24,Almost-everywhere convergence of bounded Hardy sequences
+2,Problems,10,yes,97,24,The div-curl product belongs to real Hardy space
+3,Exercises,1,no,145,26,Classical and distributional derivatives
+3,Exercises,2,no,145,26,Recovering ordinary derivatives
+3,Exercises,3,no,146,26,Bounded weak gradient and Lipschitz representatives
+3,Exercises,4,no,146,26,Smooth compactly supported approximations
+3,Exercises,5,no,146,27,Essential support
+3,Exercises,6,no,146,27,Zero extension across a graph
+3,Exercises,7,no,146,27,A ballwise criterion for temperedness
+3,Exercises,8,no,146,27,Homogeneous distributions are tempered
+3,Exercises,9,no,147,27,Exponential growth
+3,Exercises,10,no,147,27,Density in Schwartz space
+3,Exercises,11,no,147,28,Products and convolutions in Schwartz space
+3,Exercises,12,no,147,28,Convolution with compactly supported distributions
+3,Exercises,13,no,147,28,The Fourier product rule with one compact factor
+3,Exercises,14,no,147,28,The second derivative of absolute value
+3,Exercises,15,no,147,28,Flux of the radial field
+3,Exercises,16,no,147,28,A fundamental solution of the Cauchy-Riemann operator
+3,Exercises,17,no,148,29,The divisor of a meromorphic function
+3,Exercises,18,no,148,29,Euler identity for homogeneous distributions
+3,Exercises,19,no,148,29,Primitives of distributions on the line
+3,Exercises,20,no,148,29,Independence of powers and logarithmic powers
+3,Exercises,21,no,149,29,Space-time Fourier transform of the heat kernel
+3,Exercises,22,no,149,29,Travelling waves with distributional profiles
+3,Exercises,23,no,149,30,The Yukawa potential
+3,Exercises,24,no,150,30,Uniqueness of the Newtonian fundamental solutions
+3,Exercises,25,no,150,30,Positive distributions are measures
+3,Exercises,26,no,150,30,Convexity and positive second derivatives
+3,Exercises,27,no,150,30,Finite derivative representation with localized supports
+3,Exercises,28,no,151,31,The one-dimensional Paley-Wiener criterion
+3,Exercises,29,no,151,31,Fourier characterization and Sobolev embedding
+3,Exercises,30,no,152,31,The logarithmic Fourier multiplier
+3,Exercises,31,no,152,32,Failure at both endpoints
+3,Exercises,32,no,152,32,One derivative suffices in the bump condition
+3,Exercises,33,no,152,32,An annular test for the existence of a kernel
+3,Exercises,34,no,153,33,Multiplication by a Schwartz function
+3,Problems,1,no,153,34,Periodic distributions and Fourier coefficients
+3,Problems,2,no,153,34,Singular integral operators on the real Hardy space
+3,Problems,3,no,154,34,Interior elliptic estimates in Sobolev spaces
+3,Problems,4,yes,154,35,Polynomial modulation of a homogeneous kernel
+3,Problems,5,yes,154,36,Meromorphic continuation of positive polynomial powers
+3,Problems,6,yes,155,36,Polynomial division and tempered fundamental solutions
+3,Problems,7,yes,155,37,The constant-coefficient hypoellipticity criterion
+3,Problems,8,yes,155,38,Riesz wave kernels and the Lorentz-invariant solutions
+4,Exercises,1,no,181,40,Category and measure on the line
+4,Exercises,2,no,182,40,Open and closed sets of first category
+4,Exercises,3,no,182,40,Open subspaces of Baire spaces
+4,Exercises,4,no,182,40,Approximating by nowhere differentiable functions
+4,Exercises,5,no,182,40,Residual sets and dense countable intersections
+4,Exercises,6,no,182,40,The rationals cannot be the continuity set
+4,Exercises,7,no,183,41,Sets of neither category type on every interval
+4,Exercises,8,no,183,41,An infinite Hamel basis in a Banach space
+4,Exercises,9,no,183,41,Generic failure of higher integrability
+4,Exercises,10,no,183,41,Nowhere differentiability in the full Hölder space
+4,Exercises,11,no,183,42,Generic absence of monotone intervals
+4,Exercises,12,no,183,42,Separate continuity of a bilinear map
+4,Exercises,13,no,184,42,Weakly bounded sequences are norm bounded
+4,Exercises,14,no,184,42,Universal elements of a continuous map
+4,Exercises,15,no,184,43,Generic compact sets have zero measure and empty interior
+4,Problems,1,no,185,44,The range of a bounded map between Banach spaces
+4,Problems,2,no,185,44,Category and dimension in Diophantine approximation
+4,Problems,3,no,185,44,Generic divergence on a generic set of points
+4,Problems,4,no,185,45,Generic natural boundaries in the disc algebra
+4,Problems,5,no,186,45,Generic smooth functions with zero Taylor radius everywhere
+4,Problems,6,no,186,45,An infinite-dimensional subspace in every finite exponent
+4,Problems,7,yes,186,45,Entire functions universal for both translation and differentiation
+5,Exercises,1,no,227,47,Odd numbers of coin tosses
+5,Exercises,2,no,227,47,Pairwise independence without joint independence
+5,Exercises,3,no,227,47,Maximality of the Rademacher sequence
+5,Exercises,4,no,227,47,Uniqueness on an intersection class
+5,Exercises,5,no,228,47,Independence and product laws
+5,Exercises,6,no,228,48,A coordinate realization of independent variables
+5,Exercises,7,no,228,48,Joining independent sigma-algebras
+5,Exercises,8,no,228,48,Linear images and Gaussian sums
+5,Exercises,9,no,228,48,Orthogonality in an isotropic Gaussian subspace
+5,Exercises,10,no,229,48,Almost sure convergence and convergence in law
+5,Exercises,11,no,229,49,A standard Gaussian on the unit interval
+5,Exercises,12,no,229,49,Integration against a distribution measure
+5,Exercises,13,no,229,49,Infinite codimension of the Rademacher span
+5,Exercises,14,no,229,49,A natural boundary for a random power series
+5,Exercises,15,no,230,49,Dyadic expectations on the Rademacher span
+5,Exercises,16,no,230,50,The Walsh-Paley basis and its characters
+5,Exercises,17,no,230,50,Exponential square integrability of sign sums
+5,Exercises,18,no,231,50,Failure of Hausdorff-Young above two
+5,Exercises,19,no,231,50,Comparing moments of sign sums
+5,Exercises,20,no,231,50,The two Borel-Cantelli estimates
+5,Exercises,21,no,231,51,Digit frequencies in integer bases
+5,Exercises,22,no,232,51,Stationarity as invariance of the path law
+5,Exercises,23,no,232,51,Necessity of a finite first moment
+5,Exercises,24,no,232,51,Two conditional expectations
+5,Exercises,25,no,232,52,Square-integrable closed martingales
+5,Exercises,26,no,233,52,Terminal variables for bounded martingales
+5,Exercises,27,no,233,52,The limit of increasing conditional expectations
+5,Exercises,28,no,233,52,Doob's maximal inequality and the terminal level set
+5,Exercises,29,no,233,53,Vector-valued martingale maxima
+5,Exercises,30,no,234,53,Dyadic averages and the Hardy-Littlewood maximal function
+5,Exercises,31,no,234,53,Weak convergence and boundary mass
+5,Exercises,32,no,234,54,Fourier transform of an anisotropic Gaussian
+5,Exercises,33,no,235,54,The scaling limit of the nearest-neighbor walk
+5,Exercises,34,no,235,54,Repeated visits to every lattice point
+5,Exercises,35,no,235,55,Escape from bounded sets in transient dimensions
+5,Problems,1,no,235,56,The distribution function of biased binary digits
+5,Problems,2,yes,236,56,Lacunary Fourier series on the circle
+5,Problems,3,no,236,57,The Lindeberg central limit theorem
+5,Problems,4,yes,236,57,The law of the iterated logarithm
+5,Problems,5,no,237,58,Isotropic random flights
+6,Exercises,1,no,268,59,Gaussian limits and the normalization of the walk
+6,Exercises,2,no,269,59,Completeness and separability of path space
+6,Exercises,3,no,269,59,Path space is not sigma-compact
+6,Exercises,4,no,269,59,A compact metric space and its continuous functions are separable
+6,Exercises,5,no,269,59,Norm-preserving continuous extension
+6,Exercises,6,no,269,60,A common modulus of continuity on compact path families
+6,Exercises,7,no,269,60,Weak limits on open and continuity sets
+6,Exercises,8,no,270,60,The path law of any Brownian realization
+6,Exercises,9,no,270,60,Strict realizations and pathwise isomorphism
+6,Exercises,10,no,270,61,Khinchin bounds for bounded independent increments
+6,Exercises,11,no,270,61,A maximal central limit bound with every polynomial tail
+6,Exercises,12,no,271,61,Growth at large times
+6,Exercises,13,no,271,62,Time inversion
+6,Exercises,14,no,271,62,Unbounded normalized oscillation at zero and infinity
+6,Exercises,15,no,272,62,Finite-dimensional Gaussian densities
+6,Exercises,16,no,272,62,Right continuity of the Brownian filtration
+6,Exercises,17,no,272,62,Left continuity at positive times
+6,Exercises,18,no,272,63,The sigma-algebra at a stopping time
+6,Exercises,19,no,272,63,Sphere and ball mean values
+6,Exercises,20,no,272,63,Lipschitz graphs and the exterior cone
+6,Exercises,21,no,273,64,Composition of harmonic measures
+6,Problems,1,no,273,65,A continuous modification from moment estimates
+6,Problems,2,no,273,65,Donsker's invariance principle
+6,Problems,3,no,274,65,A Hilbert-space construction of Brownian motion
+6,Problems,4,yes,274,66,"Hitting points, recurrence, and transience"
+6,Problems,5,yes,275,66,The law of the iterated logarithm for Brownian motion
+6,Problems,6,yes,275,67,Boundary regularity detected by continuous exit data
+6,Problems,7,yes,275,67,Lebesgue's thorn and an irregular boundary point
+7,Exercises,1,no,314,68,Uniqueness on a polydisc
+7,Exercises,2,no,314,68,Logarithmic convexity of the radii
+7,Exercises,3,no,315,68,A planar domain with a prescribed natural boundary
+7,Exercises,4,no,315,68,A zero set cannot be compact in the domain
+7,Exercises,5,no,315,69,Modulus of continuity of the Cauchy transform
+7,Exercises,6,no,315,69,The Cauchy-Pompeiu formula
+7,Exercises,7,no,315,69,Compact support and holomorphic moments
+7,Exercises,8,no,316,70,Dividing by a defining function
+7,Exercises,9,no,316,70,Uniqueness of the Dirichlet extension
+7,Exercises,10,no,316,70,Failures on a spherical shell
+7,Exercises,11,no,316,70,Connectivity of the complement and the collars
+7,Exercises,12,no,316,71,Moment characterization of planar boundary traces
+7,Exercises,13,no,317,71,Removing the mixed quadratic terms in a boundary graph
+7,Exercises,14,no,317,72,Flattening a planar curve to finite order
+7,Exercises,15,no,317,72,Entire continuation from a mixed-sign quadric
+7,Exercises,16,no,317,72,Failure of the local maximum principle in one variable
+7,Exercises,17,no,317,72,Cayley coordinates and Heisenberg transformations
+7,Exercises,18,no,318,73,Gaussian holomorphic spaces and their projections
+7,Exercises,19,no,318,73,The Hardy space and the boundary Cauchy projection
+7,Problems,1,yes,319,74,Hartogs' theorem on separate holomorphy
+7,Problems,2,yes,319,74,Weierstrass preparation from the argument principle
+7,Problems,3,yes,319,75,Bochner-Martinelli extension of continuously differentiable CR data
+7,Problems,4,yes,319,75,Smooth solvability and the normal solution
+7,Problems,5,yes,320,76,The Levi problem and a single nonextendible function
+7,Problems,6,yes,320,76,An explicit relative inverse for the Lewy operator
+8,Exercises,1,no,398,78,The Fourier transform of surface measure on the sphere
+8,Exercises,2,no,398,78,An obstruction from a flat patch
+8,Exercises,3,no,398,78,One-dimensional stationary phase to arbitrary order
+8,Exercises,4,no,398,79,The higher derivative van der Corput bound
+8,Exercises,5,no,399,79,Fourier decay of a finite-type monomial curve
+8,Exercises,6,no,399,79,Three necessary inequalities for spherical averages
+8,Exercises,7,no,399,79,Sharpness of the Sobolev gain at the Hilbert exponent
+8,Exercises,8,no,399,80,Three descriptions of surface measure
+8,Exercises,9,no,400,80,Principal curvature under rigid motions and dilation
+8,Exercises,10,no,400,81,The endpoint radial obstruction to restriction
+8,Exercises,11,no,400,81,The cap test for Fourier restriction
+8,Exercises,12,no,401,81,The chirp factorization of the free Schrödinger group
+8,Exercises,13,no,401,82,Existence and decay of the Airy integral
+8,Exercises,14,no,401,82,Time continuity of the Duhamel integral
+8,Exercises,15,no,401,82,Mass and the corrected nonlinear energy
+8,Exercises,16,no,402,82,Uniqueness of the distributional inhomogeneous evolution
+8,Exercises,17,no,402,83,Uniqueness and stability at the mass-critical power
+8,Exercises,18,no,402,83,The bilinear Radon transform and its normalization
+8,Exercises,19,no,403,84,Localization and the exact Sobolev gain
+8,Exercises,20,no,403,84,Improving estimates under rotational curvature
+8,Exercises,21,no,404,85,Thickening a convex body
+8,Exercises,22,no,405,85,Two weighted divisor sums
+8,Exercises,23,no,405,85,Integrating the Bessel recurrence
+8,Problems,1,yes,405,86,The Jacobian of the Gauss map
+8,Problems,2,yes,406,86,Spherical maximal estimates and differentiation
+8,Problems,3,yes,406,87,Initial-velocity recovery for the wave equation
+8,Problems,4,yes,406,88,Sharp planar restriction on a curved arc
+8,Problems,5,yes,407,88,A spacetime estimate for the wave propagator
+8,Problems,6,yes,407,89,Hardy's series and the circle discrepancy
+8,Problems,7,yes,407,89,Two integral representations and the factor of two
+8,Problems,8,yes,408,90,Voronoï's exact identity for the divisor discrepancy

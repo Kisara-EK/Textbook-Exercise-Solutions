@@ -1,0 +1,264 @@
+\chapterstart{5}{Rudiments of Probability Theory}{Rudiments of Probability Theory}
+\groupstart{Exercises}{CHAPTER 5\enspace /\enspace Rudiments of Probability Theory}{ch5E}
+\solution{Exercise 1}{Odd numbers of coin tosses}{227}{c5-E01}{Odd numbers of coin tosses}
+\textbf{(a)} Write $N=2m+1$. Exactly $(N+k)/2$ of the signs must be positive to obtain $S_N=k$. Thus the probability is $2^{-N}\binom N{(N+k)/2}$ when $|k|\le N$ and $k$ is odd, and zero otherwise. The ratio of consecutive binomial coefficients is $(N-j)/(j+1)$, equal to one at $j=m$. The maxima occur at $k=\pm1$.
+
+\textbf{(b)} Couple the odd and even sums using the same first $2m$ tosses. Since $|S_{2m}|\le 2m$,
+\[
+ \left|\frac{S_{2m+1}}{\sqrt{2m+1}}-\frac{S_{2m}}{\sqrt{2m}}\right|
+ \le (2m+1)^{-1/2}+2m\big((2m)^{-1/2}-(2m+1)^{-1/2}\big)\longrightarrow0 .
+\]
+Squeeze the odd-sum probability for $(a,b)$ between the even-sum probabilities obtained by moving the endpoints inward or outward by $\varepsilon>0$. Apply the even case and then let $\varepsilon\downarrow0$. The resulting limit is $(2\pi)^{-1/2}\int_a^b e^{-u^2/2}\,du$.
+
+\solution{Exercise 2}{Pairwise independence without joint independence}{227}{c5-E02}{Pairwise independence without joint independence}
+Take $f_1=r_1$, $f_2=r_2$, $f_3=r_1r_2$. Prescribing any two of these signs determines one of the four equiprobable pairs $(r_1,r_2)$. Each pair is therefore independent. The product of all three is identically one, and the event that all three equal one has probability $1/4$ instead of $1/8$.
+
+\solution{Exercise 3}{Maximality of the Rademacher sequence}{227}{c5-E03}{Maximality of the Rademacher sequence}
+Finite sign cylinders generate the dyadic intervals, hence the Borel sets, modulo dyadic endpoints. If $f$ can be adjoined independently, each $A_q=\{f\le q\}$ is independent of every cylinder, hence of every Borel event by Exercise 4. Independence extends to the Lebesgue completion. In particular $A_q$ is independent of itself, so its probability is zero or one. For a finite real variable the distribution function has limits zero and one at $\mp\infty$. Its monotonicity therefore gives a cutoff $c$ such that for rational $q<c$ the probability is zero and for rational $q>c$ it is one. Thus $f=c$ almost surely. The converse is immediate. The almost sure qualification is necessary, since changing a constant at one point leaves all joint laws unchanged.
+
+\solution{Exercise 4}{Uniqueness on an intersection class}{227}{c5-E04}{Uniqueness on an intersection class}
+The class of measurable $A$ for which $\mu(A)=\nu(A)$ contains $X$, is closed under complements (the total masses agree and are finite), and is closed under countable disjoint unions. It is a Dynkin system containing $\mathcal C$. Let $D$ be the smallest such system. For $B\in\mathcal C$, the class $\{A:A\cap B\in D\}$ is a Dynkin system containing $\mathcal C$, hence contains $D$. Fixing $A\in D$ and repeating this argument in $B$ shows $D$ is intersection-stable. A Dynkin system with this property is a $\sigma$-algebra, by disjointifying countable unions. Thus the two measures agree on $\sigma(\mathcal C)$.
+
+\solution{Exercise 5}{Independence and product laws}{228}{c5-E05}{Independence and product laws}
+On a Borel rectangle $\prod_j B_j$, the joint law is the probability of $\bigcap_j\{f_j\in B_j\}$, and the product law assigns it $\prod_j\Pr(f_j\in B_j)$. Equality on all such rectangles is exactly mutual independence (allow $B_j=\R^d$). Rectangles form an intersection-stable generating class for the product Borel $\sigma$-algebra, so Exercise 4 extends their equality to all Borel sets.
+
+\solution{Exercise 6}{A coordinate realization of independent variables}{228}{c5-E06}{A coordinate realization of independent variables}
+On $X'=\prod_{n\ge1}(X,m)$ with product measure set $g_n((x_j)_j)=f_n(x_n)$. The finite cylinder formula gives the product of the corresponding marginal probabilities. By independence this equals the corresponding joint probability for the original variables. Exercise 5 gives equality of every finite-dimensional law, and the cylinder uniqueness argument gives equality of the laws on sequence space.
+
+\solution{Exercise 7}{Joining independent sigma-algebras}{228}{c5-E07}{Joining independent sigma-algebras}
+Fix $B\in\mathcal B_n$ and $B_j\in\mathcal B_j$ for $0\le j\le k<n$. Write $E_i=\bigcap_{j=0}^i B_j$. Mutual independence gives $m(E_0\cap B)=m(E_0)m(B)$. At step $i$ it gives $m(E_i\cap B)=m(B_i)m(E_{i-1}\cap B)$ and $m(E_i)=m(B_i)m(E_{i-1})$, so induction gives $m(E_k\cap B)=m(E_k)m(B)$. These intersections form a generating intersection class containing $X$ for $\bigvee_{j=0}^k\mathcal B_j$. Apply Exercise 4 to $m(\cdot\cap B)$ and $m(B)m(\cdot)$. Since $B$ was arbitrary the two required algebras are independent.
+
+\solution{Exercise 8}{Linear images and Gaussian sums}{228}{c5-E08}{Linear images and Gaussian sums}
+\textbf{(a)} For Borel $A$, $\Pr(Lf\in A)=\Pr(f\in L^{-1}A)=\mu(L^{-1}A)$. This calculation includes singular linear maps.
+\textbf{(b)} Allow means $m_j$ and real coefficients $c_j$. The characteristic function in the convention $\mathbb E e^{iu\cdot X}$ of $\sum c_j f_j$ factors, by independence, into the Gaussian factors. Their product is
+\[
+ \exp\!\left(iu\cdot\sum_jc_jm_j-\tfrac12|u|^2\sum_j c_j^2\sigma_j^2\right).
+\]
+This determines the indicated Gaussian law, including the point mass in the zero-variance case.
+
+\solution{Exercise 9}{Orthogonality in an isotropic Gaussian subspace}{228}{c5-E09}{Orthogonality in an isotropic Gaussian subspace}
+Use the real Hilbert space in the question. Omit zero generators and set $g_n=f_n/\sigma_n$, so the independent $g_n$ have covariance $I$. Write $F_i=\sum_n a_{in}g_n$ in $L^2$. Since $\mathbb E\langle g_m,g_n\rangle=d\delta_{mn}$, each coefficient sequence is square summable, and Hilbert-space orthogonality gives $\sum_n a_{in}a_{jn}=0$ for $i\ne j$. For $u_i\in\R^d$ the joint characteristic function at $(u_i)$ is
+\[
+ \exp\!\left(-\tfrac12\sum_n\left|\sum_i a_{in}u_i\right|^2\right)
+ =\prod_i\exp\!\left(-\tfrac12|u_i|^2\sum_n a_{in}^2\right).
+\]
+For finite sums the first equality with the characteristic function follows by independence, and for infinite sums by $L^2$ convergence and $|e^{ix}-e^{iy}|\le|x-y|$. The factorization proves mutual independence. Conversely independence and zero means imply orthogonality.
+
+\solution{Exercise 10}{Almost sure convergence and convergence in law}{229}{c5-E10}{Almost sure convergence and convergence in law}
+If $f_n\to f$ almost everywhere, then for each bounded continuous $h$, dominated convergence gives $\int h\,d\mu_{f_n}=\mathbb E h(f_n)\to\mathbb E h(f)$. Conversely let $r$ be one symmetric random sign and $f_n=(-1)^n r$, $f=r$. Every $f_n$ has the law of $f$, yet the sequence alternates at every point.
+
+\solution{Exercise 11}{A standard Gaussian on the unit interval}{229}{c5-E11}{A standard Gaussian on the unit interval}
+The function $\Phi(x)=(2\pi)^{-1/2}\int_{-\infty}^x e^{-v^2/2}\,dv$ increases continuously from zero to one. Put $f(t)=\Phi^{-1}(t)$ on $(0,1)$ and define the endpoint values arbitrarily. Then $m\{f\le x\}=\Phi(x)$, so $f$ has the standard normal law.
+
+\solution{Exercise 12}{Integration against a distribution measure}{229}{c5-E12}{Integration against a distribution measure}
+For $G=\mathbf1_A$ the identity is the definition of the image measure. Linearity gives it for nonnegative simple functions. Approximate any nonnegative Borel $G$ from below by such functions and apply monotone convergence on both spaces. For bounded real $G$ subtract the formulas for its positive and negative parts (and apply these separately to real and imaginary parts if $G$ is complex). This proves both requested cases. The hint needs half-open grid intervals: with the two strict inequalities as printed, $f=0$, $G=1$ makes its sum zero for every $n$, whereas both integrals are one. With $[k/n,(k+1)/n)$ the sum is $\mathbb E G(\lfloor nf\rfloor/n)$, which tends to $\mathbb E G(f)$ for bounded $f$ by uniform continuity on its bounded range.
+
+\solution{Exercise 13}{Infinite codimension of the Rademacher span}{229}{c5-E13}{Infinite codimension of the Rademacher span}
+\textbf{(a)} The products $r_nr_m$, $n<m$, form an orthonormal family and are orthogonal to every $r_j$: any product with a sign occurring exactly once has zero expectation. The closed Rademacher span $V$ therefore has infinite-dimensional orthogonal complement.
+
+\textbf{(b)} Lemma 1.8 and completion give $V\subset L^4[0,1]$ since its $L^2$-Cauchy partial sums are $L^4$-Cauchy. Choose disjoint intervals $I_j=(a_j,b_j)$ and let $h_j=(t-a_j)^{-1/3}$ on $I_j$ and zero elsewhere. Each lies in $L^2$ but not $L^4$. Every nonzero finite combination still fails to be in $L^4$ on one of its disjoint supports. Hence the classes of the $h_j$ in $L^2/V$ are linearly independent. The image of the span of any finitely many added functions is finite-dimensional and thus closed in the Hilbert quotient $L^2/V$. It cannot be dense there, as completeness of the enlarged system would require.
+
+\solution{Exercise 14}{A natural boundary for a random power series}{229}{c5-E14}{A natural boundary for a random power series}
+The root bound gives analytic convergence on $|z|<1$ for every sign choice. Fix $\theta$ and put $X_\rho=\sum_n r_n a_n\rho^n e^{in\theta}$, $V_\rho=\sum_n |a_n|^2\rho^{2n}$. Then $\mathbb E|X_\rho|^2=V_\rho\to\infty$ and $\mathbb E|X_\rho|^4\le3V_\rho^2$ by expanding the fourth power and retaining only paired indices. Cauchy--Schwarz on $\{|X_\rho|^2>V_\rho/2\}$ gives that event probability at least $1/12$. Along a fixed sequence $\rho_j\uparrow1$, for each $M$ we thus have $\Pr(\sup_j |X_{\rho_j}|>M)\ge1/12$. Sending $M\to\infty$ gives positive probability of an unbounded radial sequence. This is a tail event since changing finitely many signs adds a bounded polynomial. The zero-one law gives probability one. Intersect over a countable dense set of angles. Continuation across any boundary point would imply local boundedness on radial approaches to an open arc and contradict this conclusion.
+
+\solution{Exercise 15}{Dyadic expectations on the Rademacher span}{230}{c5-E15}{Dyadic expectations on the Rademacher span}
+Write $S_N f=\sum_{n=1}^N\langle f,r_n\rangle r_n$. We have $E_Nr_j=r_j$ for $j\le N$ and $E_Nr_j=0$ for $j>N$, by averaging on each dyadic interval. Continuity of $E_N$ on $L^2$ gives $E_N f=S_N f$ throughout the closed span. Conversely $E_N f\to f$ in $L^2$: the assertion holds eventually for every dyadic step function, these functions are dense, and $\|E_N\|_{2\to2}\le1$. If $E_N f=S_N f$ for every $N$, $f$ is therefore an $L^2$ limit of elements of the span.
+
+\solution{Exercise 16}{The Walsh--Paley basis and its characters}{230}{c5-E16}{The Walsh-Paley basis and its characters}
+\textbf{(a)} Identify binary expansions with the product group $G=\{0,1\}^{\N}$ with fair product measure, modulo null sets of ambiguous codings. The $r_j$ are its coordinate signs. Distinct finite products are orthogonal, since their product contains a sign to odd power. The $2^n$ products from the first $n$ signs form an orthonormal basis of the $2^n$-dimensional space of functions constant on length-$n$ cylinders. Their union is dense by dyadic approximation. Writing $n$ in binary gives the indicated indexing, in particular $w_{2^{j-1}}=r_j$. To check the kernel in the hint, expand $K_{2^n}=\sum_{k=0}^{2^n-1}w_k=\prod_{j=1}^{n}(1+r_j)$. This is $2^n$ on the all-zero prefix and zero elsewhere. Thus $K_{2^n}(x+y)$ is $2^n$ precisely when $x,y$ share their first $n$ bits. Integration against $f(y)$ gives $E_nf(x)$, equivalently $\sum_{k<2^n}\langle f,w_k\rangle w_k(x)$, almost everywhere.
+
+\textbf{(b)} Each such product is a continuous character. Conversely $2x=0$ on $G$, so any character takes only the values $\pm1$. Its kernel is open by continuity and contains a cylinder neighborhood $\{x_1=\cdots=x_n=0\}$. It factors through the finite group on the first $n$ coordinates, where its values on the coordinate generators determine a product of the corresponding signs.
+
+\solution{Exercise 17}{Exponential square integrability of sign sums}{230}{c5-E17}{Exponential square integrability of sign sums}
+\textbf{(a)} For the finite partial sum $F_N$ and real $u$, independence and $\cosh v\le e^{v^2/2}$ (integrate $\tanh v\le v$ for $v\ge0$) give $\mathbb E e^{uF_N}\le e^{u^2/2}$ since $\sum a_n^2=1$. The $L^2$ limit has an almost surely convergent subsequence, and Fatou gives the same bound for $F$. Hence $\mathbb E e^{u|F|}\le2e^{u^2/2}\le2e^{u^2}$ for $u\ge0$.
+
+\textbf{(b)} Markov's inequality with $u=t$ gives $\Pr(|F|>t)\le2e^{-t^2/2}$. Tonelli applied to $e^{c|F|^2}=1+\int_0^{|F|}2ct e^{ct^2}\,dt$ yields finite expectation for every $0<c<1/2$.
+
+\solution{Exercise 18}{Failure of Hausdorff--Young above two}{231}{c5-E18}{Failure of Hausdorff-Young above two}
+Set $a_n=1/(\sqrt n\log n)$ for $n\ge2$ and all other coefficients zero. Its square sum is finite, whereas $\sum |a_n|^q=\infty$ for every $0<q<2$ by comparison with powers. By Theorem 1.7(a), almost every choice of independent signs yields the Fourier coefficients $\pm a_n$ of a function in every finite $L^p$ (intersect the full-measure sets for integer $p\ge2$ and use nesting). Fix one such choice. For $p>2$ the conjugate exponent is $<2$, giving the required failure.
+
+\solution{Exercise 19}{Comparing moments of sign sums}{231}{c5-E19}{Comparing moments of sign sums}
+\textbf{(a)} Expanding a finite real sign sum yields $\mathbb E F^4=\sum a_n^4+6\sum_{i<j}a_i^2a_j^2\le3(\sum a_n^2)^2$. For complex coefficients the paired-index expansion gives the same upper bound with moduli. Applying this to differences gives $L^4$ convergence for square-summable coefficients, and $\|F\|_4\le3^{1/4}\|F\|_2$. For the strict inequality displayed in (a), any $A>3^{1/4}$ works when $F\ne0$. At $F=0$ the correct inequality is non-strict.
+\textbf{(b)} H\"older gives $\|F\|_2\le\|F\|_1^{1/3}\|F\|_4^{2/3}$, hence $\|F\|_2\le\sqrt3\|F\|_1$.
+\textbf{(c)} Combine (b) with Lemma 1.8 to obtain $\|F\|_p\le A_p\|F\|_1$ for every $1\le p<\infty$.
+
+\solution{Exercise 20}{The two Borel--Cantelli estimates}{231}{c5-E20}{The two Borel-Cantelli estimates}
+\textbf{(a)} The measure of $\bigcup_{k\ge n}A_k$ is at most $\sum_{k\ge n}m(A_k)$, which tends to zero when the series converges. The limsup lies in every such union.
+\textbf{(b)} Independence gives $m(\bigcap_{k=n}^N A_k^c)=\prod_{k=n}^N(1-m(A_k))\le\exp(-\sum_{k=n}^Nm(A_k))$. If the sum diverges, letting $N\to\infty$ gives zero for every $n$. The complement of the limsup is the countable union of these null events.
+
+\solution{Exercise 21}{Digit frequencies in integer bases}{231}{c5-E21}{Digit frequencies in integer bases}
+\textbf{(a), (b)} For $q\ge2$ omit the countable set with ambiguous base-$q$ expansions. Each fixed prefix of $N$ digits defines a half-open interval of length $q^{-N}$. The digits under Lebesgue measure are thus independent and uniform on $\{0,\dots,q-1\}$. For each digit $p$, $\#_{p,N}=\sum_{j=1}^N\mathbf1_{\{x_j=p\}}$ counts the first $N$ digits. Expansion (21) starts with $x_1$, so the lower index printed as $0$ on the next page is $1$. The summands are independent Bernoulli variables of mean $1/q$. The strong law gives frequency $1/q$ almost surely. Intersect over the digits and use $q=2$ for (a). One may even intersect over all integer bases. The requested frequency counts single digits.
+
+\solution{Exercise 22}{Stationarity as invariance of the path law}{232}{c5-E22}{Stationarity as invariance of the path law}
+Use the same underlying sequence space $Y=\R^{\{0,1,\ldots\}}$ as in Theorem 2.1. The measure on it must be the joint path law. Specifically, map $x$ to $T(x)=(f_0(x),f_1(x),\ldots)$ and set $P=T_*m$. For every finite prefix rectangle, stationarity gives $P(\tau^{-1}A)=P(A)$ for the left shift $\tau$. The equality extends to the product $\sigma$-algebra by Exercise 4. With $g_0(y)=y_0$ one has $g_0\circ\tau^n\circ T=f_n$, proving the assertions about laws and permitting application of the measure-preserving ergodic theorem. For $f_0\in L^1$, Birkhoff's theorem on $(Y,P)$ and pullback by $T$ give almost sure convergence of the time averages on $X$. The limit on path space is $\mathbb E_P[g_0\mid\mathcal I]$ for the shift-invariant $\sigma$-algebra $\mathcal I$.
+
+If the reference to Theorem 2.1 is read as prescribing its product of the one-coordinate marginals, the assertion can fail even with a freely chosen $g_0$. Take a symmetric sign $Z$ and put $f_n=Z$ for every $n$. This process is stationary. An equal joint law would give $g_0\circ\tau=g_0$ almost surely and $P(g_0=1)=1/2$. The product shift of independent fair signs is ergodic by Theorem 2.1's proof, so it has no invariant event of probability $1/2$. The actual path law puts mass $1/2$ on each of the two constant paths, and its time average equals the initial sign.
+
+\solution{Exercise 23}{Necessity of a finite first moment}{232}{c5-E23}{Necessity of a finite first moment}
+If $\mathbb E|f_0|=\infty$, the tail integral formula gives $\sum_{n\ge1}\Pr(|f_n|>n)=\sum_{n\ge1}\Pr(|f_0|>n)=\infty$. The events are independent, so occur infinitely often almost surely by Exercise 20. Finite convergence of $A_N=N^{-1}\sum_{n=0}^{N-1}f_n$ would imply $f_N/N=((N+1)/N)A_{N+1}-A_N\to0$, a contradiction. The conclusion concerns finite limits. For instance, if the variables are nonnegative with infinite mean, their averages actually tend to $+\infty$ almost surely: for each positive integer $j$ the strong law for $f_n\wedge j$ gives $\liminf_N A_N\ge \mathbb E(f_0\wedge j)$ on a common full-measure set, and these lower bounds increase to infinity.
+
+\solution{Exercise 24}{Two conditional expectations}{232}{c5-E24}{Two conditional expectations}
+\textbf{(a)} The function equal to $m(A_j)^{-1}\int_{A_j} f\,dm$ on each positive-mass atom is measurable for the generated algebra. Its integrals agree with those of $f$ on every union of atoms by summation, absolutely convergent since $f\in L^1$.
+\textbf{(b)} Fubini makes $h(x_1)=\int f(x_1,y)\,dm_2(y)$ integrable and measurable up to a null set. The function $h(x_1)$ on the product is measurable for the first-coordinate algebra and integrates to $\int_{A\times X_2}f$ on each $A\times X_2$, since $m_2$ is a probability. These are the defining properties in both cases.
+
+\solution{Exercise 25}{Square-integrable closed martingales}{232}{c5-E25}{Square-integrable closed martingales}
+For $s_n=E_n s_\infty$, let $d_k=s_k-s_{k-1}$. Conditional expectation of $d_k$ given $\mathcal A_{k-1}$ is zero, hence $d_k$ is orthogonal to the earlier differences and to $s_0$. Thus $\sum_{k=1}^n\|d_k\|_2^2=\|s_n\|_2^2-\|s_0\|_2^2\le\|s_\infty\|_2^2$. The squared distance $\|s_n-s_m\|_2^2$ is the corresponding tail sum, tending to zero. Completeness gives convergence.
+
+\solution{Exercise 26}{Terminal variables for bounded martingales}{233}{c5-E26}{Terminal variables for bounded martingales}
+\textbf{(a)} For finite $p\ge1$, conditional Jensen gives $|E_n f|^p\le E_n|f|^p$. Integration proves contraction. For $p=\infty$ use $|E_n f|\le E_n|f|\le\|f\|_\infty$.
+
+\textbf{(b)} Fix $1<p\le\infty$, write $q=p'$ (so $q=1$ when $p=\infty$), and set $M=\sup_n\|s_n\|_p$. On the linear space of bounded simple functions measurable for some $\mathcal A_n$, define $\ell(h)=\int h s_n\,dm$ at any such stage. If $m'\ge n$, the martingale identity $E_n s_{m'}=s_n$ gives $\int h s_{m'}=\int h s_n$. Thus $\ell$ is well defined. H\"older gives $|\ell(h)|\le M\|h\|_q$. Extend $\ell$ to $L^q(X)$ by Hahn--Banach. Since this is a probability space and $1\le q<\infty$, $L^q$ duality represents the extension by some $s_\infty\in L^p$ with $\|s_\infty\|_p\le M$. Testing $h=\mathbf1_A$ for $A\in\mathcal A_n$ gives $s_n=E_n s_\infty$. This also proves the endpoint $p=\infty$ independently of any separability assumption.
+
+\textbf{(c)} On $[0,1)$ with the dyadic filtration take $s_n=2^n\mathbf1_{[0,2^{-n})}$. Averaging on each parent proves the martingale identity and $\|s_n\|_1=1$. A terminal $f\in L^1$ would have $\int_{[0,2^{-n})}f=1$ for all $n$, contrary to absolute continuity of the integral.
+
+\solution{Exercise 27}{The limit of increasing conditional expectations}{233}{c5-E27}{The limit of increasing conditional expectations}
+\textbf{(a)} Put $g=E_{\mathcal A_\infty}s_\infty$, $\mathcal A_\infty=\sigma(\bigcup_n\mathcal A_n)$. The tower identity gives $s_n=E_n g$. Functions measurable at some finite stage are dense in $L^1(\mathcal A_\infty)$. Indeed the union of the increasing algebras is an algebra, and the sets approximable in measure by that algebra form a monotone class containing it, by continuity of finite measure. Approximate simple functions and then truncations. Given a finite-stage approximant $h$ to $g$, for all sufficiently large $n$ we have $E_n h=h$, so $\|s_n-g\|_1\le2\|g-h\|_1$. This proves the convergence and identifies the limit.
+
+\textbf{(b)} It equals $s_\infty$ in $L^1$ exactly when $s_\infty$ has an $\mathcal A_\infty$-measurable representative, by the defining property of conditional expectation.
+
+\solution{Exercise 28}{Doob's maximal inequality and the terminal level set}{233}{c5-E28}{Doob's maximal inequality and the terminal level set}
+\textbf{(a) Correction.} The right-hand integration set printed on p.~233 is incorrect. Take two equally likely outcomes, let $s_\infty$ equal $3/4$ and $3/2$, and let a trivial first algebra precede the full algebra. At $\alpha=1$ the first expectation is $9/8$ everywhere. The left side is one, while the proposed right side is $3/4$.
+
+The correct sharp statement is
+\[
+ \alpha m(A)\le\int_A |s_\infty|\,dm,\qquad
+ A=\{\sup_n|E_ns_\infty|>\alpha\}.
+\]
+Partition $A$ by its first crossing events $A_k\in\mathcal A_k$. Each satisfies $\alpha m(A_k)\le\int_{A_k}|E_ks_\infty|\le\int_{A_k} E_k|s_\infty|=\int_{A_k}|s_\infty|$. Summing proves the assertion. A terminal-set variant is $m(A)\le(2/\alpha)\int_{\{|s_\infty|>\alpha/2\}}|s_\infty|$, obtained by absorbing the smaller values into the left.
+
+\textbf{(b)} For $M_N=\max_{n\le N}|s_n|$ the same first-crossing bound holds. For $1<p<\infty$, multiply by $p\alpha^{p-2}$ and integrate. Tonelli gives
+\[
+ \|M_N\|_p^p\le \frac{p}{p-1}\int |s_\infty|M_N^{p-1}\,dm
+ \le \frac{p}{p-1}\|s_\infty\|_p\|M_N\|_p^{p-1}.
+\]
+Each finite maximum lies in $L^p$. Divide and let $N\uparrow\infty$ using monotone convergence. For $p=\infty$ use $|E_n s_\infty|\le\|s_\infty\|_\infty$ for each $n$.
+
+\solution{Exercise 29}{Vector-valued martingale maxima}{233}{c5-E29}{Vector-valued martingale maxima}
+\textbf{(a)} Coordinatewise conditioning gives $\langle s_k,u\rangle=E_k\langle s_n,u\rangle\le E_k|s_n|$ for unit $u$. Take the supremum over a countable dense subset of the unit sphere to obtain $|s_k|\le E_k|s_n|$ on a common full-measure set.
+
+\textbf{(b) Correction.} Even in dimension one the printed formula fails by Exercise 28(a); multiplying that two-point example by a fixed unit vector works in every dimension. If $s_n=E_n s_\infty$, the valid bound is $\alpha m(A)\le\int_A |s_\infty|$ for $A=\{\sup_n|s_n|>\alpha\}$. On the first crossing at $n$, use $|s_n|\le E_n|s_\infty|$ from (a) and integrate just as in Exercise 28. The same conclusion for a finite sequence uses its last value as terminal variable.
+
+\solution{Exercise 30}{Dyadic averages and the Hardy--Littlewood maximal function}{234}{c5-E30}{Dyadic averages and the Hardy-Littlewood maximal function}
+Use half-open cubes, or complete the dyadic algebras modulo null sets. With literally open cubes a coarse cube need not be a union of fine atoms: on the line $(0,1)$ contains $1/2$ but not $3/2$, while these two points belong to the same residual atom of the open half-unit grid. This distinction has no effect on the averages almost everywhere. Write $D f=\sup_{n\in\Z}E_n |f|$.
+\textbf{(a)} Since ancestors have volumes tending to infinity, their averages of $|f|\in L^1$ tend uniformly to zero. The cubes with average $>\alpha$ lie under pairwise disjoint maximal such cubes $Q$ which cover $\{Df>\alpha\}$. Summing $\alpha |Q|<\int_Q |f|$ gives the weak $(1,1)$ inequality, also for $\sup_n|E_n f|$.
+
+\textbf{(b)} Each cube containing $x$ lies in a ball centered at $x$ with comparable volume. Taking averages and then suprema gives $Df(x)\le C_d f^*(x)$ for $f\ge0$.
+
+\textbf{(c)} Take $f=\mathbf1_{[0,1]^d}$. For $x$ with negative first coordinate every dyadic cube containing $x$ lies on the negative side, whereas some ball centered there contains $[0,1]^d$. Thus $Df(x)=0<f^*(x)$. For the distributional comparison put $t=\alpha/2$ and $\Omega=\{Df>t\}$, with its maximal cubes as above. Every parent average is at most $t$, so $\int_\Omega f\le2^dt|\Omega|$. Outside $\Omega$, $f\le t$ almost everywhere by dyadic differentiation. Then $f^*(x)>\alpha$ implies $(f\mathbf1_\Omega)^*(x)>\alpha/2$. The usual weak $(1,1)$ estimate gives
+\[
+ |\{f^*>\alpha\}|\le (2C_d/\alpha)\int_\Omega f
+ \le 2^d C_d|\{Df>\alpha/2\}|.
+\]
+The comparison in (c) uses the nonnegativity stipulated in (b). For signed $f$ the dyadic side must use $E_n|f|$. Indeed $f=-\mathbf1_{[0,1]^d}$ has $\sup_n E_n f=0$ almost everywhere, while $f^*>0$.
+
+\solution{Exercise 31}{Weak convergence and boundary mass}{234}{c5-E31}{Weak convergence and boundary mass}
+\textbf{(a), (b)} Weak convergence implies convergence of characteristic functions by testing against bounded continuous characters. Conversely pointwise Fourier convergence gives convergence on each $\phi\in C_c^\infty(\R^d)$ by Fourier inversion and dominated convergence against $|\widehat\phi|\in L^1$. Uniform approximation extends this to $C_c$. Since the limit measure $\nu$ is a probability, a compactly supported continuous cutoff $0\le\chi\le1$ with $\int\chi\,d\nu>1-\varepsilon$ gives $\limsup_N\int(1-\chi)\,d\mu_N\le\varepsilon$. Applying compact-test convergence to $h\chi$ now proves convergence for every bounded continuous $h$.
+
+\textbf{(c)} Weak convergence gives $\liminf_N\mu_N(O)\ge\nu(O)$ on open sets, by testing increasing continuous approximants to their indicators; complements give the reverse limsup on closed sets. Hence every Borel set with $\nu$-null boundary has convergent mass. If $\nu$ has no atoms, all finite intervals have null boundary. Conversely, assuming convergence on all open intervals, point masses satisfy $\limsup_N\mu_N(\{x\})\le\nu((x-\delta,x+\delta))\to0$. Thus half-open interval masses converge as well. Approximate compactly supported continuous functions uniformly by finite interval step functions, then apply the cutoff argument in (a).
+
+\textbf{(d) Correction.} Absolute continuity of $\nu$ does not ensure convergence on every open set. In $[0,1]$ choose a closed nowhere dense set $K$ of positive length. For each dyadic subinterval of length $2^{-N}$ choose a point of its interior outside $K$, and place mass $2^{-N}$ there. For continuous tests, the resulting Riemann sums converge to normalized Lebesgue measure $\nu$ on $[0,1]$. Yet the open set $O=\R\setminus K$ has $\mu_N(O)=1$ and $\nu(O)<1$. Products with normalized Lebesgue measure on $[0,1]^{d-1}$ give the corresponding example in every dimension. The correct equivalence is convergence on all $\nu$-continuity sets, or, for absolutely continuous $\nu$, merely on all bounded open cubes with sides parallel to the axes. To see sufficiency for cubes, cover any open $U$ from within, up to a Lebesgue-null union of grid hyperplanes, by countably many disjoint open dyadic cubes (first restrict to a bounded box, then exhaust). For a finite subfamily use convergence and positivity to get the open-set liminf bound, then exhaust. For $0\le h\le1$ bounded continuous, the sets $\{h>t\}$ are open, so the layer-cake formula and Fatou give $\liminf_N\int h\,d\mu_N\ge\int h\,d\nu$. Applying this to $1-h$ also gives the upper bound. Scaling and translating covers every bounded real continuous test. Thus the stronger printed condition is sufficient. In the other direction the step in the hint from convergence on individual cubes to convergence on their countable union loses control of mass near $\partial O$.
+
+\solution{Exercise 32}{Fourier transform of an anisotropic Gaussian}{234}{c5-E32}{Fourier transform of an anisotropic Gaussian}
+Let $\sigma=Q\operatorname{diag}(\lambda_i)Q^{\mathsf T}$ with $\lambda_i>0$, and put $x=\sigma y$. The Jacobian cancels $\det\sigma$ in the normalizing constant, so with the book's Fourier phase the integral is
+\[
+ \prod_{j=1}^d (2\pi)^{-1/2}
+ \int_{\R}e^{-y_j^2/2}e^{-2\pi i y_j(\sigma^{\mathsf T}\xi)_j}\,dy_j
+ =e^{-2\pi^2|\sigma\xi|^2}.
+\]
+Here the one-dimensional identity follows, for example, by integrating the derivative of the Gaussian by parts and solving the resulting first-order ODE with initial value one.
+
+\solution{Exercise 33}{The scaling limit of the nearest-neighbor walk}{235}{c5-E33}{The scaling limit of the nearest-neighbor walk}
+One step takes values $\pm e_j$ with probabilities $1/(2d)$, so its mean is zero and covariance $I/d$. Its characteristic function is $d^{-1}\sum_j\cos(2\pi\xi_j)$. The normalized walk has transform $\big(d^{-1}\sum_j\cos(2\pi\xi_j/\sqrt n)\big)^n\to e^{-2\pi^2|\xi|^2/d}$ by Taylor expansion. Exercises 31 and 32 identify the weak limit as the Gaussian $N(0,I/d)$.
+
+\solution{Exercise 34}{Repeated visits to every lattice point}{235}{c5-E34}{Repeated visits to every lattice point}
+For $d=1,2$ the recurrence theorem says the walk visits zero infinitely often almost surely. Fix $k$. Choose $\ell$ such that a prescribed length-$\ell$ path from zero to $-k$ has positive probability. If the walk had positive probability of visiting $k$ only finitely often, there would be an $r$ with $\Pr(s_n\ne k\text{ for all }n\ge r)>0$. The event $s_\ell=-k$ and the event that $s_{\ell+n}-s_\ell\ne k$ for all $n\ge r$ are independent and both have positive probability. On their intersection zero is avoided after time $\ell+r$, contradicting recurrence. Intersecting over the countable lattice proves simultaneous infinite visits almost surely.
+
+\solution{Exercise 35}{Escape from bounded sets in transient dimensions}{235}{c5-E35}{Escape from bounded sets in transient dimensions}
+For fixed $k,\ell$, the event $s_\ell=k$ and $s_n=k$ infinitely often thereafter has probability zero. Indeed future increments are independent of the past and, by transience for $d\ge3$, their walk returns to zero at most finitely often almost surely. The union over all $\ell$ and $k\in\Z^d$ is null. Almost surely each lattice point is visited finitely often, and each bounded ball contains just finitely many lattice points. Exhaust by integer-radius balls to conclude $|s_n|\to\infty$.
+
+\clearpage
+\groupstart{Problems}{CHAPTER 5\enspace /\enspace Rudiments of Probability Theory}{ch5P}
+\solution{Problem 1}{The distribution function of biased binary digits}{235}{c5-P01}{The distribution function of biased binary digits}
+\textbf{(a), (b)} The density in the finite product equals $2p$ at a zero digit and $2q$ at a one digit for each factor individually. It is strictly positive almost everywhere. The integral of the product is one by independence of the fair digits and mean one of each factor. Hence $F_N$ is increasing with endpoints zero and one.
+
+\textbf{(c), (d)} On a cylinder $I$ of length $2^{-k}$ having $n_0$ zeros and $n_1$ ones, the mass under every product of order $N\ge k$ is $p^{n_0}q^{n_1}$ by independence of subsequent factors. The biased digit image law has precisely these masses, and no atoms since a point has at most two codings and a prefix has probability at most $\max(p,q)^k$. Its continuous distribution function $F$ agrees with $F_N$ at every endpoint of a level-$k$ interval for $N\ge k$. Monotonicity therefore bounds $\|F_N-F\|_\infty$ by $\max(p,q)^k$. This proves uniform convergence and $\mu_p((a,b))=F(b)-F(a)$.
+
+\textbf{(e)} Under $\mu_p$ the limiting frequency of ones is $q$ almost surely by the strong law. Under Lebesgue measure it is $1/2$ almost surely. For $q\ne1/2$ the first set has full $\mu_p$ measure and zero Lebesgue measure. Thus $\mu_p$ is singular. By Lebesgue differentiation the derivative of its distribution function vanishes almost everywhere.
+
+\solution{Problem 2*}{Lacunary Fourier series on the circle}{236}{c5-P02}{Lacunary Fourier series on the circle}
+Use normalized Haar measure. \textbf{(a)} For a finite polynomial $P=\sum_k c_k e^{i2^k\theta}$ and an integer $m\ge1$, a fixed integer $s$ has at most $C_m$ ordered representations as a sum of $m$ nonnegative powers of two (with repetitions). Indeed repeated binary carries reduce any multiset to the unique binary expansion. Reversing this procedure starts with at most $m$ powers, and each of at most $m$ splits has at most $m$ choices, followed by at most $m!$ orderings. Cauchy--Schwarz on each Fourier coefficient of $P^m$ gives
+\[
+ \|P\|_{2m}^{2m}
+ \le C_m \sum_{k_1,\ldots,k_m}|c_{k_1}\cdots c_{k_m}|^2
+ =C_m\Big(\sum_k|c_k|^2\Big)^m.
+\]
+Completing finite sums gives all finite moments when the coefficients are square summable.
+
+\textbf{(b)} Interpolation $\|P\|_2\le\|P\|_1^{1/3}\|P\|_4^{2/3}$ and (a) give $\|P\|_2\le C\|P\|_1$. If $f\in L^1$ has the stated Fourier series, apply this to its Fej\'er means. Their $L^1$ norms are bounded by $\|f\|_1$, so Fatou on the coefficients gives $\sum |c_k|^2<\infty$. Fourier uniqueness identifies $f$ with its $L^2$ sum, and (a) applies.
+
+\textbf{(c)} Absolute summability gives uniform convergence. Conversely, for a finite $P$ select either the even or odd indices $J$ in its support, write $\omega_k=c_k/|c_k|$ when $c_k\ne0$, and form the nonnegative product
+\[
+ H(\theta)=\prod_{k\in J}\big(1+\operatorname{Re}(\omega_k e^{i2^k\theta})\big).
+\]
+Frequencies within $J$ have successive ratios at least four. Signed digit sums with digits $0,\pm1$ are distinct, since the largest differing power exceeds twice the sum of all smaller powers. Thus its constant coefficient is one and its coefficients at $2^k$, $k\in J$, are $\omega_k/2$. A nonzero signed sum has 2-adic valuation equal to its least exponent, so no power of two of the opposite parity occurs. Consequently $\int P H=\frac12\sum_{k\in J}|c_k|\le\|P\|_\infty$ (omit zero coefficients). Sum over both parities and apply to the Fej\'er means of an essentially bounded $f$. Fatou yields $\sum |c_k|\le4\|f\|_\infty$.
+
+\textbf{(d)} Take $c_k=1/(k+1)$ on the frequencies $2^k$. Randomization changes only phases or signs and preserves their moduli. Every such choice gives an $L^2$ function by Parseval while (c) excludes $L^\infty$ for every choice. This proves the claimed failure at the endpoint.
+
+\solution{Problem 3}{The Lindeberg central limit theorem}{236}{c5-P03}{The Lindeberg central limit theorem}
+\emph{Index correction.} Within each sum over $k$, p.~236 prints $\sigma_n^2$ and $d\mu_n$ where $\sigma_k^2$ and $d\mu_k$ are required. In fact take independent symmetric signs $r_k$ and $f_k=kr_k$. Read literally, the printed normalization gives $S_n^2=n^3$ and the printed tail condition holds (the $n$th variable has size $n$). Yet the normalized sum converges to $N(0,1/3)$: its characteristic function is $\prod_{k\le n}\cos(uk/n^{3/2})$, whose logarithm tends to $-u^2/6$ by the uniform Taylor expansion and $\sum_{k\le n}k^2/n^3\to1/3$.
+
+For the corrected theorem set $S_n^2=\sum_{k\le n}\sigma_k^2>0$ for all sufficiently large $n$, and $Y_{nk}=f_k/S_n$, $v_{nk}=\mathbb E Y_{nk}^2$. The hypothesis becomes $L_n(\varepsilon)=\sum_{k\le n}\mathbb E[Y_{nk}^2\mathbf1_{\{|Y_{nk}|\ge\varepsilon\}}]\to0$ for each $\varepsilon>0$. Since $\sum_k v_{nk}=1$ and $\max_k v_{nk}\le\varepsilon^2+L_n(\varepsilon)$, we have $\max_k v_{nk}\to0$.
+
+Fix $u\in\R$ and put $\phi_{nk}=\mathbb E e^{iuY_{nk}}$. Taylor's formula at zero, together with a global quadratic bound on $|e^{ix}-1-ix+x^2/2|$, gives
+\[
+ \phi_{nk}=1-\tfrac12u^2 v_{nk}+R_{nk},\qquad
+ \sum_{k\le n}|R_{nk}|\le C_u\varepsilon+C_u L_n(\varepsilon).
+\]
+Indeed on $|Y_{nk}|<\varepsilon$ use the cubic remainder, and use the quadratic bound on the complement. First send $n\to\infty$, then $\varepsilon\downarrow0$. Moreover $|\phi_{nk}-1|\le u^2v_{nk}/2$, by centering and $|e^{ix}-1-ix|\le x^2/2$. Thus $\sum|\phi_{nk}-1|^2\to0$. Expanding the logarithms near one gives $\sum_k\log\phi_{nk}\to -u^2/2$. Exponentiation and independence give convergence of the characteristic functions of the normalized sums to $e^{-u^2/2}$. Exercise 31 identifies the limiting law.
+
+\solution{Problem 4*}{The law of the iterated logarithm}{236}{c5-P04}{The law of the iterated logarithm}
+We prove the finite-variance assertion by realizing the walk at random times in one-dimensional standard Brownian motion. The Brownian ingredients used below are continuity, Gaussian independent increments and the strong Markov property, as developed in Chapter 6. Write $h(t)=\sqrt{2t\log\log t}$ for $t>e$.
+
+\emph{The Brownian estimate.} For Brownian motion $W$, the exponential martingale $\exp(\lambda W_t-\lambda^2 t/2)$ and the first-crossing inequality give
+\[
+ \Pr\big(\sup_{s\le T}|W_s|\ge x\big)\le2e^{-x^2/(2T)}.
+\]
+Indeed on the positive crossing its value there is at least $e^{\lambda x-\lambda^2T/2}$; apply the nonnegative martingale inequality on finite time grids, refine using continuity, optimize $\lambda=x/T$, and repeat with $-W$. Fix $\varepsilon>0$ and $1<q<(1+\varepsilon)^2$. For $T=q^j$, $x=(1+\varepsilon)h(q^{j-1})$, the probability bound is $O(j^{-(1+\varepsilon)^2/q})$, which is summable. Borel--Cantelli and monotonicity of $h$ give $\limsup_{t\to\infty}|W_t|/h(t)\le1+\varepsilon$, hence at most one.
+
+For the lower estimate take a new $q>1$, as large as desired, and put $t_j=q^j$. For $0<b<\sqrt{1-q^{-1}}$, the independent events
+\[
+ W_{t_j}-W_{t_{j-1}}> b\,h(t_j)
+\]
+have divergent sum of probabilities. The increments have variance $t_j(1-1/q)$, and the Gaussian tail bound $\Pr(Z>x)\ge c x^{-1}e^{-x^2/2}$ for $x\ge1$ (integrate from $x$ to $x+1/x$) gives a lower bound $c_{q,b}j^{-b^2/(1-1/q)}/\sqrt{\log j}$ for large $j$. Borel--Cantelli gives infinitely many such increments. The upper estimate already proved gives $\limsup |W_{t_{j-1}}|/h(t_j)\le q^{-1/2}$. Consequently $\limsup W_t/h(t)\ge b-q^{-1/2}$. A countable choice $q\to\infty$, $b\uparrow\sqrt{1-q^{-1}}$ proves that this limsup is one.
+
+\emph{Embedding an arbitrary step.} Let $\mu$ be the centered unit-variance step law, let $\mu_-(du)$ be the law restricted to negative values and reflected onto $u>0$, and $\mu_+(dv)$ its positive restriction. Centering gives
+\[
+ a=\int u\,d\mu_-=\int v\,d\mu_+>0 .
+\]
+Independently of $W$, choose a pair $(u,v)$ according to the finite measure $(u+v)d\mu_-(u)d\mu_+(v)/a$, with the remaining mass $\mu(\{0\})$ assigned to $(0,0)$. Its total mass away from zero is $\mu_-((0,\infty))+\mu_+((0,\infty))$. Stop $W$ upon first exit $\tau$ from $(-u,v)$; take $\tau=0$ for $(0,0)$. For fixed $u,v>0$, the stopped processes $W$ and $W^2-t$, tested at $\tau\wedge T$, give
+\[
+ \Pr(W_\tau=v\mid u,v)=\frac{u}{u+v},\qquad
+ \mathbb E(\tau\mid u,v)=\mathbb E(W_\tau^2\mid u,v)=uv.
+\]
+Indeed $\mathbb E(\tau\wedge T)=\mathbb E W_{\tau\wedge T}^2\le\max(u,v)^2$ ensures finite exit time, after which bounded convergence gives both identities. Integrating the exit probabilities over the pairs yields the positive law $\mu_+(dv)$ and the reflected negative law $\mu_-(du)$. Thus $W_\tau$ has law $\mu$ and $\mathbb E\tau=\mathbb E W_\tau^2=1$.
+
+Take an i.i.d. sequence of pairs, independent of $W$, and restart the construction after each exit. Conditional on all the pairs, the successive exit times are stopping times in the Brownian filtration: the intervals for the restarts are then fixed. The strong Markov property factors the conditional law of the stopped path pieces, with each factor depending only on its own pair. Integrating over the independent pairs gives identically distributed independent pieces, including the zero-length ones. Writing $T_n$ for the cumulative duration, the strong law gives $T_n/n\to1$, and $(W_{T_n})$ has precisely the joint law of the given partial sums. To pass the Brownian limsup to this sequence we control the oscillation on each piece. With $M=\sup_{t\le\tau}|W_t|$, the $L^2$ maximal inequality from Exercise 28(b), applied for fixed $(u,v)$ on finite time grids to the stopped martingale and then by continuity, gives $\mathbb E M^2\le4\mathbb E W_\tau^2=4$. Hence the individual oscillations $M_n=\sup_{T_{n-1}\le t\le T_n}|W_t-W_{T_{n-1}}|$ satisfy
+\[
+ \sum_n\Pr(M_n>\varepsilon\sqrt n)
+ =\sum_n\Pr(M^2>\varepsilon^2 n)<\infty
+\]
+by the tail integral formula. Thus $M_n=o(\sqrt n)$ almost surely. Uniformly for $T_{n-1}\le t\le T_n$, $h(t)/h(n)\to1$ since $T_n/n\to1$. The oscillations are $o(h(n))$, so the limsup of $W_{T_n}/h(n)$ equals the Brownian limsup over all times. It is one, and equality of the joint laws proves the requested assertion.
+
+\solution{Problem 5}{Isotropic random flights}{237}{c5-P05}{Isotropic random flights}
+\textbf{(a)} Use the book's phase $e^{-2\pi i x\cdot\xi}$. By rotational invariance put $r=2\pi|\xi|$. For $d\ge2$, slicing the sphere by its first coordinate gives
+\[
+ \widehat\mu(\xi)
+ =\frac{\Gamma(d/2)}{\sqrt\pi\,\Gamma((d-1)/2)}
+   \int_{-1}^1 e^{-iru}(1-u^2)^{(d-3)/2}\,du
+ =\Gamma(d/2)(r/2)^{1-d/2}J_{d/2-1}(r).
+\]
+For the last equality, expand the exponential and integrate the even powers using the beta integral: their normalized moments are $\Gamma(d/2)\Gamma(j+1/2)/(\sqrt\pi\,\Gamma(j+d/2))$, giving the defining Bessel series. At $r=0$ use the limiting value one. For $d=1$ the law is supported at $\pm1$ and its transform $\cos r$ agrees with the same formula.
+
+\textbf{(b)} Sign reflections give zero mean and zero off-diagonal covariances. Permutations make the diagonal entries equal, and their sum is $\mathbb E|f_1|^2=1$. The covariance is $I/d$.
+\textbf{(c)} By the multivariate central limit theorem (Theorem 2.17), $s_n/\sqrt n$ converges in law to $N(0,I/d)$. Equivalently the limit of $\widehat\mu(\xi/\sqrt n)^n$ is $\exp(-2\pi^2|\xi|^2/d)$ by the second-order Taylor expansion.
+

@@ -1,0 +1,217 @@
+\chapterstart{7}{A Glimpse into Several Complex Variables}{A Glimpse into Several Complex Variables}
+\groupstart{Exercises}{CHAPTER 7\enspace /\enspace A Glimpse into Several Complex Variables}{ch7E}
+\solution{Exercise 1}{Uniqueness on a polydisc}{314}{c7-E01}{Uniqueness on a polydisc}
+All Taylor coefficients at the center vanish since the function is zero near the center. Proposition 1.1 represents it by this Taylor series throughout the open polydisc.
+
+\solution{Exercise 2}{Logarithmic convexity of the radii}{314}{c7-E02}{Logarithmic convexity of the radii}
+\textbf{(a)} Translate the center to zero. The two Taylor series have the same coefficients $a_\nu$, since the two functions agree near zero. For $0<q<1$ the series of absolute values converges at both $q\sigma$ and $q\tau$. For $0<\theta<1$, H\"older's inequality gives
+\[
+ \sum_\nu |a_\nu|(q\sigma^{1-\theta}\tau^\theta)^\nu
+ \le\left(\sum_\nu |a_\nu|(q\sigma)^\nu\right)^{1-\theta}
+     \left(\sum_\nu |a_\nu|(q\tau)^\nu\right)^\theta .
+\]
+Products and powers of radius vectors are coordinatewise. Every compact subset of the asserted polydisc is contained in one of these smaller closed polydiscs, so the Taylor series defines the extension. The endpoints $\theta=0,1$ are immediate.
+\textbf{(b)} Coordinatewise logarithms transform this interpolation into $(1-\theta)\log\sigma+\theta\log\tau$. Part (a) gives every line segment in the claimed set of radii for the common germ.
+
+\solution{Exercise 3}{A planar domain with a prescribed natural boundary}{315}{c7-E03}{A planar domain with a prescribed natural boundary}
+We use the one-variable zero-set theorem in the hint. For each disc $B$ with rational center and radius which meets $\partial\Omega$, and each component $V$ of $B\cap\Omega$ whose closure meets $B\cap\partial\Omega$, choose a point $p\in\overline V\cap B\cap\partial\Omega$. These pairs are countable since open planar sets have countably many components. Schedule every pair infinitely often. At the $j$th step choose a new $z_j\in V$ within $1/j$ of its chosen $p$. This set is discrete and relatively closed in $\Omega$, since its points approach the complement. The zero-set theorem gives a holomorphic $f$ with exactly these zeros, separately on each component if necessary.
+
+Suppose $H$ were holomorphic on a disc $U$ and agreed with $f$ on a component $W$ of $U\cap\Omega$ reaching a point $q\in U\cap\partial\Omega$. Take a rational disc $B$ with $q\in B\Subset U$ and a component $V$ of $B\cap\Omega$ meeting $W$. Then $V\subset W$. Since $q\notin\Omega$, $V$ is a nonempty proper open subset of $B$ and has a relative boundary point there. Such a point belongs to $\partial\Omega$, since components of $B\cap\Omega$ are relatively closed in $B\cap\Omega$. Thus $(B,V)$ is one of our pairs. Its selected zeros accumulate inside $U$, forcing $H$ to vanish identically by the identity theorem. This contradicts discreteness of the zeros on $V$. For $\Omega=\C$ there is no finite boundary to cross.
+
+\solution{Exercise 4}{A zero set cannot be compact in the domain}{315}{c7-E04}{A zero set cannot be compact in the domain}
+Assume $\overline Z\cap\partial\Omega=\varnothing$. Then $Z$ is compact. Choose $w\notin\overline\Omega$, and $p\in Z$ farthest from $w$. Put $e=(w-p)/|w-p|$ and choose a complex unit vector $v$ orthogonal to $e$, possible for $n>1$. Choose $r>0$ and then $\epsilon_0>0$ such that the discs $p-\epsilon e+\zeta v$, $|\zeta|\le r$, $0\le\epsilon\le\epsilon_0$, lie in $\Omega$. For $\epsilon>0$ every point of the disc is farther from $w$ than $p$, as its squared distance is $(|p-w|+\epsilon)^2+|\zeta|^2$. Consequently $f(p-\epsilon e+\zeta v)$ is zero-free. Its locally uniform limit $f(p+\zeta v)$ has a zero at $0$ but none at $0<|\zeta|<r$, by the same distance calculation. This contradicts Hurwitz's theorem.
+
+\solution{Exercise 5}{Modulus of continuity of the Cauchy transform}{315}{c7-E05}{Modulus of continuity of the Cauchy transform}
+\textbf{(a)} Write $\Phi(z)=1/(\pi z)$. For $t=|h|\le 1/2$, integrate the difference of the kernels defining $u(z+h)-u(z)$. The part with $|z-\zeta|<2t$ is $O(\|f\|_\infty t)$, by bounding the two kernels separately. On the rest the difference is at most $Ct/|z-\zeta|^2$. Inside $|z-\zeta|<1$ the integral is $O(\|f\|_\infty t\log(1/t))$; beyond radius one it is $O(t\|f\|_1)$. Also $u$ is bounded by splitting at radius one. These bounds give global $\mathrm{Lip}(\alpha)$ for $0<\alpha<1$.
+
+\textbf{(b)} Take $0<\eta<1$ and let $v(z)=\chi(z)z(\log(1/|z|))^\eta$ with $v(0)=0$ and a smooth cutoff equal to one near zero, supported in $|z|<1/2$. Near zero its distributional $\bar\partial$ derivative equals
+\[
+ g(z)=-\frac{\eta}{2}\frac{z}{\bar z}(\log(1/|z|))^{\eta-1}.
+\]
+The expression tends to zero and integration by parts on punctured discs has vanishing boundary term. Thus $g=\bar\partial v$ is continuous and compactly supported. The distribution $v-g*\Phi$ is entire and vanishes at infinity, so it is zero. Yet $v(x)/x$ is unbounded as real $x\to0$. In the printed hint the logarithmic model is called the datum $f$. Taken literally, $f(z)=z(\log(1/|z|))^\eta$ near zero actually has a $C^1$ local primitive
+\[
+ W(z)=\int_0^{|z|^2}(\log(1/\sqrt{s}))^\eta\,ds.
+\]
+Indeed $\bar\partial W=f$ for $z\ne0$, and $|\nabla W(z)|=2|z|(\log(1/|z|))^\eta\to0$. The same identity holds at zero by continuity, with $W(z)=o(|z|)$. Any Cauchy solution for this datum differs from $W$ by a holomorphic function near zero. Thus it is the primitive $v$ that should carry the printed logarithmic singularity, with datum $\bar\partial v$.
+
+\solution{Exercise 6}{The Cauchy--Pompeiu formula}{315}{c7-E06}{The Cauchy-Pompeiu formula}
+Let $\Omega$ be bounded with piecewise $C^1$ boundary, positively oriented, and $F$ be $C^1$ on a neighborhood of $\overline\Omega$. Excise a closed radius-$\epsilon$ disc about $z\in\Omega$ and apply Stokes to $F(\zeta)d\zeta/(\zeta-z)$. Its differential is $2i\,\partial_{\bar\zeta}F(\zeta)\,dA(\zeta)/(\zeta-z)$. The inner boundary contributes $-2\pi i F(z)$ in the limit, and the area singularity is integrable. Therefore
+\[
+ F(z)=\frac{1}{2\pi i}\int_{\partial\Omega}\frac{F(\zeta)}{\zeta-z}\,d\zeta
+       -\frac{1}{\pi}\int_\Omega\frac{\partial_{\bar\zeta}F(\zeta)}{\zeta-z}\,dA(\zeta).
+\]
+For $F\in C_c^1$ this gives $F=\Phi*\bar\partial F$. Applied to test functions it says $\bar\partial\Phi=\delta_0$. Convolution with continuous compactly supported $f$ thus gives the distributional equation, with continuity from Exercise 5. For $f\in C_c^k$ move each of the first $k$ derivatives onto $f$ in the convolution. The resulting continuous functions are the classical derivatives. This proves all three parts of Proposition 3.1.
+
+\solution{Exercise 7}{Compact support and holomorphic moments}{315}{c7-E07}{Compact support and holomorphic moments}
+Use the kernel of equation (6), $\Phi(z-\zeta)=1/[\pi(z-\zeta)]$. The opposite denominator printed in this exercise solves $\bar\partial u=-f$; this sign leaves the support criterion unchanged. If $\operatorname{supp}f\subset\{|\zeta|\le R\}$, then for $|z|>R$ the geometric series gives
+\[
+ u(z)=\frac1\pi\sum_{k\ge0}z^{-k-1}\int \zeta^kf(\zeta)\,dA(\zeta).
+\]
+Termwise integration is justified by uniform absolute convergence of the kernel series on the support. Vanishing moments make $u$ zero outside the disc. Conversely, if $u$ vanishes near infinity, uniqueness of the Taylor coefficients in $1/z$ forces all moments to vanish.
+
+\solution{Exercise 8}{Dividing by a defining function}{316}{c7-E08}{Dividing by a defining function}
+\textbf{(a)} The division assertion needs a regular defining function, meaning $\nabla\rho\ne0$ on $\partial\Omega$, with $k\ge1$. On p.~288 the sign conditions and the gradient condition are stated separately. Under the sign conditions alone, take $\Omega=\{x_d<0\}$, $\rho(x)=x_d^3$ and $F(x)=x_d$. The quotient $x_d^{-2}$ has no continuous extension across the boundary. For a regular defining function the inverse function theorem supplies coordinates $(y,t)$ of class $C^k$ near each boundary point with $t=\rho$. Since $F(y,0)=0$,
+\[
+ F(y,t)=t\int_0^1\partial_t F(y,st)\,ds .
+\]
+This coefficient is $C^{k-1}$ and agrees with $F/\rho$ off the boundary. The local coefficients therefore glue, together with $F/\rho$ wherever $\rho\ne0$. \textbf{(b)} A tangential vector differentiates the restriction to the boundary. In the same coordinates its normal coefficient vanishes at $t=0$, while every $y$-derivative of $(F_1-F_2)(y,0)=0$ vanishes. This argument includes $k=1$. Intrinsic tangency to a $C^1$ boundary suffices for (b). If one uses only $X\rho=0$ on a degenerate defining function to test tangency, the counterexample above has $X=\partial_{x_d}$, $X\rho=0$ on the boundary, but $X(F)-X(0)=1$.
+
+\solution{Exercise 9}{Uniqueness of the Dirichlet extension}{316}{c7-E09}{Uniqueness of the Dirichlet extension}
+Holomorphic functions are harmonic since $\Delta=4\sum_j\partial_{z_j}\partial_{\bar z_j}$. Theorem 4.1 gives the continuous boundary values. The real and imaginary parts of the difference of two harmonic solutions vanish on the boundary and are continuous on the compact closure. The maximum and minimum principles make both zero.
+
+\solution{Exercise 10}{Failures on a spherical shell}{316}{c7-E10}{Failures on a spherical shell}
+Let $0<\rho<a<b<1$ and $\Omega=\{\rho<|z|<1\}$ in $\C^n$, $n\ge2$. For Theorem 3.3 take $K=\{a\le|z|\le b\}$. The function equal to zero on the inner component of $\Omega\setminus K$ and one on the outer component cannot extend to connected $\Omega$, by the identity theorem. For Theorem 4.1 take the CR boundary function zero on the outer sphere and one on the inner sphere. Any purported holomorphic extension to the shell extends across its central hole by Hartogs' theorem applied to the unit ball and the compact closed radius-$\rho$ ball. Its continuous zero outer boundary then forces the extension to vanish, contradicting its inner values.
+
+\solution{Exercise 11}{Connectivity of the complement and the collars}{316}{c7-E11}{Connectivity of the complement and the collars}
+Write $M=\partial\Omega$ and $d=2n\ge2$. Its compact $C^1$ hypersurface has finitely many components, say $k$. By Alexander duality over $\mathbb F_2$,
+\[
+ \widetilde H_0(S^d\setminus M;\mathbb F_2)
+   \simeq H^{d-1}(M;\mathbb F_2)\simeq\mathbb F_2^k.
+\]
+The last equality uses the top cohomology of each closed connected $(d-1)$-manifold. Thus $S^d\setminus M$ has $k+1$ components. One is the given region. The remaining $k$ are the components of $\mathbb R^d\setminus\overline\Omega$ since the complement outside a large ball is connected and adding the point at infinity does not join different components. This proves (i) precisely when $k=1$.
+
+For small $\epsilon$ the two-sided distance collar is the union of the disjoint $\epsilon$-neighborhoods of the individual components. Each such neighborhood is connected, being a union of balls centered on a connected set. For the inner collar, each component of $M$ admits a connected one-sided topological collar inside any given $\epsilon$-neighborhood. Indeed a smooth transverse inward vector field is obtained by patching local inward constant vectors, and its short-time flow gives a product collar by compactness and transversality. This collar contains all sufficiently close interior points by compactness. Every point of the inner distance collar is joined to it along the straight segment towards a nearest boundary point. The open segment stays inside $\Omega$ (an earlier exit would be nearer) and its distance to $M$ decreases. Thus the inner collar also has exactly $k$ components, proving both remaining equivalences.
+
+\solution{Exercise 12}{Moment characterization of planar boundary traces}{316}{c7-E12}{Moment characterization of planar boundary traces}
+Necessity follows by Cauchy's theorem applied on interior approximating curves to $z^n F(z)$. The curves can be obtained from the $C^1$ boundary by the short flow of a smooth inward vector field, giving convergence in $C^1$ and uniform convergence of the integrands. Conversely let $H$ denote the Cauchy integral of $F_0$, evaluated off the boundary. Expansion at infinity and the moment assumptions give $H=0$ there. The exterior of a bounded simply connected planar domain with $C^1$ boundary is connected, hence $H=0$ throughout the exterior.
+
+We check the continuous boundary trace without assuming a Dini modulus for $F_0$. For an interior point $z$ close to the boundary take a nearest point $p$, put $h=|z-p|$, and reflect $z$ in the tangent line at $p$ to get $z^*=2p-z$. The segment is normal, and $z^*$ is exterior for small $h$, uniformly in $p$ by compact $C^1$ graph charts. Subtract the constant $F_0(p)$ from the density and use the Cauchy integral of one. Then
+\[
+ H(z)-F_0(p)=\frac{1}{2\pi i}\int_{\partial\Omega}
+ (F_0(\zeta)-F_0(p))
+ \frac{z-z^*}{(\zeta-z)(\zeta-z^*)}\,d\zeta .
+\]
+In coordinates with origin $p$ and horizontal tangent, the near arc is $(s,g(s))$, $|g(s)|\le|s|/4$, with bounded derivative. Each denominator factor is bounded below by $c(|s|+h)$, by splitting at $|s|=h$. Thus the absolute kernel is bounded by $Ch/(s^2+h^2)$ locally, of bounded total integral. Away from a fixed small arc its integral tends uniformly to zero. Uniform continuity of $F_0$ on the near arc now gives $H(z)-F_0(p)\to0$ uniformly. This proves the sufficiency.
+
+\solution{Exercise 13}{Removing the mixed quadratic terms in a boundary graph}{317}{c7-E13}{Removing the mixed quadratic terms in a boundary graph}
+Use $t=\operatorname{Re}z_n$ and $Q(z')=\sum_{j<n}\lambda_j|z_j|^2$. Equations (16)--(17) give on the boundary
+\[
+ y_n=Q(z')+t\ell(z')+Dt^2+o(|z'|^2+t^2).
+\]
+Choose a complex linear form $L$ with $\operatorname{Im}L=\ell$ and set $w'=z'$, $w_n=z_n-z_n L(z')-iD z_n^2$. The differential is the identity at zero. On the graph $y_n=O(|z'|^2+t^2)$, so the imaginary parts subtracted are $t\ell(z')+Dt^2+O((|z'|+|t|)^3)$. Writing $s=\operatorname{Re}w_n$ gives
+\[
+ \operatorname{Im}w_n=Q(w')+o(|w'|^2+s^2).
+\]
+In particular the displayed remainder in the question holds on the slice $s=0$.
+
+\emph{Correction for the whole graph.} The full boundary has the additional independent real parameter $s$. A uniform $o(|w'|^2)$ remainder on the whole graph would force it to contain the real analytic curve $(0,s)$, transverse to its complex tangent. For a counterexample consider $\operatorname{Im}z_n=h(\operatorname{Re}z_n)$, with $h(x)=e^{-1/x^2}$ for $x>0$ and zero for $x\le0$. Any real analytic transverse curve on this hypersurface through zero would project to the $z_n$-plane with nonzero real derivative. The real analytic inverse function theorem would then make $h$ real analytic at zero, which it is not. Biholomorphic changes preserve existence of such a curve.
+
+\solution{Exercise 14}{Flattening a planar curve to finite order}{317}{c7-E14}{Flattening a planar curve to finite order}
+Translate and rotate to arrange a horizontal tangent and write the regular $C^k$ curve as $y=p(x)+o(|x|^k)$, with $p$ its real Taylor polynomial, $p(0)=p'(0)=0$. The holomorphic map $G(w)=w+i p(w)$ is locally invertible at zero. It takes real $x$ to $x+i p(x)$. Its inverse is locally Lipschitz, so the image under $G^{-1}$ of the original point $x+iy$ is $x+o(|x|^k)$, with imaginary part $o(|x|^k)$. Its real coordinate is comparable to $x$, and the inverse function theorem on the transformed regular curve gives the required graph.
+
+\solution{Exercise 15}{Entire continuation from a mixed-sign quadric}{317}{c7-E15}{Entire continuation from a mixed-sign quadric}
+For $\rho=|z_1|^2-|z_2|^2-\operatorname{Im}z_3$ the equation $\partial\rho(v)=0$ uniquely determines $v_3$ from arbitrary $(v_1,v_2)$, since $\rho_{z_3}=i/2$. Its tangential Levi form is $|v_1|^2-|v_2|^2$. Thus both $\rho$ and $-\rho$ have a positive tangential eigenvalue everywhere on $M$. Theorem 7.5 applied on both sides gives a ball $B$ about zero, determined by $M$, on which each global CR boundary datum has extensions to the two sides, continuous with the common trace. They glue holomorphically: their distributional $\bar\partial$ vanishes on the two interiors and the interface terms cancel by continuity (equivalently use Morera on transverse complex lines). Near zero the glued function agrees with the given germ, by the identity theorem from the hypersurface, which is a uniqueness set.
+
+The dilations $D_R(z)=(Rz_1,Rz_2,R^2z_3)$ preserve $M$. Apply the same fixed-ball assertion to $F\circ D_R$, then pull the extension back to $D_R B$. For $R\ge1$ these expanding ellipsoids exhaust $\C^3$. Their extensions agree near zero and therefore on their connected overlaps. The resulting entire function agrees with the original on the component of its neighborhood containing the connected hypersurface $M$.
+
+\solution{Exercise 16}{Failure of the local maximum principle in one variable}{317}{c7-E16}{Failure of the local maximum principle in one variable}
+With the usual Fourier convention, a real smooth function has expansion $f(e^{i\theta})=a_0+2\operatorname{Re}\sum_{k\ge1}a_ke^{ik\theta}$, with $a_0>0$ for the specified datum. Use the holomorphic function
+\[
+ G(z)=a_0+2\sum_{k\ge1}a_k z^k .
+\]
+Its series converges smoothly up to the circle and $\operatorname{Re}G=P_r*f$. For $F_N=e^{NG}$ one has $|F_N|=1$ on the indicated arc. On the rest of the closed disc the Poisson formula and $P_r(\theta)=(1-r^2)/|1-re^{i\theta}|^2\ge (1-r)/2$ give $\operatorname{Re}G(z)\ge(a_0/2)(1-|z|)$. Hence $|F_N(z)|\ge e^{(a_0/2)N(1-|z|)}$. At any fixed interior point this tends to infinity.
+
+\emph{Normalization.} With the positive-frequency series $\sum_{k\ge0}a_kz^k$ as printed, the real part on the zero arc is $a_0/2$, giving modulus $e^{Na_0/2}$ there. Subtracting $a_0/2$ from that series also suffices, with the interior exponent divided by two.
+
+\solution{Exercise 17}{Cayley coordinates and Heisenberg transformations}{317}{c7-E17}{Cayley coordinates and Heisenberg transformations}
+\textbf{(a)} From $w_n=(i-z_n)/(i+z_n)$ one gets $z_n=i(1-w_n)/(1+w_n)$ and $i+z_n=2i/(1+w_n)$. Thus $z_k=w_k/(1+w_n)$ for $k<n$. The relation $\operatorname{Im}z_n-|z'|^2=(1-|w|^2)/|1+w_n|^2$ verifies the domains.
+
+\textbf{(b)} Put $h(z)=\operatorname{Im}z_n-|z'|^2$. In a translation $r_{(\zeta,t)}$ the added imaginary part of $z_n$ is $2\operatorname{Re}(z'\cdot\bar\zeta)+|\zeta|^2$, precisely the increment in $|z'|^2$. In $r_{(\zeta,t)}r_{(\eta,s)}$ the cross term is $2i\eta\cdot\bar\zeta$. Its imaginary part already occurs in $i|\zeta+\eta|^2$, while its real part is $2\operatorname{Im}(\zeta\cdot\bar\eta)$. The parameters are therefore $(\zeta+\eta,t+s+2\operatorname{Im}(\zeta\cdot\bar\eta))$. The identity is $(0,0)$, inverses are $(-\zeta,-t)$, and associativity follows from composition. \textbf{(c)} The dilation sends $h$ to $\delta^2 h$. \textbf{(d)} Unitary transformations of $z'$ fix $h$. All maps are invertible, so they preserve both $\{h>0\}$ and $\{h=0\}$ onto themselves.
+
+\solution{Exercise 18}{Gaussian holomorphic spaces and their projections}{318}{c7-E18}{Gaussian holomorphic spaces and their projections}
+Write $m=n-1\ge1$. \textbf{(a)} For $\lambda\le0$ the weight dominates one. The mean value inequality applied on arbitrarily large balls bounds $|f(z)|^2$ by $\|f\|_2^2/|B_R|$, hence $f=0$. \textbf{(b)} On any larger fixed ball the Gaussian has a positive lower bound. Lemma 8.2 therefore controls the sup norm on each compact subset by the weighted norm. A Cauchy sequence has a local uniform holomorphic limit, equal almost everywhere to its limit in weighted $L^2$. Thus $\mathcal H_\lambda$ is closed and complete.
+
+\textbf{(c)} Suppose $\lambda>0$. For each $z$, the section $k_z(w)=(4\lambda)^m e^{4\pi\lambda w\cdot\bar z}$ lies in $\mathcal H_\lambda$ by completing the square. Write $g=g_H+g_\perp$ for the orthogonal decomposition relative to that closed space. The integral in the question is $\langle g,k_z\rangle=\langle g_H,k_z\rangle=g_H(z)$ by Lemma 8.6. This proves the projection formula. For $\lambda\le0$ the projection is the zero operator; the displayed exponential-kernel formula is intended for positive $\lambda$. For negative $\lambda$ even its value on a nonnegative compactly supported test function at zero can be nonzero.
+
+\solution{Exercise 19}{The Hardy space and the boundary Cauchy projection}{318}{c7-E19}{The Hardy space and the boundary Cauchy projection}
+\textbf{(a)} Regard $\mathcal H$ as the subspace of $L^2(e^{-4\pi\lambda|z'|^2}\,dA(z')\,d\lambda)$ with holomorphic fibers. From a convergent sequence in the ambient space extract a subsequence whose squared distances to the limit are summable. By Tonelli, this subsequence converges in the fiber norm for almost all $\lambda$. Exercise 18 shows that the fiber limit has a holomorphic representative. These representatives can be taken jointly measurable, as the pointwise locally uniform limits of the subsequence on the good fibers and zero on the common exceptional set. Thus the subspace is closed. Negative fibers vanish, so one may equivalently integrate over positive $\lambda$.
+
+\textbf{(b)} Fourier transform the real boundary coordinate $t$ with phase $e^{-2\pi i t\lambda}$, and put $m=n-1$. By Proposition 8.3, Hardy traces have Fourier fibers $e^{-2\pi\lambda|z'|^2}a(z',\lambda)$ for $\lambda>0$, with $a(\cdot,\lambda)\in\mathcal H_\lambda$, and zero fibers for $\lambda<0$. Multiplication by $e^{-2\pi\lambda|z'|^2}$ is a unitary map from the Gaussian $L^2$ space to ordinary $L^2$. The orthogonal projection is therefore zero on negative frequencies and, on positive frequencies, is the conjugate of $P_\lambda$ from Exercise 18 under this unitary. Its kernel in the horizontal variables is
+\[
+ (4\lambda)^m e^{-2\pi\lambda(|z'|^2+|w'|^2)+4\pi\lambda z'\cdot\bar w'}.
+\]
+This fiberwise projection is measurable and contractive, and Plancherel makes its inverse transform the boundary projection. To evaluate its holomorphic continuation at height $\epsilon>0$, multiply the fiber by $e^{-2\pi\epsilon\lambda}$ and invert. With $r(z,w)=(z_n-\bar w_n)/(2i)-z'\cdot\bar w'$ this yields
+\[
+ S_{\rm proj}(z,w)=\int_0^\infty (4\lambda)^{n-1}e^{-4\pi\lambda r(z,w)}\,d\lambda
+ =\frac{(n-1)!}{4\pi^n}\,r(z,w)^{-n}.
+\]
+The calculation first holds on smooth compactly supported data by absolute convergence at positive height, and extends in $L^2$ by density. Dominated convergence in the Fourier variable gives the boundary projection as $\epsilon\downarrow0$.
+
+\emph{Correction to (37).} With $d\beta=dm(z')\,dt$ as on p.~308, the constant $(n-1)!/(4\pi)^n$ on p.~312 is smaller by $4^{n-1}$. The printed integral has boundary value $4^{1-n}$ times the projection. In particular it fails to fix any nonzero Hardy trace for $n>1$. The formula above gives the asserted orthogonal projection and restores the reproducing identity.
+
+\clearpage
+\groupstart{Problems}{CHAPTER 7\enspace /\enspace A Glimpse into Several Complex Variables}{ch7P}
+\solution{Problem 1*}{Hartogs' theorem on separate holomorphy}{319}{c7-P01}{Hartogs' theorem on separate holomorphy}
+We argue by induction on $n$. Center an interior product neighborhood at the point in question. After rescaling the last coordinate $w$, its domain contains $D'\times\{|w|<3\}$ with $D'$ a polydisc. By induction $f(\cdot,w)$ is holomorphic in $D'$ for every $w$. Fix a smaller closed polydisc $K'\Subset D'$ containing the first coordinates of the point in its interior. The closed sets
+\[
+ E_j=\{w:|w|\le1/4,\quad |f(z',w)|\le j\text{ for all }z'\in K'\}
+\]
+cover the closed $1/4$-disc, since $f(\cdot,w)$ is continuous on $K'$. Baire's theorem supplies a disc about some $w_0$ on which the bound is uniform for all $z'\in K'$. Choose a circle of radius $r>0$ strictly inside that disc and centered at $w_0$. The Taylor coefficients
+\[
+ b_k(z')=\frac1{2\pi i}\int_{|w-w_0|=r}
+             \frac{f(z',w)}{(w-w_0)^{k+1}}\,dw
+\]
+are holomorphic on $\operatorname{int}K'$: use the uniform bound and dominated convergence for continuity in $z'$, then one-variable Morera in each coordinate and Proposition 1.1. They satisfy $|b_k|\le j r^{-k}$. For each fixed $z'$ the Taylor series converges throughout $|w-w_0|<2$ by the original one-variable holomorphy, hence $\limsup_k k^{-1}\log|b_k(z')|\le-\log2$.
+
+Here is the uniformity needed to sum the series. The subharmonic functions $u_k=k^{-1}\log|b_k|$ ($k\ge1$) are locally uniformly bounded above. On a compact subset, $\limsup_k\sup u_k\le-\log2$: otherwise choose a subsequence at points $x_k\to x$ violating the bound. The submean inequality on balls of a fixed small radius centered at $x_k$ bounds $u_k(x_k)$ by their averages. Applying Fatou to the nonnegative differences from a common upper bound on these balls, whose indicators converge almost everywhere to the indicator of the ball about $x$, gives the required upper bound. Thus, for every $1<R<2$, the Taylor series converges normally near $(0,0)$ on each compact product with $|w-w_0|<R$. It agrees there with $f$ by one-variable Taylor expansion and is jointly holomorphic. The original point was arbitrary.
+
+\solution{Problem 2*}{Weierstrass preparation from the argument principle}{319}{c7-P02}{Weierstrass preparation from the argument principle}
+Assume the germ is not identically zero. Its first nonzero homogeneous Taylor polynomial $H_k$ is nonzero on some line. Use this as the last coordinate axis. Then $f(0,w)=w^k b(w)$ with $b(0)\ne0$; literal equality to $w^k$, as in the hint, does not follow from a linear change alone (for instance $w^k(1+w)$). Take a small circle $|w|=r$ on which $f(0,w)$ never vanishes and containing exactly those $k$ zeros counted with multiplicities. By uniformity on the circle and Rouch\'e's theorem the count persists for small $|z'|$. For $1\le m\le k$ the power sums of the zeros are
+\[
+ s_m(z')=\frac1{2\pi i}\int_{|w|=r}w^m\frac{f_w(z',w)}{f(z',w)}\,dw.
+\]
+They are holomorphic in $z'$ even at collisions. Newton's identities give the elementary symmetric functions holomorphically. The monic polynomial $P(z',w)$ made from them has precisely these zeros with their multiplicities. All its lower coefficients vanish at $z'=0$. For fixed $z'$ the quotient $f/P$ is holomorphic and nonvanishing in the disc by removal of its apparent singularities. Joint holomorphy follows from the circle formula
+\[
+ c(z',w)=\frac1{2\pi i}\int_{|u|=r}
+       \frac{f(z',u)}{P(z',u)(u-w)}\,du,
+\]
+valid in a product neighborhood. It represents $f/P$ on every slice and gives the required unit.
+
+\solution{Problem 3*}{Bochner--Martinelli extension of continuously differentiable CR data}{319}{c7-P03}{Bochner-Martinelli extension of continuously differentiable CR data}
+Write $M=\partial\Omega$, $n\ge2$, and keep the connected-exterior assumption of Theorem 4.1. We first justify extension with just $C^1$ data. At $p\in M$, the real differential of the datum $F_0$ on $T_pM$ is complex linear on its complex tangent, by the CR equations. It therefore extends uniquely to a complex linear covector $A(p)$ on $\C^n=T_pM+iT_pM$. This prescription is consistent on the intersection, and depends continuously on $p$. The pair $(F_0,A)$ is a Whitney $C^1$ jet: in a local graph chart the first-order Taylor residual restricted to the graph is $o(|p-q|)$, since the given function is $C^1$ there and $A$ agrees with its tangential differential. Whitney extension, followed by a cutoff, gives a $C^1$ function $G$ with this jet on $M$; in particular $\bar\partial G=0$ there.
+
+Set $g=\mathbf1_\Omega\bar\partial G$. This is a compactly supported continuous $(0,1)$-form and is distributionally closed. Indeed approximate the indicator by interior smooth cutoffs in collars of width $\delta$; the extra derivative is $O(1/\delta)$ on a set of volume $O(\delta)$, whereas $\bar\partial G=o(1)$ there. The $k=0$ case of Proposition 3.2 (including the distributional interpretation in its footnote) provides a compactly supported continuous $u$ with $\bar\partial u=g$. It is holomorphic in the connected exterior, vanishes near infinity and hence vanishes on $M$ by continuity. Consequently $F=G-u$ in $\Omega$ is the desired holomorphic extension continuous on the closure.
+
+For its boundary representation, let $B(\zeta,z)$ be the Bochner--Martinelli form, the constant multiple of
+\[
+ \frac{\sum_j(-1)^{j-1}(\bar\zeta_j-\bar z_j)
+ d\bar\zeta_1\wedge\cdots\wedge\widehat{d\bar\zeta_j}\wedge\cdots\wedge d\bar\zeta_n
+ \wedge d\zeta_1\wedge\cdots\wedge d\zeta_n}{|\zeta-z|^{2n}}
+\]
+whose integral on the positively oriented unit sphere about $z$ is one. Its exterior derivative in $\zeta$ vanishes off $z$, by differentiating the radial vector field $x/|x|^{2n}$. Also $dF\wedge B=0$ there because $F$ is holomorphic and all $d\zeta_j$ already occur in $B$. Stokes on an interior exhaustion, with a small ball around $z$ removed, gives
+\[
+ F(z)=\int_M F_0(\zeta) B(\zeta,z),\qquad z\in\Omega.
+\]
+Indeed the kernel on a centered sphere is its normalized surface measure by unitary invariance and the choice of constant, so the small-sphere integral tends to $F(z)$, and the exhaustion boundaries converge in $C^1$ to $M$ while $F$ converges uniformly to its prescribed trace. This is the required Green-type representation.
+
+\solution{Problem 4*}{Smooth solvability and the normal solution}{319}{c7-P04}{Smooth solvability and the normal solution}
+\textbf{(a)} This is the global smooth $\bar\partial$ existence theorem on smoothly bounded pseudoconvex domains. In its cohomological form the theorem gives $H^{p,q}_{\bar\partial}(C^\infty(\overline\Omega))=0$ for $q>0$. With $(p,q)=(0,1)$ the given closed form is therefore $\bar\partial u$ for a single $u\in C^\infty(\overline\Omega)$. This invokes the global boundary theorem: interior solvability alone would only give a function smooth on the open set. For the precise up-to-boundary version see M.-C. Shaw, \emph{The Hartogs triangle in complex analysis}, in \emph{Geometry and Topology of Submanifolds and Currents}, Contemporary Mathematics 646 (2015), p.~110, the theorem attributed to Kohn, \href{https://doi.org/10.1090/conm/646/12944}{doi:10.1090/conm/646/12944}.
+
+\textbf{(b)} Let $B$ be the orthogonal projection in $L^2(\Omega)$ onto its closed subspace of holomorphic functions (closedness follows from interior mean-value estimates). For any $L^2$ solution $v$, $(I-B)v$ is another solution, orthogonal to that subspace. Two such solutions differ by a holomorphic function orthogonal to itself. On strongly pseudoconvex smoothly bounded domains the solution has the operator formula $u=\bar\partial^*N_1 f$, where $N_1$ is the $\bar\partial$-Neumann inverse on $(0,1)$-forms. Indeed the basic identity for $N_1$ splits $f$ into its orthogonal exact and coexact parts, and closedness kills the coexact part. The adjoint also guarantees orthogonality of $u$ to holomorphic functions. The Folland--Kohn subelliptic boundary regularity theorem on strongly pseudoconvex domains gives $N_1f\in C^\infty(\overline\Omega)$ for $f\in C^\infty(\overline\Omega)$. Applying the first-order adjoint preserves smoothness. See Folland and Kohn, \emph{The Neumann Problem for the Cauchy--Riemann Complex}, or Chen and Shaw, \emph{Partial Differential Equations in Several Complex Variables}, Chapter 5.
+
+\solution{Problem 5*}{The Levi problem and a single nonextendible function}{320}{c7-P05}{The Levi problem and a single nonextendible function}
+Use the usual local meaning of the boundary singularity: at each boundary point $p$ the chosen function has no holomorphic continuation across $p$ to any neighborhood of $p$. The weaker reading that for each $p$ there merely exists some ball centered at $p$ to which continuation fails would not characterize pseudoconvexity. For instance take the shell $a<|z|<1$ in $\C^n$, $0<a<1$, $n\ge2$, and $f(z)=1/(1-z_1)$. A sufficiently large ball centered at any boundary point contains both the shell and $(1,0,\ldots,0)$. An extension $H$ to that ball would satisfy $(1-z_1)H=1$ everywhere by the identity theorem, including at this point. Yet at the inner boundary the defining function $a^2-|z|^2$ has negative tangential Levi form, so the shell is not pseudoconvex.
+
+For necessity in the local sense, suppose a boundary point has a negative tangential Levi eigenvalue, and use coordinates from Proposition 5.1 with that direction $z_1$. The graph has domain above it. For a sufficiently small fixed $r>0$, the circle $|z_1|=r$, all other coordinates zero, lies strictly inside, because the graph height there is $\lambda_1 r^2+o(r^2)<0$. By compactness, this circle remains inside when the other coordinates vary in a small box around zero. To see that continuation agrees with the interior germ, one can take the box with $|\operatorname{Im}z_n|<a r^2$ and $|\operatorname{Re}z_n|,|z_2|,\ldots,|z_{n-1}|<b r^2$, for sufficiently small fixed $a,b>0$. On $|z_1|\le r$ the negative quadratic is dominant away from zero, and the remaining terms are bounded by $o(r^2)$ plus $O(b^2r^4)$, uniformly. Thus for $\operatorname{Im}z_n$ near $a r^2$ the whole closed disc is inside. Integrating any given holomorphic function on the circle against the one-variable Cauchy kernel now extends it across the boundary point, holomorphically in all variables. It agrees on the upper slices by Cauchy's formula and then on the interior near zero by the identity theorem (the part of the box above the continuous graph is connected after shrinking about zero). This contradicts the defining singularity property.
+
+For sufficiency use the solution of the Levi problem in its Stein formulation: every pseudoconvex domain in $\C^n$ is Stein (Oka's theorem, see H\"ormander, \emph{An Introduction to Complex Analysis in Several Variables}, chapter on domains of holomorphy). We spell out why one function suffices. Choose discrete points $p_j$ in the domain approaching a dense set of boundary points, each chosen boundary point approached by a subsequence, with $\operatorname{dist}(p_j,\partial\Omega)\to0$. For a $C^2$ boundary a small neighborhood on the interior side is connected, so a continuation near any boundary point would coincide on all nearby interior points. By Cartan's theorem B applied to the ideal sheaf of the reduced closed discrete set $D=\{p_j\}$, the restriction $\mathcal O(\Omega)\to\mathcal O(D)$ is surjective. Interpolate the values $j$ at $p_j$. Every boundary neighborhood contains a sequence along which this holomorphic function is unbounded, contradicting continuity of any extension on a smaller closed ball. For general domains without boundary smoothness, schedule the components of rational balls just as in Exercise 3 to obtain the same single-function conclusion.
+
+\solution{Problem 6*}{An explicit relative inverse for the Lewy operator}{320}{c7-P06}{An explicit relative inverse for the Lewy operator}
+Put $z=x+iy$ and let $t$ denote the real central coordinate. With the group law of Exercise 17 the operator $\overline L$ of Theorem 8.7 will be denoted by $D$ throughout. Differentiating left translations in the real and imaginary horizontal directions gives $\partial_x+2y\partial_t$ and $\partial_y-2x\partial_t$, respectively. Their complex combination gives the left-invariant operator $D=\partial_z+i\bar z\,\partial_t$. Let $S$ be the convolution kernel of the normalized boundary Szeg\H{o} projection from Exercise 19. The following locally integrable kernel is a relative fundamental solution:
+\[
+ K(z,t)=\frac{z}{\pi^2(|z|^4+t^2)},\qquad DK=\delta-S.
+\]
+For local integrability integrate its absolute value in $t$ first, obtaining $1/(\pi|z|)$. To verify the identity, Fourier transform only $t$, using $e^{-2\pi i\lambda t}$. The one-variable Poisson integral gives
+\[
+ \widehat K(z,\lambda)=\frac1{\pi\bar z}e^{-2\pi|\lambda||z|^2},
+ \qquad \widehat D=\partial_z-2\pi\lambda\bar z .
+\]
+These identities hold distributionally also at $z=0$ by local integrability and testing. Since $\partial_z(1/(\pi\bar z))=\delta_0(z)$, differentiation gives
+\[
+ \widehat{DK}(z,\lambda)
+ =\delta_0(z)-4\lambda\mathbf1_{\{\lambda>0\}}e^{-2\pi\lambda|z|^2}.
+\]
+The second term is the central Fourier transform of $S$ at the group identity, directly from Exercise 19 with $n=2$ and $w'=0$. This proves the kernel identity, including the coefficient of the delta mass.
+
+For compactly supported distributions $f$ the group convolutions $f*K$ and $f*S$ exist. Left invariance gives $D(f*K)=f-f*S$. To identify the boundary value, at $x=(z,t)$ and $y=(w,s)$ we have $y^{-1}x=(z-w,t-s+2\operatorname{Im}(z\bar w))$. Substitution in the positive-frequency kernel just computed gives exactly the Fourier formula of Exercise 19, with the extra factor $e^{-2\pi\epsilon\lambda}$ at height $\epsilon>0$. These height kernels converge to $S$ in distributions: for $\lambda>0$, $4\lambda e^{-2\pi\lambda|z|^2}$ has $z$-integral $2$, while the partial Fourier transform of a Schwartz test decays rapidly in $\lambda$ uniformly in $z$. Dominated convergence applies. Convolution with the fixed compactly supported distribution $f$ preserves distributional convergence. Hence $f*S$ is the boundary value of the normalized Cauchy integral. If the interior Cauchy integral extends holomorphically across zero, its restriction to the real analytic boundary parametrization $(z,t)\mapsto(z,t+i|z|^2)$ makes $f*S$ real analytic near zero. The overall constant corrected in Exercise 19 has no effect on analytic continuability. The real hypersurface $x=0$ is noncharacteristic for $D$ because the coefficient of $\partial_x$ is $1/2$. The analytic Cauchy--Kowalevski theorem with zero initial data supplies a local analytic $v$ with $Dv=f*S$. Thus $u=f*K+v$ solves $Du=f$ locally. This gives the converse with distributional data; see also Greiner, Kohn and Stein, \emph{Necessary and sufficient conditions for solvability of the Lewy equation}, Proc. Natl. Acad. Sci. USA 72 (1975), 3287--3289.
+
