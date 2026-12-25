@@ -47,7 +47,7 @@ Zorich 两卷另收考试题和附录题。第二卷有两处一般性结论附�
 | 教材 | 作者 | 章节 | 题数 |
 | :--- | :--- | :---: | ---: |
 | [Introduction to Smooth Manifolds](./Lee_Introduction%20to%20Smooth%20Manifold/) · 第 2 版 | J. M. Lee | 1–22 | 654 |
-| [Fractal Geometry: Mathematical Foundations and Applications](./Falconer_Fractal_Geometry_2ed_Solutions_Complete/) · 第 2 版 | K. J. Falconer | 1–18 | 238 |
+| [Fractal Geometry: Mathematical Foundations and Applications](./Falconer_Fractal_Geometry_2ed_Solutions_Complete_Source/) · 第 2 版 | K. J. Falconer | 1–18 | 238 |
 | [The Geometry of Fractal Sets](./Falconer_Geometry_Fractal_Sets_Solutions_Complete/) | K. J. Falconer | 1–8 | 45 |
 | [Geometry of Sets and Measures in Euclidean Spaces: Fractals and Rectifiability](./Mattila_Solutions/) | P. Mattila | 1–20 | 125 |
 
