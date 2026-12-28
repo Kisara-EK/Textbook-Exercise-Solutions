@@ -6272,7 +6272,19 @@ Write $b=\log(1/\delta)$. We prove \[
  L(A_1+A_2+A_3)&\ge c\delta^C N^{\delta^2/b},\\
  L(2A_1-2A_1)&\ge c\delta^C N^{\delta/b}.
  \end{aligned} \tag{I}
-\] The first estimate allows $A_2=A_1$, covering the sumsets in both the first edition and the errata. The authors replaced $(\delta\log N)^{1/3}$ by $(\delta^2\log N)^{1/3}$ in the first question. Our estimate implies the corrected version since $s^{1/2}\ge s^{1/3}$ for $s\ge1$, and a singleton handles smaller values. For fixed $\delta$ and $\log N\ge\delta^{-4}$ the first bound also gives the original exponent scale. For $\delta$ varying with $N$ this argument does not cover the full printed range. For instance at $\delta=(\log N)^{-3/4}$ our positive term tends to zero whereas the printed positive term is of order $(\log N)^{1/12}$. This comparison does not disprove the original bound.
+\] The first estimate allows $A_2=A_1$, covering the sumsets in both the first edition and the errata. The authors replaced $(\delta\log N)^{1/3}$ by $(\delta^2\log N)^{1/3}$ in the first question. To obtain the corrected version uniformly in $\delta$, put $\ell=\log N$ and take $N$ sufficiently large. If $\delta\sqrt{\ell}\le1$, a singleton gives $L(A_1+A_2)\ge c\exp(c(\delta^2\ell)^{1/3})$ with absolute constants. If $\delta\sqrt{\ell}\ge K\log\ell$ for a sufficiently large absolute $K$, the negative term in the first estimate in (I) is absorbed, and $\delta\sqrt{\ell}=(\delta^2\ell)^{1/2}\ge(\delta^2\ell)^{1/3}$.
+
+In the remaining range $1<\delta\sqrt{\ell}<K\log\ell$, use Croot, \L{}aba and Sisask, \href{https://arxiv.org/abs/1103.6000}{Theorem 1.3}. Since both actual densities are at least $\delta$, it gives
+\[
+ \log L(A_1+A_2)\ge c\frac{\sqrt{\delta\ell}}{(\log(2/\delta))^{3/2}}-\log(\ell/\delta).
+\]
+Here $\delta>\ell^{-1/2}$, so the positive term is at least $c'\ell^{1/4}/(\log\ell)^{3/2}$, which absorbs the $O(\log\ell)$ subtraction for all sufficiently large $\ell$, uniformly in this range. Moreover,
+\[
+ \frac{\sqrt{\delta\ell}}{(\log(2/\delta))^{3/2}(\delta^2\ell)^{1/3}}
+ =\frac{\ell^{1/6}\delta^{-1/6}}{(\log(2/\delta))^{3/2}}
+ \ge c'\frac{\ell^{1/6}}{(\log\ell)^{3/2}}\longrightarrow\infty.
+\]
+This proves the corrected bound with an absolute prefactor, adjusted to cover bounded $N$. For fixed $\delta$ and sufficiently large $N$, with $\ell\ge\delta^{-4}$, the first bound in (I) also gives the original exponent scale. For $\delta$ varying with $N$ this argument does not cover the full printed range. For instance at $\delta=(\log N)^{-3/4}$ our positive term tends to zero whereas the printed positive term is of order $(\log N)^{1/12}$. This comparison does not disprove the original bound.
 
 The first estimate uses random Fourier approximation as in Croot, \L{}aba and Sisask. In the last two estimates we make the printed $O(\delta^{O(1)})$ in the lower bound explicit as $c\delta^C$. We first follow this chapter's approach to explain the two different powers. We then use local Fourier analysis on integer intervals to obtain the displayed bounds with no hidden small constant in the exponent of $N$.
 
@@ -17403,7 +17415,7 @@ In \nref{4.3.4} containment in a coset of a proper subgroup suffices for maximal
 \nref{4.4.4} treats rank zero. In \nref{4.4.6} the corrected radius is $1/4$. An element of order five obstructs the suggested independent sampling estimate. The proof samples in groups of three. In \nref{4.5.7} the frequency set is nonempty.
 
 \topic{Four routes through \nref{4.7.1}}
-For $A_1+A_2$ the corrected exponent involves $(\delta^2\log N)^{1/3}$. The comparison with the printed bound depends on whether density varies with $N$. The argument explains when one estimate implies the other. See E. Croot, I. Łaba and O. Sisask, \href{https://arxiv.org/abs/1103.6000}{Arithmetic progressions in sumsets and $L^p$-almost-periodicity}, Theorems 1.1 and 1.2.
+For $A_1+A_2$ the corrected exponent involves $(\delta^2\log N)^{1/3}$. The comparison with the printed bound depends on whether density varies with $N$. The first estimate in (I) alone does not cover the intermediate density range; the corrected bound there follows from Theorem 1.3. See E. Croot, I. Łaba and O. Sisask, \href{https://arxiv.org/abs/1103.6000}{Arithmetic progressions in sumsets and $L^p$-almost-periodicity}, Theorems 1.1--1.3.
 \newcommand{\fourlink}[2]{\par\noindent\hyperlink{v4prog#1.2}{#2}\hfill\hyperlink{v4prog#1.2}{\pageref*{v4prog#1}}\par}
 \fourlink{a}{Random Fourier approximation and lifting to the integers}
 \fourlink{b}{The two spectral cutoffs in the textbook argument}
