@@ -2,11 +2,12 @@
 
 <p align="center">
   <strong>基础数学习题解答</strong><br>
-  17 册教材 &nbsp; · &nbsp; 5,636 道习题 &nbsp; · &nbsp; PDF &amp; LaTeX
+  21 册教材 &nbsp; · &nbsp; 7,178 道习题 &nbsp; · &nbsp; PDF &amp; LaTeX
 </p>
 
 <p align="center">
   <a href="#analysis">分析</a> &nbsp; · &nbsp;
+  <a href="#dynamics">微分方程与动力系统</a> &nbsp; · &nbsp;
   <a href="#algebra">代数</a> &nbsp; · &nbsp;
   <a href="#geometry">几何与流形</a> &nbsp; · &nbsp;
   <a href="#probability">概率与测度论</a> &nbsp; · &nbsp;
@@ -45,6 +46,18 @@
 
 Zorich 两卷另收考试题和附录题。第二卷有两处一般性结论附带限定条件，详见该卷的进度说明。
 
+<a name="dynamics"></a>
+
+## 微分方程与动力系统
+
+| 教材 | 作者 | 章节 | 题数 |
+| :--- | :--- | :---: | ---: |
+| [Partial Differential Equations](./Evans_PDE_Second_Edition_Solutions_EN_Reviewed/) · 第 2 版 | Lawrence C. Evans | 1–12 | 205 |
+| [Ordinary Differential Equations](./Arnold_ODE_1992_Solutions_EN_Complete/) · 第 3 版 | V. I. Arnold | 1–5、考试题与补充题 | 441 |
+| [Introduction to the Modern Theory of Dynamical Systems](./Katok_Hasselblatt_Dynamical_Systems_1995_Solutions_EN_Complete/) · 1995 年版 | Anatole Katok and Boris Hasselblatt | 导论、1–20、补篇与附录 | 473 |
+
+Arnold 卷含正文习题 370 道、考试样题 38 道、补充题 13 道和笔试题 20 道，另列 16 个考试主题。Katok 与 Hasselblatt 卷的 473 道题包括导论和附录习题，补篇的 15 则证明笔记另列。
+
 <a name="algebra"></a>
 
 ## 代数
@@ -71,6 +84,7 @@ Lee 卷按原书编号统计，另附作者勘误中增补的 Problem 5-24。
 
 | 教材 | 作者 | 章节 | 题数 |
 | :--- | :--- | :---: | ---: |
+| [Probability: Theory and Examples](./Durrett_Probability_Theory_and_Examples_5e_Solutions_EN_Complete/) · 第 5 版 | Rick Durrett | 1–9、附录 A | 423 |
 | [Fractal Geometry: Mathematical Foundations and Applications](./Falconer_Fractal_Geometry_2ed_Solutions_Complete_Source/) · 第 2 版 | Kenneth J. Falconer | 1–18 | 238 |
 | [The Geometry of Fractal Sets](./Falconer_Geometry_Fractal_Sets_Solutions_Complete/) | Kenneth J. Falconer | 1–8 | 45 |
 | [Geometry of Sets and Measures in Euclidean Spaces: Fractals and Rectifiability](./Mattila_Solutions/) | Pertti Mattila | 1–20 | 125 |
